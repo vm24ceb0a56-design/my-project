@@ -4,16 +4,22 @@ version = "0.1.0"
 edition = "2024"
 publish = false
 
+[lib]
+crate-type = ["cdylib", "rlib"]
+
 [dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
+rune = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = "=0.2.129"
 
 # Cargo does not inherit these from a dependency; Rune needs them at the same rev.
 [patch.crates-io]
-winit = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
-sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
-parley_engine = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
-wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
-naga = { git = "https://github.com/anomalyco/rune", rev = "925bd78ec0477cb80d4576a43c1636991194544c" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "d3613d4cc166ba6753a76b26169d6ca7b0d1ceda" }
 
 # Standalone: not part of any parent workspace.
 [workspace]
