@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Vale — Bespoke Tailoring</title>
+<style>
+  :root {
+    --primary:#cc785c; --primary-active:#a9583e; --ink:#141413; --body:#3d3d3a;
+    --muted:#6c6a64; --hairline:#e6dfd8; --canvas:#faf9f5; --surface-soft:#f5f0e8;
+    --surface-card:#efe9de; --surface-dark:#181715; --surface-dark-elevated:#252320;
+    --on-dark:#faf9f5; --on-dark-soft:#a09d96;
+    --serif:"Copernicus","Tiempos Headline",Georgia,serif;
+    --sans:-apple-system,"Segoe UI",Inter,system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; }
+  body { background:var(--canvas); color:var(--body); font:16px/1.6 var(--sans); }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--hairline); }
+  .logo { font:500 20px var(--serif); color:var(--ink); }
+  nav a { color:var(--body); text-decoration:none; margin-left:24px; font-size:15px; }
+  .btn { display:inline-block; background:var(--primary); color:#fff; padding:12px 22px; border-radius:8px; text-decoration:none; font-weight:500; }
+  .btn:hover { background:var(--primary-active); }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid var(--hairline); }
+  h1,h2,h3 { font-family:var(--serif); font-weight:400; color:var(--ink); }
+  .hero { padding:96px 0; text-align:center; }
+  .hero h1 { font-size:clamp(40px,6vw,64px); line-height:1.05; letter-spacing:-1.5px; max-width:780px; margin:0 auto 20px; }
+  .hero p { font-size:19px; max-width:560px; margin:0 auto 32px; color:var(--muted); }
+  .hero .btn { margin:0 6px; }
+  section { padding:96px 0; }
+  .soft { background:var(--surface-soft); }
+  h2 { font-size:40px; letter-spacing:-0.8px; margin-bottom:40px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+  .card { background:var(--surface-card); border-radius:12px; padding:32px; }
+  .card .n { color:var(--primary); font:500 14px var(--sans); letter-spacing:1px; }
+  .card h3 { font-size:24px; margin:8px 0; }
+  .dark { background:var(--surface-dark); color:var(--on-dark-soft); text-align:center; }
+  .dark h2 { color:var(--on-dark); margin-bottom:16px; }
+  .dark p { margin-bottom:32px; }
+  footer.wrap { padding-top:32px; padding-bottom:32px; font-size:14px; color:var(--muted); border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <span class="logo">Atelier Vale</span>
+      <div><a href="#process">Process</a><a href="#cloth">Cloth</a><a class="btn" href="#book">Book a fitting</a></div>
+    </nav>
+  </div>
+
+  <header class="hero wrap">
+    <h1>Clothes cut for one person. You.</h1>
+    <p>Hand-drafted patterns, full-canvas construction, and three fittings until it's right. No templates, no shortcuts.</p>
+    <a class="btn" href="#book">Book a fitting</a>
+    <a class="btn ghost" href="#process">See the process</a>
+  </header>
+
+  <section class="soft" id="process">
+    <div class="wrap">
+      <h2>How a bespoke suit is made</h2>
+      <div class="grid">
+        <div class="card"><span class="n">01</span><h3>Consultation</h3><p>We discuss how you live, work and move, then take over 30 measurements.</p></div>
+        <div class="card"><span class="n">02</span><h3>Pattern</h3><p>Your pattern is drafted by hand on paper and kept on file for future orders.</p></div>
+        <div class="card"><span class="n">03</span><h3>Fittings</h3><p>A basted fitting, a forward fitting and a final fitting refine every line.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cloth">
+    <div class="wrap">
+      <h2>Cloth from mills we trust</h2>
+      <div class="grid">
+        <div class="card"><h3>Worsted wool</h3><p>Year-round suiting with a clean drape.</p></div>
+        <div class="card"><h3>Linen &amp; silk</h3><p>Light and breathable for warmer months.</p></div>
+        <div class="card"><h3>Flannel &amp; tweed</h3><p>Soft, warm texture for autumn and winter.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="book">
+    <div class="wrap">
+      <h2>Your first fitting is on us</h2>
+      <p>Visit the atelier for a no-obligation consultation.</p>
+      <a class="btn" href="#">Book a fitting</a>
+    </div>
+  </section>
+
+  <footer class="wrap">© 2026 Atelier Vale · Sample landing page built from DESIGN.md</footer>
+</body>
+</html>
