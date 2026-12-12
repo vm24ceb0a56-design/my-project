@@ -1,0 +1,7 @@
+{
+  "name": "agent-dashboard",
+  "version": "0.1.0",
+  "description": "A pane beside the chat showing each subagent, what it is doing right now, and whether it is running, waiting or done.",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}
