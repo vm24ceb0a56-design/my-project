@@ -44,7 +44,7 @@ Every fact in `claims.md` cites where it came from (a file in the product repo, 
 |---|---|---|
 | Site health crawl | Striking-distance push | Rebuild the query map (keyword-gap) |
 | Claim drift | Ranking-drop watch | Content decay |
-| Ship the top item in the queue | Indexing check | Comparison-page review (`competitors` asset audit) |
+| Ship the top item in the queue | Indexing check | Comparison-page review (`seo-competitor-pages` asset audit) |
 | Append to the run log | Internal linking | Backlink prospecting + directory submissions |
 | | AI-answer check | One free-tool candidate (`free-tools`) |
 | | Competitor watch (sitemap diff) | |

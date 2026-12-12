@@ -20,7 +20,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Weekly
 - **Acts when**: A striking-distance keyword (positions 5–20) or a rising query has no adequate page.
 - **Purpose**: Surface new ranking opportunities before competitors take them.
-- **Skills used**: `seo-audit`, `programmatic-seo`, `content-strategy`
+- **Skills used**: `seo-audit`, `seo-programmatic`, `content-strategy`
 - **Loop body**:
   1. Pull ranking + impression data (Search Console / rank tracker).
   2. Diff vs. last run: new striking-distance keywords, rising queries with no matching page.
@@ -64,7 +64,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Weekly (AI answers vary run to run; daily checks mostly measure noise)
 - **Acts when**: A tracked prompt's answer omits the brand, misstates a fact about it, or cites a new source in the category.
 - **Purpose**: Keep the brand present and described accurately in AI assistants' answers to the questions buyers actually ask.
-- **Skills used**: `ai-seo`, `product-marketing`, `public-relations`, `directory-submissions`
+- **Skills used**: `seo-geo`, `product-marketing`, `public-relations`, `directory-submissions`
 - **Loop body**:
   1. Run the prompt panel (20–30 prompts spread across awareness stages) on each assistant you track, several runs per prompt.
   2. Record per prompt: mentioned or not, how the brand is described, which sources were cited.
@@ -78,7 +78,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Monthly, plus after any pricing, packaging, or major product change
 - **Acts when**: An AI answer states something about the brand that is false, stale, or missing a qualifier, especially price, compatibility, safety, or plan limits.
 - **Purpose**: Catch wrong claims AI assistants make about the product and fix the pages they're drawn from, before buyers act on them.
-- **Skills used**: `ai-seo`, `product-marketing`, `copy-editing`, `public-relations`
+- **Skills used**: `seo-geo`, `product-marketing`, `copy-editing`, `public-relations`
 - **Loop body**:
   1. Run the accuracy prompts (questions about pricing, plans, integrations, limits, security, comparisons) on each assistant tracked, several runs each.
   2. Log every factual claim about the brand with a verdict: accurate, accurate but incomplete, ambiguous, stale, false, subjective framing, or unverifiable.
@@ -93,7 +93,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Monthly, plus within a week of every major model or agent release
 - **Acts when**: Your share of agent picks drops for a stack, or a run picks you and then stalls before a working result.
 - **Purpose**: Track which vendor coding agents install when users ask for a task in your category, and fix what loses or stalls those runs.
-- **Skills used**: `ai-seo` (see its `references/agent-defaults.md`), `programmatic-seo`, `competitors`
+- **Skills used**: `seo-geo` (see its `references/agent-defaults.md`), `seo-programmatic`, `seo-competitor-pages`
 - **Loop body**:
   1. Run the task panel (20–50 tasks across stacks, phrased without naming vendors) in clean environments on each agent tracked, 3+ runs per task.
   2. Record per run: vendor chosen, whether it reached a working result, where it stalled, which docs it fetched.
@@ -135,7 +135,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Monthly
 - **Acts when**: Template pages show indexation gaps, thin content, duplication, or cannibalization.
 - **Purpose**: Keep large templated page sets healthy so they don't drag the whole domain.
-- **Skills used**: `programmatic-seo`, `seo-audit`
+- **Skills used**: `seo-programmatic`, `seo-audit`
 - **Loop body**:
   1. Sample the template page set; check indexation, word/data uniqueness, and query overlap.
   2. Flag thin, duplicate, cannibalizing, or deindexed pages.
@@ -164,7 +164,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Weekly
 - **Acts when**: A post in your niche reaches 2× or more its author's median for that platform and format (5× or more is the strongest signal).
 - **Purpose**: Adapt formats that already proved themselves with your audience, instead of guessing at new ones.
-- **Skills used**: `social` (see its `references/reverse-engineering.md`), `content-strategy`, `ad-creative`
+- **Skills used**: `social` (see its `references/reverse-engineering.md`), `content-strategy`, `ads-creative`
 - **Loop body**:
   1. Search the niche on X (Grok works well here), LinkedIn, TikTok, or YouTube for outliers since the last run. Score each against its author's own median, from at least 10 recent posts (method in the social skill's listening reference).
   2. For each, name what carried it: the hook, the format, the topic, the timing.
@@ -211,7 +211,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Weekly (Monday), or daily on accounts spending enough to move in a day
 - **Acts when**: Spend, traffic, conversion, creative, landing page, or tracking metrics move past the account's thresholds outside the account's trailing 6–8 period range (weeks on a weekly run, the same weekday on a daily run, not just the prior 7 days), move the same way for three or more periods, or cross the targets in the context doc. Spend, tracking, and broken-page problems, target-based stop thresholds, and the `ads` skill's Meta fatigue bands and reach guardrail act right away, without the range check.
 - **Purpose**: Make the weekly account review end in one decision per account.
-- **Skills used**: `ads`, `analytics`, `ad-creative`, `cro`
+- **Skills used**: `ads`, `analytics`, `ads-creative`, `cro`
 - **Loop body**:
   1. Read the **Paid Ads** section of `.agents/product-marketing.md` for targets, hard floors, and what counts as a conversion.
   2. Check in a fixed order: spend and pacing → traffic (clicks, CPC, CTR, CPM, search terms) → conversions (CVR, CPA, ROAS, lead quality) → creative fatigue (frequency, CTR versus peak) → landing page (speed, forms, mobile CVR) → tracking (conversion counts against GA4 or the CRM).
@@ -227,7 +227,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Every 2–3 days
 - **Acts when**: An ad shows rising frequency + declining CTR/CVR past a real significance bar.
 - **Purpose**: Refresh creative before CPA drifts up as ads fatigue.
-- **Skills used**: `ads`, `ad-creative`, `analytics`
+- **Skills used**: `ads`, `ads-creative`, `analytics`
 - **Loop body**:
   1. Pull per-ad metrics: CTR, frequency, CPA, spend, trend vs. baseline.
   2. Flag fatiguing ads and clear winners.
@@ -240,9 +240,9 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 
 ### The daily-creative-drop loop
 - **Check cadence**: Daily (early morning, so the batch is ready when the media buyer sits down)
-- **Acts when**: The grounded inputs corpus exists and the required inputs are populated — `inputs/winning-ads/` and `inputs/reviews/` (required; `inputs/comments/` and `brand/` strongly recommended, matching ad-creative's grounding rules). If a required input is empty, the loop asks for inputs instead of generating.
+- **Acts when**: The grounded inputs corpus exists and the required inputs are populated — `inputs/winning-ads/` and `inputs/reviews/` (required; `inputs/comments/` and `brand/` strongly recommended, matching ads-creative's grounding rules). If a required input is empty, the loop asks for inputs instead of generating.
 - **Purpose**: Keep creative volume ahead of fatigue — a standing batch of fresh static concepts to test, so scaling never stalls waiting on production.
-- **Skills used**: `ad-creative` (Mode 3 + static ad template library), `customer-research`
+- **Skills used**: `ads-creative` (Mode 3 + static ad template library), `customer-research`
 - **Loop body**:
   1. Read the inputs corpus: `inputs/winning-ads/`, `inputs/reviews/`, `inputs/comments/`, and `brand/`.
   2. Generate the batch (e.g., 50 concepts) cycling all 15 static templates, 3-4 variations each, every concept grounded in a cited source.
@@ -258,7 +258,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Monthly (first business day, reading the prior month)
 - **Acts when**: The account had meaningful creative activity last month — new concepts launched with enough delivery to judge (respect the impression/spend thresholds in `ads`). If nothing launched or nothing cleared thresholds, note that and skip.
 - **Purpose**: Close the creative strategy loop — turn last month's results into next month's evidence-ranked slate, so the roadmap learns instead of drifting.
-- **Skills used**: `ad-creative` (Mode 4 + creative-roadmap reference), `ads` (decision thresholds), `analytics`
+- **Skills used**: `ads-creative` (Mode 4 + creative-roadmap reference), `ads` (decision thresholds), `analytics`
 - **Loop body**:
   1. Pull last month's ad performance via the platform CLIs; map results to the month's roadmap concepts.
   2. Draft the retro artifact (`retros/YYYY-MM.md`): winners with the why, losers with funnel-stage diagnosis, single-metric wins, learnings, kills.
@@ -362,7 +362,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: Weekly
 - **Acts when**: A competitor makes a substantive pricing, positioning, product, or messaging change.
 - **Purpose**: Catch competitor moves early enough to respond.
-- **Skills used**: `competitor-profiling`, `competitors`, `product-marketing`
+- **Skills used**: `competitor-profiling`, `seo-competitor-pages`, `product-marketing`
 - **Loop body**:
   1. Fetch competitor pricing pages, homepages, changelogs, recent posts.
   2. Diff vs. last snapshot.
@@ -886,7 +886,7 @@ Loops are grouped by function. Naming follows the "The X loop" convention.
 - **Check cadence**: On every deploy or merge to the product, or daily
 - **Acts when**: A product change (price, plan limit, feature, integration, supported platform) makes a statement on a marketing surface false.
 - **Purpose**: Stop the site, docs, comparison pages, and ads from describing a product that no longer exists.
-- **Skills used**: `product-marketing`, `copy-editing`, `competitors`, `pricing`
+- **Skills used**: `product-marketing`, `copy-editing`, `seo-competitor-pages`, `pricing`
 - **Loop body**:
   1. Read the product changes since the last run: merged PRs, commits, release notes, pricing config.
   2. Pick out the ones that change a customer-facing fact.

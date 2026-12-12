@@ -351,7 +351,7 @@ Mermaid diagram showing page relationships and navigation zones. Use `graph TD` 
 ## Related Skills
 
 - **content-strategy**: For planning what content to create and topic clusters
-- **programmatic-seo**: For building SEO pages at scale with templates and data
+- **seo-programmatic**: For building SEO pages at scale with templates and data
 - **seo-audit**: For technical SEO, on-page optimization, and indexation issues
 - **cro**: For optimizing individual pages for conversion
 - **schema**: For implementing breadcrumb and site navigation structured data

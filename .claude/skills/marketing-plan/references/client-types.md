@@ -51,7 +51,7 @@ The 13-section plan structure stays consistent across client types. What changes
 - Tier upgrades, seat expansion, usage-based add-ons
 
 ### Skills emphasis
-- `cold-email`, `programmatic-seo`, `competitors`, `seo-audit`, `ai-seo`
+- `cold-email`, `seo-programmatic`, `seo-competitor-pages`, `seo-audit`, `seo-geo`
 - `ads` weighted toward LinkedIn + Google
 - `emails` for trial nurture + lifecycle
 - `pricing` for tier optimization
@@ -105,7 +105,7 @@ The 13-section plan structure stays consistent across client types. What changes
 
 ### Skills emphasis
 - `onboarding`, `paywalls`, `emails`
-- `ads`, `ad-creative` (heavy creative iteration)
+- `ads`, `ads-creative` (heavy creative iteration)
 - `referrals`
 - `pricing` for annual default + tier consolidation
 
@@ -205,7 +205,7 @@ The 13-section plan structure stays consistent across client types. What changes
 - Lead-gen vs. transaction-fee monetization
 
 ### Skills emphasis
-- `programmatic-seo` for city pages, vertical pages
+- `seo-programmatic` for city pages, vertical pages
 - `cold-email` for supply-side recruitment
 - `referrals` for both sides
 - `pricing` for take-rate decisions
@@ -254,7 +254,7 @@ The 13-section plan structure stays consistent across client types. What changes
 - Support / SLA upsells
 
 ### Skills emphasis
-- `programmatic-seo` for docs
+- `seo-programmatic` for docs
 - Less emphasis on traditional `ads`
 - Heavy `content-strategy` + technical content
 - `cold-email` to engineering leads at target companies
@@ -353,7 +353,7 @@ The 13-section plan structure stays consistent across client types. What changes
 - Subscription option for repeat purchases
 
 ### Skills emphasis
-- `ads` + `ad-creative` (heavy weight)
+- `ads` + `ads-creative` (heavy weight)
 - `emails` for post-purchase + abandoned cart
 - `referrals` with gifting
 - `pricing` for bundles + subscription option

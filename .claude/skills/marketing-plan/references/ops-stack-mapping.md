@@ -29,13 +29,13 @@ The plan's Section 11 makes this thesis explicit by:
 | Skill | What it does | Primary use in Acquisition |
 |---|---|---|
 | `seo-audit` | Audit site for technical and on-page SEO | Quarterly site health checks |
-| `ai-seo` | Optimize content for AI search engines / LLM citation | Future-proof content strategy |
-| `programmatic-seo` | Build template-driven SEO pages at scale | Location, comparison, integration page systems |
-| `schema` | Add structured data markup | Rich snippets, eligibility for AI citation |
+| `seo-geo` | Optimize content for AI search engines / LLM citation | Future-proof content strategy |
+| `seo-programmatic` | Build template-driven SEO pages at scale | Location, comparison, integration page systems |
+| `seo-schema` | Add structured data markup | Rich snippets, eligibility for AI citation |
 | `content-strategy` | Plan content topics, pillars, cadence | Setting the editorial calendar |
-| `competitors` | Build vs-pages and alternative-to-pages | Capture high-intent SERPs against competitors |
+| `seo-competitor-pages` | Build vs-pages and alternative-to-pages | Capture high-intent SERPs against competitors |
 | `ads` | Plan and structure paid campaigns | Apple Search Ads, Meta, Google, LinkedIn |
-| `ad-creative` | Generate ad variations and creative | Iterate ad creative across platforms |
+| `ads-creative` | Generate ad variations and creative | Iterate ad creative across platforms |
 | `social` | Plan and write social media content | LinkedIn, Twitter/X, Instagram, TikTok |
 | `typefully` | Schedule/post tweets, threads, LinkedIn content | Cadence operations for founder-led channels |
 | `cold-email` | Write B2B cold outreach + sequences | Outbound for B2B SaaS / hybrid businesses |
@@ -190,7 +190,7 @@ Section 11 of the plan must include at least one concrete operational example th
 
 Examples from real engagements:
 - *"On the kickoff call, Alex drafted a working Customer.io abandoned-cart flow live, using Customer.io's Claude MCP. Validated that a non-technical founder can ship lifecycle work using the skill pattern independently."*
-- *"In two weeks, the team scaled from 0 to 14 ranking keywords using `programmatic-seo` against the Ahrefs API + GitHub MCP — no dedicated SEO hire required."*
+- *"In two weeks, the team scaled from 0 to 14 ranking keywords using `seo-programmatic` against the Ahrefs API + GitHub MCP — no dedicated SEO hire required."*
 - *"The first email campaign generated a 24% reply rate after `cold-email` skill + GA4 MCP + Stripe MCP gave the team a verified target list of users with high LTV but no recent activity."*
 
 If the client has no such moment in their history yet, frame the example as the *first move* — "Here's the demonstration the team will run in week one to validate the stack:"
