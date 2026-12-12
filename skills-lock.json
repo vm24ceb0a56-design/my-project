@@ -1,0 +1,2806 @@
+{
+  "skills": {
+    "ab-testing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b3de0fe49cd06e8ae4e686623300dbba55c0accfb15b2a62eb10008656ea01d3",
+      "installMode": "copy",
+      "skillPath": "skills/ab-testing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "account-research": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "5723a6d942854f4510f27759d54d38e5b2425762c5e2d754ed7a4dbc9c44da5d",
+      "installMode": "copy",
+      "skillPath": "sales/skills/account-research/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "ad-creative": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "d5938e4e53e60fc935906faf8288ba17c455632efd1b4b8b95eb99fcee2a268b",
+      "installMode": "copy",
+      "skillPath": "skills/ad-creative/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "ads": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "7749eca781f3cce927be51fdaad55e1ed60ad9001dffcfc29a4772d1dde055cb",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-amazon": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "57b249cc5bc9dec0b9cb725380f4c8b60e81747bf6f34a1049c7215cf8710b81",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-amazon/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-apple": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "2d18fda05c9b11f61bab4f8f7df76ecd03b4f892add35153f829b007e76b5a29",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-apple/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-attribution": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "05f4cb7392d8bddef3d7676fc166d40e483236a24bacb1edd163d3ac6df94dc0",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-attribution/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-audit": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "3e863917789a1c710fda7db4b59181cfc856cfba5e07c21a5c4bb9838dff9aad",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-audit/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-budget": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "742528ce13c401dbc44196a36f686553a0cbab474adb4ca52b3f8e174d7d3cda",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-budget/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-competitor": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "78de3f7c5c9ad66bb11f7bdc8c334aed1793418e69f0552e0b9f04f945461cc6",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-competitor/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-create": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "97c53de703f604064c82c184dd13dfbd6bbf35b2f7b3f1784887e1bea5cb8a62",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-create/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-creative": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "baec4c58b671622fdf8fd137a3fc143d379642059cc22183c5afcf8b3924a0f5",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-creative/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-dna": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "8de51d00b0da560e0c6f4b7f802c11ea06120f68844c66c9c26b5e525834a994",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-dna/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-generate": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "5b791fa65c25ff2326e6446068ee2df1a8f58ef3314c7728cace8dda8e5840c2",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-generate/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-google": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "bbd7baf910267669a8d5a06eb65b9a2138342c2bf1264b9c1fe36f2da9693c37",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-google/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-landing": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "719c0f5228019923ff64bc33a76755f4e58c38c110ec34c624de05963d22dd94",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-landing/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-launch": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "3f62741ab19f7916e30912a6b24601a3082fdd411d3aeffa54fb2b6cd622d556",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-launch/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-linkedin": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "518ea114f76d54911b3f8281273f01ac1764b8907f59518b5d1dab059d4a8545",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-linkedin/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-math": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "de77817922fda11208b7260bbce178cdfb9956fd54da4fb13f8b35bf6ea39d3d",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-math/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-meta": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "19665de23f76eef1c38e95ae4657947bf17183dd46096483273ae247bfa895b4",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-meta/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-microsoft": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "97c099d8d20cd133ffa689489be8aa49cf85449a6d303bfcde844e6877b7c4c3",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-microsoft/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-monitor": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "85b196ae35a8b3155d4b404e47a3d5efa905079c0214e7d6bd74eadb142d9616",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-monitor/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-optimize": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "2900fa406d57d2473aaa9e62c0ae89cb607e590206424ba97e8f98f3b971ffa4",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-optimize/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-photoshoot": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "406e5270eada5e26bae3bd3930fc078dceaecefcdbd0d1796d990e044555df7f",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-photoshoot/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-pinterest": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "c61d2d90aad847ae6a926ec41209cff51d33b154131693291a53926b53a5eaa0",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-pinterest/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-plan": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "076bf3fbb3a6f70d5b6b36903fff015a0ccbaa3dd06450a08d929de6e28d61d3",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-plan/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-reddit": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "c2475f28c6cfbef2f9101e17571b2f3056fcaf870e388562e94d314059ad1aba",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-reddit/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-report": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "3f9270ffaa06738ae74a65f4e2d5776e84f33cef41c0f672b92345088a7525bb",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-report/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-research": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "f25676ec0426683fad22a5dbf20b3760c5ffbee57b9d336be96ea735d090546c",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-research/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-server-side-tracking": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "ef909e80c23a802c817214d80bb2c4b71a5667409f475613f765e35a4eca5593",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-server-side-tracking/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-setup": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "2882b3fa6bde60a3522e2b4928c7d236c3e0986c09208f86f10a369f2fb50999",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-setup/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-snapchat": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "72a5d82734d90132a918ef33459244e80c9c4cf07dbecc5d471395a6b75c591d",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-snapchat/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-test": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "f90231052db6616aa087336a0bdca1e0ec624d42f41206857b46c2750ea02be1",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-test/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-tiktok": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "1f69f7bf6c9b792d5e68571dead881859275118f06225a820d47034a07bffa3b",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-tiktok/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-validate": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "fbf402e12f3b5ea2c5c220ef2da3d4db1e9f5e5a4d1e566e4712b10fb7646865",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-validate/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-x": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "548dbc1cda2554993939b895c02b462e0b11782e6aaf0d534e63756e0fd34768",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-x/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "ads-youtube": {
+      "commit": "660b53340df3a0fb58347d3b4ea5bd4feff3145b",
+      "computedHash": "d136a1c180602aafd1af4ceff6a6d168045571c9cf4d8b86db1350ffbe27c14a",
+      "installMode": "copy",
+      "skillPath": "plugins/paid-ads/skills/ads-youtube/SKILL.md",
+      "source": "AgriciDaniel/claude-ads",
+      "sourceType": "github"
+    },
+    "agent-reach": {
+      "commit": "3bf3f00078d32d023b3ee150906e7cd006312e8a",
+      "computedHash": "871e4c85834be6bbfccd9e71a4c9c61b308cd33dca7fa7ad58022cd387d600b6",
+      "installMode": "copy",
+      "skillPath": "agent_reach/skill/SKILL.md",
+      "source": "Panniantong/Agent-Reach",
+      "sourceType": "github"
+    },
+    "ai-seo": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b7cd56c59ce45f60744c43bba24650188f1a885e4098a029f9c9be4cc6f8beb7",
+      "installMode": "copy",
+      "skillPath": "skills/ai-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "algorithmic-art": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "4a85abfeaa09f2dd2c4b76c85d57b65f61dc10d55c3cca245989cee8897c2be5",
+      "installMode": "copy",
+      "skillPath": "skills/algorithmic-art/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "analytics": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "03520f3205d1bc19696a59ffe7f48e50e388cdfbde2edc93d2523e9b900e1f87",
+      "installMode": "copy",
+      "skillPath": "skills/analytics/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "analytics-dashboard": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "194a82c6dc41ce2c759c739e048755206e06d32820e014e5759b1bb78be35e3b",
+      "installMode": "copy",
+      "skillPath": "skills/analytics-dashboard/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "archify": {
+      "commit": "e49d268e89f10970039b2e14975a2da39720fa73",
+      "computedHash": "fd04c61ec2090e0cec23f45547bf7ed00a38e965893a531e55c2dd99a612e866",
+      "installMode": "copy",
+      "skillPath": "archify/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github"
+    },
+    "archify-pr": {
+      "commit": "e49d268e89f10970039b2e14975a2da39720fa73",
+      "computedHash": "03efae020a380abd448bd1c21a91f9b163b44766e3abcc49dd31289a5923fb1f",
+      "installMode": "copy",
+      "skillPath": "archify-pr/SKILL.md",
+      "source": "tt-a1i/archify",
+      "sourceType": "github"
+    },
+    "ask-hormozi": {
+      "commit": "8a862e014f932e2ec9333e741e7cc0ee02e613e6",
+      "computedHash": "98ab399c54f83bd06637ef7653135b9d64c88a3228eb254883ac60138a62b745",
+      "installMode": "copy",
+      "skillPath": "skills/ask-hormozi/SKILL.md",
+      "source": "viclaranja/hormozi-ai-skill",
+      "sourceType": "github"
+    },
+    "aso": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "2aabff32e193e20ad45d64312905e6d852df36f7e7e766883de980b209fb28fa",
+      "installMode": "copy",
+      "skillPath": "skills/aso/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "attribution": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "2860276b356f393a0db448aa6a31c1543b939722424c964070e3fec0efecf5be",
+      "installMode": "copy",
+      "skillPath": "skills/attribution/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "banner-design": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "4b22f6f48afc6fcd72e6f3ae106a4dca11b33b88221efded1f5c62d8f9afb50d",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/banner-design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "blog": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "2a738372313f695ef90f9669d08caa8d4014ec691aec5658709039e860d6d310",
+      "installMode": "copy",
+      "skillPath": "skills/blog/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-analyze": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "9d08946df2a7c4447681bc53a0d82fa975beecc295ec82f8bc1e1b4b500ccbc7",
+      "installMode": "copy",
+      "skillPath": "skills/blog-analyze/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-audio": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "0dbc6615bc2cd16fc3a619b2c5cf028c6b5f8be047e681dad62747fca967b1f3",
+      "installMode": "copy",
+      "skillPath": "skills/blog-audio/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-audit": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "0b6d13288b3dbd918bf9d839d8c46820e01551c867d8d64a358688fed918c25a",
+      "installMode": "copy",
+      "skillPath": "skills/blog-audit/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-brand": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "ba1de546fcb293d45071a923743497028201bc2062ca236f0f03e275e751e1ae",
+      "installMode": "copy",
+      "skillPath": "skills/blog-brand/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-brief": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "e4d8f465f70d55e26d10e26610741008024e858a04882b78a9fd21f806864949",
+      "installMode": "copy",
+      "skillPath": "skills/blog-brief/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-calendar": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "0cdfdf9091eb6bc02fbb6c9e9c083466d62fcf5b2210b2f8701ad397ea7b178f",
+      "installMode": "copy",
+      "skillPath": "skills/blog-calendar/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-cannibalization": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "7366ff87a290a9623b159d115e2e703a2de495874a761ce198e155faec330bc3",
+      "installMode": "copy",
+      "skillPath": "skills/blog-cannibalization/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-chart": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "419f61b8bc4af6ce43183d7d0854d17df435591bf4261da5efb4e7499ea0e58c",
+      "installMode": "copy",
+      "skillPath": "skills/blog-chart/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-cluster": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "b9a84fd7712960f764a056193a5e39bf964f60790f4ca7f81de13471f3895d99",
+      "installMode": "copy",
+      "skillPath": "skills/blog-cluster/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-decay": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "6665f0b717aa1aaf8b25b8ac63c2990327bd8d7b061d7578dbc26508ee5d3926",
+      "installMode": "copy",
+      "skillPath": "skills/blog-decay/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-discourse": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "8b1063db541371c8c11a4c7c745376f2f0083e1cf184561df462f1973ff82898",
+      "installMode": "copy",
+      "skillPath": "skills/blog-discourse/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-factcheck": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "bddb8526bb29e25439d3019f43658faa1d70528e9c445cc0eca5e9dec48bcd6b",
+      "installMode": "copy",
+      "skillPath": "skills/blog-factcheck/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-flow": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "3b338560215de17045426a242f6148db3903d44a97884ccc03a99beba8b7ed57",
+      "installMode": "copy",
+      "skillPath": "skills/blog-flow/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-geo": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "c0538cd7940df24b09fb3470b7516f16a5689e7b02815e5e1ce8a40c7109d162",
+      "installMode": "copy",
+      "skillPath": "skills/blog-geo/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-google": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "c201f6b0da0c798965612f7d278f2ea1c7ab329444238b69a3168b1d7fa386fa",
+      "installMode": "copy",
+      "skillPath": "skills/blog-google/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-image": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "62530a3e99504bf74c51e778971542971efed6cf6cf6de38fe1a9f64e8c2132c",
+      "installMode": "copy",
+      "skillPath": "skills/blog-image/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-locale-audit": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "a1d0bd25727d91b3e2a5b7f136368a1fb58848aad73ee4fb8e0bf6fbc1cf56b5",
+      "installMode": "copy",
+      "skillPath": "skills/blog-locale-audit/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-localize": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "2c61d84c127232dbd1db33116aaef8c6ba5f803cdf5c9b770f1662b36a99a6b8",
+      "installMode": "copy",
+      "skillPath": "skills/blog-localize/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-multilingual": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "45bc179367a015d848a48c531e336329a128058085afb9374404fab2d3a117f5",
+      "installMode": "copy",
+      "skillPath": "skills/blog-multilingual/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-notebooklm": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "25effa6c420f1ca6795ab5367e96bc61e73e6794c7e0a58043074e1bd2fb18c3",
+      "installMode": "copy",
+      "skillPath": "skills/blog-notebooklm/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-outline": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "3348047130f1a6206d0190edb1840cbb8bc525b29c29ce5d4854026f062a010d",
+      "installMode": "copy",
+      "skillPath": "skills/blog-outline/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-persona": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "43fe7652bc43cb858c9bc57d2ef25b286dc4dc50ff847175ab04be38fb932e49",
+      "installMode": "copy",
+      "skillPath": "skills/blog-persona/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-repurpose": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "204ee805aa5a89b0a9ec6a113c8ba505f3345d791f389c3c90089354574613e1",
+      "installMode": "copy",
+      "skillPath": "skills/blog-repurpose/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-rewrite": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "5b14063e3a7f11de653b0e67177a09087b43d7ddd48cd76b8ee5d528a05eb7af",
+      "installMode": "copy",
+      "skillPath": "skills/blog-rewrite/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-schema": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "df400f039b649da4149bb82a794773a18bb973df54c451fcdb48a89566935953",
+      "installMode": "copy",
+      "skillPath": "skills/blog-schema/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-seo-check": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "ca8ff21d814bfaed79e3b7911be3be9404dfc726b3095d434fae69c5863759f2",
+      "installMode": "copy",
+      "skillPath": "skills/blog-seo-check/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-strategy": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "b34ed3a4ccb13c04035e55421126759d488a8e453fab273399e4eae72e0a6c8e",
+      "installMode": "copy",
+      "skillPath": "skills/blog-strategy/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-style": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "905c1edcca6b208069fdc7535caaae444dcc155e5a8d7649738ef68e88386e66",
+      "installMode": "copy",
+      "skillPath": "skills/blog-style/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-taxonomy": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "8d06f717bc7f8538ce1fcecad24ece9fc7922c97ffded8763d79b54ddcf90406",
+      "installMode": "copy",
+      "skillPath": "skills/blog-taxonomy/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-translate": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "39ea3f6a3c8cb73c8da2f52f949ec4d33e033771214594649b73544eb54f3ba4",
+      "installMode": "copy",
+      "skillPath": "skills/blog-translate/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blog-write": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "ebbc99977e380b1dfa48c4cd8127bf084cdf7e38ff05b6cb5ab15ea41d887da8",
+      "installMode": "copy",
+      "skillPath": "skills/blog-write/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "blue-ocean-strategy": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "c810c61585a68fea6aeef6c800121f017db0c7fb5abc5d763c717c51d8056e72",
+      "installMode": "copy",
+      "skillPath": "blue-ocean-strategy/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "brainstorming": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
+      "installMode": "copy",
+      "skillPath": "skills/brainstorming/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "brand": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "b721d41906980d52b9563fe81ecc0fb39785ac12151b936a8080e11c4d4c7b8f",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/brand/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "brand-guidelines": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "10067cdd9be9cd5d97c741fc6e25830135afa0e11cc71e567b75763e26d08799",
+      "installMode": "copy",
+      "skillPath": "skills/brand-guidelines/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "brand-review": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "26ebbc0f7dfc6116eac49f0453b795e543ca334ef3649f7e5c4d6a699a8b7651",
+      "installMode": "copy",
+      "skillPath": "marketing/skills/brand-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "browser-use": {
+      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
+      "computedHash": "bae961398c9ac7dffd1b93943a65f0ec1a5d127c0ba4bb3816b273303a905152",
+      "installMode": "copy",
+      "skillPath": "skills/browser-use/SKILL.md",
+      "source": "browser-use/browser-use",
+      "sourceType": "github"
+    },
+    "call-prep": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "fecbda1629fed16414d635476c1f0e1fb4aa4295763d13019404d853f9e8986c",
+      "installMode": "copy",
+      "skillPath": "sales/skills/call-prep/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "call-summary": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "3639af0baed037f863a809d28b4335910234431702abf183624342ed76d1cdc4",
+      "installMode": "copy",
+      "skillPath": "sales/skills/call-summary/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "campaign-plan": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "d1884a896c61fb5768b8f8158d4e0f4170b73ed8d866d014d89740e54697e145",
+      "installMode": "copy",
+      "skillPath": "marketing/skills/campaign-plan/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "canvas-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "1866477474e694f562261008bb6a817e53f027b6347b062fbd1e2ee2eb83f20d",
+      "installMode": "copy",
+      "skillPath": "skills/canvas-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "cash-flow-snapshot": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "9619d662585677acf1237a166ffaad13a18e5564c3763660375981ae8da49679",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/cash-flow-snapshot/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "caveman-commit": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-commit/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "caveman-compress": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "fe66a5fe14b80da85b027dcefccf5618aa5cf84ec2c21b7b1e454c489618c259",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-compress/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "caveman-help": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "6a3e3d37fa03b4aa0622a6aec14446a243619c1539ad419e065dc8b1cd70aacd",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-help/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "caveman-review": {
+      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "computedHash": "c55908f8ee0dca0e59690e939dfd4a877bd9361897ae5fced096274a77509154",
+      "installMode": "copy",
+      "skillPath": "skills/caveman-review/SKILL.md",
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "churn-prevention": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "3838ecff20fb022652d879a6d97025fc4140d82cd767227ae5aab187b10e4442",
+      "installMode": "copy",
+      "skillPath": "skills/churn-prevention/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "claude-blog-brain": {
+      "commit": "cb1e6b6006a902424e72820e25b5a5b37ab25825",
+      "computedHash": "2d13ab704a20a61430743430b5dac4ff4799dd093dad19868206c01ce513bcd0",
+      "installMode": "copy",
+      "skillPath": "brain/SKILL.md",
+      "source": "AgriciDaniel/claude-blog",
+      "sourceType": "github"
+    },
+    "claude-seo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "b1d451cb2842c8965db3f73b5410a7c6b0e32c208a613517f1fa36cdb2b46115",
+      "installMode": "copy",
+      "skillName": "seo",
+      "skillPath": "skills/seo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "close-management": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "c1e634c433e59069feb81ecd2e7b45f03a1f1ca87b4ee9587beb323afcdc7c85",
+      "installMode": "copy",
+      "skillPath": "finance/skills/close-management/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "co-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "0d51144f2e9595dd033b44c0e84c6aeae3db4d7ccf9ab1ac7792990d8e72116f",
+      "installMode": "copy",
+      "skillPath": "skills/co-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cold-email": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c7275ab1b1dcaeffb8a0948fa1e7b63e6528cae1b30c304a8770aefb0b96138c",
+      "installMode": "copy",
+      "skillPath": "skills/cold-email/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "community-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "20973073c347b9aeccb6933aea1cfb6f3748f314af761673432ffd9ed6ad1e0c",
+      "installMode": "copy",
+      "skillPath": "skills/community-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitive-intelligence": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "daea956bc8392da35561e753144d755d6596e76931787882f7442065561e65a7",
+      "installMode": "copy",
+      "skillPath": "sales/skills/competitive-intelligence/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "competitor-profiling": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "76efcbc21f1aedb9003897638bba2adf265c05415e57444078c57a7a1021f3c2",
+      "installMode": "copy",
+      "skillPath": "skills/competitor-profiling/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "competitors": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "4a4740d93a85de0d5f3d5d99073a7ed2f953677dfefa9148654ff8ae6726018a",
+      "installMode": "copy",
+      "skillPath": "skills/competitors/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "contagious": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "9ccfafff086d3711e604fac846cf0044a0465164dec79e04751157e7a2d61480",
+      "installMode": "copy",
+      "skillPath": "contagious/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "content-eval": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "caadf9343ef115d2c0eac523e935cf51ee673fc8ae6af857e1e258e7946feee6",
+      "installMode": "copy",
+      "skillPath": "content-eval/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "content-matrix": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "45423d4893f32ae55d35061ee76671bab07031516781dd1f277c8491dc7abd22",
+      "installMode": "copy",
+      "skillPath": "skills/content-matrix/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "content-ops": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "5513c27ad0abd9ce6668c1e69fb05417eb42ff10828ff2d5a5eb659d9cac1b85",
+      "installMode": "copy",
+      "skillPath": "content-ops/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "content-strategy": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "36d68269151f5cf18c122516124e9427a1034132a2eb4ba977cb96a6c5ab927c",
+      "installMode": "copy",
+      "skillPath": "skills/content-strategy/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "conversion-ops": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "2d4edfc4515a44e4c13dbb657051970ff96ebee47361198f81599b438fa8116f",
+      "installMode": "copy",
+      "skillPath": "conversion-ops/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "conversion-tracking": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "ba57892331e44c4f836461a0e5c25166c264320cc13ea6eef8e941aaa232a5da",
+      "installMode": "copy",
+      "skillPath": "skills/conversion-tracking/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copy-editing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "faf2d2cb156cdebe9b7ad16df2d25e42494e6069b33f237f5cdd24b04853636b",
+      "installMode": "copy",
+      "skillPath": "skills/copy-editing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "copywriting": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "2446a866518cae9503a96bb691c7233521bb99d0fc54b33a18d8bd8c4555609b",
+      "installMode": "copy",
+      "skillPath": "skills/copywriting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "1a0bee77286904e873563a1e2a15a2a98a4f7a73c317aa2dae779bbe257fbe86",
+      "installMode": "copy",
+      "skillPath": "skills/cro/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "cro-methodology": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "c93e91f9387125fee2ec40fecc3b0a9e9cc28c66254df2b99c8ff8c943780557",
+      "installMode": "copy",
+      "skillPath": "cro-methodology/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "crossing-the-chasm": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "d86fffb37388a5e1875593bbd9a5ff068b75fe26af8b997de75a687146890e86",
+      "installMode": "copy",
+      "skillPath": "crossing-the-chasm/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "customer-escalation": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "27e742e0e560ce4b1d2a6433544e0ffabb697f18853d051a694c081c51787be1",
+      "installMode": "copy",
+      "skillPath": "customer-support/skills/customer-escalation/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "deal-review": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "defc329bc534b2bf9ce44e532f3374a03999598f629a8f2be8f40375b2059901",
+      "installMode": "copy",
+      "skillPath": "sales/skills/deal-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "design": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "9ae95b3297d9fb2ab5149e46d4819183072f9c977fa9db3df1d87686c57850c3",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/design/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "computedHash": "b10eab0a9684cd09cf34c31ef04a3bf530a5f4404422f9c520d42372d670c7fc",
+      "installMode": "copy",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "diagnosing-superpowers": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4a94f65ff15b1cce6815102917a0b15b545e98fc0e7ada7b73b1ef3d2ac9dc00",
+      "installMode": "copy",
+      "skillPath": "skills/diagnosing-superpowers/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "diagram-design": {
+      "commit": "65ed6104138fe07f21a5dd044241b81fa58d91a3",
+      "computedHash": "c2288cfb9ac56faebfb731065ceebe2e79e2b1295fdc4442ce6ef1089b921174",
+      "installMode": "copy",
+      "skillPath": "skills/diagram-design/SKILL.md",
+      "source": "cathrynlavery/diagram-design",
+      "sourceType": "github"
+    },
+    "directory-submissions": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "3926254dbff4571e6569d910ef4c8a7e21a16063d6909b765f9bdc570454c5ce",
+      "installMode": "copy",
+      "skillPath": "skills/directory-submissions/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "dispatching-parallel-agents": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
+      "installMode": "copy",
+      "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "doc-coauthoring": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "d32facc16a25b47a21a90e79c1e6c072d342a9e41b595b58b86f869ff33ccc26",
+      "installMode": "copy",
+      "skillPath": "skills/doc-coauthoring/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "draft-outreach": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "07efc18d5ca5863b34a11b50b52a70f4d8131f31e58979cd30425f0882456048",
+      "installMode": "copy",
+      "skillPath": "sales/skills/draft-outreach/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "draft-response": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "292cbdf34dec6f6592615de09365143e947f9c0bc4c50149348b47965fb8c6e9",
+      "installMode": "copy",
+      "skillPath": "customer-support/skills/draft-response/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "email-sequence": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "88399c16858dfaa79f72337cf0c962056f50b5a21d27bb6687be1a8198d1d250",
+      "installMode": "copy",
+      "skillPath": "marketing/skills/email-sequence/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "emails": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "7b86787d2e388c4b8c0c7ca3909d70eb0f4297cf7803df67b1f3b932ee98f916",
+      "installMode": "copy",
+      "skillPath": "skills/emails/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "events": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c1e3b64950827d675d60d1afebd804d6f69adc7440b33ac27067181828a70e6a",
+      "installMode": "copy",
+      "skillPath": "skills/events/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "executing-plans": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a8d6b5dbf885539b1892eebb2a7d80cc69b923cbc8c8f7c3c4ccaab59a179df9",
+      "installMode": "copy",
+      "skillPath": "skills/executing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "figma": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
+      "installMode": "copy",
+      "skillPath": "skills/figma/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "financial-statements": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "2dfb0e45821fc35806a9c0ed4c1d1918ba2be950bde3e764c38da6b3d8c96e91",
+      "installMode": "copy",
+      "skillPath": "finance/skills/financial-statements/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "finishing-a-development-branch": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "00bdeb50326a4075f05891b90a24b057beffcb720dbfad59ad245a55ec58010b",
+      "installMode": "copy",
+      "skillPath": "skills/finishing-a-development-branch/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "forecast": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "43df3133f7af6a4d1362471a903025c17a76714db29ea112c19db804b320f780",
+      "installMode": "copy",
+      "skillPath": "sales/skills/forecast/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "free-tools": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "8ac6a6881df107a32d1ed74dc0d9ae52232c7416fe4acc37ae1f281f9668e49b",
+      "installMode": "copy",
+      "skillPath": "skills/free-tools/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "gemini-carousel": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "028f1598ebfe17e4ccd791b703dcf64bd6a24d395d32fd7698835554f5ba727b",
+      "installMode": "copy",
+      "skillPath": "skills/gemini-carousel/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "gemini-infographic": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "ea9a11733836f697e7ef3a81a33ef7326646059a4cd4db01f34e0e505d2f1688",
+      "installMode": "copy",
+      "skillPath": "skills/gemini-infographic/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "geo": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "fbd1b6f01f53df00865d722dc91bf28874789e2e3e20f00b538b5cede30d0233",
+      "installMode": "copy",
+      "skillPath": "geo/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-audit": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "eefa4f179dd1303378f9a685bd745d6a6a455520d2288f02e57d8fb6cdae6898",
+      "installMode": "copy",
+      "skillPath": "skills/geo-audit/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-brand-mentions": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "75879a61276643a1529c58344551162318f37198e6aa4b3bbadcfe41040ebb2e",
+      "installMode": "copy",
+      "skillPath": "skills/geo-brand-mentions/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-citability": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "004f062c0dac2a8dffa457e59de0e7269cbbe8285c559c23a1394e521d033273",
+      "installMode": "copy",
+      "skillPath": "skills/geo-citability/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-compare": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "9ee649c3b530e3f0e0f5fd146f9a9504d8e7cfa7969a05f91db1057509043ea8",
+      "installMode": "copy",
+      "skillPath": "skills/geo-compare/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-content": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "b0a01c9dd0ab649d11f8feb1d6eba50af9a3c18ac6f1d6cd2ad731e1d5c924c7",
+      "installMode": "copy",
+      "skillPath": "skills/geo-content/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-crawlers": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "ff1b140e60ac1aceec04d64a9b16b67cd71506ef67b2e258b4ff9a133d808144",
+      "installMode": "copy",
+      "skillPath": "skills/geo-crawlers/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-llmstxt": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "03584680d76baa868378a95a1644b4a9af4acf709d897b29bbeead70fd72d3ee",
+      "installMode": "copy",
+      "skillPath": "skills/geo-llmstxt/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-platform-optimizer": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "f57305e0c96508b84b3173576e057126854e7df54a83bb20968b1ca85744c8de",
+      "installMode": "copy",
+      "skillPath": "skills/geo-platform-optimizer/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-proposal": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "3809e32812012afbd8f69376a06b83408cd522c897783318514d718ca768fb1f",
+      "installMode": "copy",
+      "skillPath": "skills/geo-proposal/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-prospect": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "68d4856beca68891f3328e4b49a35b06b0a9e0cf2c7bbd521f1c445862679a24",
+      "installMode": "copy",
+      "skillPath": "skills/geo-prospect/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-report": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "9aeb9b4bf3372df29ef4be16021dd77951e775ab0ee5be45a01e5823e31d4eb9",
+      "installMode": "copy",
+      "skillPath": "skills/geo-report/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-report-pdf": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "b1643498993060047742e1e1c225db493bcbbfaa7aa95c7dae0200c7d2bb9b0a",
+      "installMode": "copy",
+      "skillPath": "skills/geo-report-pdf/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-schema": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "f4dd39286d7a077aaf878b28c40e200470e3328fa7e1893c143e8a6be4fb9cdc",
+      "installMode": "copy",
+      "skillPath": "skills/geo-schema/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-technical": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "a2eec95563ede9fbbd80daf6631d32954478ab526b705616cf80b4845e0a1d6e",
+      "installMode": "copy",
+      "skillPath": "skills/geo-technical/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "geo-update": {
+      "commit": "989cae01e8ebbc42a9ec798eb9e7cb423f5ec89c",
+      "computedHash": "031af0a0e14feb6c3f1b49fc7e8d5b12117a125fa2ddbca65a5fefced66be6b0",
+      "installMode": "copy",
+      "skillPath": "skills/geo-update/SKILL.md",
+      "source": "zubair-trabzada/geo-seo-claude",
+      "sourceType": "github"
+    },
+    "graphic-designer": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "f2c09405144d0ff472031679d5b310c850fd35bb537862c4f9b261b7543fcd40",
+      "installMode": "copy",
+      "skillPath": "skills/graphic-designer/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "graphify": {
+      "commit": "464e551a0dea57f821965c5b2085ab0aa99dfc53",
+      "computedHash": "452a6b2af2a109876bf2cb246579e09fe6f4d55e19cfc011a77134558f11b30e",
+      "installMode": "copy",
+      "skillPath": "skills/graphify/SKILL.md",
+      "source": "safishamsi/graphify",
+      "sourceType": "github"
+    },
+    "grow-business": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "f15780264c5116b273ca5c49d9ad810a552f80aef46b1c707660f0452ed5a193",
+      "installMode": "copy",
+      "skillPath": "grow-business/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "growth-engine": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "7378f9574bdffe4ca38d9afc41b93583c01b957a41ffe0ab52b0dc51b7ec6935",
+      "installMode": "copy",
+      "skillPath": "growth-engine/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "handle-objection": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "5b0125b8b747984564e089abda1d54834c352524b656125e357e00823e0a3384",
+      "installMode": "copy",
+      "skillPath": "sales/skills/handle-objection/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "hook-generator": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "2e61e0a5fbc95574536ed2b5c8b63a050aaa5d27049b6b71756d274970233019",
+      "installMode": "copy",
+      "skillPath": "skills/hook-generator/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "hook-steal-engine": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "a8eef72dde09c820becc2ab4e57864a279bf1388feacfb740843579c1aa5c473",
+      "installMode": "copy",
+      "skillPath": "hook-steal-engine/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "hooked-ux": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "9f55e584f531116042217282b73a8b515d939d91047fb7b9eacc94f9c8da7789",
+      "installMode": "copy",
+      "skillPath": "hooked-ux/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "hormozi-report": {
+      "commit": "8a862e014f932e2ec9333e741e7cc0ee02e613e6",
+      "computedHash": "e7520b9656b226679d693a0449c7b50b8cae4c3f30060d70488f88bbfc957eb6",
+      "installMode": "copy",
+      "skillPath": "skills/hormozi-report/SKILL.md",
+      "source": "viclaranja/hormozi-ai-skill",
+      "sourceType": "github"
+    },
+    "humanizer": {
+      "commit": "a32f24407364c74c812b43c15926d638bee1e072",
+      "computedHash": "6da5d71e32eb66770b4c1ebe38b7e5c271bfca6290c9248aeb8449a84dbfe914",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github"
+    },
+    "hundred-million-offers": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "f0245fb5d2fecbbd8978719ae96b387ccb44e4a111d276f52901617fb4f8372d",
+      "installMode": "copy",
+      "skillPath": "hundred-million-offers/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "4538fb1f9dd34f7be278395b956562f699a58fea7f67bfe5ee5da1653741f8bd",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "2746c9df77fcba4d67f24a2eab498b4a82f928d06fa137c33bab7feb81d95891",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "image": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "795f89f6d18f8f5292e271f7294467d1b34fd5300e94c65ffebaf72cc2d9c3fc",
+      "installMode": "copy",
+      "skillPath": "skills/image/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "66b4191885c0b9bbda07247e85fc13d55e624470",
+      "computedHash": "0634d05b0db7b63057386f22005717c2a4757426b2e719817d6092c738cb6cd2",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "improve-retention": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "89c620500f4990eb82b037df65cc6ffaf26c4e76fd8d9530b48cbe867db974b8",
+      "installMode": "copy",
+      "skillPath": "improve-retention/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "influence-psychology": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "7d5b732371be72461f6bfe6194903c96d61bb9117c7bd852c141e00dfeec6a79",
+      "installMode": "copy",
+      "skillPath": "influence-psychology/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "influencer-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "6af66c88c80c4ccc4683ecbdfea454b0063259f02d610303fef43f75ffdf918a",
+      "installMode": "copy",
+      "skillPath": "skills/influencer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "internal-comms": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "a864e111fed981a514102493dafd2bf426929af06cf35e8943ccbdeb4be65724",
+      "installMode": "copy",
+      "skillPath": "skills/internal-comms/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "invoice-chase": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "2aeb2f2aac99dcbbaaaef82128653a00439905609dc6db1aa0482214e68d74e9",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/invoice-chase/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "jobs-to-be-done": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "b7a45465507c0da0ebe2ce34229addc1bf6e37a871b4a27c4aee53838c556a33",
+      "installMode": "copy",
+      "skillPath": "jobs-to-be-done/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "journal-entry": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "fd2ea535f3376875b10a7f4f7d3a1f3c3218569afb7b4f3982a712dd5d30ef8c",
+      "installMode": "copy",
+      "skillPath": "finance/skills/journal-entry/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "kb-article": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "8f71608b572d1fcb48ce1c190ea96ddda885fbb63f19683acbb772555af3849d",
+      "installMode": "copy",
+      "skillPath": "customer-support/skills/kb-article/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "last30days": {
+      "commit": "3c8e96b510eff2d42de2b87468ea3210670a10b9",
+      "computedHash": "d54c9ae94dc6bc8e5b2a3fe32e653bfc7977a4d311c07f7599f5612c2fc32ee9",
+      "installMode": "copy",
+      "skillPath": "skills/last30days/SKILL.md",
+      "source": "mvanhorn/last30days-skill",
+      "sourceType": "github"
+    },
+    "launch": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "ea7699102ca69abb4fe293b02ccb7335cf9aa5a5d0151536ed4d4107b7393654",
+      "installMode": "copy",
+      "skillPath": "skills/launch/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "lead-dossier": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "514ca4481a425d139592cdb73d7e1b5eaf44ff13075524df2573479313a49a6e",
+      "installMode": "copy",
+      "skillPath": "lead-dossier/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "lead-magnets": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "d6eea3541ee5761567d7a7ea7758e1a2900a386f86b042d34c1ee6240b9b00f9",
+      "installMode": "copy",
+      "skillPath": "skills/lead-magnets/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "lean-startup": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "fce39233bde7eaddbd0feda7a29ce1146135826b7788fce5aa6e3e8d5703daaf",
+      "installMode": "copy",
+      "skillPath": "lean-startup/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "link-building": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "828cd35f2f0c059f42d26ab6ee9fe426bff00f4e36d7f3d228d74e550773d227",
+      "installMode": "copy",
+      "skillPath": "skills/link-building/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "made-to-stick": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "399b56e3e92c8174e01632efccca68c8872815df831f1652854886f57f6eb650",
+      "installMode": "copy",
+      "skillPath": "made-to-stick/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "marketing-council": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b360cfc689e2d2d1dddf626cbfd3a0a963af08c10ebea7161f267bf9fa9e4d22",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-council/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-ideas": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "98eaa42d604e487b9b39d8dd894bba95fb86d53154f5481f797ca23b8600d336",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-ideas/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-loops": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "dce5fa669ac1f201cc01916d120647ff6efc8abbe685fa7d48d541be93f5e9ae",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-loops/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-plan": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "459dcd7d14db1148b0b0d4caebf4307a47a3508cb4a49b56892e4208442c7ca9",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-plan/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "marketing-psychology": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "9542dca644cf683b8d171b962054679a51b2e740bfad0692c2edcfd85d129c9c",
+      "installMode": "copy",
+      "skillPath": "skills/marketing-psychology/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "mcp-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "5a699fa929d99d7e6b1ebe10f13bf960d9ad452b70bd0733efd5d1de9524e285",
+      "installMode": "copy",
+      "skillPath": "skills/mcp-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "da0f1d1427633d542b363ff9649f1c5bee57e4c7b7ebe5becab5e0c6e6d8cbf2",
+      "installMode": "copy",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "mom-test": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "ab98b37deb30820d9c8486c7f5fc88db64040ccd90e2a567cca29655514a5bb7",
+      "installMode": "copy",
+      "skillPath": "mom-test/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "monetizing-innovation": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "91dc67780d41ca6faf8bced898ce5af6f85c879678fd7393cb2c521a8d68ce46",
+      "installMode": "copy",
+      "skillPath": "monetizing-innovation/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "n8n-agents": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "7d35d2b62797da3c1fea29ee4a62ac432f04af3ae8321e26390a8342b2c4651b",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-agents/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-binary-and-data": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "31d44178bfc6f252f88c6523e865cdd80d6988a266f62a29ad3de2f77c3743c9",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-binary-and-data/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-code-javascript": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "5f1672eadfde11fa98868114a02403e864ea4d806d75c18cfca789113fb1caa5",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-code-javascript/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-code-python": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "602016ab6f5c56c958378e8f9850e3d98bc58cd4502fd9d8749ca582cff0c69c",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-code-python/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-code-tool": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "9d85f959b74b9f6a64a3a17b967b88fd57268b21e254660489e66bcb51e31dda",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-code-tool/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-error-handling": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "a2dfe226c5830359ec3611c0fec97522ac29b5d3fdedee65173c4ad653188808",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-error-handling/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-expression-syntax": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "639ef38b7f5b1a07739f17c831c9148756ad73ca4b9b9643c15fbaa89e2d000c",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-expression-syntax/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-mcp-tools-expert": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "2ee8bd6bdd37d1ed0d5437c0ba55eeb1752672ef3c59ba8c56b44a9ca9bc3700",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-mcp-tools-expert/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-multi-instance": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "3f44167b81cb2460a0e9ee43ad21bd46916b912b42842308ad48fc6eee16e4b1",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-multi-instance/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-node-configuration": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "393e932e97b81205f86d1a6a8e2416f48a6122fde6b4c09661001d4812c115ee",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-node-configuration/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-self-hosting": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "f04b82b628561c82347debde449c72bdd964be12f78c97b12d4437aaf2dbf3a1",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-self-hosting/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-subworkflows": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "93cba5e0ba85b6164490c531f9569e060f60da8271aba0bc33319e8841ce6e5a",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-subworkflows/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-validation-expert": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "8ef77d74afe7dbcd1ca34c024013562080b13793ecfdbb278daba52fd1d96302",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-validation-expert/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "n8n-workflow-patterns": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "0f664bd7c18407e687c76f5cda245fef015f23bd6ba0ec57d4d40563146092b8",
+      "installMode": "copy",
+      "skillPath": "skills/n8n-workflow-patterns/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "negotiation": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "ea21ae75dc157c52c0559f0f22257a57ebe8c619eec4c3bd38ef569193c13503",
+      "installMode": "copy",
+      "skillPath": "negotiation/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "newsletter-voice": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "89d8d0902494741256604347462db189613aedff4f5f0c10d0b320ed0a5c96ca",
+      "installMode": "copy",
+      "skillPath": "skills/newsletter-voice/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "niche-research": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "dc5ddab5c9396441fc7e3be070a10437979f917a659b52968319aad3b20c5032",
+      "installMode": "copy",
+      "skillPath": "skills/niche-research/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "obviously-awesome": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "6f30c4c880bd043c82036e18380eea933458c08254cdcf4435856f678a8f425f",
+      "installMode": "copy",
+      "skillPath": "obviously-awesome/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "offers": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "3641ad9980f4cfb0e5b8810b0cfecd7f724b9e0076152930c06de8884d1ad791",
+      "installMode": "copy",
+      "skillPath": "skills/offers/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "onboarding": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "636870109a5d02e639511650b36cfd78a930d95a29665d7bcb3d6415ce7edfef",
+      "installMode": "copy",
+      "skillPath": "skills/onboarding/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "one-page-marketing": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "7462ab1df6dd7354675eb2b752f934c273e0b5c8f62a24beb911a87c27404e38",
+      "installMode": "copy",
+      "skillPath": "one-page-marketing/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "outbound-engine": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "94939a7001b3dc3ff9ba71cf211885c84cff21768a48456c79c70914d62d0dc4",
+      "installMode": "copy",
+      "skillPath": "outbound-engine/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "packaging-youtube-thumbnails": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "2413a0969e93e0ad5a81a37a4425ceaaa7297ff9a8392e9d8feb3e528107823d",
+      "installMode": "copy",
+      "skillPath": "packaging-youtube-thumbnails/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "paywalls": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "43b19f7b8ccc79b7566cebc75c96fbe8d74de5c1e183c9b6884e6e5741d2ef0e",
+      "installMode": "copy",
+      "skillPath": "skills/paywalls/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "performance-report": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "7e653f1e4455267a29adae0350a2a5e28a78f162bf85b0e8e8de706ef166e567",
+      "installMode": "copy",
+      "skillPath": "marketing/skills/performance-report/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "pinned-comment": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "efee1d8b6cbc8bfe62f7334005db9933157da74f92b71fc9dc3b5984422eb1ca",
+      "installMode": "copy",
+      "skillPath": "skills/pinned-comment/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "pipeline-review": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "0f572bed63db8956616fe4508581503a8a9ee9d26b32bee1cf9d55606bbd8898",
+      "installMode": "copy",
+      "skillPath": "sales/skills/pipeline-review/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "podcast-ops": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "72f62544c19677a0fe4c35898224221b331fb39098f353d328501c7eccb71fac",
+      "installMode": "copy",
+      "skillPath": "podcast-ops/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-audit": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-debt": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-debt/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-gain": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-gain/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-help": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "9e9a4a4b9a6f2b10d136e3336f06ed8cbcde047c96e585b010d5e2ca2df15bbd",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-help/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-review": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "d3129d8175cfd80911ffae9c0ee8685688a679dbe5c02428fc2bbce6de8e900d",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "ponytail-task-to-pr": {
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "5a84266856443249609b9901f30fc5e9c9c9dfc8b00769e2aec54026c88766ba",
+      "installMode": "copy",
+      "skillPath": "skills/ponytail-task-to-pr/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    },
+    "popups": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c279f5d46798ad27c5a9ae04925bc22e346b04f372ced1d80b2bc5eee4459b16",
+      "installMode": "copy",
+      "skillPath": "skills/popups/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "post-formatter": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "383d674a4df4e5984f05dff4178bf3701ce51a421f170f8d04a07629ed72f88a",
+      "installMode": "copy",
+      "skillPath": "skills/post-formatter/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "post-scorer": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "09f3d289eeb0cc4251cddd42f943428785decb9eefb42ee28e0fe7753a426717",
+      "installMode": "copy",
+      "skillPath": "skills/post-scorer/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "post-writer": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "ced6080d085e7a13ecd09d4edd3e5d2cc7ce5a61244b63142842552e02811306",
+      "installMode": "copy",
+      "skillPath": "skills/post-writer/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "predictable-revenue": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "a22de296025f080ffe1e440b5de094e23da97025773b45c0a92979110e82751f",
+      "installMode": "copy",
+      "skillPath": "predictable-revenue/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "pricing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "067870b996acc8f6d52b34c35e70e76c2ceb83dcdaad3ee1e1ef22910d2cd130",
+      "installMode": "copy",
+      "skillPath": "skills/pricing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "product-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "c1106720e3d801e9b731110ef22e7b1b055f65a4de32136762683307a74707bc",
+      "installMode": "copy",
+      "skillPath": "skills/product-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "profile-optimizer": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "177431393f31c5e383948bbed1ccdb5c4ba2102e022a1222d1962b3750d474a4",
+      "installMode": "copy",
+      "skillPath": "skills/profile-optimizer/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "programmatic-seo": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "f37db3caa28d6e8e7d4bc0b73e65db26cae7dfb15b53d97f58a0f2330bca545b",
+      "installMode": "copy",
+      "skillPath": "skills/programmatic-seo/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "proposal-builder": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "e136d2ba3b97f4aa18b9f3a33961fe293ed3fd1a2e0b5fb54aff8d76609164e5",
+      "installMode": "copy",
+      "skillPath": "small-business/skills/proposal-builder/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "prospecting": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "0aab2afa564362a52fc2b6d5d0ea2bf68e94784ec42de2f86121cdcd74ca75bf",
+      "installMode": "copy",
+      "skillPath": "skills/prospecting/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "public-relations": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "44d621a7b18745268983151b89649bbd10d687d90a07a8fc60c60f7cca9781c0",
+      "installMode": "copy",
+      "skillPath": "skills/public-relations/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "qa": {
+      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
+      "computedHash": "13e373af0bbcdcc54cd48277eafa82ec9298b07ae2cd5fafba17243b9aec6830",
+      "installMode": "copy",
+      "skillPath": "skills/qa/SKILL.md",
+      "source": "browser-use/browser-use",
+      "sourceType": "github"
+    },
+    "quote-post": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "49f4706395fa36d28700c0fe99610cc517c2475fcf8496f6ea2b8d981a5bd0b6",
+      "installMode": "copy",
+      "skillPath": "skills/quote-post/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "receiving-code-review": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
+      "installMode": "copy",
+      "skillPath": "skills/receiving-code-review/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "reconciliation": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "940db43d654b59fe6196bcd629bdc24c8a227a4aa2040ffeaacc7a3b76305e99",
+      "installMode": "copy",
+      "skillPath": "finance/skills/reconciliation/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "reels-scripting": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "505b43b642bb9db16f58eef928794e08234b192909ee12b39e05558cb7fcfdb8",
+      "installMode": "copy",
+      "skillPath": "skills/reels-scripting/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "referrals": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "42c702462e82f9c40063276db4c102c53b9562c4e49745f22c1520e43e89edf0",
+      "installMode": "copy",
+      "skillPath": "skills/referrals/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "remote-browser": {
+      "commit": "b9e14693e63f32154d30ba1959d7f83ac35800ab",
+      "computedHash": "9ca1a7356f0f17925bcd527b94e4dbd3727c803d1cf6523ea64ee319d799eb48",
+      "installMode": "copy",
+      "skillPath": "skills/remote-browser/SKILL.md",
+      "source": "browser-use/browser-use",
+      "sourceType": "github"
+    },
+    "remotion-best-practices": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f4dfae9c1b7d3ae4af86983b706fbbeb539e9b771927d86daf0541d55186135e",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-best-practices/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-captions": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "a688cbf375a867987906cf3c93383bd1a40e500573a8dc7fc8a219527418260e",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-create": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5745b817779398925339164e8ad8094087efbaa1f04045c9ac02940fe52e9d16",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-create/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-docs": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "b0bce2d12e00baeab4696619b0f5b48205e4f138518cae2147cb8a384150dede",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-docs/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-elements": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "eef54a221734993ba73dd409e11e3d75fd331fc734bcb42b31d76c49d62c3578",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-elements/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-interactivity": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "b8a2ae109c87db04a4d1f4715c4b233f4cdceb7ed542dd32841a9fa904abde61",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-interactivity/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-license": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "f0f0c783fadc60e240cd5dc8ef9c02c1a448e6b84d49831b709d1cb991e14f6f",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-license/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-maps": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "08483bbaa46c7f025993f9b518e80c43fcbfd0f4f907422c6b64123e14cf9828",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-maps/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-markup": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "7a2c2fae9a8ede7c5d0bc8bc7ebd52190e7ccfb4e1e3c3e2a053abddb05e788e",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-markup/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-multimedia": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "6f404ff1f5c8fb4bfc760cfa4a2961c472da696d7e8181c17251c024acf27445",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-multimedia/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-render": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "5b2b927c920d6f9574d16ffce53a1d0df85b8882ac8486974ceb4e055cae5620",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-render/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-saas": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "e3336c120d2321cdd83399eaad689547f416ae8b4a7327c16933e2854b2be660",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-saas/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-studio": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "c68f2b9423f58a691bcf1d9f5bdb7d1c8d5a44ee1d85777321d0dfb00877d1c1",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-studio/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "remotion-to-hyperframes": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "ea21b96d1a9a033f89585f2c4d01506f35aab91768e49c9c6b704a6eee972777",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-to-hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "remotion-upgrade": {
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "computedHash": "dc38202809c809b3482ee3e236e887e9d1b75224f8c3d4753387421191a27cfd",
+      "installMode": "copy",
+      "skillPath": "skills/remotion-upgrade/SKILL.md",
+      "source": "remotion-dev/skills",
+      "sourceType": "github"
+    },
+    "requesting-code-review": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "06427b61d50100719795e9376c9f001a2b7fc94ad6cf1053c89ea1b73c231790",
+      "installMode": "copy",
+      "skillPath": "skills/requesting-code-review/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "revenue-intelligence": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "594d6fab754b8ea25bf00f8e2f09b9c6b6d700bf52fde01707207940a4c743fa",
+      "installMode": "copy",
+      "skillPath": "revenue-intelligence/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "reverse-any-video": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "7caabe833b4754547172f08c37654a237212b8fa91852f68c722c8c9aee4914b",
+      "installMode": "copy",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "reverse-engineer-marketing": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "fefe16a4bc1c232976fb49bc03be46c9d4d566a7b9991494cfcef651c3ab8f9a",
+      "installMode": "copy",
+      "skillPath": "skills/reverse-engineer-marketing/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "revops": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "22b6c10c8ddced24867b96c1637597783a5b303cbd6967b2e8b8908052fe212e",
+      "installMode": "copy",
+      "skillPath": "skills/revops/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "sales-enablement": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "a097c96210ed88e19fdb3a43b4b9e53a4f394bf5942d96af3c1f2c1b3c8b93e8",
+      "installMode": "copy",
+      "skillPath": "skills/sales-enablement/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "sales-pipeline": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "50b3393b616223fee3e6c534df7b0380751df0735e9e80964f4580ce702a5b48",
+      "installMode": "copy",
+      "skillPath": "sales-pipeline/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "sales-playbook": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "b55b6920c597728e7fea1b66b8e23de960d43a11f49b7e5b632933066e2f9c49",
+      "installMode": "copy",
+      "skillPath": "sales-playbook/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "schema": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "f8704ea70fc7d7ff985b9d902e52bac2d455baa6678b803b4306c8afb99997b1",
+      "installMode": "copy",
+      "skillPath": "skills/schema/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "scorecard-marketing": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "0ce8d34413b2c98f930dcbf2f298583149f3c026df246747101ebda8d875f7ed",
+      "installMode": "copy",
+      "skillPath": "scorecard-marketing/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "seo-agentic": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "4dc780a9200401d00c273af7189b763d4d86a823c93925b8d20a42f098577a23",
+      "installMode": "copy",
+      "skillPath": "skills/seo-agentic/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-audit": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "afa2561fe5e0326c379e25e77e556675cfb6a4b112f5183a7745b1f294aa0c31",
+      "installMode": "copy",
+      "skillPath": "skills/seo-audit/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-backlinks": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "31dc8e9c7b7f19ab00716f414b7e94d11980fdb2405437a410d72ccf8bff83fb",
+      "installMode": "copy",
+      "skillPath": "skills/seo-backlinks/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-bing": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "11d8f6add13121d8dbc850b94167810a4962d4d123036da3d677fb9b942b25a8",
+      "installMode": "copy",
+      "skillPath": "skills/seo-bing/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-cluster": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ddf36a8aa92f3ca9a8123882d542fc0ee50e50bc5abb129707f4b1781305f243",
+      "installMode": "copy",
+      "skillPath": "skills/seo-cluster/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-competitor-pages": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "bdfa5bfeea703eaadb45f2d11f1807ad8479bde936b6121ae77be6619f589327",
+      "installMode": "copy",
+      "skillPath": "skills/seo-competitor-pages/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-content": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6195c66194189ffaf0b996fe9bb71fdfd1ef9cbd5df158540e34dc442ed63cb4",
+      "installMode": "copy",
+      "skillPath": "skills/seo-content/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-content-brief": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "05044d28ba409e89cd6c864c3a32787616aecaf6e5456a1ad53ffe37160755cc",
+      "installMode": "copy",
+      "skillPath": "skills/seo-content-brief/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-dataforseo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "e14b3706e91685e53476b2bd30b268c0387f384988212cd3af839861339168de",
+      "installMode": "copy",
+      "skillPath": "skills/seo-dataforseo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-drift": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6b2977862a051fe19ae8ff4874cf48c4ee64b5060d971e434b58243869ec95bd",
+      "installMode": "copy",
+      "skillPath": "skills/seo-drift/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-ecommerce": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "b7494bf073d7918db99da5b7e3104fe060f492b3841f16e9d002c57eb2d35d47",
+      "installMode": "copy",
+      "skillPath": "skills/seo-ecommerce/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-flow": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ceb4d1e9673c724f6916209392cf55d6ba9202845a9c285934ef92f3ed68fdcb",
+      "installMode": "copy",
+      "skillPath": "skills/seo-flow/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-geo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "7555e558fcae234501c07ab81f2f1625c76be24e48037ca1753c9bf7357ca43e",
+      "installMode": "copy",
+      "skillPath": "skills/seo-geo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-google": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "9f73820d7595d97d1aa8bc129529265701512acefad6b7af16ac0968f83bee7b",
+      "installMode": "copy",
+      "skillPath": "skills/seo-google/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-hreflang": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "558922647b125af62b778046a860fb1fc561846dd20a01858a84ab598fbc3c1c",
+      "installMode": "copy",
+      "skillPath": "skills/seo-hreflang/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-image-gen": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ef8d426218d6088b7033ef0e9a5c539512979c7a6f365cc7dcaee4f7db3cc93f",
+      "installMode": "copy",
+      "skillPath": "skills/seo-image-gen/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-images": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "d3d770a60d12b302f7e4de490655d4a1cfea0f9a90f0bb50f5971b19e7102405",
+      "installMode": "copy",
+      "skillPath": "skills/seo-images/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-local": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6efc3f065497dd7626db653a9ef0129456a5f0208ce4316ccb6da618cb0821f2",
+      "installMode": "copy",
+      "skillPath": "skills/seo-local/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-maps": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "d24638dfd747aef44a2eb29bc20fca30a105c491d70023e2595c8edb5cea0bdd",
+      "installMode": "copy",
+      "skillPath": "skills/seo-maps/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-ops": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "3d16c50bd914f7e2e64c908118058d8bb2532695427310e4e53f849357647e5d",
+      "installMode": "copy",
+      "skillPath": "seo-ops/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "seo-page": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "0c6940e0357ee9282eaea53b8b75f45749a300fb2615b4fb9416fdd70cf46304",
+      "installMode": "copy",
+      "skillPath": "skills/seo-page/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-plan": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "60b8aecd131c665280e5317418c5cbbf8395abb8952046d2d97c0011a2e9cfb8",
+      "installMode": "copy",
+      "skillPath": "skills/seo-plan/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-posthog": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "021112c5e26285d76ea051c1457372baa4b26f39475185acb86c5c69cb216d98",
+      "installMode": "copy",
+      "skillPath": "skills/seo-posthog/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-programmatic": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "f16a39f10da7d8de7465134d32d93314cf4dfea62e076ab7a8d2b59f5d23d53b",
+      "installMode": "copy",
+      "skillPath": "skills/seo-programmatic/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-schema": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "fd84babf5c7c9b62c7b4042b41174de27eb2ca4e088063688b5eb9d545477063",
+      "installMode": "copy",
+      "skillPath": "skills/seo-schema/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-shopify": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "1dcd9f74ee98690149d9f484e37da457fc3765e14f9861c8807001962449e749",
+      "installMode": "copy",
+      "skillPath": "skills/seo-shopify/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-sitemap": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "b4f8b5ff79a5e4921842b7c99638b541604977d283f5e3266a1bba930ce7426f",
+      "installMode": "copy",
+      "skillPath": "skills/seo-sitemap/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-sxo": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "ff9c1bbe69191c8b4b97018d6c800fd97ad57e9470621d84ef29537b9fe58462",
+      "installMode": "copy",
+      "skillPath": "skills/seo-sxo/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "seo-technical": {
+      "commit": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+      "computedHash": "6f45e40bff3179ba8a43da3016f59e9b096e0fb4befbf8c503847612a928de61",
+      "installMode": "copy",
+      "skillPath": "skills/seo-technical/SKILL.md",
+      "source": "AgriciDaniel/claude-seo",
+      "sourceType": "github"
+    },
+    "signup": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "edc4256d14ebaceb0e3a9280e151af4d54cac29564194993d7eaed69f4e44f04",
+      "installMode": "copy",
+      "skillPath": "skills/signup/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "site-architecture": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b705d5e242192822cdb1aa2efb48f3efc1fe10cdb97f444066c37a5fd629db88",
+      "installMode": "copy",
+      "skillPath": "skills/site-architecture/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "slides": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "059825b15a508a5f1533ab646f968ffcbcdbb8eadd76c2d122151bfbcf19d287",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/slides/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "slideshow": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "b0c3701a36602b39c169cbcbde5918e8c0f5dcadf93535d55f0578deb445f24d",
+      "installMode": "copy",
+      "skillPath": "skills/slideshow/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "sms": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "79d0a5a76437afcd2fcc8c049dbcef7392de767a7b14899037039c495939e706",
+      "installMode": "copy",
+      "skillPath": "skills/sms/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "social": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "04a090089fa5f39d2ddbe1ae1db0548a66101c8a541f8b3874769643bfcef7ad",
+      "installMode": "copy",
+      "skillPath": "skills/social/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "social-post-carousel": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "2f2a66e0171ddd2fcb089efc91ff1af2e064e08852eded243010663fb1e8a650",
+      "installMode": "copy",
+      "skillPath": "social-post-carousel/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "storybrand-messaging": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "85fbdaa0ca48b4c65f36a789cd4192eb6b447100edb47819a9a9e1803e31bf42",
+      "installMode": "copy",
+      "skillPath": "storybrand-messaging/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "style-sampling": {
+      "commit": "336a9cf6acd4b742f483b8100d700d2771b51905",
+      "computedHash": "363a54cf4d4dc30dc50864405f97267b9d3460fcdf34638149b244d3157f928c",
+      "installMode": "copy",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "subagent-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a0ffb1420e28c615ca447f4c8c74f27da5b8668d725d3e27a83dcadcb8d7aa72",
+      "installMode": "copy",
+      "skillPath": "skills/subagent-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "systematic-debugging": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
+      "installMode": "copy",
+      "skillPath": "skills/systematic-debugging/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "test-driven-development": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
+      "installMode": "copy",
+      "skillPath": "skills/test-driven-development/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "theme-factory": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "f426a07c06316201360be19324f2689c5bd3ab2d1669848c9383c321efa4386f",
+      "installMode": "copy",
+      "skillPath": "skills/theme-factory/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "ticket-triage": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "1420b923562637728b3d1ffef90708f571e8d7762def0edaff27d771c6250c32",
+      "installMode": "copy",
+      "skillPath": "customer-support/skills/ticket-triage/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "traction-eos": {
+      "commit": "436074a61568d7805e94607bdedec4a73784a6da",
+      "computedHash": "ad9658d25fd5ac65bcf6ac2ba2360171fa599b64f2cf9136adbd57e6491dc3c3",
+      "installMode": "copy",
+      "skillPath": "traction-eos/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "ui-styling": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "350af38fe20aa46c8730831aade285b7e8061c949747bc1b9ee64d6e2162e611",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-styling/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "ui-ux-pro-max": {
+      "commit": "24355cfcc5296872bd9ebda9fe523f8b92230075",
+      "computedHash": "5f678a8c5dc6cd73668cb1b69631dd0fd5b3d34570019d835bc60315f128ecaf",
+      "installMode": "copy",
+      "skillPath": ".claude/skills/ui-ux-pro-max/SKILL.md",
+      "source": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceType": "github"
+    },
+    "understand": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "301cf178b08a2a73acf44d699bf617315f359cb068e6d49ecedd4e12772f5771",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-chat": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "0030d42b1f17c5a51e5fe7cc0b9fe1aac4001904530ef4d6ff3831397a3a0dbc",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-chat/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-dashboard": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "4f3f466cfdfc2a3109d009da2d5a1b83533328bed1ea23093136cfa79b9352d7",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-dashboard/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-diff": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "3ba7218630ab68453ccb2b8a5a89e1f92a92953c43b8f48df30e5c31d6ab9369",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-diff/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-domain": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "7c975030f749b408b7ce6c9d2691c47c36d5551a514881ac9b5111b9af0e65b3",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-domain/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-explain": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "285306b9c1ae5fb72b2a271034f0060b7c1cbe35d338ee5cfe980931edcd321e",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-explain/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-figma": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "b61896999eaba5359e3039bd73f37a3a42573c6025a5febe0512de45cd06a551",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-figma/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-knowledge": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "9cc14d19e1a05ba70367f25d97cfcfde8d6fe1431a791bc4cb8f1cfaafeb7e77",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-knowledge/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "understand-onboard": {
+      "commit": "772c02e7e29f686adeb863a6424ad34d119bc8bc",
+      "computedHash": "9cd7ce488777a24a4164bf57785156bf286f5e23bb3491e9bf9d006941f4c22b",
+      "installMode": "copy",
+      "skillPath": "understand-anything-plugin/skills/understand-onboard/SKILL.md",
+      "source": "Lum1104/Understand-Anything",
+      "sourceType": "github"
+    },
+    "using-git-worktrees": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "1aea61c0f08ae7f0453b95396c792cd2a78c852bc0047b86dc7d343a381e6679",
+      "installMode": "copy",
+      "skillPath": "skills/using-git-worktrees/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "using-n8n-mcp-skills": {
+      "commit": "f370a6c7085e52ed9749c53820ff495584ecfbf2",
+      "computedHash": "793fb389025f114852ce71937ff3117dcc44656de6562dfe05d645bffaba293c",
+      "installMode": "copy",
+      "skillPath": "skills/using-n8n-mcp-skills/SKILL.md",
+      "source": "czlonkowski/n8n-skills",
+      "sourceType": "github"
+    },
+    "using-superpowers": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "cf497421f1f453fe906ddaf2191ac3bd5c8c9400a8e25c4f82bfabde1127523c",
+      "installMode": "copy",
+      "skillPath": "skills/using-superpowers/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "variance-analysis": {
+      "commit": "ac1fedc80c3113d3e2dee55b7c5a17ff887d0c25",
+      "computedHash": "6dc81e8c565df5afb7102b690adfca65878e9ef9d53eacfa7d085ae9d25cfa91",
+      "installMode": "copy",
+      "skillPath": "finance/skills/variance-analysis/SKILL.md",
+      "source": "anthropics/knowledge-work-plugins",
+      "sourceType": "github"
+    },
+    "verification-before-completion": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
+      "installMode": "copy",
+      "skillPath": "skills/verification-before-completion/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "video": {
+      "commit": "64d38bd2457a813a7c8db1f2f7d0a0cd87bdecb1",
+      "computedHash": "b57cfe02c3223e4cae063161021e9b9643bb9399c3989ee1228cbdfeb3a7d871",
+      "installMode": "copy",
+      "skillPath": "skills/video/SKILL.md",
+      "source": "coreyhaines31/marketingskills",
+      "sourceType": "github"
+    },
+    "viral-captions-and-ctas": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "85eb580e06969217073a677a4acec37692cab6a4ea0c746c64e732488891ef01",
+      "installMode": "copy",
+      "skillPath": "skills/viral-captions-and-ctas/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-hooks": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "560daa7eec0c7fabeea30ca6c2636af1a92bc18767a97f9724d614a56f26f595",
+      "installMode": "copy",
+      "skillPath": "skills/viral-hooks/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-instagram-reels": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "197aacf0ea300a651d1b77e281c9b8fa29be62046f133119098e84fb56b9b5a5",
+      "installMode": "copy",
+      "skillPath": "skills/viral-instagram-reels/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-short-form": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "bb4330fe033473d1a375d12e97a2e536eef59bec9f53bbf89179b434cd7c0347",
+      "installMode": "copy",
+      "skillPath": "skills/viral-short-form/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-short-form-ideas": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "600967a77128e0881164e4c07f2adefedddd5149b4c5812e124768155540a379",
+      "installMode": "copy",
+      "skillPath": "skills/viral-short-form-ideas/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-tiktok-content": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "12ba2c6fa6abab84a1e5c2f47c258ca4ab2dd5cf4fd3b59ffe38000f47a83e03",
+      "installMode": "copy",
+      "skillPath": "skills/viral-tiktok-content/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "viral-youtube-shorts": {
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "computedHash": "fbba03f8b22f6febfc6fe102a9f2d7b29d2a8b118f76ba85bf33e833502d7306",
+      "installMode": "copy",
+      "skillPath": "skills/viral-youtube-shorts/SKILL.md",
+      "source": "vyralcontent/content-skills",
+      "sourceType": "github"
+    },
+    "voice-builder": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "ff374f3d1fa08711a0a24bd4e4b61efafaaa16ff938568c7b865328dcd760997",
+      "installMode": "copy",
+      "skillPath": "skills/voice-builder/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "web-artifacts-builder": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "7a081b86fd5068d3ca2c4d9c059956634feff65ccbf1c39c3d34a6e5d0971139",
+      "installMode": "copy",
+      "skillPath": "skills/web-artifacts-builder/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "webapp-testing": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "48cd9a742a59250edec6db89cf081ef5465f365e2133f6d6c5e29c380b754b7d",
+      "installMode": "copy",
+      "skillPath": "skills/webapp-testing/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "writing-plans": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "58676190e2cbcc46fcf09e3046b68bbc9d0ef2d8efad9401ee889005a39384d3",
+      "installMode": "copy",
+      "skillPath": "skills/writing-plans/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "writing-skills": {
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "0b3c39bc6c169f920c6032b7ff65149f08e8c3bb645d2601c5e5c7cfceba94a2",
+      "installMode": "copy",
+      "skillPath": "skills/writing-skills/SKILL.md",
+      "source": "obra/superpowers",
+      "sourceType": "github"
+    },
+    "x-longform-post": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "538c736c888f25f053f8e71d641af3dbaa8a62fe0d323650eeed2a75a4ab59c7",
+      "installMode": "copy",
+      "skillPath": "x-longform-post/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    },
+    "youtube-thumbnail": {
+      "commit": "10ca79c0ec0be0f7654d19cd4f0c86b6fa6ed23b",
+      "computedHash": "c411148680dbe6c600562ccfad5fb504a82300b95a8aebed54aedf6b11b4e82d",
+      "installMode": "copy",
+      "skillPath": "skills/youtube-thumbnail/SKILL.md",
+      "source": "charlie947/social-media-skills",
+      "sourceType": "github"
+    },
+    "yt-packaging-page": {
+      "commit": "c83544c73483272ddd9aad60b2c5385ecf14ee66",
+      "computedHash": "8c4ae6468fe12a192cdf5ec50ebfd03ec0d63166f42923d7d9348c2eec72b274",
+      "installMode": "copy",
+      "skillPath": "yt-packaging-page/SKILL.md",
+      "source": "ericosiu/ai-marketing-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
