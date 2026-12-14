@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETHUSDT time machine</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <meta name="claude:search" content="A dark TradingView-style candlestick chart of ETHUSDT 5-minute bars that replays a day bar by bar, or streams live where the network allows. When price breaks the 15-minute opening range, a Monte Carlo time machine fans out thousands of simulated paths from the entry and scores target-first versus stop-first, then the real candles reveal what happened. Also called a bar replay, backtest visualizer or opening-range breakout simulator.">
 <style>
 :root{color-scheme:dark;--bg:#131722;--panel:#1e222d;--line:#2a2e39;--ink:#d1d4dc;--dim:#868b98;--up:#26a69a;--down:#ef5350;--acc:#2962ff;--gold:#f7c948}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+#golive{margin-left:auto;min-height:36px}
 header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 16px;border-bottom:1px solid var(--line)}
 h1{font-size:16px;margin:0;font-weight:700}
 h1 small{color:var(--dim);font-weight:400;font-size:13px;margin-left:6px}
@@ -66,6 +68,8 @@ ol li.done{color:var(--ink)}
   <span id="px">—</span>
   <span id="mode" class="pill">Loading</span>
   <span id="clock" class="sub"></span>
+  <button id="golive" class="pri" hidden>Go live</button>
+  <span id="dsk" class="sub"></span>
 </header>
 <main>
   <section id="left">
@@ -152,17 +156,21 @@ function index() {
   }
 }
 const full = d => days.get(d).every(Boolean);
-async function loadLive() {
-  const host = 'https://data-api.binance.vision';
-  const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 5000);
+const API = 'https://data-api.binance.vision/api/v3/klines?symbol=ETHUSDT&interval=5m';
+const kb = k => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4] });
+async function webGet(url, first) {
+  const ctrl = new AbortController(); if (first) setTimeout(() => ctrl.abort(), 5000);
+  return (await fetch(url, { signal: ctrl.signal })).json();
+}
+async function loadLive(get) {
   let start = Math.floor(Date.now() / 1000 / DAY) * DAY - 60 * DAY, out = [];
-  for (let i = 0; i < 20; i++) {
-    const r = await fetch(`${host}/api/v3/klines?symbol=ETHUSDT&interval=5m&limit=1000&startTime=${start * 1000}`, { signal: i ? undefined : ctrl.signal });
-    const page = await r.json();
+  for (let i = 0; i < 40; i++) {
+    const page = await get(`${API}&limit=500&startTime=${start * 1000}`, i === 0);
     if (!Array.isArray(page) || !page.length) break;
-    for (const k of page) if (k[6] < Date.now()) out.push({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4] });
+    for (const k of page) if (k[6] < Date.now()) out.push(kb(k));
     start = page[page.length - 1][0] / 1000 + STEP;
-    if (page.length < 1000) break;
+    $('tsub').textContent = `Loading live history… ${out.length.toLocaleString()} bars`;
+    if (page.length < 500) break;
   }
   return out;
 }
@@ -277,6 +285,7 @@ function trigger(D, b, k, quick) {
     showStats(D, m);
     drawFan(D, m, quick ? null : () => { setStep(3); if (wasPlaying) play(); });
     if (quick) setStep(3);
+    if (D.done) candles.setMarkers(D.marks);
   }, 30);
 }
 function showStats(D, m) {
@@ -293,7 +302,6 @@ function showStats(D, m) {
   const c = k => tr.filter(x => x.oc === k).length, avg = tr.length ? tr.reduce((a, x) => a + x.R, 0) / tr.length : 0;
   $('hsub').textContent = `${D.sessions.length} days · fired ${tr.length} times · ${c('t')} target · ${c('s')} stop · ${c('c')} still open at 24:00 · average ${avg >= 0 ? '+' : '−'}${Math.abs(avg).toFixed(2)}R`;
   $('hist').innerHTML = h.map(x => `<i class="${x ? x.oc : ''}"></i>`).join('');
-  $('actual').textContent = 'The real candles are still coming…'; $('actual').style.color = '';
 }
 function drawFan(D, m, done) {
   const t0 = D.T.time, at = j => t0 + j * STEP;
@@ -322,7 +330,7 @@ function finish(D, oc, b, R) {
   el.style.color = R >= 0 ? 'var(--up)' : 'var(--down)';
   const mk = [{ time: D.T.time, position: D.T.long ? 'belowBar' : 'aboveBar', color: '#2962ff', shape: D.T.long ? 'arrowUp' : 'arrowDown', text: 'entry' },
               { time: b.time, position: 'aboveBar', color: R >= 0 ? '#26a69a' : '#ef5350', shape: 'circle', text: oc === 'close' ? 'close' : oc }];
-  candles.setMarkers(mk);
+  D.marks = mk; candles.setMarkers(mk);
 }
 
 // ---------- replay
@@ -330,20 +338,23 @@ function startDay(date, upto) {
   pause(); clearOverlay(); setStep(0);
   cur = newDay(date);
   $('mc').hidden = true;
+  $('actual').textContent = 'The real candles are still coming…'; $('actual').style.color = '';
   $('trade').textContent = 'Waiting for the opening range…';
   $('tsub').textContent = `The first ${$('orm').value} minutes after 00:00 UTC set the range. The first 5-minute close outside it is the trade.`;
   const ctx = bars.filter(b => b.time < cur.base && b.time >= cur.base - 2 * DAY);
-  candles.setData(ctx);
+  candles.setData(ctx); lastT = ctx.length ? ctx[ctx.length - 1].time : 0;
   cur.queue = days.get(date).filter(Boolean).filter(b => b.time <= (upto ?? Infinity));
   cur.i = 0;
-  if (live) { while (cur.i < cur.queue.length) feed(true); chart.timeScale().scrollToRealTime(); }
-  else frame();
+  if (live) while (cur.i < cur.queue.length) feed(true);
+  frame();
   progress();
 }
-function frame() { if (!live) requestAnimationFrame(() => chart.timeScale().setVisibleRange({ from: cur.base - 3 * 3600, to: cur.base + DAY })); }
+function frame() { requestAnimationFrame(() => chart.timeScale().setVisibleRange({ from: cur.base - 3 * 3600, to: cur.base + DAY })); }
+let lastT = 0;
+function upd(b) { if (b.time >= lastT) { candles.update(b); lastT = b.time; } }
 function feed(quick) {
   const b = cur.queue[cur.i++];
-  candles.update(b); onBar(b, quick); px(b);
+  upd(b); onBar(b, quick); px(b);
   return cur.i < cur.queue.length;
 }
 function progress() { const p = cur.queue.length ? cur.i / N : 0; $('prog').firstChild.style.width = (p * 100).toFixed(1) + '%'; $('clock').textContent = cur.i ? `${cur.date} ${hhmm(cur.queue[cur.i - 1].time + STEP)} UTC` : cur.date; }
@@ -357,41 +368,96 @@ function play() {
 function pause() { playing = false; clearInterval(timer); $('play').textContent = '▶ Play'; }
 
 // ---------- live stream
+function onKline(b, closed) {
+  upd(b); px(b);
+  if (!closed || (bars.length && b.time <= bars[bars.length - 1].time)) return;
+  bars.push(b); index();
+  const d = dateOf(b.time);
+  if (d !== cur.date) { startDay(d); return; }
+  cur.queue.push(b); feed(false); progress();
+}
 function stream() {
   ws = new WebSocket('wss://data-stream.binance.vision/ws/ethusdt@kline_5m');
-  ws.onmessage = e => {
-    const k = JSON.parse(e.data).k; if (!k) return;
-    const b = { time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c };
-    candles.update(b); px(b);
-    if (!k.x) return;
-    bars.push(b); index();
-    const d = dateOf(b.time);
-    if (d !== cur.date) { startDay(d); return; }
-    cur.queue.push(b); feed(false); progress();
-  };
+  ws.onmessage = e => { const k = JSON.parse(e.data).k; if (k) onKline({ time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c }, k.x); };
   ws.onclose = () => setTimeout(stream, 3000);
+}
+function poll(get) {   // desktop app: curl every 2 s, since the page itself can't open a socket to Binance
+  const tick = async () => {
+    try { for (const k of await get(`${API}&limit=3`)) onKline(kb(k), k[6] < Date.now()); $('dsk').textContent = ''; }
+    catch (e) { $('dsk').textContent = 'Live update failed, retrying: ' + e.message; }
+    setTimeout(tick, 2000);
+  };
+  tick();
+}
+function fillDays() {
+  const all = [...days.keys()], ok = all.filter(d => all.filter(x => x < d && full(x)).length >= 20);
+  $('day').innerHTML = ok.slice().reverse().map(d => `<option>${d}</option>`).join('');
+  return ok;
+}
+function setMode() {
+  $('mode').textContent = live ? 'Live' : 'Replay'; $('mode').className = 'pill ' + (live ? 'live' : 'rep');
+  ['play', 'step', 'jump', 'speed'].forEach(id => $(id).disabled = live);
+}
+async function goLive(get, viaPoll) {
+  pause(); $('golive').disabled = true;
+  const got = await loadLive(get);
+  if (got.length < 1000) throw new Error('Binance sent too few bars');
+  bars = got; live = true; index();
+  const ds = fillDays(); $('day').value = ds[ds.length - 1];
+  setMode(); $('golive').hidden = true;
+  $('srcnote').textContent = 'Live 5-minute candles from Binance\'s public market data, fetched by the desktop app every 2 seconds.';
+  startDay(ds[ds.length - 1]);
+  viaPoll ? poll(get) : stream();
+}
+async function desktopOffer() {
+  const desktop = await window.claude?.use?.('desktop')?.catch?.(() => null);
+  if (live || !desktop) return;
+  const btn = $('golive');
+  if (desktop.childProcess) {
+    desktop.app?.dock?.setIcon(icon()).catch(() => {});
+    const get = async url => {
+      const r = await desktop.childProcess.exec(`curl -s -m 10 "${url}"`, { timeout: 15000 });
+      if (r.code !== 0 || r.truncated) throw new Error(r.truncated ? 'response cut short' : 'curl exit ' + r.code + ' ' + r.stderr.slice(0, 80));
+      return JSON.parse(r.stdout);
+    };
+    btn.textContent = 'Go live'; btn.hidden = false;
+    btn.onclick = () => goLive(get, true).catch(e => { btn.disabled = false; $('dsk').textContent = 'Could not go live: ' + e.message; });
+    return;
+  }
+  const st = await desktop.install?.state?.();
+  if (st === 'available' || (st === 'installed' && desktop.install.open)) {
+    btn.textContent = st === 'available' ? 'Install as desktop app for live data' : 'Open desktop app for live data';
+    btn.hidden = false;
+    btn.onclick = () => desktop.install[st === 'available' ? 'request' : 'open']().then(r => { if (r === 'installed') $('dsk').textContent = 'Installed: open “ETHUSDT time machine” from your apps, then press Go live.'; }).catch(e => { $('dsk').textContent = e.message; });
+  }
+}
+function icon() {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#131722'; g.fillRect(0, 0, 256, 256);
+  [[40, 150, 60, '#ef5350'], [90, 120, 70, '#26a69a'], [140, 90, 60, '#26a69a'], [190, 60, 70, '#ef5350']]
+    .forEach(([x, top, h, col]) => { g.fillStyle = col; g.fillRect(x + 12, top - 20, 4, h + 40); g.fillRect(x, top, 28, h); });
+  g.strokeStyle = '#f7c948'; g.lineWidth = 8; g.beginPath(); g.moveTo(30, 210); g.bezierCurveTo(100, 200, 150, 120, 230, 50); g.stroke();
+  return c.toDataURL('image/png');
 }
 
 // ---------- boot
 async function boot() {
   makeChart();
-  try { bars = await loadLive(); live = bars.length > 1000; } catch { live = false; }
+  try { bars = await loadLive(webGet); live = bars.length > 1000; } catch { live = false; }
   if (!live) {
     try { bars = await loadFile(); }
     catch (e) { $('load').textContent = 'Could not load the bar data: ' + e.message; return; }
   }
   index();
   $('load').remove();
-  const ds = [...days.keys()].filter(d => [...days.keys()].filter(x => x < d && full(x)).length >= 20);
-  $('day').innerHTML = ds.slice().reverse().map(d => `<option>${d}</option>`).join('');
+  const ds = fillDays();
   const pick = live ? ds[ds.length - 1] : [...ds].reverse().find(full) || ds[ds.length - 1];
   $('day').value = pick;
-  $('mode').textContent = live ? 'Live' : 'Replay'; $('mode').className = 'pill ' + (live ? 'live' : 'rep');
+  setMode();
   $('srcnote').textContent = live ? 'Live 5-minute candles from Binance\'s public market-data stream (data-api.binance.vision).'
-    : `Replay of saved Binance data, ${days.size} days to ${bars.length ? dateOf(bars[bars.length - 1].time) : ''}. This artifact page can't reach Binance, so open the same file outside it (for example served from Termux) to stream live candles.`;
-  ['play', 'step', 'jump', 'speed'].forEach(id => $(id).disabled = live);
+    : `Replay of saved Binance data, ${days.size} days to ${bars.length ? dateOf(bars[bars.length - 1].time) : ''}. This page can't reach Binance from a browser: install it as a desktop app from the Claude desktop app, or serve it from Termux, for live candles.`;
   startDay(pick);
-  if (live) stream(); else play();
+  if (live) stream(); else { play(); desktopOffer(); }
 }
 $('play').onclick = () => playing ? pause() : play();
 $('step').onclick = () => { pause(); if (cur.i < cur.queue.length) { feed(true); progress(); } };
