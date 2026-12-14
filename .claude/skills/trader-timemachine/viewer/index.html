@@ -126,7 +126,7 @@ ol li.done{color:var(--ink)}
     <p class="note">A simulation built from ETHUSDT's own past days of bars at the chosen timeframe, not a prediction and not advice. A JavaScript port of trader-timemachine's algorithm (same pool, ±2-bar window, stop checked before target); its random draws differ, so numbers can differ slightly from the script.</p>
   </aside>
 </main>
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<script src="lwc.js"></script>
 <script>
 {
 const TFS = { "1m": 60, "5m": 300, "15m": 900, "1h": 3600 };
@@ -511,7 +511,7 @@ function icon() {
 
 // ---------- boot
 async function boot() {
-  if (!window.LightweightCharts) throw new Error('the chart library did not load (unpkg.com blocked or offline?)');
+  if (!window.LightweightCharts) throw new Error('the chart library did not load (lwc.js missing)');
   makeChart();
   status('Connecting to Binance…');
   try { bars = await loadLive(webGet); live = bars.length > 1000; } catch { live = false; }
