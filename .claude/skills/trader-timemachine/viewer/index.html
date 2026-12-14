@@ -83,7 +83,7 @@ ol li.done{color:var(--ink)}
   <b>Live candles can't load in this view.</b> Pages on claude.ai, in a browser or the mobile app, are blocked from reaching Binance, so here you get a replay of saved data. Two ways to see live candles:
   <ul>
     <li><b>Computer:</b> open this artifact in the Claude desktop app, choose <b>Install as app</b> from its menu, open the app and press <b>● Live</b>.</li>
-    <li><b>Android phone:</b> in Termux run <code>cd ~/my-project/.claude/skills/trader-timemachine/viewer &amp;&amp; python -m http.server 8080</code>, then open <code>http://localhost:8080</code> in Chrome. It starts live by itself.</li>
+    <li><b>Android phone:</b> in Termux run <code>bash ~/my-project/.claude/skills/trader-timemachine/viewer/live.sh</code>. It updates this page, opens it in your browser and streams live candles with the Sniper signals. Keep Termux open while you watch. Tip: in Chrome, ⋮ → Add to Home screen.</li>
   </ul>
 </div>
 <main>
