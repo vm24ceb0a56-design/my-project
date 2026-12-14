@@ -2,11 +2,11 @@
 """Binance 5-minute klines -> a Yahoo-shaped chart file that timemachine.py --offline reads.
 
     python3 binance.py ETHUSDT                      # writes trader/data/ETHUSDT-60d5m.json
-    python3 timemachine.py run --offline trader/data --symbol ETHUSDT ...
+    python3 timemachine.py run --24h --offline trader/data --symbol ETHUSDT --entry-time 00:20 ...
 
 Uses Binance's public market-data mirror (no key; api.binance.com refuses some regions).
-Crypto trades 24/7, so the time machine treats each day's 9:30-16:00 New York window as a
-"session", weekends included.
+With --24h a session is a whole UTC day (00:00-24:00, 288 bars) and times are UTC; without
+it, the time machine uses each day's 9:30-16:00 New York window, weekends included.
 """
 
 import argparse

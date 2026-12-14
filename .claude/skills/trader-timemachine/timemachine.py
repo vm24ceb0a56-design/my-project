@@ -102,6 +102,7 @@ NYSE_EARLY_CLOSE = {  # 1:00 p.m. ET, from https://www.nyse.com/markets/hours-ca
     "2027-11-26": "day after Thanksgiving",
 }
 EARLY_MIN = 13 * 60
+H24 = False         # --24h: a session is one whole UTC day (crypto), see main()
 
 
 class TMError(Exception):
@@ -128,10 +129,14 @@ def eastern_offset(utc):
 
 
 def to_eastern(utc):
+    if H24:
+        return utc.replace(tzinfo=None)
     return utc.replace(tzinfo=None) + datetime.timedelta(hours=eastern_offset(utc))
 
 
 def eastern_to_utc(local):
+    if H24:
+        return local
     for off in (-4, -5):
         utc = local - datetime.timedelta(hours=off)
         if eastern_offset(utc) == off:
@@ -169,12 +174,14 @@ def parse_clock(text, what):
         h += 12
     elif ap == "a" and h == 12:
         h = 0
-    elif not ap and 1 <= h <= 8:
+    elif not ap and 1 <= h <= 8 and not H24:
         h += 12
     return h * 60 + mi
 
 
 def clock12(minutes):
+    if H24:
+        return clock24(minutes) + " UTC"
     h, m = divmod(minutes, 60)
     return "%d:%02d %s" % (h % 12 or 12, m, "AM" if h < 12 else "PM")
 
@@ -815,6 +822,9 @@ def render_chart(doc, height=17):
     """ASCII fan chart of the bands: one column per 5-min bar."""
     p, m = doc["plan"], doc["mc"]
     bands, times = m["bands"], m["band_times"]
+    every = -(-len(bands) // 72)  # a 24h run has 280+ bars: keep the chart about 72 columns wide
+    keep = sorted(set(range(0, len(bands), every)) | {len(bands) - 1})
+    bands, times = [bands[j] for j in keep], [times[j] for j in keep]
     lo = min([b[0] for b in bands] + [p["stop"], p["target"]])
     hi = max([b[4] for b in bands] + [p["stop"], p["target"]])
     pad = (hi - lo) * 0.04 or 0.01
@@ -847,7 +857,7 @@ def render_chart(doc, height=17):
     for j in sorted({0, len(bands) // 2, len(bands) - 1}):
         t = times[j]
         hh, mm = int(t[:2]), t[3:]
-        lab = "%d:%s" % (hh % 12 or 12, mm)
+        lab = t if p["entry_time"].endswith("UTC") else "%d:%s" % (hh % 12 or 12, mm)
         s = max(0, min(j, len(bands) - len(lab)))
         axis[s:s + len(lab)] = list(lab)
     out.append("          +" + "-" * len(bands))
@@ -930,6 +940,8 @@ def main(argv=None):
         p.add_argument("--window", type=int, default=2, help="draw from the same time of day +- this many bars")
         p.add_argument("--until", help="end each replay at this time (default 16:00, the close)")
         p.add_argument("--offline", metavar="FILE", help="a saved Yahoo chart JSON (.json or .json.gz), no network")
+        p.add_argument("--24h", dest="h24", action="store_true",
+                       help="crypto: sessions are whole UTC days, 00:00 to 24:00 (288 bars); times are UTC")
         p.add_argument("--now", help='pretend it is this time ("2026-10-19 10:15" New York, or ISO with Z)')
 
     p = sub.add_parser("run", help="replay the plan: 10,000 simulated sessions plus the history")
@@ -945,6 +957,9 @@ def main(argv=None):
     if not a.cmd:
         ap.print_help()
         return 1
+    if getattr(a, "h24", False):
+        global H24, SESSION_BARS, OPEN_MIN, CLOSE_MIN, NYSE_EARLY_CLOSE
+        H24, SESSION_BARS, OPEN_MIN, CLOSE_MIN, NYSE_EARLY_CLOSE = True, 288, 0, 24 * 60, {}
     try:
         return {"run": cmd_run, "chart": cmd_chart}[a.cmd](a)
     except TMError as e:
