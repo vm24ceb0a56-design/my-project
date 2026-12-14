@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ETHUSDT time machine</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
-<meta name="claude:search" content="A dark TradingView-style candlestick chart of ETHUSDT 1-minute, 5-minute, 15-minute or 1-hour bars that replays a day bar by bar, or streams live where the network allows. When price breaks the 15-minute opening range, a Monte Carlo time machine fans out thousands of simulated paths from the entry and scores target-first versus stop-first, then the real candles reveal what happened. Also called a bar replay, backtest visualizer or opening-range breakout simulator.">
+<meta name="claude:search" content="Sniper alpha v1.2 BUY, SELL, B1 and S1 signals, each checked by a Monte Carlo time machine and then graded on the real candles. A dark TradingView-style candlestick chart of ETHUSDT 1-minute, 5-minute, 15-minute or 1-hour bars that replays a day bar by bar, or streams live where the network allows. When price breaks the 15-minute opening range, a Monte Carlo time machine fans out thousands of simulated paths from the entry and scores target-first versus stop-first, then the real candles reveal what happened. Also called a bar replay, backtest visualizer or opening-range breakout simulator.">
 <style>
 :root{color-scheme:dark;--bg:#131722;--panel:#1e222d;--line:#2a2e39;--ink:#d1d4dc;--dim:#868b98;--up:#26a69a;--down:#ef5350;--acc:#2962ff;--gold:#f7c948}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Ubuntu,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 #golive{margin-left:auto;min-height:36px}
@@ -57,6 +58,7 @@ ol li.done{color:var(--ink)}
 #hist{display:flex;flex-wrap:wrap;gap:3px;margin-top:8px}
 #hist i{width:12px;height:12px;border-radius:2px;background:#363a45}
 #hist i.t{background:var(--up)}#hist i.s{background:var(--down)}#hist i.c{background:#787b86}
+#sigs{list-style:none;padding:0;margin:0;display:block}#sigs li{font-size:13px;padding:8px 10px;border-radius:6px;background:var(--panel);margin-bottom:6px;text-align:left;color:var(--ink)}#sigs li.tr{cursor:pointer}#sigs li.sel{outline:2px solid var(--acc)}#sigs .sub{margin-top:3px}
 #actual{margin-top:8px;padding:10px;border-radius:6px;background:var(--panel);font-weight:600}
 .key{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--dim);margin-top:8px}
 .key span::before{content:"";display:inline-block;width:14px;height:3px;margin-right:5px;vertical-align:middle;background:var(--c)}
@@ -93,8 +95,9 @@ ol li.done{color:var(--ink)}
       <button id="jump">Jump to breakout</button>
       <label>Day <select id="day"></select></label>
       <label>Speed <select id="speed"><option value="3">3 bars/s</option><option value="8" selected>8 bars/s</option><option value="24">24 bars/s</option><option value="96">96 bars/s</option><option value="240">240 bars/s</option></select></label>
-      <label>Range <select id="orm"><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
-      <label>Target <select id="rt"><option value="1">1R</option><option value="1.5">1.5R</option><option value="2" selected>2R</option><option value="3">3R</option></select></label>
+      <label>Strategy <select id="strat"><option value="sn" selected>Sniper α v1.2</option><option value="orb">Opening range</option></select></label>
+      <label class="orb">Range <select id="orm"><option value="15" selected>15 min</option><option value="30">30 min</option><option value="60">60 min</option></select></label>
+      <label class="orb">Target <select id="rt"><option value="1">1R</option><option value="1.5">1.5R</option><option value="2" selected>2R</option><option value="3">3R</option></select></label>
       <div id="prog"><i></i></div>
     </div>
   </section>
@@ -105,23 +108,25 @@ ol li.done{color:var(--ink)}
     <div id="tsub" class="sub">The first 15 minutes after 00:00 UTC set the range. The first candle that closes outside it is the trade.</div>
 
     <div id="mc" hidden>
-      <h2>10,000 replays of the rest of the day</h2>
+      <h2 id="mch">10,000 replays of the rest of the day</h2>
       <div class="bar"><span>Target first</span><div><i id="bT" style="background:var(--up)"></i><span class="be" id="be"></span></div><span id="vT"></span></div>
       <div class="bar"><span>Stop first</span><div><i id="bS" style="background:var(--down)"></i></div><span id="vS"></span></div>
-      <div class="bar"><span>Neither</span><div><i id="bN" style="background:#787b86"></i></div><span id="vN"></span></div>
+      <div class="bar" id="rowF"><span>No fill</span><div><i id="bF" style="background:#4a4e5a"></i></div><span id="vF"></span></div>
+      <div class="bar"><span id="nlab">Neither</span><div><i id="bN" style="background:#787b86"></i></div><span id="vN"></span></div>
       <div class="sub">Gold tick: the target share needed to break even at this R.</div>
       <div id="verdict"></div>
       <div id="vsub" class="sub"></div>
-      <div id="big"><div><span class="sub">Average R</span><b id="avgR"></b></div><div><span class="sub">Price at 24:00, 90%</span><b id="rng" style="font-size:15px"></b></div></div>
+      <div id="big"><div><span class="sub">Average R</span><b id="avgR"></b></div><div><span class="sub" id="rngl">Price at 24:00, 90%</span><b id="rng" style="font-size:15px"></b></div></div>
       <div class="key"><span style="--c:var(--gold)">median</span><span style="--c:#8fb0ff">25–75%</span><span style="--c:#5d6170">5–95%</span><span style="--c:var(--up)">path hits target</span><span style="--c:var(--down)">path hits stop</span></div>
 
-      <h2>Same rule on the past days</h2>
+      <h2 id="hh">Same rule on the past days</h2>
       <div id="hsub" class="sub"></div>
       <div id="hist" aria-label="One square per past day: green target, red stop, grey still open, dark no trade"></div>
 
       <h2>What really happened</h2>
       <div id="actual">The real candles are still coming…</div>
     </div>
+    <div id="sgbox"><h2>Signals today (tap a trade to see its time machine)</h2><ol id="sigs"></ol></div>
     <p class="note" id="srcnote"></p>
     <p class="note">A simulation built from ETHUSDT's own past days of bars at the chosen timeframe, not a prediction and not advice. A JavaScript port of trader-timemachine's algorithm (same pool, ±2-bar window, stop checked before target); its random draws differ, so numbers can differ slightly from the script.</p>
   </aside>
@@ -164,6 +169,7 @@ function pline(price, color, title) { priceLines.push(candles.createPriceLine({ 
 // ---------- data
 function index() {
   days = new Map();
+  scan();
   for (const b of bars) {
     const d = dateOf(b.time);
     if (!days.has(d)) days.set(d, new Array(N).fill(null));
@@ -281,13 +287,198 @@ function verdict(m) {
   return { word, line: `At ${m.rT}R the target has to come first in ${Math.round(be * 100)}% of the replays that hit a side; it did in ${Math.round(share * 100)}%.`, be };
 }
 
+
+// ---------- Sniper alpha v1.2 (the user's rules; closed candles only, nothing looks ahead)
+// Stop/target follow the rules exactly as given: the user is experimenting with them, so change them only on their word.
+const SN = { cd: 10, fillBars: 15, part: 0.00095, tp: 0.005, bigBody: 0.001, winR: 3, H: { 60: 240, 300: 96 } };
+let STRAT = 'sn', SIG = new Map(), sigAt = new Map();
+function emaArr(src, n) { const a = 2 / (n + 1), out = new Float64Array(src.length); let e = src[0]; for (let i = 0; i < src.length; i++) out[i] = e = e + a * (src[i] - e); return out; }
+function newsUTC(t) {   // IST windows 18:55-19:10, 19:55-20:10, 00:25-00:45 (US winter) in UTC minutes; one hour earlier while US DST is on
+  const d = new Date(t * 1000), y = d.getUTCFullYear();
+  const sun = (m, nth) => { const dow = new Date(Date.UTC(y, m, 1)).getUTCDay(); return Date.UTC(y, m, 1 + (7 - dow) % 7 + 7 * (nth - 1)) / 1000; };
+  const dst = t >= sun(2, 2) + 7 * 3600 && t < sun(10, 1) + 6 * 3600;
+  const m = d.getUTCHours() * 60 + d.getUTCMinutes() + (dst ? 60 : 0);
+  return [[805, 820], [865, 880], [1135, 1155]].some(([a, b]) => m >= a && m < b);
+}
+function snPlan(bs, i, L) {
+  const b = bs[i], up = b.close >= b.open;
+  let k = i; while (k > 0 && i - k < 50 && (bs[k - 1].close >= bs[k - 1].open) === up) k--;
+  const run = bs.slice(k, i + 1), start = L ? bs[k].low : bs[k].high;
+  const ext = L ? Math.max(...run.map(x => x.high)) : Math.min(...run.map(x => x.low));
+  let entry, how, direct = false;
+  if (Math.abs(b.close - b.open) >= SN.bigBody * b.close) { entry = b.open; how = 'big candle: limit at its open'; }
+  else if (run.length >= 3) { entry = ext - 0.618 * (ext - start); how = `${run.length}-candle run: limit at the 0.618 retrace`; }
+  else { entry = b.close; how = 'direct at the close'; direct = true; }
+  const part = SN.part * entry, d = Math.min(2 * part, Math.max(part, L ? entry - start : start - entry));
+  return { long: L, c0: b.close, entry, stop: L ? entry - d : entry + d, target: L ? entry * (1 + SN.tp) : entry * (1 - SN.tp), how, direct };
+}
+function snGrade(bs, i, P, H) {   // the real candles: fill within 15, then stop checked before target; a fill bar can lose but not win
+  const L = P.long, last = Math.min(bs.length - 1, i + H);
+  let fill = P.direct ? i : -1;
+  for (let j = i + 1; j <= last; j++) {
+    const b = bs[j], hitS = L ? b.low <= P.stop : b.high >= P.stop;
+    if (fill < 0) {
+      if (j - i > SN.fillBars) return { oc: 'nofill', R: 0, end: bs[j - 1].time };
+      if (L ? b.low <= P.entry : b.high >= P.entry) { fill = j; if (hitS) return { oc: 'stop', R: -1, end: b.time, fill: b.time }; }
+      continue;
+    }
+    if (hitS) return { oc: 'stop', R: -1, end: b.time, fill: bs[fill].time };
+    if (L ? b.high >= P.target : b.low <= P.target) return { oc: 'target', R: SN.winR, end: b.time, fill: bs[fill].time };
+  }
+  if (i + H > bs.length - 1) return { oc: fill < 0 && bs.length - 1 - i <= SN.fillBars || fill >= 0 ? 'pending' : 'nofill', R: 0, end: Infinity };
+  const c = bs[last].close;
+  return fill < 0 ? { oc: 'nofill', R: 0, end: bs[i + SN.fillBars].time } : { oc: 'open', R: (L ? c - P.entry : P.entry - c) / Math.abs(P.entry - P.stop), end: bs[last].time, fill: bs[fill].time };
+}
+function sniperScan(bs) {
+  const n = bs.length, H = SN.H[STEP], out = [];
+  if (!H || n < 60) return out;
+  const C = bs.map(b => b.close), e20 = emaArr(C, 20), m12 = emaArr(C, 12), m26 = emaArr(C, 26);
+  const macd = m12.map((v, i) => v - m26[i]), sg = emaArr(macd, 9), hist = macd.map((v, i) => v - sg[i]);
+  const atr = new Float64Array(n);
+  for (let i = 0; i < n; i++) { const b = bs[i], pc = i ? bs[i - 1].close : b.close, tr = Math.max(b.high - b.low, Math.abs(b.high - pc), Math.abs(b.low - pc)); atr[i] = i ? atr[i - 1] + (tr - atr[i - 1]) / 50 : tr; }
+  const t5 = [], c5 = [], j5 = new Int32Array(n);   // 5m closes (from 1m bars, or the 5m bars themselves)
+  for (let i = 0; i < n; i++) { const t = bs[i].time - bs[i].time % 300; if (t5[t5.length - 1] !== t) { t5.push(t); c5.push(0); } c5[c5.length - 1] = C[i]; j5[i] = t5.length - 1; }
+  const e50 = emaArr(c5, 50);
+  const lo = (a, b) => { let m = Infinity; for (let k = a; k <= b; k++) m = Math.min(m, bs[k].low); return m; };
+  const hi = (a, b) => { let m = -Infinity; for (let k = a; k <= b; k++) m = Math.max(m, bs[k].high); return m; };
+  let swH = Infinity, swL = -Infinity, trend = 0;
+  const cool = { bs: -1e9, b1: -1e9 }, busy = { 1: 0, '-1': 0 };
+  for (let i = 20; i < n; i++) {
+    const b = bs[i], p = i - 10;   // a swing is a pivot with 10 candles each side, so it is known 10 candles later
+    if (hi(p - 10, p + 10) === bs[p].high) swH = bs[p].high;
+    if (lo(p - 10, p + 10) === bs[p].low) swL = bs[p].low;
+    if (b.close < swL) trend = -1; else if (b.close > swH) trend = 1;
+    const j = j5[i]; if (j < 52) continue;
+    const s5 = Math.sign(e50[j - 1] - e50[j - 2]), s20 = Math.sign(e20[i] - e20[i - 1]);
+    if (!s5 || s5 !== s20) continue;
+    const L = s5 === 1;
+    const pb = L ? lo(i - 4, i) <= e20[i] && b.close > e20[i] && b.close > hi(i - 3, i - 1)
+                 : hi(i - 4, i) >= e20[i] && b.close < e20[i] && b.close < lo(i - 3, i - 1);
+    const l15 = lo(i - 15, i - 1), h15 = hi(i - 15, i - 1);
+    const sw = L ? b.low < l15 && b.close > l15 : b.high > h15 && b.close < h15;
+    const mom = L ? hist[i] > 0 && hist[i - 1] <= 0 : hist[i] < 0 && hist[i - 1] >= 0;
+    let spike = false; for (let k = i - 4; k <= i; k++) spike ||= bs[k].high - bs[k].low > 3 * atr[i];
+    const gray = spike ? 'spike candle' : newsUTC(b.time) ? 'news window' : (L ? trend === -1 : trend === 1) ? 'against structure' : null;
+    for (const [grp, on, name, why] of [['bs', pb || sw, L ? 'BUY' : 'SELL', pb ? 'EMA20 pullback' : 'liquidity sweep'], ['b1', mom, L ? 'B1' : 'S1', 'MACD cross']]) {
+      if (!on || i - cool[grp] < SN.cd) continue;
+      const s = { key: b.time + name, i, time: b.time, name, why, long: L, gray };
+      out.push(s);
+      if (gray) continue;   // gray signals never trade and don't reset the cooldown
+      cool[grp] = i;
+      if (busy[s5] > b.time) { s.merged = true; continue; }   // BUY + B1 on the same move = one trade
+      s.plan = snPlan(bs, i, L); s.res = snGrade(bs, i, s.plan, H); busy[s5] = s.res.end;
+    }
+  }
+  return out;
+}
+function snSimulate(pool, P, k, H) {   // the time machine from the signal close: fill within 15 bars, then stop before target
+  const L = P.long, risk = Math.abs(P.entry - P.stop), B = 1000, RUNS = 5000;
+  const slot = (r, i) => Math.min(N - 1, Math.max(1, i % N + Math.floor(r() * (2 * WIN + 1)) - WIN));
+  const r = rng(SEED), cnt = { target: 0, stop: 0, open: 0, nofill: 0 }, samples = [], cols = Array.from({ length: H + 1 }, () => new Float64Array(B));
+  let sumR = 0;
+  for (let n = 0; n < RUNS; n++) {
+    let p = P.c0, fill = P.direct, oc = null, path = n < SAMPLES ? [p] : null;
+    if (n < B) cols[0][n] = p;
+    for (let j = 1; j <= H; j++) {
+      const pl = pool[slot(r, k + j)], [, h, l, c] = pl[Math.floor(r() * pl.length)], hiP = p * h, loP = p * l;
+      if (!oc) {
+        const hitS = L ? loP <= P.stop : hiP >= P.stop;
+        if (!fill) { if (j > SN.fillBars) oc = 'nofill'; else if (L ? loP <= P.entry : hiP >= P.entry) { fill = true; if (hitS) oc = 'stop'; } }
+        else if (hitS) oc = 'stop';
+        else if (L ? hiP >= P.target : loP <= P.target) oc = 'target';
+        if (path && (oc === 'stop' || oc === 'target')) path.push(oc === 'stop' ? P.stop : P.target);
+      }
+      p *= c;
+      if (path && !oc) path.push(p);
+      if (n < B) cols[j][n] = p; else if (oc) break;
+    }
+    const o = oc || (fill ? 'open' : 'nofill');
+    cnt[o]++;
+    sumR += o === 'target' ? SN.winR : o === 'stop' ? -1 : o === 'open' ? (L ? p - P.entry : P.entry - p) / risk : 0;
+    if (path) samples.push({ path, oc: o === 'target' || o === 'stop' ? o : 'close' });
+  }
+  const q = (a, x) => a[Math.min(a.length - 1, Math.floor(x * a.length))];
+  const bands = cols.map(c => { c.sort(); return [0.05, 0.25, 0.5, 0.75, 0.95].map(x => q(c, x)); });
+  const last = cols[H];
+  return { pT: cnt.target / RUNS, pS: cnt.stop / RUNS, pN: cnt.open / RUNS, pF: cnt.nofill / RUNS, avgR: sumR / RUNS, rT: SN.winR, p5: q(last, 0.05), p95: q(last, 0.95), bands, samples };
+}
+function scan() { SIG = new Map(); sigAt = new Map(); for (const s of sniperScan(bars)) { SIG.set(s.key, s); if (!sigAt.has(s.time)) sigAt.set(s.time, []); sigAt.get(s.time).push(s); } }
+const OCTXT = { target: 'Target hit', stop: 'Stop hit', open: 'Still open', nofill: 'No fill in 15 candles', pending: 'Waiting for candles' };
+const hrs = () => (SN.H[STEP] * STEP / 3600) + ' h';
+function snMark(D) { candles.setMarkers([...D.mk.values()].sort((a, b) => a.time - b.time)); }
+function sniperBar(b, quick) {
+  const D = cur;
+  for (const key of D.keys) {   // reveal outcomes once the real candles reach them
+    const s = SIG.get(key);
+    if (s?.res && !D.done.has(key) && s.res.oc !== 'pending' && b.time >= s.res.end) snReveal(D, s);
+  }
+  for (const s of sigAt.get(b.time) || []) snSignal(D, s, quick);
+}
+function snSignal(D, s, quick) {
+  D.keys.push(s.key);
+  const col = s.gray ? '#787b86' : s.long ? '#26a69a' : '#ef5350';
+  D.mk.set(s.key, { time: s.time, position: s.long ? 'belowBar' : 'aboveBar', color: col, shape: s.long ? 'arrowUp' : 'arrowDown', text: s.gray ? s.name + '-' : s.name });
+  snMark(D);
+  const li = document.createElement('li');
+  li.id = 'sg' + s.key;
+  li.innerHTML = `<b style="color:${col}">${s.gray ? s.name + '-' : s.name}</b> ${hhmm(s.time + STEP)} · ${s.why}<div class="sub"></div>`;
+  li.lastChild.textContent = s.gray ? `Skipped: ${s.gray}` : s.merged ? 'Same move as the open trade: no second trade' : '';
+  $('sigs').prepend(li);
+  if (!s.plan) return;
+  li.tabIndex = 0; li.className = 'tr'; li.onclick = li.onkeydown = e => { if (e.type === 'click' || e.key === 'Enter') snShow(D, s, true); };
+  const slot = ((s.time - D.base) / STEP) | 0;
+  if (D.sessions.length < 20) { li.lastChild.textContent = 'Not enough past full days (need 20) for the time machine.'; return; }
+  const m = snSimulate(D.pool, s.plan, slot, SN.H[STEP]);
+  D.ms.set(s.key, m);
+  const v = verdict(m);
+  li.lastChild.innerHTML = `${s.plan.how} · ${fmt(s.plan.entry)} / stop ${fmt(s.plan.stop)} / target ${fmt(s.plan.target)}<br>Time machine: target first <b>${(m.pT * 100).toFixed(0)}%</b>, stop first ${(m.pS * 100).toFixed(0)}%, no fill ${(m.pF * 100).toFixed(0)}% · ${v.word}<br><span class="act">Real outcome: still coming…</span>`;
+  const wasPlaying = playing; pause();
+  setTimeout(() => { snShow(D, s, quick, () => { if (wasPlaying) play(); }); }, 30);
+}
+function snShow(D, s, quick, after) {
+  const m = D.ms.get(s.key); if (!m) return;
+  for (const li of $('sigs').children) li.classList.toggle('sel', li.id === 'sg' + s.key);
+  overlay.forEach(x => chart.removeSeries(x)); overlay = []; priceLines.forEach(p => candles.removePriceLine(p)); priceLines = [];
+  const P = s.plan; D.T = { ...P, time: s.time };
+  setStep(2);
+  $('trade').innerHTML = `<span class="${P.long ? 'l' : 's'}">${s.name}</span> ${hhmm(s.time + STEP)} · ${s.why}`;
+  $('tsub').textContent = `${P.how}: entry ${fmt(P.entry)} · stop ${fmt(P.stop)} · target ${fmt(P.target)} (+0.5%). Win counts ${SN.winR}R, loss −1R.`;
+  pline(P.target, '#26a69a', 'target'); pline(P.entry, '#b2b5be', 'entry'); pline(P.stop, '#ef5350', 'stop');
+  showStats(D, m);
+  drawFan(D, m, quick ? null : () => { setStep(3); after && after(); });
+  if (quick) { setStep(3); after && after(); }
+  snActual(D, s);
+}
+function snActual(D, s) {
+  const r = s.res, el = $('actual');
+  if (!D.done.has(s.key)) { el.textContent = 'The real candles are still coming…'; el.style.color = ''; return; }
+  el.textContent = `${OCTXT[r.oc]}${r.oc === 'target' || r.oc === 'stop' ? ' at ' + hhmm(r.end) + ' UTC' : ''}: ${r.R >= 0 ? '+' : '−'}${Math.abs(r.R).toFixed(2)}R`;
+  el.style.color = r.oc === 'target' ? 'var(--up)' : r.oc === 'stop' ? 'var(--down)' : '';
+}
+function snReveal(D, s) {
+  D.done.add(s.key);
+  const r = s.res, li = $('sg' + s.key), a = li && li.querySelector('.act');
+  if (a) { a.textContent = `Real outcome: ${OCTXT[r.oc]}${r.oc === 'target' || r.oc === 'stop' ? ' at ' + hhmm(r.end) : ''} (${r.R >= 0 ? '+' : '−'}${Math.abs(r.R).toFixed(2)}R)`; a.style.color = r.oc === 'target' ? 'var(--up)' : r.oc === 'stop' ? 'var(--down)' : ''; }
+  if (r.oc === 'target' || r.oc === 'stop') D.mk.set(s.key + 'x', { time: r.end, position: s.long === (r.oc === 'target') ? 'aboveBar' : 'belowBar', color: r.oc === 'target' ? '#26a69a' : '#ef5350', shape: 'circle', text: r.oc === 'target' ? 'TP' : 'SL' });
+  snMark(D);
+  if (D.T && D.T.time === s.time) snActual(D, s);
+}
+function snHistory(D) {   // every Sniper trade before this day, graded on the real candles
+  const tr = [...SIG.values()].filter(s => s.plan && s.time < D.base && s.res.oc !== 'pending');
+  const c = k => tr.filter(s => s.res.oc === k).length, filled = c('target') + c('stop') + c('open');
+  const avg = tr.length ? tr.reduce((a, s) => a + s.res.R, 0) / tr.length : 0;
+  $('hsub').textContent = `${tr.length} trades on the ${days.size} loaded days before this one · ${c('target')} target · ${c('stop')} stop · ${c('open')} still open after ${hrs()} · ${c('nofill')} no fill · win rate ${filled ? Math.round(c('target') / filled * 100) : 0}% of filled (break-even 25%) · average ${avg >= 0 ? '+' : '−'}${Math.abs(avg).toFixed(2)}R`;
+  $('hist').innerHTML = tr.slice(-300).map(s => `<i class="${{ target: 't', stop: 's', open: 'c', nofill: '' }[s.res.oc]}"></i>`).join('');
+}
+
 // ---------- the day engine: one bar at a time, live or replay
 function newDay(date) {
   const sessions = [...days.keys()].filter(d => d < date && full(d)).slice(-59).map(d => days.get(d));
-  return { date, base: Date.parse(date + 'T00:00:00Z') / 1000, n: Math.max(1, Math.round(+$('orm').value * 60 / STEP)), rT: +$('rt').value, sessions, pool: buildPool(sessions), or: null, T: null, slot: -1, done: false };
+  return { date, base: Date.parse(date + 'T00:00:00Z') / 1000, n: Math.max(1, Math.round(+$('orm').value * 60 / STEP)), rT: +$('rt').value, sessions, pool: buildPool(sessions), or: null, T: null, slot: -1, done: STRAT === 'sn' ? new Set() : false, keys: [], mk: new Map(), ms: new Map() };
 }
 function setStep(i) { [...$('steps').children].forEach((li, j) => { li.className = j === i ? 'on' : j < i ? 'done' : ''; }); }
 function onBar(b, quick) {
+  if (STRAT === 'sn') return sniperBar(b, quick);
   const D = cur, slot = ((b.time - D.base) / STEP) | 0;
   D.slot = slot;
   if (!D.or && slot === D.n - 1) {
@@ -329,13 +520,14 @@ function trigger(D, b, k, quick) {
 function showStats(D, m) {
   $('mc').hidden = false;
   const v = verdict(m);
-  [['T', m.pT], ['S', m.pS], ['N', m.pN]].forEach(([k, p]) => { $('b' + k).style.width = (p * 100).toFixed(1) + '%'; $('v' + k).textContent = (p * 100).toFixed(1) + '%'; });
+  [['T', m.pT], ['S', m.pS], ['N', m.pN], ['F', m.pF || 0]].forEach(([k, p]) => { $('b' + k).style.width = (p * 100).toFixed(1) + '%'; $('v' + k).textContent = (p * 100).toFixed(1) + '%'; });
   $('be').style.left = (v.be * 100 * (m.pT + m.pS)).toFixed(1) + '%';
   $('verdict').textContent = v.word; $('verdict').style.color = /target/.test(v.word) ? 'var(--up)' : /stop/.test(v.word) ? 'var(--down)' : 'var(--gold)';
   $('vsub').textContent = v.line;
   $('avgR').textContent = (m.avgR >= 0 ? '+' : '−') + Math.abs(m.avgR).toFixed(2) + 'R';
   $('avgR').style.color = m.avgR >= 0 ? 'var(--up)' : 'var(--down)';
   $('rng').textContent = `${fmt(m.p5)} – ${fmt(m.p95)}`;
+  if (STRAT === 'sn') return snHistory(D);
   const h = history(D.sessions, D.n, D.rT, D.T.long, N - 1), tr = h.filter(Boolean);
   const c = k => tr.filter(x => x.oc === k).length, avg = tr.length ? tr.reduce((a, x) => a + x.R, 0) / tr.length : 0;
   $('hsub').textContent = `${D.sessions.length} days · fired ${tr.length} times · ${c('t')} target · ${c('s')} stop · ${c('c')} still open at 24:00 · average ${avg >= 0 ? '+' : '−'}${Math.abs(avg).toFixed(2)}R`;
@@ -347,7 +539,7 @@ function drawFan(D, m, done) {
   const bandCol = ['#5d6170', '#8fb0ff', '#f7c948', '#8fb0ff', '#5d6170'], bandW = [1, 1, 3, 1, 1];
   bandCol.forEach((c, i) => series.push({ s: line(c, bandW[i], i === 2 ? 0 : 2), pts: m.bands.map((b, j) => ({ time: at(j), value: b[i] })) }));
   const total = m.bands.length;
-  const final = () => { $('tsub').textContent = `Stop ${fmt(D.T.stop)} · target ${fmt(D.T.target)} (${D.rT}R). Now the real candles play on.`; frame(); };
+  const final = () => { if (STRAT !== 'sn') $('tsub').textContent = `Stop ${fmt(D.T.stop)} · target ${fmt(D.T.target)} (${D.rT}R). Now the real candles play on.`; frame(); };
   if (!done) { series.forEach(x => x.s.setData(x.pts)); final(); return; }
   let j = 2;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -377,8 +569,15 @@ function startDay(date, upto) {
   cur = newDay(date);
   $('mc').hidden = true;
   $('actual').textContent = 'The real candles are still coming…'; $('actual').style.color = '';
-  $('trade').textContent = 'Waiting for the opening range…';
-  $('tsub').textContent = `The first ${$('orm').value} minutes after 00:00 UTC set the range. The first ${TF} candle that closes outside it is the trade.`;
+  $('sigs').innerHTML = '';
+  modeUI();
+  if (STRAT === 'sn') {
+    $('trade').textContent = SN.H[STEP] ? 'Watching for Sniper signals…' : 'Sniper α runs on 1m and 5m candles.';
+    $('tsub').textContent = SN.H[STEP] ? `Every clean BUY / SELL / B1 / S1 gets its own time machine: ${(5000).toLocaleString()} replays of the next ${hrs()} from the signal close, then the real candles show whether it won. Gray ones (B-, S-…) are skipped.` : 'Pick 1m or 5m above.';
+  } else {
+    $('trade').textContent = 'Waiting for the opening range…';
+    $('tsub').textContent = `The first ${$('orm').value} minutes after 00:00 UTC set the range. The first ${TF} candle that closes outside it is the trade.`;
+  }
   const ctx = bars.filter(b => b.time < cur.base && b.time >= cur.base - 2 * DAY);
   candles.setData(ctx); lastT = ctx.length ? ctx[ctx.length - 1].time : 0;
   cur.queue = days.get(date).filter(Boolean).filter(b => b.time <= (upto ?? Infinity));
@@ -386,6 +585,18 @@ function startDay(date, upto) {
   if (live) while (cur.i < cur.queue.length) feed(true);
   frame();
   progress();
+}
+function modeUI() {
+  const sn = STRAT === 'sn';
+  document.querySelectorAll('.orb').forEach(e => e.hidden = sn);
+  $('sgbox').hidden = !sn; $('rowF').hidden = !sn;
+  $('nlab').textContent = sn ? 'Still open' : 'Neither';
+  $('mch').textContent = sn ? `5,000 replays of the next ${hrs()}` : '10,000 replays of the rest of the day';
+  $('rngl').textContent = sn ? `Price after ${hrs()}, 90%` : 'Price at 24:00, 90%';
+  $('hh').textContent = sn ? 'Sniper on the earlier days' : 'Same rule on the past days';
+  $('jump').textContent = sn ? 'Jump to next signal' : 'Jump to breakout';
+  [...$('steps').children].forEach((li, i) => li.textContent = (sn ? ['Watching', 'Signal', 'Replays', 'Outcome'] : ['Opening range', 'Waiting', 'Replays', 'Outcome'])[i]);
+  for (const b of $('tfs').children) b.disabled = sn && !SN.H[TFS[b.dataset.tf]];
 }
 function frame() { requestAnimationFrame(() => chart.timeScale().setVisibleRange({ from: cur.base - 3 * 3600, to: cur.base + DAY })); }
 let lastT = 0;
@@ -532,9 +743,10 @@ $('golive').onclick = () => { const h = $('help'); h.hidden = !h.hidden; $('goli
 for (const b of $('tfs').children) b.onclick = () => switchTF(b.dataset.tf);
 $('play').onclick = () => playing ? pause() : play();
 $('step').onclick = () => { pause(); if (cur.i < cur.queue.length) { feed(true); progress(); } };
-$('jump').onclick = () => { pause(); while (cur.i < cur.queue.length && !cur.T) feed(true); progress(); };
+$('jump').onclick = () => { pause(); const n0 = cur.keys.length; while (cur.i < cur.queue.length && (STRAT === 'sn' ? !cur.keys.slice(n0).some(k => SIG.get(k).plan) : !cur.T)) feed(true); progress(); };
 $('day').onchange = () => { startDay($('day').value); if (!live) play(); };
 $('speed').onchange = () => { if (playing) play(); };
+$('strat').onchange = () => { STRAT = $('strat').value; scan(); startDay(cur.date); if (!live) play(); };
 ['orm', 'rt'].forEach(id => $(id).onchange = () => { if (id === 'orm') wantOR = $('orm').value; startDay(cur.date); if (!live) play(); });
 boot().catch(e => status('Could not start: ' + e.message + '. Reload to try again.'));
 }
