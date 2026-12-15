@@ -152,6 +152,16 @@ h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 500; }
 .stats dd { margin: .5rem 0 0; font-family: var(--display); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; font-variant-numeric: tabular-nums; }
 @media (max-width: 767px) { .stats { grid-template-columns: 1fr; } }
 
+/* 21st.dev ports: Text Decode (layout-stable) and Spotlight Card */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.decode { display: grid; justify-content: start; }
+.decode__size, .decode__vis { grid-area: 1 / 1; white-space: pre-wrap; }
+.decode__size { visibility: hidden; }
+[data-spot] { position: relative; isolation: isolate; overflow: hidden; }
+[data-spot] > :not(.spot__glow) { position: relative; z-index: 1; }
+.spot__glow { position: absolute; inset: -1px; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .28s var(--out); }
+[data-spot].is-on .spot__glow { opacity: 1; }
+
 /* ---------- rising sheet ---------- */
 .sheet { height: 34vh; background: var(--ink); border-radius: 48px 48px 0 0; margin-top: -48px; position: relative; transform-origin: 50% 0; }
 
@@ -332,17 +342,17 @@ footer { padding: 7rem 0 1.5rem; border-top: 1px solid var(--line); }
         <p class="eyebrow" data-reveal>06 · reveals</p>
         <h2 class="split" data-split>Words rise from a <span class="soft">mask</span> one by one</h2>
         <div class="tiles">
-          <div data-reveal style="--i:0"><div class="tile__in" data-tilt>
+          <div data-reveal style="--i:0"><div class="tile__in" data-tilt data-spot>
             <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 19H5v-6" />
   <path d="M13 5h6v6" />
   <path d="M19 5 5 19" /></svg>
             <div><h3>Tilt on hover</h3><p>Placeholder text. The tile leans toward the pointer.</p></div></div></div>
-          <div data-reveal style="--i:1"><div class="tile__in" data-tilt>
+          <div data-reveal style="--i:1"><div class="tile__in" data-tilt data-spot>
             <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" />
   <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" />
   <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg>
             <div><h3>Staggered entry</h3><p>Placeholder text. Siblings arrive 90ms apart.</p></div></div></div>
-          <div data-reveal style="--i:2"><div class="tile__in" data-tilt>
+          <div data-reveal style="--i:2"><div class="tile__in" data-tilt data-spot>
             <svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" />
   <path d="M17 3h2a2 2 0 0 1 2 2v2" />
   <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
@@ -560,24 +570,55 @@ footer { padding: 7rem 0 1.5rem; border-top: 1px solid var(--line); }
   }), { threshold: 0.6 });
   $$('.tick').forEach((el) => tickIO.observe(el));
 
-  // ---------- text decode (after 21st.dev "Text Decode" by erictsai83, MIT): random glyphs settle into the label, left to right ----------
-  const GLYPHS = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>';
-  const decode = (el) => {
-    const final = el.textContent; el.setAttribute('aria-label', final);
-    if (reduced) return;
-    const t0 = performance.now(), PER = 38, SPIN = 260; // ms per settled char, ms each char scrambles first
-    (function step(t) {
-      const e = t - t0; let out = '';
-      for (let i = 0; i < final.length; i++) {
-        const c = final[i];
-        out += c === ' ' || e > SPIN + i * PER ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  // ---------- text decode: vanilla port of 21st.dev @erictsai83/ericts-text-decode (MIT), see components/21st ----------
+  // Scramble, then lock each grapheme left to right; text mutations capped at 25fps; an invisible copy holds the size
+  const graphemes = (str) => window.Intl?.Segmenter ? Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(str), (g) => g.segment) : Array.from(str);
+  const ALPHABET = graphemes('01ABCDEF<>/{}');
+  const decode = (el, duration = 900) => {
+    const text = el.textContent;
+    el.classList.add('decode');
+    el.innerHTML = '<span class="sr-only"></span><span class="decode__size" aria-hidden="true"></span><span class="decode__vis" aria-hidden="true"></span>';
+    [...el.children].forEach((c) => (c.textContent = text));
+    const vis = el.lastElementChild;
+    if (reduced || !text) return;
+    const letters = graphemes(text), started = performance.now();
+    let lastTick = -1;
+    (function draw(now) {
+      const progress = Math.min((now - started) / duration, 1);
+      if (progress >= 1) { vis.textContent = text; return; }
+      const tick = Math.floor((now - started) / 40);
+      if (tick !== lastTick) {
+        lastTick = tick;
+        const locked = Math.floor(progress * letters.length);
+        vis.textContent = letters.map((l, i) => (i < locked || !l.trim() ? l : ALPHABET[(Math.random() * ALPHABET.length) | 0])).join('');
       }
-      el.textContent = out;
-      if (e < SPIN + final.length * PER) requestAnimationFrame(step); else el.textContent = final;
-    })(t0);
+      requestAnimationFrame(draw);
+    })(started);
   };
   const decodeIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { decodeIO.unobserve(e.target); decode(e.target); } }), { threshold: 0.8 });
   $$('.eyebrow, .stats dt').forEach((el) => decodeIO.observe(el));
+
+  // ---------- spotlight card: vanilla port of 21st.dev @infiniterraetincelle/spotlight-card (MIT), see components/21st ----------
+  // A soft light trails the pointer on the component's own spring (stiffness 240, damping 32, mass 0.5)
+  if (fine && !reduced) $$('[data-spot]').forEach((card) => {
+    const glow = document.createElement('span');
+    glow.className = 'spot__glow'; glow.setAttribute('aria-hidden', 'true'); card.prepend(glow);
+    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, last = 0, live = false;
+    const place = (e) => { const r = card.getBoundingClientRect(); tx = e.clientX - r.left; ty = e.clientY - r.top; };
+    card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch') return; place(e); if (!live) { x = tx; y = ty; vx = vy = 0; } live = true; card.classList.add('is-on'); });
+    card.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') place(e); });
+    card.addEventListener('pointerleave', () => card.classList.remove('is-on'));
+    onFrame((t) => {
+      const dt = Math.min(0.032, last ? (t - last) / 1000 : 0.016) / 2; last = t;
+      if (!live) return;
+      for (let k = 0; k < 2; k++) { // two substeps keep the spring stable at low frame rates
+        vx += ((240 * (tx - x) - 32 * vx) / 0.5) * dt; vy += ((240 * (ty - y) - 32 * vy) / 0.5) * dt;
+        x += vx * dt; y += vy * dt;
+      }
+      glow.style.background = `radial-gradient(320px circle at ${x}px ${y}px, rgba(255, 255, 255, 0.6), transparent 68%)`;
+      if (!card.classList.contains('is-on') && Math.abs(vx) + Math.abs(vy) < 0.5) live = false;
+    });
+  });
 
   // ---------- clocks ----------
   const localTime = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
