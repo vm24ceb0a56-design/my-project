@@ -354,4 +354,16 @@ export function caption(u, cap, acc = []) {
     g.restore();
   }
 }
+// logo reveal: the word smears out sideways from its left edge (an ember) and snaps sharp
+export function smearIn(s, x, y, font, u, t0, { dur = .55, col = INK } = {}) {
+  const e = oCub(seg(u, t0, t0 + dur)); if (u < t0) return;
+  g.save(); g.font = font; g.textBaseline = 'alphabetic';
+  for (let j = 4; j >= 0; j--) {
+    g.save(); g.translate(x + j * 40 * (1 - e), y); g.scale(lerp(.04, 1, e) * (1 + j * .12 * (1 - e)), 1);
+    g.globalAlpha = j ? .22 * (1 - e) : cl(e * 3); g.shadowColor = vA(.9); g.shadowBlur = 30 * (1 - e) + 8;
+    g.fillStyle = j ? VL : mixC(HOT, col, e); g.fillText(s, 0, 0); g.restore();
+  }
+  g.restore();
+  spark(x - 18, y - parseFloat(font.match(/(\d+)px/)[1]) * .35, 1 - .5 * e, 9);
+}
 export const keys = (t0, n, cps) => Array.from({ length: n }, (_, i) => [t0 + i / cps, 'key']);

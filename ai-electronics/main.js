@@ -1,6 +1,6 @@
 // Timeline + compositor. Each scene draws into its own canvas under its own camera; fast moves get true
 // motion blur (the mean of sub-frame renders, which leaves the echo trails of the reference); transitions blend two scenes.
-import { setCtx, cl, seg, lerp, oCub, ioCub, oBack, hash, flare, spark } from './lib.js';
+import { setCtx, g, cl, seg, lerp, oCub, ioCub, oBack, hash, flare, spark } from './lib.js';
 import { SC } from './scenes.js'; // each film folder supplies its own scene list
 const W = innerWidth || 1920, H = innerHeight || 1080, S = W / 1920;
 const START = []; let acc = 0; for (const s of SC) { START.push(acc); acc += s.dur; }
@@ -9,7 +9,9 @@ window.DUR = acc;
 const out = document.getElementById('c'); out.width = W; out.height = H;
 const M = out.getContext('2d');
 const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
-const A = mk(), B = mk(), T = mk();
+const A = mk(), B = mk(), T = mk(), X = mk(); // X: scratch for masked transitions
+const lo = () => { const c = document.createElement('canvas'); c.width = Math.ceil(W / 40); c.height = Math.ceil(H / 40); return c; };
+const LA = lo(), LB = lo(); // low-res copies for the mosaic transition
 const MB_SAMPLES = 7;
 
 function paint(i, u, cv) {
@@ -48,10 +50,16 @@ function streaks(k, seed, dir = 1) { // horizontal light streaks over a whip
   }
 }
 
+function onM(fn) { // draw with the lib kit straight onto the output, in 1920×1080 units
+  setCtx(M); M.save(); M.setTransform(S, 0, 0, S, 0, 0); M.filter = 'none'; M.globalAlpha = 1; fn(); M.restore();
+}
 function dotGlare(x, y, k) { // a small violet glint in screen space
-  if (k <= .01) return;
-  setCtx(M); M.save(); M.setTransform(S, 0, 0, S, 0, 0); M.filter = 'none'; M.globalAlpha = 1;
-  flare(x, y, k * .85, 300); spark(x, y, k, 9); M.restore();
+  if (k > .01) onM(() => { flare(x, y, k * .85, 300); spark(x, y, k, 9); });
+}
+function masked(cv, paintMask) { // B through a mask: paintMask(ctx) fills where B shows (alpha = coverage)
+  const c = X.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
+  c.drawImage(cv, 0, 0); c.globalCompositeOperation = 'destination-in'; paintMask(c); c.globalCompositeOperation = 'source-over';
+  M.drawImage(X, 0, 0);
 }
 function transition(tr, k, a, b, t) {
   const e = ioCub(k), pk = Math.sin(Math.PI * k);
@@ -96,6 +104,109 @@ function transition(tr, k, a, b, t) {
       }
       dotGlare(ox, oy, Math.sin(Math.PI * seg(k, 0, .4)));
       break; }
+    // ---- from the "5.5 is ridiculous at motion" reel ----
+    case 'slit': { // ember → laser line across → band swells → overexposed white; B cools back out of it
+      const [ox, oy] = tr.at || [960, 540], p2 = oCub(seg(k, .1, .38)), p3 = seg(k, .34, .6), out = seg(k, .6, 1), hot = 1 - out;
+      if (k < .6) put(a, { filter: `brightness(${1 - .45 * p2})` });
+      else put(b, { filter: `brightness(${1 + 2.4 * hot}) saturate(${lerp(.3, 1, out)})` });
+      onM(() => {
+        if (k < .14) flare(ox, oy, Math.sin(Math.PI * seg(k, 0, .14)) * (.6 + .4 * hash(Math.floor(t * 30))), 160, false);
+        if (p2 <= 0 || hot <= 0) return;
+        const hw = lerp(4, 1700, p2), hh = lerp(2, 1000, Math.pow(p3, 1.7));
+        g.globalAlpha = hot; g.globalCompositeOperation = 'lighter';
+        g.save(); g.translate(ox, oy); g.scale(hw / 100, hh / 100);
+        const r = g.createRadialGradient(0, 0, 0, 0, 0, 100);
+        r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.55, 'rgba(250,246,255,.95)'); r.addColorStop(.8, 'rgba(176,124,255,.7)'); r.addColorStop(1, 'rgba(139,92,246,0)');
+        g.fillStyle = r; g.fillRect(-100, -100, 200, 200); g.restore();
+        g.strokeStyle = 'rgba(255,255,255,.95)'; g.lineWidth = 3; g.shadowColor = '#8B5CF6'; g.shadowBlur = 30;
+        g.beginPath(); g.moveTo(ox - hw * .9, oy); g.lineTo(ox + hw * .9, oy); g.stroke();
+        g.globalCompositeOperation = 'source-over'; g.shadowBlur = 0;
+        g.fillStyle = `rgba(250,248,255,${seg(k, .5, .6) * hot})`; g.fillRect(0, 0, 1920, 1080);
+      });
+      break; }
+    case 'ink': { // a soft blob (from a full stop or a dot at `at`) swallows A; B rises out of it
+      const [ox, oy] = tr.at || [960, 540], col = tr.col || '#08070F', x = seg(k, 0, .55), R = lerp(4, 1450, Math.pow(x, 2.2));
+      put(a, { s: lerp(1, 1.04, x) });
+      const gr = M.createRadialGradient(ox * S, oy * S, 0, ox * S, oy * S, R * S);
+      gr.addColorStop(0, col); gr.addColorStop(.82, col); gr.addColorStop(1, col + '00');
+      M.fillStyle = gr; M.fillRect(0, 0, W, H);
+      if (k > .55) { M.fillStyle = col; M.fillRect(0, 0, W, H); put(b, { a: seg(k, .55, 1), blur: (1 - seg(k, .55, 1)) * 10 }); }
+      break; }
+    case 'smear': { // A drains to grey; B slams in sideways under a heavy horizontal smear
+      const d = tr.dir || 1, e1 = seg(k, 0, .45), e2 = oCub(seg(k, .4, 1));
+      put(a, { filter: `saturate(${1 - e1}) brightness(${1 - .4 * e1})`, a: 1 - seg(k, .4, .55) });
+      if (k > .4) for (let j = 5; j >= 0; j--) put(b, { x: -d * ((1 - e2) * 900 + j * 70 * (1 - e2)), a: j ? .2 * (1 - e2) : seg(k, .4, .5) });
+      break; }
+    case 'slices': { // datamosh: B assembles from horizontally displaced strips under a cold flash
+      const f = Math.floor(t * 24), N = 26, amt = k < .3 ? seg(k, 0, .3) : 1 - oCub(seg(k, .3, .9)), base = k < .3 ? a : b, sh = H / N;
+      for (let j = 0; j < N; j++) {
+        const off = (hash(j * 7 + f * 3) - .5) * 2 * 1100 * S * amt * (hash(j + 11) > .45 ? 1 : .25);
+        M.drawImage(base, 0, j * sh, W, sh, off, j * sh, W, sh);
+      }
+      M.fillStyle = `rgba(221,240,255,${Math.pow(1 - Math.min(1, Math.abs(k - .3) * 4), 2) * .75})`; M.fillRect(0, 0, W, H);
+      break; }
+    case 'hue': { // colour drift: A's hue slides while B washes in along a diagonal
+      const e = ioCub(k), p = lerp(-.35, 1.35, e);
+      put(a, { filter: `hue-rotate(${e * 130}deg) saturate(${1 + e * .5})` });
+      masked(b, (c) => {
+        const gr = c.createLinearGradient(0, H, W, 0);
+        gr.addColorStop(cl(p - .3), 'rgba(0,0,0,1)'); gr.addColorStop(cl(p + .3), 'rgba(0,0,0,0)');
+        c.fillStyle = gr; c.fillRect(0, 0, W, H);
+      });
+      break; }
+    case 'flash': { // solid colour plates for a frame or two each between the shots
+      const cols = tr.cols || ['#8B5CF6', '#F5F3FF'], i = Math.floor(k * (cols.length + 2)) - 1;
+      if (i < 0) put(a); else if (i >= cols.length) put(b); else { M.fillStyle = cols[i]; M.fillRect(0, 0, W, H); }
+      break; }
+    case 'leak': { // a diagonal light leak sweeps across and burns to white; B comes back out of the white
+      const sw = seg(k, 0, .55), hi = k < .5 ? Math.pow(seg(k, .15, .5), 2) : 1 - ioCub(seg(k, .5, 1));
+      put(k < .5 ? a : b, { filter: `brightness(${1 + hi * 1.6})` });
+      onM(() => {
+        if (sw < 1) {
+          g.save(); g.globalCompositeOperation = 'lighter'; g.translate(lerp(-700, 2600, sw), 540); g.rotate(-.5);
+          const gr = g.createLinearGradient(-420, 0, 420, 0);
+          gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.45, 'rgba(255,250,240,.85)'); gr.addColorStop(.6, 'rgba(221,208,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+          g.fillStyle = gr; g.fillRect(-420, -1400, 840, 2800); g.restore();
+        }
+        g.fillStyle = `rgba(250,248,255,${hi * .97})`; g.fillRect(0, 0, 1920, 1080);
+      });
+      break; }
+    case 'blocks': { // mosaic dissolve: tiles go coarse and flip to B in a ragged left-to-right sweep
+      const C = 24, R = 14, tw = W / C, th = H / R, la = LA.getContext('2d'), lb = LB.getContext('2d');
+      la.drawImage(a, 0, 0, LA.width, LA.height); lb.drawImage(b, 0, 0, LB.width, LB.height);
+      M.imageSmoothingEnabled = false;
+      for (let c = 0; c < C; c++) for (let r = 0; r < R; r++) {
+        const p = seg(k, c / C * .65 + hash(c * 13 + r * 7) * .2, c / C * .65 + hash(c * 13 + r * 7) * .2 + .15);
+        const src = p < .5 ? a : b, low = p < .5 ? LA : LB, x = c * tw, y = r * th;
+        if (p <= 0 || p >= 1) M.drawImage(src, x, y, tw, th, x, y, tw, th);
+        else M.drawImage(low, x / W * low.width, y / H * low.height, tw / W * low.width, th / H * low.height, x, y, tw, th);
+      }
+      M.imageSmoothingEnabled = true;
+      break; }
+    case 'radial': { // burst: rays explode from the centre and B opens in the eye of it
+      const [ox, oy] = tr.at || [960, 540], e = seg(k, 0, .8), R = lerp(0, 1250, Math.pow(seg(k, .2, .95), 1.8));
+      put(a, { s: lerp(1, 1.12, e), blur: e * 6, ox, oy });
+      M.save(); M.beginPath(); M.arc(ox * S, oy * S, R * S, 0, 7); M.clip(); put(b, { s: lerp(1.15, 1, seg(k, .2, 1)), ox, oy }); M.restore();
+      onM(() => {
+        const fade = 1 - seg(k, .7, 1); if (fade <= 0) return;
+        g.lineCap = 'round';
+        for (let i = 0; i < 160; i++) {
+          const ang = hash(i * 3.3) * Math.PI * 2, r0 = R + 10 + hash(i) * 60 * e, len = (60 + hash(i * 1.7) * 380) * oCub(e) + 10;
+          g.strokeStyle = i % 4 ? `rgba(255,255,255,${.85 * fade})` : `rgba(176,124,255,${fade})`; g.lineWidth = 1 + hash(i * 5) * 2.5;
+          g.beginPath(); g.moveTo(ox + Math.cos(ang) * r0, oy + Math.sin(ang) * r0); g.lineTo(ox + Math.cos(ang) * (r0 + len), oy + Math.sin(ang) * (r0 + len)); g.stroke();
+        }
+      });
+      break; }
+    case 'iris': { // soft iris: B blooms from `at` inside a blurred ring with a pink/blue fringe
+      const [ox, oy] = tr.at || [960, 540], R = lerp(0, 1400, Math.pow(seg(k, 0, .9), 1.7)) * S, cx = ox * S, cy = oy * S;
+      put(a);
+      if (R > 0) {
+        masked(b, (c) => { const gr = c.createRadialGradient(cx, cy, 0, cx, cy, R); gr.addColorStop(0, '#000'); gr.addColorStop(.78, '#000'); gr.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = gr; c.fillRect(0, 0, W, H); });
+        const fr = M.createRadialGradient(cx, cy, R * .7, cx, cy, R * 1.05), f = 1 - seg(k, .75, 1);
+        fr.addColorStop(0, 'rgba(0,0,0,0)'); fr.addColorStop(.55, `rgba(96,165,250,${.45 * f})`); fr.addColorStop(.75, `rgba(244,114,182,${.55 * f})`); fr.addColorStop(.9, `rgba(176,124,255,${.4 * f})`); fr.addColorStop(1, 'rgba(0,0,0,0)');
+        M.save(); M.globalCompositeOperation = 'lighter'; M.fillStyle = fr; M.fillRect(0, 0, W, H); M.restore();
+      }
+      break; }
     default: put(k < .5 ? a : b);
   }
   if (tr.glint) dotGlare(...tr.glint, Math.pow(Math.sin(Math.PI * k), 2));
@@ -122,7 +233,8 @@ window.render = (t) => {
   put(drawScene(i, t - START[i], A)); vignette(SC[i].vig ?? .6);
 };
 
-const TSND = { dot: 'dotgrow', fade: 'swell', defocus: 'swell', whip: 'whip', tiltUp: 'whoosh', zoomThrough: 'tunnel', glare: 'glare', glitch: 'glitch' };
+const TSND = { dot: 'dotgrow', fade: 'swell', defocus: 'swell', whip: 'whip', tiltUp: 'whoosh', zoomThrough: 'tunnel', glare: 'glare', glitch: 'glitch',
+  slit: 'glare', ink: 'swell', smear: 'whip', slices: 'glitch', hue: 'swell', flash: 'glitch', leak: 'glare', blocks: 'glitch', radial: 'tunnel', iris: 'dotgrow' };
 window.EV = SC.flatMap((s, i) => [
   ...s.ev.map(([t, type]) => ({ t: START[i] + t, type, scene: i + 1 })),
   ...(s.trans && TSND[s.trans.type] ? [{ t: START[i + 1] - s.trans.h, type: TSND[s.trans.type], scene: i + 1 }] : []),
