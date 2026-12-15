@@ -2,7 +2,7 @@
 // Beats follow the voice-over at ~2 words/s; the film itself is muted. Scene shape as in ../ai-electronics/scenes_a.js.
 import {
   g, INK, INK2, MUTE, V, V2, vA, wA, cl, seg, lerp, oCub, ioCub, oBack, bez,
-  stage, txt, heat, slab, rr, drawBox, node, cornerTicks, spark, laser, dotted, burst, marker,
+  stage, txt, heat, slab, rr, drawBox, node, cornerTicks, spark, laser, dotted, burst, marker, caption,
 } from './lib.js';
 
 const KICK = '600 20px Mono';
@@ -228,17 +228,7 @@ const s2 = {
       heat('ESDM professional', CX, CY + 150, '600 26px Mono', u, y0 + .8, { cps: 34, align: 'center', fin: INK2 });
     }
   },
-  hud(u) { // storyboard bullets as a lower caption
-    for (const [s, t0, t1] of CAP) {
-      const a = seg(u, t0, t0 + .25) * (1 - seg(u, t1 - .3, t1));
-      if (a <= 0) continue;
-      g.save(); g.globalAlpha = a;
-      rr(160, 948, 1600, 66, 33); g.fillStyle = 'rgba(13,12,24,.82)'; g.fill(); g.strokeStyle = wA(.12); g.lineWidth = 1; g.stroke();
-      g.fillStyle = V; g.beginPath(); g.arc(204, 981, 6, 0, 7); g.fill();
-      heat(s, 228, 992, '500 30px Inter', u, t0, { cps: 50, fin: INK, acc: ['design,', 'build,', 'test', 'maintain', 'chips,', 'memory,', 'sensors', 'power', 'chips', 'AI,'] });
-      g.restore();
-    }
-  },
+  hud: (u) => caption(u, CAP, ['design,', 'build,', 'test', 'maintain', 'chips,', 'memory,', 'sensors', 'power', 'chips', 'AI,']),
   texts: [
     ['k', '02 · THE BIG IDEA', .1, 3.2, [850, 100, 1080, 125], true], ['t', 'Two sides of one loop', .3, 3.2, [640, 135, 1280, 200]],
     ['l', 'AI in Electronics', 3.0, 14.4, [180, 420, 620, 480]], ['r', 'Electronics in AI', 14.2, 25.8, [1300, 420, 1740, 480]],

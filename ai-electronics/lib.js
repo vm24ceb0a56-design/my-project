@@ -342,4 +342,16 @@ export function easeGraph(x, y, w, h, fn, k) {
   for (let i = 0; i <= 80; i++) { const q = i / 80; const px = x + q * w, py = y + h - fn(q) * h; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke();
   spark(x + k * w, y + h - fn(k) * h, 1, 5);
 }
+// storyboard bullets as a lower caption, one at a time: cap = [[text, t0, t1], ...]
+export function caption(u, cap, acc = []) {
+  for (const [s, t0, t1] of cap) {
+    const a = seg(u, t0, t0 + .25) * (1 - seg(u, t1 - .3, t1));
+    if (a <= 0) continue;
+    g.save(); g.globalAlpha = a;
+    rr(160, 948, 1600, 66, 33); g.fillStyle = 'rgba(13,12,24,.82)'; g.fill(); g.strokeStyle = wA(.12); g.lineWidth = 1; g.stroke();
+    g.fillStyle = V; g.beginPath(); g.arc(204, 981, 6, 0, 7); g.fill();
+    heat(s, 228, 992, '500 30px Inter', u, t0, { cps: 50, fin: INK, acc });
+    g.restore();
+  }
+}
 export const keys = (t0, n, cps) => Array.from({ length: n }, (_, i) => [t0 + i / cps, 'key']);
