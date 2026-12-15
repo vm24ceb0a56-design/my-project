@@ -3,6 +3,7 @@
 import { g, INK, V, V2, VD, wA, inkA, seg, lerp, ioCub, stage, heat } from './lib.js';
 import * as E from './elements.js';
 import * as D from './editorial.js';
+import { laserWrite } from './laser.js';
 
 const PAPER = '#17131F';
 const grad = (a, b) => () => { const gr = g.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-200, -200, 2320, 1480); };
@@ -19,6 +20,11 @@ shot(4.8, { type: 'ink', h: .6, at: [1290, 585], col: '#0B0814' }, grad('#C4B5FD
   else E.weightWave('SIGNAL.', 380, 600, 230, u, 2.0, { dur: 1.9, col });
   E.wipeIn('ai in electronics', 1360, 700, 'italic 84px Serif', u, 1.0, { col: INK, align: 'right' });
 }, 'riseType · weightWave · wipeIn', true);
+
+shot(5.6, { type: 'slices', h: .3 }, () => stage({ grid: .4, light: .8 }), (u) => {
+  laserWrite('Written by light', 960, 480, 160, u, .3, { font: 'italic', align: 'center', cps: 7 });
+  laserWrite('AI × ELECTRONICS', 960, 690, 100, u, 2.8, { font: 'black', align: 'center', cps: 9 });
+}, 'laserWrite');
 
 shot(5.6, { type: 'slices', h: .3 }, dark, (u) => E.tileWave(u, 0), 'tileWave · orb');
 
