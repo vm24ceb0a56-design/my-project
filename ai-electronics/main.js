@@ -1,11 +1,7 @@
 // Timeline + compositor. Each scene draws into its own canvas under its own camera; fast moves get true
 // motion blur (the mean of sub-frame renders, which leaves the echo trails of the reference); transitions blend two scenes.
 import { setCtx, cl, seg, lerp, oCub, ioCub, oBack, hash, flare, spark } from './lib.js';
-import { SCENES_A } from './scenes_a.js';
-import { SCENES_B } from './scenes_b.js';
-import { SCENES_C } from './scenes_c.js';
-
-const SC = [...SCENES_A, ...SCENES_B, ...SCENES_C];
+import { SC } from './scenes.js'; // each film folder supplies its own scene list
 const W = innerWidth || 1920, H = innerHeight || 1080, S = W / 1920;
 const START = []; let acc = 0; for (const s of SC) { START.push(acc); acc += s.dur; }
 window.DUR = acc;
