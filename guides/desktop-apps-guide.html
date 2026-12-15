@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop apps setup guide</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=clash-display@500,600&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm; }
+  :root { --ink: #16161a; --soft: #5b5b66; --mute: #8a8a96; --line: #e4e2dc; --paper: #faf9f6; --accent: #d9481e; --tint: #fbeee8; }
+  * { box-sizing: border-box; }
+  body { font-family: Satoshi, system-ui, sans-serif; color: var(--ink); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2 { font-family: 'Clash Display', Satoshi, sans-serif; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+  h1 { font-size: 30pt; line-height: 1.05; }
+  h2 { font-size: 17pt; display: flex; align-items: baseline; gap: 10px; }
+  h2 .n { font-family: ui-monospace, Menlo, monospace; font-size: 10pt; color: var(--accent); font-weight: 500; }
+  h3 { font-size: 10.5pt; font-weight: 700; margin: 14px 0 4px; }
+  p { margin: 0 0 8px; }
+  a { color: var(--accent); text-decoration: none; }
+  code { font-family: ui-monospace, Menlo, monospace; font-size: 9pt; background: #f1efea; padding: 1px 5px; border-radius: 4px; }
+  ol, ul { margin: 0 0 8px; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  .cover { padding: 8mm 0 6mm; border-bottom: 1px solid var(--line); margin-bottom: 8mm; }
+  .cover p { color: var(--soft); font-size: 12pt; max-width: 150mm; margin-top: 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; margin-top: 6mm; }
+  .row { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .row b { font-weight: 700; }
+  .row .i { font-family: ui-monospace, Menlo, monospace; color: var(--accent); font-size: 9pt; }
+  .row .c { font-size: 9pt; color: var(--soft); }
+  .tag { display: inline-block; font-size: 8.5pt; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); white-space: nowrap; }
+  .tag.paid { border-color: #f0c3b3; color: var(--accent); background: var(--tint); }
+  section { break-inside: avoid; padding: 6mm 0 2mm; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 10px; }
+  .why { color: var(--soft); }
+  .note { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 6px; padding: 8px 12px; margin: 10px 0 6px; font-size: 9.5pt; }
+  .page { break-before: page; }
+  .foot { color: var(--mute); font-size: 8.5pt; margin-top: 10mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>Desktop apps<br>setup guide</h1>
+  <p>Six apps that only run on a laptop, not in the cloud. Each part says what the app is for, where to get it, how to set it up and what to send back. Do them in any order, and skip any you don't need yet.</p>
+  <div class="grid">
+    <div>
+      <div class="row"><span class="i">01</span><span><b>Cap</b> <span class="c">screen recording</span></span><span class="tag">free</span></div>
+      <div class="row"><span class="i">02</span><span><b>VoiceStudio</b> <span class="c">AI voices</span></span><span class="tag">free</span></div>
+      <div class="row"><span class="i">03</span><span><b>OpenWhispr</b> <span class="c">voice to text</span></span><span class="tag">free</span></div>
+    </div>
+    <div>
+      <div class="row"><span class="i">04</span><span><b>Minecraft Java</b> <span class="c">game footage</span></span><span class="tag paid">paid</span></div>
+      <div class="row"><span class="i">05</span><span><b>After Effects</b> <span class="c">captions on video</span></span><span class="tag paid">paid</span></div>
+      <div class="row"><span class="i">06</span><span><b>Blender + ReplayMod</b> <span class="c">optional</span></span><span class="tag">free</span></div>
+    </div>
+  </div>
+  <div class="note"><b>Before you start.</b> Mac, Windows or Linux all work. Keep about 20&nbsp;GB of disk free, since the voice models in VoiceStudio are large. On a Mac, when an app asks for <i>Screen Recording</i> or <i>Microphone</i> access, allow it in System Settings → Privacy &amp; Security, then reopen the app.</div>
+</div>
+
+<section>
+  <h2><span class="n">01</span>Cap</h2>
+  <div class="meta"><span class="tag">screen recording</span><span class="tag">free</span><a class="tag" href="https://cap.so/download">cap.so/download</a></div>
+  <p class="why">Records the screen, like a free Loom. It also makes the 3D product-demo videos of the website.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Download Cap from <a href="https://cap.so/download">cap.so/download</a> and install it.</li>
+    <li>Open it and sign in (or make a free account).</li>
+    <li>Allow screen and microphone access when it asks.</li>
+  </ol>
+  <h3>Do</h3>
+  <ol>
+    <li>Open the website link you were sent in a browser.</li>
+    <li>In Cap, record that browser window while scrolling slowly from the top to the bottom.</li>
+    <li>Stop, then click <b>Share</b> to get a link, or export an MP4.</li>
+  </ol>
+  <h3>Send back</h3>
+  <p>The share link or the MP4 file.</p>
+</section>
+
+<section>
+  <h2><span class="n">02</span>VoiceStudio</h2>
+  <div class="meta"><span class="tag">AI voices · voiceover</span><span class="tag">free</span><a class="tag" href="https://github.com/debpalash/VoiceStudio/releases/latest">github.com/debpalash/VoiceStudio/releases/latest</a></div>
+  <p class="why">Makes voiceovers on the laptop itself, with no paid voice service. It can also clone a voice from a short sample.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Open the link above and download the file for your system: <code>.dmg</code> for Mac, <code>.exe</code> for Windows.</li>
+    <li>Install and open it.</li>
+    <li>Go to the models section and download one voice model. Pick the one it recommends. This can take a while.</li>
+  </ol>
+  <h3>Do</h3>
+  <ol>
+    <li>Paste the script you were sent, pick a voice and click <b>Generate</b>.</li>
+    <li>Listen to it, and redo any line that sounds off.</li>
+    <li>Export the audio as WAV or MP3.</li>
+  </ol>
+  <h3>Send back</h3>
+  <p>The audio file, named by video, for example <code>short-01-voice.wav</code>.</p>
+  <div class="note">Only clone a voice if that person has said yes.</div>
+</section>
+
+<section>
+  <h2><span class="n">03</span>OpenWhispr</h2>
+  <div class="meta"><span class="tag">voice to text · notes</span><span class="tag">free</span><a class="tag" href="https://github.com/OpenWhispr/openwhispr/releases/latest">github.com/OpenWhispr/openwhispr/releases/latest</a></div>
+  <p class="why">Type by talking. It also turns meetings and voice notes into text and summaries.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Download from the link above: <code>.dmg</code> for Mac, <code>.exe</code> for Windows, <code>.AppImage</code> for Linux.</li>
+    <li>Install it, open it and allow microphone access.</li>
+    <li>Choose a local model when it asks. That keeps audio on the laptop.</li>
+  </ol>
+  <h3>Do</h3>
+  <ol>
+    <li>Record or import the voice notes or meeting audio.</li>
+    <li>Let it transcribe them, then fix any names it got wrong.</li>
+  </ol>
+  <h3>Send back</h3>
+  <p>The transcripts, exported as text.</p>
+  <div class="note"><b>API key, only if asked for one.</b> In the app go to <b>Integrations → API Keys</b> and create a key. Treat it like a password: never paste it into a chat or email. It goes into a secure form only.</div>
+</section>
+
+<section>
+  <h2><span class="n">04</span>Minecraft Java Edition</h2>
+  <div class="meta"><span class="tag">game footage</span><span class="tag paid">paid, one-time</span><a class="tag" href="https://www.minecraft.net">minecraft.net</a></div>
+  <p class="why">The Minecraft shorts are scripted in the cloud, but the in-game tests and the footage have to be played for real.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Buy and install <b>Java Edition</b> from <a href="https://www.minecraft.net">minecraft.net</a>, not Bedrock.</li>
+    <li>Make a new <b>Creative</b> world with cheats on, for the tests.</li>
+    <li>In <b>Options → Video Settings</b>, set the GUI scale to 2 and turn View Bobbing off. Press <code>F1</code> while recording to hide the hotbar.</li>
+  </ol>
+  <h3>Do</h3>
+  <ol>
+    <li>Go through the test list for each short, one line at a time, and write down what actually happens.</li>
+    <li>Record each shot with Cap (part 01), or with OBS if you have it, at 1080p and 60 fps.</li>
+    <li>Leave a couple of seconds before and after each shot.</li>
+  </ol>
+  <h3>Send back</h3>
+  <p>The clips plus the test notes, for example "Test 3: the TNT did <i>not</i> break obsidian."</p>
+</section>
+
+<section>
+  <h2><span class="n">05</span>After Effects</h2>
+  <div class="meta"><span class="tag">captions on video</span><span class="tag paid">Adobe subscription</span><a class="tag" href="https://www.adobe.com/products/aftereffects.html">adobe.com/products/aftereffects</a></div>
+  <p class="why">Captions are made in the cloud as a separate clip. They get placed on top of the video here, which keeps them sharp and easy to fix.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Install After Effects from the Adobe Creative Cloud app. There's a free trial.</li>
+  </ol>
+  <h3>Do</h3>
+  <ol>
+    <li>Make a new composition from the main video: drag the video onto the <b>New Composition</b> icon.</li>
+    <li>Import the caption clip and drag it onto the layer <b>above</b> the video.</li>
+    <li>If it's the <code>.mov</code> file, it's already transparent, so you're done. If it's the green <code>.mp4</code>, add <b>Effects → Keying → Keylight</b> and click the green with the Screen Colour eyedropper.</li>
+    <li>Play it through and check the captions match the voice. Then <b>File → Export → Add to Render Queue</b>, set H.264 and render.</li>
+  </ol>
+  <h3>Send back</h3>
+  <p>The final MP4.</p>
+  <div class="note">Free alternative: CapCut or DaVinci Resolve work the same way. Put the caption clip on the track above the video.</div>
+</section>
+
+<section>
+  <h2><span class="n">06</span>Blender + ReplayMod</h2>
+  <div class="meta"><span class="tag">optional</span><span class="tag">free</span><a class="tag" href="https://www.blender.org/download/">blender.org/download</a><a class="tag" href="https://www.replaymod.com">replaymod.com</a></div>
+  <p class="why">Only for cinematic camera moves in the Minecraft story videos. Those videos normally render fine without it, so skip this part unless you're asked.</p>
+  <h3>Set up</h3>
+  <ol>
+    <li>Install Blender from <a href="https://www.blender.org/download/">blender.org</a>.</li>
+    <li>Install ReplayMod by following the guide on <a href="https://www.replaymod.com">replaymod.com</a>. It runs inside Minecraft Java.</li>
+  </ol>
+  <h3>Do</h3>
+  <p>Follow the shot list for that video when it's sent.</p>
+</section>
+
+<section>
+  <h2><span class="n">✓</span>How to send files back</h2>
+  <ul>
+    <li>Put everything for one video in a single Google Drive folder and share the link.</li>
+    <li>Name files clearly, for example <code>short-02-clip-03.mp4</code> or <code>short-02-voice.wav</code>.</li>
+    <li>Never send passwords or API keys in chat or email.</li>
+  </ul>
+</section>
+
+</body>
+</html>
