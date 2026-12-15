@@ -560,6 +560,25 @@ footer { padding: 7rem 0 1.5rem; border-top: 1px solid var(--line); }
   }), { threshold: 0.6 });
   $$('.tick').forEach((el) => tickIO.observe(el));
 
+  // ---------- text decode (after 21st.dev "Text Decode" by erictsai83, MIT): random glyphs settle into the label, left to right ----------
+  const GLYPHS = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&*+=/<>';
+  const decode = (el) => {
+    const final = el.textContent; el.setAttribute('aria-label', final);
+    if (reduced) return;
+    const t0 = performance.now(), PER = 38, SPIN = 260; // ms per settled char, ms each char scrambles first
+    (function step(t) {
+      const e = t - t0; let out = '';
+      for (let i = 0; i < final.length; i++) {
+        const c = final[i];
+        out += c === ' ' || e > SPIN + i * PER ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      }
+      el.textContent = out;
+      if (e < SPIN + final.length * PER) requestAnimationFrame(step); else el.textContent = final;
+    })(t0);
+  };
+  const decodeIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { decodeIO.unobserve(e.target); decode(e.target); } }), { threshold: 0.8 });
+  $$('.eyebrow, .stats dt').forEach((el) => decodeIO.observe(el));
+
   // ---------- clocks ----------
   const localTime = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
   const tickClock = () => { $('#hud-local').textContent = localTime(); $('#foot-time').textContent = `${localTime()} where you are`; };
