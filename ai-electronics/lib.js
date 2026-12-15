@@ -21,7 +21,12 @@ export const bez = (p, k) => { const u = 1 - k; return [0, 1].map((i) => u * u *
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const mixC = (a, b, k) => { const A = rgb(a), B = rgb(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], k))).join(',')})`; };
 // mean of f over the last `span` seconds: a deterministic, lagging follow-camera
-export const follow = (f, u, span = .5, n = 10) => { let s = 0; for (let j = 0; j < n; j++) s += f(u - span * j / (n - 1)); return s / n; };
+// eased (Hann-weighted) mean of f over the last `span` seconds: a deterministic, smoothly lagging follow-camera
+export const follow = (f, u, span = .5, n = 40) => {
+  let s = 0, w = 0;
+  for (let j = 0; j < n; j++) { const k = Math.sin(Math.PI * (j + .5) / n) ** 2; s += k * f(u - span * j / (n - 1)); w += k; }
+  return s / w;
+};
 
 // ---- stage ----
 export function stage({ grid = 1, light = 1 } = {}) {
@@ -92,7 +97,7 @@ export function heat(s, x, y, font, u, t0, o = {}) {
   const hx = x0 + off[n], done = n >= s.length;
   if (head && (u - t0) * cps < s.length + 3) {
     const fs = parseFloat(font.match(/(\d+)px/)[1]);
-    flare(hx + 2, y - fs * .35, .55, fs * 3.2);
+    flare(hx + 2, y - fs * .35, .55, fs * 3.2, false);
   }
   return { x0, w: W, head: hx, done };
 }
@@ -181,13 +186,13 @@ export function spark(x, y, k = 1, rad = 9) {
   g.strokeStyle = vA(.55 * k); g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - rad * 6, y); g.lineTo(x + rad * 6, y); g.stroke();
   g.restore();
 }
-export function flare(x, y, k, R = 260) {
+export function flare(x, y, k, R = 260, streak = true) {
   if (k <= 0) return;
   g.save(); g.globalCompositeOperation = 'lighter';
   const r = g.createRadialGradient(x, y, 0, x, y, R); r.addColorStop(0, `rgba(170,130,255,${.55 * k})`); r.addColorStop(.3, `rgba(130,80,240,${.18 * k})`); r.addColorStop(1, 'rgba(130,80,240,0)');
   g.fillStyle = r; g.fillRect(x - R, y - R, R * 2, R * 2);
   const s = g.createLinearGradient(0, y - 2, 0, y + 2); s.addColorStop(0, 'rgba(255,255,255,0)'); s.addColorStop(.5, `rgba(235,225,255,${.9 * k})`); s.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = s; g.fillRect(x - R * 1.6, y - 2, R * 3.2, 4);
+  if (streak) { g.fillStyle = s; g.fillRect(x - R * 1.6, y - 2, R * 3.2, 4); }
   g.fillStyle = `rgba(255,255,255,${k})`; g.beginPath(); g.arc(x, y, 3.5, 0, 7); g.fill();
   g.restore();
 }

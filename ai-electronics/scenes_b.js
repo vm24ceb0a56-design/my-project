@@ -15,12 +15,12 @@ const LT8 = L8.reduce((a, l, i) => [...a, i ? a[i - 1] + L8[i - 1].length / CPS8
 const PX = -620, PY = -80, PW = 1240, PH = 420, PZ = 400;
 function head8(u) { // write head in world x
   let i = 0; while (i < L8.length - 1 && u >= LT8[i + 1]) i++;
-  const n = Math.round(cl((u - LT8[i]) * CPS8, 0, L8[i].length));
-  return PX + 60 + offsets(L8[i], F8)[n];
+  const q = cl((u - LT8[i]) * CPS8, 0, L8[i].length), n = Math.floor(q), o = offsets(L8[i], F8); // continuous, not per letter
+  return PX + 60 + lerp(o[n], o[Math.min(n + 1, L8[i].length)], q - n);
 }
 function cam8(u) {
   const fly = ioCub(seg(u, .5, 1.7)), fw = seg(u, 1.5, 2.2), pb = ioCub(seg(u, 7.9, 8.9));
-  const fx = follow(head8, u, .55) * .85 * fw;
+  const fx = follow(head8, u, .9) * .6 * fw; // long, shallow follow: the line-change return glides instead of whipping
   return {
     x: lerp(lerp(1100, fx, fly), -320, pb), y: lerp(lerp(-760, -40, fly), -380, pb), z: lerp(lerp(-2700, -600, fly) + seg(u, 1.7, 7.8) * 120, -1650, pb),
     pitch: lerp(lerp(.34, .07, fly), .2, pb), yaw: lerp(lerp(.4, .03, fly) - fx / 9000, -.3, pb), f: 1100,
@@ -28,11 +28,7 @@ function cam8(u) {
 }
 const s8 = {
   dur: 9.6, trans: { type: 'dot', h: .45 },
-  mb: (u) => {
-    if ((u > .5 && u < 1.7) || (u > 7.9 && u < 8.9)) return .06;
-    const v = Math.abs(follow(head8, u, .55) - follow(head8, u - .04, .55));
-    return v > 30 ? .05 : 0;
-  },
+  mb: (u) => ((u > .5 && u < 1.7) || (u > 7.9 && u < 8.9) ? .06 : 0), // no blur while typing: the sub-frame copies read as ghosting
   draw(u) {
     stage({ grid: .25 });
     const cam = cam8(u);
