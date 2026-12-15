@@ -1,0 +1,9 @@
+Motion is f(t): 15 s reference film. Picture, score and sound effects generated in code (Canvas 2D + numpy synthesis); no samples, stock footage or generated images.
+
+Fonts (SIL Open Font License 1.1, from github.com/google/fonts):
+- Inter (Rasmus Andersson)
+- JetBrains Mono (JetBrains)
+- Archivo Black (Omnibus-Type)
+
+Tools: Lemo-Opuscar render/sfx tools (github.com/lemomo-ai/lemo-opuscar), headless Chromium, ffmpeg.
+Style reference (grammar only, nothing copied): the visionaryclown.tv / fivelaps_ reel the user shared.

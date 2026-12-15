@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Every frame is f(t)</title>
+<style>
+@font-face{font-family:Inter;src:url(fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono.ttf);font-weight:100 800}
+@font-face{font-family:Black;src:url(fonts/ArchivoBlack.ttf)}
+html,body{margin:0;background:#0b0c0f;overflow:hidden}
+canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+const W = innerWidth || 1920, H = innerHeight || 1080;
+const cv = document.getElementById('c'); cv.width = W; cv.height = H;
+const g = cv.getContext('2d');
+const S = W / 1920;                       // layout is designed at 1920 wide
+const ACC = '#FF5A1F', RED = '#E5372B', BG = '#0b0c0f';
+window.DUR = 15.0;
+
+// ---- helpers ----
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const seg = (t, a, b) => cl((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const oCub = k => 1 - Math.pow(1 - k, 3);
+const ioCub = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const oBack = (k, s = 1.3) => 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2);
+function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+function rr(x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); g.beginPath(); g.roundRect(x, y, w, h, r); }
+function txt(s, x, y, font, color, align = 'left', glow = 0, glowCol = 'rgba(255,255,255,.55)') {
+  g.save(); g.font = font; g.fillStyle = color; g.textAlign = align; g.textBaseline = 'alphabetic';
+  if (glow) { g.shadowColor = glowCol; g.shadowBlur = glow; g.fillText(s, x, y); g.shadowBlur = glow * .35; }
+  g.fillText(s, x, y); g.restore();
+}
+
+// ---- stage ----
+function stage(lit = 1) {
+  g.fillStyle = BG; g.fillRect(0, 0, 1920, 1080);
+  let r = g.createRadialGradient(960, 120, 0, 960, 120, 1100);
+  r.addColorStop(0, 'rgba(70,80,105,.30)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 1920, 1080);
+  r = g.createRadialGradient(1500, 820, 0, 1500, 820, 700);
+  r.addColorStop(0, 'rgba(255,90,31,.06)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 1920, 1080);
+  g.lineWidth = 1;
+  for (let i = 0, x = 0; x <= 1920; x += 48, i++) { g.strokeStyle = `rgba(255,255,255,${(i % 4 ? .035 : .07) * lit})`; g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, 1080); g.stroke(); }
+  for (let i = 0, y = 12; y <= 1080; y += 48, i++) { g.strokeStyle = `rgba(255,255,255,${(i % 4 ? .035 : .07) * lit})`; g.beginPath(); g.moveTo(0, y + .5); g.lineTo(1920, y + .5); g.stroke(); }
+}
+function vignette() {
+  const r = g.createRadialGradient(960, 540, 420, 960, 540, 1150);
+  r.addColorStop(0, 'rgba(0,0,0,0)'); r.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = r; g.fillRect(-50, -50, 2020, 1180);
+}
+function spark(x, y, k = 1, rad = 9) {
+  g.save();
+  let r = g.createRadialGradient(x, y, 0, x, y, rad * 9);
+  r.addColorStop(0, `rgba(255,120,50,${.55 * k})`); r.addColorStop(.25, `rgba(255,90,31,${.18 * k})`); r.addColorStop(1, 'rgba(255,90,31,0)');
+  g.fillStyle = r; g.fillRect(x - rad * 9, y - rad * 9, rad * 18, rad * 18);
+  g.fillStyle = `rgba(255,236,220,${k})`; g.beginPath(); g.arc(x, y, rad * .55, 0, 7); g.fill();
+  g.restore();
+}
+function bez(p, k) { const u = 1 - k; return [u*u*u*p[0][0] + 3*u*u*k*p[1][0] + 3*u*k*k*p[2][0] + k*k*k*p[3][0], u*u*u*p[0][1] + 3*u*u*k*p[1][1] + 3*u*k*k*p[2][1] + k*k*k*p[3][1]]; }
+function panel(x, y, w, h, fill = '#14161b', border = 'rgba(255,255,255,.10)') {
+  g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
+  rr(x, y, w, h, 14); g.fillStyle = fill; g.fill(); g.restore();
+  rr(x + .5, y + .5, w - 1, h - 1, 14); g.strokeStyle = border; g.lineWidth = 1; g.stroke();
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(x + 14, y + 1.5); g.lineTo(x + w - 14, y + 1.5); g.stroke();
+}
+
+// ---- timeline ----
+const T = { s1In: .3, s1Out: 3.15, pIn: 3.2, type0: 3.75, cps: 14, enter: 6.2, orange: 6.45, slam: 6.6,
+            collapse: 8.5, s4: 8.6, expand: 11.1, paper: 11.4, strike: 11.85, row2: 11.95, crt: 14.6 };
+const HEAD1 = 'No keyframes.';
+const PROMPT = '> Make it move. 15 seconds.';
+const CODE = [
+  ['// scene.ts — written by Claude', '#5d6472'],
+  ['export function render(t) {', '#c9ced8'],
+  ['  const e = ease(t / 2.4)', '#c9ced8'],
+  ["  text('MOTION', { x: lerp(-40, 0, e) })", '#c9ced8'],
+  ['  morph(square, circle, e)', '#c9ced8'],
+  ['  spin(shape, 90 * e)', '#c9ced8'],
+  ['  glow(ACCENT, 0.8 + 0.2 * sin(t))', '#ff8a5c'],
+  ['}', '#c9ced8'],
+];
+const SPARK_PATH = [[-80, 880], [520, 1010], [760, 640], [960, 690]];
+const PANEL = { x: 260, y: 440, w: 1400, h: 240 };
+const caretX0 = PANEL.x + 80, caretY = PANEL.y + 168;
+function caretEndX() { g.font = '500 64px Mono'; return PANEL.x + 40 + g.measureText(PROMPT).width; }
+
+// ---- scenes ----
+function s1(t) {
+  // light sweep reveals the grid
+  const sw = lerp(-300, 2300, oCub(seg(t, 0, 1.1)));
+  stage(1);
+  const m = g.createLinearGradient(sw - 260, 0, sw, 0);
+  m.addColorStop(0, 'rgba(11,12,15,0)'); m.addColorStop(1, 'rgba(11,12,15,1)');
+  g.fillStyle = m; g.fillRect(sw - 260, 0, 260, 1080); g.fillStyle = BG; g.fillRect(sw, 0, 2400, 1080);
+  if (t < 1.1) { const sh = g.createLinearGradient(sw - 80, 0, sw, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,.07)'); g.fillStyle = sh; g.fillRect(sw - 80, 0, 80, 1080); }
+  // headline rises letter by letter, retracts upward on exit
+  g.font = '800 150px Inter'; const total = g.measureText(HEAD1).width; let x = 960 - total / 2;
+  for (let i = 0; i < HEAD1.length; i++) {
+    const ch = HEAD1[i], w = g.measureText(ch).width;
+    const kin = oBack(seg(t, T.s1In + i * .025, T.s1In + i * .025 + .22));
+    const kout = ioCub(seg(t, T.s1Out + i * .008, T.s1Out + i * .008 + .12));
+    const a = cl(seg(t, T.s1In + i * .025, T.s1In + i * .025 + .12)) * (1 - kout);
+    if (a > 0) { g.save(); g.globalAlpha = a; txt(ch, x, 520 + (1 - kin) * 50 - kout * 30, '800 150px Inter', '#f4f5f7', 'left', 34); g.restore(); }
+    x += w;
+  }
+  txt('A PROMPT IS ENOUGH', 960, 600, '500 22px Mono', `rgba(150,158,172,${seg(t, 1.1, 1.5) * (1 - seg(t, T.s1Out, T.s1Out + .1))})`, 'center');
+  // spark flies in on a curve, then pulses like a caret
+  const k = ioCub(seg(t, .2, 1.4)), [px, py] = bez(SPARK_PATH, k);
+  if (t > .2) {
+    g.save(); g.lineCap = 'round';
+    for (let j = 1; j <= 14; j++) { const [ax, ay] = bez(SPARK_PATH, cl(k - j * .018)); const [bx, by] = bez(SPARK_PATH, cl(k - (j - 1) * .018)); g.strokeStyle = `rgba(255,90,31,${(1 - j / 15) * .6 * (1 - seg(t, 1.4, 1.8))})`; g.lineWidth = 5 * (1 - j / 15); g.beginPath(); g.moveTo(ax, ay); g.lineTo(bx, by); g.stroke(); }
+    g.restore();
+    const pulse = t > 1.4 ? .75 + .25 * Math.cos((t - 1.4) * Math.PI * 4) : 1;
+    spark(px, py, pulse);
+  }
+}
+function promptPanel(t) {
+  const e = oBack(seg(t, T.pIn, T.pIn + .28), 1.1);
+  const w = lerp(8, PANEL.w, e), h = lerp(8, PANEL.h, oCub(seg(t, T.pIn + .05, T.pIn + .3)));
+  const cx = lerp(960, PANEL.x + PANEL.w / 2, e), cy = lerp(690, PANEL.y + PANEL.h / 2, e);
+  panel(cx - w / 2, cy - h / 2, w, h);
+  if (e < .98) { spark(lerp(960, caretX0, e), lerp(690, caretY - 20, e), 1 - e * .5); return; }
+  txt('PROMPT', PANEL.x + 36, PANEL.y + 48, '600 22px Mono', 'rgba(140,148,162,.9)');
+  txt('claude · motion', PANEL.x + PANEL.w - 36, PANEL.y + 48, '500 22px Mono', 'rgba(110,118,132,.9)', 'right');
+  g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(PANEL.x + 1, PANEL.y + 74, PANEL.w - 2, 1);
+  const n = Math.floor(cl((t - T.type0) * T.cps, 0, PROMPT.length));
+  const shown = PROMPT.slice(0, n);
+  g.font = '500 64px Mono'; const tw = g.measureText(shown).width;
+  txt(shown.slice(0, 1), PANEL.x + 36, caretY, '500 64px Mono', ACC);
+  if (shown.length > 1) txt(shown.slice(1), PANEL.x + 36 + g.measureText('>').width, caretY, '500 64px Mono', '#eef0f3', 'left', 12);
+  const typing = t < T.type0 + PROMPT.length / T.cps + .1;
+  const on = typing || Math.floor((t - T.type0) * 4) % 2 === 0 || t > T.enter;
+  if (on) { g.save(); g.shadowColor = ACC; g.shadowBlur = 16; g.fillStyle = ACC; g.fillRect(PANEL.x + 42 + tw, caretY - 52, 6, 64); g.restore(); }
+  // status after enter
+  if (t > T.enter - .05) {
+    const k = seg(t, T.enter, T.enter + .12);
+    rr(PANEL.x + PANEL.w - 176, PANEL.y + PANEL.h - 60, 140, 38, 19); g.fillStyle = `rgba(255,90,31,${.18 * k})`; g.fill();
+    txt('↵ SENT', PANEL.x + PANEL.w - 106, PANEL.y + PANEL.h - 34, '700 20px Mono', `rgba(255,140,90,${k})`, 'center');
+  }
+}
+function s3(t) {
+  // orange expands from the caret
+  const k = ioCub(seg(t, T.orange, T.slam + .02));
+  const cx = caretEndX() + 3, cy = caretY - 20;
+  const rad = lerp(0, 2300, k);
+  if (t < T.slam + .02) { g.save(); g.beginPath(); g.arc(cx, cy, rad, 0, 7); g.fillStyle = ACC; g.fill(); g.restore(); return; }
+  g.fillStyle = ACC; g.fillRect(-60, -60, 2040, 1200);
+  // fine radial light
+  const r = g.createRadialGradient(960, 480, 0, 960, 480, 1100); r.addColorStop(0, 'rgba(255,190,150,.30)'); r.addColorStop(1, 'rgba(120,20,0,.25)');
+  g.fillStyle = r; g.fillRect(-60, -60, 2040, 1200);
+  const s = oBack(seg(t, T.slam, T.slam + .16), 2.2), sc = lerp(1.35, 1, s);
+  g.save(); g.translate(960, 560); g.scale(sc, sc);
+  txt('CODE.', 0, 120, '340px Black', '#16110f', 'center');
+  g.restore();
+  const lk = seg(t, T.slam + .35, T.slam + .6);
+  txt('SCENE.TS', 120, 140, '700 22px Mono', `rgba(22,17,15,${.75 * lk})`);
+  txt('1 FILE · 7 LINES', 120, 172, '500 20px Mono', `rgba(22,17,15,${.55 * lk})`);
+  txt('0 KEYFRAMES', 1800, 140, '700 22px Mono', `rgba(22,17,15,${.75 * lk})`, 'right');
+  txt('RENDER: HEADLESS', 1800, 172, '500 20px Mono', `rgba(22,17,15,${.55 * lk})`, 'right');
+  // corner ticks
+  g.strokeStyle = `rgba(22,17,15,${.6 * lk})`; g.lineWidth = 3;
+  for (const [x, y, dx, dy] of [[80, 80, 1, 1], [1840, 80, -1, 1], [80, 1000, 1, -1], [1840, 1000, -1, -1]]) { g.beginPath(); g.moveTo(x, y + dy * 40); g.lineTo(x, y); g.lineTo(x + dx * 40, y); g.stroke(); }
+}
+const PREV = { x: 1000, y: 280, w: 780, h: 520 };
+const CODEP = { x: 140, y: 280, w: 800, h: 520 };
+function morphShape(cx, cy, size, k, rot) {
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  rr(-size / 2, -size / 2, size, size, lerp(0, size / 2, k));
+  g.shadowColor = ACC; g.shadowBlur = 40; g.fillStyle = ACC; g.fill(); g.shadowBlur = 0;
+  g.restore();
+}
+function preview(t, x, y, w, h, u, alpha = 1) {
+  g.save(); g.globalAlpha = alpha;
+  panel(x, y, w, h, '#0f1115', 'rgba(255,255,255,.12)');
+  g.beginPath(); g.roundRect(x, y, w, h, 14); g.clip();
+  // inner grid
+  g.strokeStyle = 'rgba(255,255,255,.04)'; g.lineWidth = 1;
+  for (let gx = x + 30; gx < x + w; gx += 40) { g.beginPath(); g.moveTo(gx + .5, y); g.lineTo(gx + .5, y + h); g.stroke(); }
+  for (let gy = y + 30; gy < y + h; gy += 40) { g.beginPath(); g.moveTo(x, gy + .5); g.lineTo(x + w, gy + .5); g.stroke(); }
+  txt('PREVIEW', x + 24, y + 36, '600 16px Mono', 'rgba(140,148,162,.9)');
+  const tt = (u % 2.4); const e = ioCub(cl(tt / 1.8));
+  txt(`t = ${tt.toFixed(2)} s`, x + w - 24, y + 36, '500 16px Mono', 'rgba(255,140,90,.95)', 'right');
+  // MOTION word slides in
+  g.save(); g.globalAlpha *= cl(e * 3);
+  txt('MOTION', x + 60 + lerp(-40, 0, e), y + 190, '900 92px Inter', '#f4f5f7', 'left', 28);
+  g.restore();
+  morphShape(x + w - 190, y + 250, 120, e, e * Math.PI / 2);
+  // easing graph
+  const gx = x + 60, gy = y + 300, gw = 320, gh = 150;
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(gx, gy); g.lineTo(gx, gy + gh); g.lineTo(gx + gw, gy + gh); g.stroke();
+  g.strokeStyle = 'rgba(230,232,236,.8)'; g.lineWidth = 2; g.beginPath();
+  for (let i = 0; i <= 60; i++) { const q = i / 60; const px = gx + q * gw, py = gy + gh - ioCub(q) * gh; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke();
+  spark(gx + cl(tt / 1.8) * gw, gy + gh - e * gh, 1, 6);
+  txt('ease(t)', gx + gw + 14, gy + 10, '500 16px Mono', 'rgba(140,148,162,.9)');
+  // timeline bar + playhead
+  const by = y + h - 50; g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(x + 24, by, w - 48, 3);
+  g.fillStyle = ACC; g.fillRect(x + 24, by, (w - 48) * (tt / 2.4), 3);
+  for (let i = 0; i <= 12; i++) { g.fillStyle = 'rgba(255,255,255,.25)'; g.fillRect(x + 24 + i * (w - 48) / 12, by + 8, 1, i % 3 ? 6 : 12); }
+  g.restore();
+}
+function s4(t) {
+  stage(1);
+  const push = 1 + .035 * ioCub(seg(t, T.collapse, T.expand));
+  g.save(); g.translate(960, 540); g.scale(push, push); g.translate(-960, -540);
+  // code panel slides in
+  const ck = oBack(seg(t, T.s4, T.s4 + .3), 1.1);
+  const cx = lerp(-860, CODEP.x, ck);
+  panel(cx, CODEP.y, CODEP.w, CODEP.h);
+  txt('scene.ts', cx + 24, CODEP.y + 36, '600 16px Mono', 'rgba(140,148,162,.9)');
+  g.fillStyle = 'rgba(255,255,255,.06)'; g.fillRect(cx + 1, CODEP.y + 56, CODEP.w - 2, 1);
+  let chars = Math.floor((t - (T.s4 + .25)) * 140);
+  CODE.forEach(([line, col], i) => {
+    const ly = CODEP.y + 110 + i * 48;
+    txt(String(i + 1).padStart(2, ' '), cx + 24, ly, '400 22px Mono', 'rgba(90,96,108,.9)');
+    if (chars <= 0) return;
+    const s = line.slice(0, chars); chars -= line.length;
+    txt(s, cx + 76, ly, '400 24px Mono', col);
+  });
+  // headline
+  const hk = oCub(seg(t, T.s4 - .05, T.s4 + .2)), ha = seg(t, T.s4 - .05, T.s4 + .1) * (1 - seg(t, T.expand - .05, T.expand + .1));
+  g.save(); g.globalAlpha = ha;
+  g.font = '700 64px Inter'; const a = 'Motion is ', aw = g.measureText(a).width, bw = g.measureText('f(t).').width;
+  const hx = 960 - (aw + bw) / 2, hy = 190 + (1 - hk) * 24;
+  txt(a, hx, hy, '700 64px Inter', '#f4f5f7', 'left', 24);
+  txt('f(t).', hx + aw, hy, '700 64px Inter', ACC, 'left', 26, 'rgba(255,90,31,.7)');
+  g.restore();
+  // orange slab collapses into the preview window
+  const k = ioCub(seg(t, T.collapse, T.collapse + .32));
+  const ox = lerp(-60, PREV.x, k), oy = lerp(-60, PREV.y, k), ow = lerp(2040, PREV.w, k), oh = lerp(1200, PREV.h, k);
+  if (k > .6) preview(t, PREV.x, PREV.y, PREV.w, PREV.h, Math.max(0, t - (T.collapse + .2)), seg(k, .6, 1));
+  if (k < 1) { g.save(); g.globalAlpha = 1 - seg(k, .55, 1); rr(ox, oy, ow, oh, lerp(0, 14, k)); g.fillStyle = ACC; g.fill(); g.restore(); }
+  g.restore();
+}
+// ---- paper form ----
+function box(x, y, w, label, k, opts = {}) {
+  if (k <= 0) return;
+  const s = oBack(k, 1.6);
+  g.save(); g.translate(x + w / 2, y + 40); g.scale(s, s); g.globalAlpha = cl(k * 3);
+  rr(-w / 2, -40, w, 80, 6);
+  if (opts.fill) { g.fillStyle = opts.fill; g.fill(); } else { g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); }
+  g.strokeStyle = opts.stroke || 'rgba(30,30,30,.55)'; g.lineWidth = 1.5; g.stroke();
+  txt(label, 0, 12, '500 34px Mono', opts.col || '#2a2a2a', 'center');
+  g.restore();
+}
+function arrow(x1, x2, y, k, col = 'rgba(30,30,30,.6)') {
+  if (k <= 0) return; const xe = lerp(x1, x2, oCub(k));
+  g.strokeStyle = col; g.lineWidth = 2; g.beginPath(); g.moveTo(x1, y); g.lineTo(xe, y); g.stroke();
+  if (k > .8) { g.beginPath(); g.moveTo(xe - 12, y - 8); g.lineTo(xe, y); g.lineTo(xe - 12, y + 8); g.stroke(); }
+}
+function paperContent(t) {
+  g.fillStyle = '#ecebe6'; g.fillRect(0, 0, 1920, 1080);
+  g.strokeStyle = 'rgba(0,0,0,.06)'; g.lineWidth = 1;
+  for (let y = 300; y < 1080; y += 60) { g.beginPath(); g.moveTo(120, y + .5); g.lineTo(1800, y + .5); g.stroke(); }
+  // header bar
+  g.fillStyle = '#1b1b1d'; g.fillRect(120, 130, 1680, 110);
+  txt('FORM 01', 160, 212, '72px Black', '#f2f1ec');
+  txt('PRODUCTION PIPELINE · MOTION GRAPHICS', 560, 178, '700 20px Mono', 'rgba(242,241,236,.85)');
+  txt('REVISED EDITION — FOLLOW THE ARROWS', 560, 210, '500 18px Mono', 'rgba(242,241,236,.55)');
+  txt('NO. 0015', 1760, 196, '700 22px Mono', 'rgba(242,241,236,.85)', 'right');
+  // rows
+  txt('A.  CURRENT PROCESS', 160, 360, '700 20px Mono', 'rgba(30,30,30,.6)');
+  box(160, 400, 420, 'After Effects', seg(t, T.paper + .05, T.paper + .25));
+  arrow(600, 700, 440, seg(t, T.paper + .12, T.paper + .3));
+  box(720, 400, 360, 'keyframes', seg(t, T.paper + .15, T.paper + .35));
+  // marker strike: wobbly red line
+  const sk = ioCub(seg(t, T.strike, T.strike + .3));
+  if (sk > 0) {
+    g.save(); g.strokeStyle = RED; g.lineWidth = 9; g.lineCap = 'round'; g.globalAlpha = .9; g.beginPath();
+    const x0 = 130, x1 = lerp(x0, 1130, sk);
+    for (let x = x0; x <= x1; x += 10) { const y = 446 - (x - x0) * .012 + Math.sin(x * .013) * 4 + (hash(x) - .5) * 1.5; x === x0 ? g.moveTo(x, y) : g.lineTo(x, y); }
+    g.stroke(); g.restore();
+  }
+  txt('B.  PROPOSED', 160, 620, '700 20px Mono', 'rgba(30,30,30,.6)');
+  const r = i => seg(t, T.row2 + i * .12, T.row2 + i * .12 + .2);
+  box(160, 660, 300, 'prompt', r(0));
+  arrow(480, 580, 700, r(.6));
+  box(600, 660, 260, 'code', r(1));
+  arrow(880, 980, 700, r(1.6));
+  box(1000, 660, 300, 'render', r(2), { fill: ACC, stroke: ACC, col: '#fff' });
+  // stamp
+  const st = seg(t, T.row2 + .7, T.row2 + .85);
+  if (st > 0) {
+    g.save(); g.translate(1560, 520); g.rotate(-.12); g.scale(lerp(1.6, 1, oCub(st)), lerp(1.6, 1, oCub(st))); g.globalAlpha = st * .85;
+    rr(-150, -60, 300, 120, 10); g.strokeStyle = ACC; g.lineWidth = 5; g.stroke();
+    txt('APPROVED', 0, 14, '40px Black', ACC, 'center'); g.restore();
+  }
+  txt('SIGNED: ________________   DATE: 15 s', 160, 940, '500 20px Mono', 'rgba(30,30,30,.45)');
+}
+function s5(t) {
+  const ex = ioCub(seg(t, T.expand, T.paper));
+  if (t < T.paper) {
+    s4(t);
+    // preview expands into the page, turning white
+    const x = lerp(PREV.x, 0, ex), y = lerp(PREV.y, 0, ex), w = lerp(PREV.w, 1920, ex), h = lerp(PREV.h, 1080, ex);
+    g.save(); rr(x, y, w, h, lerp(14, 0, ex)); g.clip();
+    g.fillStyle = `rgba(236,235,230,${cl(ex * 2.2)})`; g.fillRect(x, y, w, h); g.restore();
+    return;
+  }
+  stage(1);
+  const crt = seg(t, T.crt, T.crt + .3);
+  g.save();
+  // slight tilt + drift; then CRT-off squash
+  const drift = seg(t, T.paper, T.crt);
+  const sy = crt < .55 ? lerp(1, .006, ioCub(crt / .55)) : .006;
+  const sx = crt < .55 ? 1 : lerp(1, .004, ioCub((crt - .55) / .45));
+  g.translate(960, 540); g.scale(sx, sy); g.rotate(lerp(-.006, -.018, drift) * (1 - crt)); g.scale(lerp(1, 1.025, drift), lerp(1, 1.025, drift)); g.translate(-960, -540);
+  paperContent(t);
+  if (crt > 0) { g.fillStyle = `rgba(255,255,255,${crt})`; g.fillRect(0, 0, 1920, 1080); }
+  g.restore();
+  if (crt > .7) spark(960, 540, seg(crt, .7, 1), lerp(6, 12, seg(t, T.crt + .3, 15)));
+}
+
+window.render = (t) => {
+  g.setTransform(S, 0, 0, S, 0, 0);
+  // camera shake on the slam
+  const sh = t > T.slam && t < T.slam + .3 ? (1 - seg(t, T.slam, T.slam + .3)) * 14 : 0;
+  g.save(); g.translate((hash(Math.floor(t * 48)) - .5) * sh, (hash(Math.floor(t * 48) + 7) - .5) * sh);
+  if (t < T.pIn) s1(t);
+  else if (t < T.orange) { stage(1); promptPanel(t); }
+  else if (t < T.collapse) { stage(1); promptPanel(t); s3(t); }
+  else if (t < T.expand) s4(t);
+  else s5(t);
+  g.restore();
+  if (!(t >= T.paper && t < T.crt) && !(t >= T.slam && t < T.collapse)) vignette();
+};
+
+// sound / cue events for the mixer
+const EV = [{ t: 0, type: 'sweep' }, { t: .2, type: 'whoosh' }, { t: 1.35, type: 'land' }, { t: T.s1Out, type: 'retract' },
+  { t: T.pIn, type: 'whoosh' }];
+for (let i = 0; i < PROMPT.length; i++) EV.push({ t: T.type0 + i / T.cps, type: 'key', i });
+EV.push({ t: T.enter, type: 'enter' }, { t: T.orange, type: 'riser' }, { t: T.slam, type: 'slam' },
+  { t: T.collapse, type: 'whoosh' }, { t: T.s4, type: 'slide' }, { t: T.expand, type: 'whoosh' }, { t: T.paper, type: 'paper' },
+  { t: T.strike, type: 'strike' }, { t: T.row2, type: 'pop', i: 0 }, { t: T.row2 + .12, type: 'pop', i: 1 }, { t: T.row2 + .24, type: 'pop', i: 2 },
+  { t: T.row2 + .7, type: 'stamp' }, { t: T.crt, type: 'crt' }, { t: T.crt + .3, type: 'ding' });
+for (let i = 0; i < 18; i++) EV.push({ t: T.s4 + .25 + i * .12, type: 'tick' });
+window.EV = EV;
+
+window.TEXTS = (t) => {
+  const out = [];
+  if (t >= .82 && t < T.s1Out) out.push({ id: 'h1', text: HEAD1, x0: 480, y0: 400, x1: 1440, y1: 560 });
+  if (t >= T.pIn + .28 && t < T.orange) out.push({ id: 'prompt', text: PROMPT, x0: 280, y0: 540, x1: 1640, y1: 640 });
+  if (t >= T.slam + .05 && t < T.collapse) out.push({ id: 'code', text: 'CODE.', x0: 520, y0: 400, x1: 1400, y1: 700 });
+  if (t >= T.s4 + .05 && t < T.expand) out.push({ id: 'ft', text: 'Motion is f(t).', x0: 600, y0: 130, x1: 1320, y1: 210 });
+  if (t >= T.s4 && t < T.expand) out.push({ id: 'src', text: CODE.map(c => c[0]).join(' '), x0: 140, y0: 280, x1: 940, y1: 800, pass: true });
+  if (t >= T.paper + .1 && t < T.crt) {
+    out.push({ id: 'row1', text: 'After Effects keyframes', x0: 160, y0: 400, x1: 1080, y1: 480 });
+    out.push({ id: 'form', text: 'FORM 01', x0: 160, y0: 140, x1: 520, y1: 230, pass: true });
+  }
+  if (t >= T.row2 + .03 && t < T.crt) out.push({ id: 'row2', text: 'prompt code render', x0: 160, y0: 660, x1: 1300, y1: 740 });
+  return out;
+};
+
+document.fonts.load('800 150px Inter').then(() => Promise.all([document.fonts.load('500 46px Mono'), document.fonts.load('340px Black')]))
+  .then(() => { render(0); window.READY = true; });
+</script></body></html>
