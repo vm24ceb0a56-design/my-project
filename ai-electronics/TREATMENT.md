@@ -1,32 +1,47 @@
-# AI × Electronics: element-for-element study, 93.6 s
+# AI × Electronics: beat-for-beat study, 123.75 s
 
-Goal (from the brief): use every element and transition type of the reference reel, with new content (AI in electronics), a white + violet theme, music and effects only, 16:9 at 60 fps.
+Goal (from the brief): use every element and transition of the reference reel, with new content (AI in electronics), a white + violet theme, music and effects only, 16:9 at 60 fps.
 
-Theme: background #F6F5FA with a violet 48 px grid, ink #16121F, accent violet #7C3AED (glows, key words, slam), deep violet #4C1D95; marker red only for strike-throughs and crossed paths.
+v2 was rebuilt after studying the reference at 4 frames per second. v1 had been sampled every 3 s, which missed the real transitions.
 
-## Scene map (reel element → this film)
-| # | t (s) | Reel element | Here | Transition out |
+Theme: the reference's look with orange swapped for violet. Near-black stage (#08070F) with a soft top light and a faint 48 px grid, white type, violet accent (#8B5CF6 / #A78BFA). The FORM pages stay paper-white, as in the reference.
+
+## The grammar, and where it lives in code
+| Reference technique | Code |
+|---|---|
+| Heat reveal: each letter lands hot (accent colour, bloom, colour fringe) and cools to white | `heat()` in lib.js |
+| Glowing write head leading typed text | `heat(..., { head: true })`, `flare()` |
+| Big extruded words that pop in hot and settle | `slab()` |
+| Laser crosshair, laser X, laser rules | `laser()` |
+| Panel borders drawn by running light streaks | `drawBox()` |
+| Panel glare / overexposure sweep | `glare()` |
+| Comet with dotted wake, sparks, bursts | `dotted()`, `comet()`, `spark()`, `burst()` |
+| Number scramble (5.4 → 5.5) | `scramble()` |
+| Continuous camera per scene (push, pan, follow the write head, pull back) | scene `cam(u)`; 3D `proj()`/`quad()` in scene 8 |
+| Motion echo / ghost trails on fast moves | scene `mb(u)` → the compositor averages 7 sub-frame renders |
+| Tilt-up, rack-focus defocus, whip with light streaks, zoom-through with depth layers, glitch, glare-to-white | `transition()` in main.js |
+
+## Scene map (reference time → this film)
+| # | t (s) | Reference beat | Here | Out |
 |---|---|---|---|---|
-| 1 | 0.0 | glowing typewriter, comet spark, flare, light sweep | "What if your circuit could learn?" | zoom-through |
-| 2 | 4.6 | word colour wipe + timeline bars + playhead | "without rewriting a single line." + scheduler trace | flash |
-| 3 | 8.8 | "And no —" + node diagram, burst, crossed node | sensor → cloud ✕ → app, rerouted through the NPU | whip pan |
-| 4 | 13.2 | drawn line + "This is" | "This is edge AI." | blur pull |
-| 5 | 16.2 | graph editor, dragged handle | threshold curve being reshaped | push |
-| 6 | 20.6 | headline + prompt box typing | "you train it on examples" | zoom-through |
-| 7 | 25.2 | terminal on a 3D floor grid, kinetic glitch type, wireframe solids | "spot a cracked joint in one frame" + wireframe chip | glitch |
-| 8 | 31.4 | full-colour slam word + corner ticks | "IN 3 ms." on violet | collapse into the board |
-| 9 | 33.8 | box → crossed path → file icon, glowing L-line | "The data never leaves the board." | whip pan |
-| 10 | 38.0 | code panel + preview window | model.c typing | iris expand from the preview |
-| 11 | 42.0 | big word, floating labels, rotating square, crosshair circle, axis, formula | "SIGNAL", y = σ(W·x + b) | push |
-| 12 | 46.6 | frame strip, big outlined word | "Then the math is compiled." | paper slides up |
-| 13 | 50.6 | FORM 2-B, camera pull-out, marker strike | sensor → cloud → reply ⟶ sensor → NPU → action | paper slides away |
-| 14 | 57.0 | dictionary definition | in·fer·ence | zoom-through |
-| 15 | 62.6 | "you can literally tell it:", command cards + diffs, square → circle morph, loop | four retraining commands | glitch |
-| 16 | 69.6 | hundreds of keyframes | 644 rules collapse into one model | paper slides up |
-| 17 | 74.0 | FORM 9 questionnaire, crossed answer, scroll, checklist | "Does this replace engineers?" Not really. | paper slides away |
-| 18 | 83.0 | arc from a node to a box, travelling spark | "you can go from a sensor to a decision" | flash |
-| 19 | 87.4 | big glowing gradient word | "PRETTY SMART." | collapse to a point |
-| 20 | 90.6 | corner brackets, breathing spark | end | — |
-
-## Sound
-Synthesised: an Am–F–C–G pad (one chord per scene), mallet arpeggio in eighths, sine pulse on the beat, hats from scene 5; lighter on the paper forms, pad-only breath in scene 14, digital zero before the slam. Every transition and action has its sound: keys, ticks, pops, whooshes, whips, glitches, paper, marker scratch, bursts, slam thumps, the final zap + ding.
+| 1 | 0.0 | idle spark on a dark player, typed hook + underline | "What if your circuit could learn?" | tilt-up |
+| 2 | 5.0 | comet → laser crosshair → MOTION GRAPHICS | "you can build SMART DEVICES" | defocus |
+| 3 | 8.15 | "without even opening" + tilted timeline + laser X + "After Effects?" | "without sending a single byte to the cloud?" | whip |
+| 4 | 11.95 | "And no —" + node chain + burst; jitter | sensor → cloud ✕ → app | glitch + zoom-through |
+| 5 | 16.55 | dotted comet, laser rule, "This is CLAUDE OPUS 5.5" (scramble) | "This is EDGE AI / NPU 4.0 TOPS" | defocus |
+| 6 | 20.55 | graph editor in perspective, cursor drag | "Instead of hand-tuning every threshold, by trial and error," | whip |
+| 7 | 24.95 | "you basically tell Claude" + prompt box | "you basically show it examples" | defocus |
+| 8 | 30.15 | terminal on a 3D floor; camera follows the typing; wire cubes | "Spot a cracked solder joint…" | glitch |
+| 9 | 39.75 | ↵ then AND / THIS / WHERE / GETS / CRAZY. on orange | same words, on violet | fade |
+| 10 | 42.55 | spark into a crossed node, L-line to "{ code }" | "The data never actually leaves the board." → { npu } | zoom-through (the box flies past) |
+| 11 | 47.15 | heading whips in, panels draw with border streaks | "It runs the model itself as math." + model.c | whip |
+| 12 | 51.55 | preview close-up, labels, two glares, pull-back + formula | SIGNAL, weights, activations, y = σ(W·x + b) | defocus |
+| 13 | 60.95 | outlined word fills, film-strip whip, play button fills | "Then that math is compiled / layer by layer / and flashed onto the chip." | glare |
+| 14 | 68.15 | FORM 2-B with a handheld camera following the typing and the strike line; stamp | sensor → cloud → server → reply ⟶ sensor → NPU → action; NO ROUND TRIP | defocus |
+| 15 | 78.75 | dictionary entry turns hot | in·fer·ence | defocus |
+| 16 | 84.55 | "you can literally tell Claude:" + cards; shape changes colour; loop | four commands, each visibly changing the preview | defocus |
+| 17 | 97.75 | keyframe field scans in, a hot one jumps, all fall | 840 if-rules | glare |
+| 18 | 102.35 | FORM 9 questionnaire, scroll, checklist | "Does this replace engineers?" Not really. | defocus |
+| 19 | 111.35 | spark → ring node, arc to a box, laser rule | sensor → decision, "without writing a single rule." | defocus |
+| 20 | 118.15 | PRETTY INSANE. heat-glow | PRETTY SMART. | fade |
+| 21 | 120.75 | dark player, corner brackets, spark | end | — |

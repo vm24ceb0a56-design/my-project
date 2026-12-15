@@ -14,10 +14,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 data = json.load(open(os.path.join(HERE, "events.json")))
 DUR, EV = data["dur"], data["ev"]
 START = {e["scene"]: e["t"] for e in EV if e["type"] == "section"}
-SLAM = START[8]
+SLAM_S, FINAL_S, END_S = 9, 20, 21   # word slam, PRETTY SMART., end card
+SLAM = START[SLAM_S]
 SILENCE = (SLAM - .32, SLAM)          # digital zero before the slam
-PAPER = {13, 17}                      # paper forms: lighter music, no pulse
-BREATH = {14}                         # one breath: pad only
+PAPER = {14, 18}                      # paper forms: lighter music, no pulse
+BREATH = {15}                         # one breath: pad only
 BEAT = .5                             # 120 bpm
 rng = np.random.default_rng(42)
 hz = lambda m: 440 * 2 ** ((m - 69) / 12)
@@ -71,17 +72,17 @@ for s, st in START.items():
 
 for i in range(int(DUR / (BEAT / 2))):
     t = i * BEAT / 2; s = scene_at(t)
-    if SILENCE[0] <= t < SILENCE[1] or s in BREATH or t >= START[20]: continue
+    if SILENCE[0] <= t < SILENCE[1] or s in BREATH or t >= START[END_S]: continue
     arp = ARPS[(s - 1) % 4]
     if s not in PAPER:
-        if t >= START[2] and i % 2 == 0: add(mus, pulse(.75 if s >= 8 else .55), t)
-        if t >= START[5] and i % 2 == 1: add(mus, hat(.3), t, pan=.3)
-        if s >= 8 and i % 4 == 2: add(mus, hat(.18), t + BEAT / 4, pan=-.3)
+        if t >= START[2] and i % 2 == 0: add(mus, pulse(.75 if s >= SLAM_S else .55), t)
+        if t >= START[6] and i % 2 == 1: add(mus, hat(.3), t, pan=.3)
+        if s >= SLAM_S and i % 4 == 2: add(mus, hat(.18), t + BEAT / 4, pan=-.3)
     add(mus, mallet(arp[i % 8], .5, .26 if s in PAPER else .32), t, pan=(-.35 if i % 2 else .35))
 
 add(mus, saw_chord([33, 45, 52, 57, 60, 64], 2.2, .9), SLAM)
-add(mus, saw_chord([36, 48, 55, 60, 64, 67], 2.6, .7), START[19])
-add(mus, pad([45, 57, 64, 69], 3.2, .3, .2), START[20])
+add(mus, saw_chord([36, 48, 55, 60, 64, 67], 2.6, .7), START[FINAL_S])
+add(mus, pad([45, 57, 64, 69], 3.2, .3, .2), START[END_S])
 
 
 # ---- foley ----
@@ -145,6 +146,15 @@ for e in EV:
     elif k == "slam2": add(fx, thump(.8, 52), t)
     elif k == "x": add(fx, scratch(.18, .35), t)
     elif k == "strike": add(fx, scratch(.4, .45), t, pan=-.2)
+    elif k == "laser": add(fx, zap(.16), t, pan=p); add(fx, whoosh(.3, .12), t, pan=p)
+    elif k == "slab": add(fx, thump(.35, 70), t); add(fx, whoosh(.25, .14), t - .05)
+    elif k == "heat": add(fx, shimmer(.25, .6), t)
+    elif k == "streak": add(fx, shimmer(.18, .7), t, pan=p)
+    elif k == "tunnel": add(fx, whoosh(.7, .45), t); add(fx, riser(.25, .5), t - .2)
+    elif k == "glare": add(fx, swell(.4, .7), t); add(fx, shimmer(.35, 1.0), t)
+    elif k == "word": add(fx, thump(.55, 58), t); add(fx, whoosh(.12, .2), t - .03)
+    elif k == "stamp": add(fx, thump(.8, 64), t); add(fx, paper(.4), t)
+    elif k == "fall": [add(fx, click(1.8 + rng.random(), .07), t + j * .045, pan=(rng.random() - .5)) for j in range(16)]
     elif k == "ding": add(fx, zap(.25), t - .25); add(fx, ding(.3), t + .1)
 
 a, b = int(SILENCE[0] * SR), int(SILENCE[1] * SR)

@@ -11,4 +11,4 @@ node core/render/video.mjs "$HERE" --fps 60 --workers 6 --out "$HERE/out/video.m
 "$LIB/.venv/bin/python" "$HERE/mix.py"
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/ai-electronics.mp4" 60 0 \
   || sh "$HERE/master_ff6.sh" "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/ai-electronics.mp4"
-ffmpeg -v error -y -ss 42.8 -i "$HERE/ai-electronics.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
+ffmpeg -v error -y -ss 36.0 -i "$HERE/ai-electronics.mp4" -frames:v 1 -q:v 2 "$HERE/poster.jpg"
