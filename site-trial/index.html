@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NOCTA — scroll transitions trial</title>
+<!-- Placeholder brand and copy throughout: this page is a transitions trial, not content. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800;900&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.11/dist/lenis.css" />
+<style>
+html, body { background: #07080b; color: #ece7dd; margin: 0; overflow-x: clip; }
+:root {
+  --ink: #07080b; --ink-2: #0e1016; --paper: #efe9df; --stone: #e2d9c8;
+  --accent: #ff5a1f; --text: #ece7dd; --muted: rgb(236 231 221 / .55); --line: rgb(236 231 221 / .14);
+  --sans: 'Inter', system-ui, sans-serif; --serif: 'Instrument Serif', Georgia, serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --out: cubic-bezier(0.16, 1, 0.3, 1); --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --inout: cubic-bezier(0.65, 0, 0.35, 1);
+}
+* { box-sizing: border-box; }
+body { font-family: var(--sans); letter-spacing: -0.01em; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.serif { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+.eyebrow, .hud, .mono { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.eyebrow { color: var(--accent); }
+.wrap { width: min(1240px, 100% - 3rem); margin-inline: auto; }
+h1, h2, h3 { margin: 0; font-weight: 800; }
+.stage { position: relative; }
+.stage__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+
+/* ---------- preloader ---------- */
+.preloader { display: none; }
+.js .preloader { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--ink); flex-direction: column; justify-content: flex-end; padding: 2rem 1.5rem; transition: transform 1.2s var(--inout); }
+.preloader.is-out { transform: translate3d(0, -100%, 0); }
+.preloader__n { font-size: clamp(5rem, 22vw, 18rem); font-weight: 900; line-height: .85; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.preloader__bar { height: 1px; background: var(--line); margin-top: 1.25rem; }
+.preloader__bar span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+/* ---------- chrome: nav, progress, cursor ---------- */
+.nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; color: #fff; mix-blend-mode: difference; }
+.nav__logo { font-weight: 900; letter-spacing: -0.03em; font-size: 1.125rem; }
+.nav__links { display: flex; gap: 1.75rem; }
+.nav__links a { font-size: .8125rem; position: relative; }
+.nav__links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .4s var(--out); }
+.nav__links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.nav__label { min-width: 9rem; text-align: right; }
+@media (max-width: 767px) { .nav__links { display: none; } }
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+.cursor { position: fixed; left: 0; top: 0; z-index: 90; width: 14px; height: 14px; border-radius: 50%; background: #fff; mix-blend-mode: difference; pointer-events: none; transition: width .35s var(--spring), height .35s var(--spring); display: none; }
+.cursor.is-big { width: 56px; height: 56px; }
+@media (hover: hover) and (pointer: fine) { .js .cursor { display: block; } }
+
+/* ---------- 1. layered hero ---------- */
+.hero .stage__pin { background: var(--ink); }
+.layer { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 100%; }
+.layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.apron { position: absolute; left: 0; right: 0; top: 100%; height: 120vh; background: var(--ink); }
+.hero-title { position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-size: clamp(3.25rem, 10vw, 9.5rem); line-height: .92; letter-spacing: -0.04em; font-weight: 900; padding: 0 1rem; }
+.hero-title .in { display: inline-block; }
+.js .hero-title .in { opacity: 0; filter: blur(14px); letter-spacing: .25em; transition: opacity 1.4s var(--out) .15s, filter 1.4s var(--out) .15s, letter-spacing 1.6s var(--out) .15s; }
+.loaded .hero-title .in { opacity: 1; filter: blur(0); letter-spacing: -0.04em; }
+.hero-caption { position: absolute; left: 0; right: 0; top: 42%; text-align: center; font-size: clamp(1.5rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: .5em; opacity: 0; padding: 0 1rem; }
+.hero-hint { position: absolute; left: 50%; bottom: 2rem; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: .6rem; color: var(--muted); }
+.hero-hint i { width: 1px; height: 42px; background: linear-gradient(var(--text), transparent); animation: drip 1.8s var(--inout) infinite; transform-origin: top; }
+@keyframes drip { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+.hud { position: absolute; color: var(--text); opacity: .7; }
+.hud--tl { top: 4.5rem; left: 1.5rem; } .hud--tr { top: 4.5rem; right: 1.5rem; text-align: right; }
+.hud--bl { bottom: 2rem; left: 1.5rem; } .hud--br { bottom: 2rem; right: 1.5rem; text-align: right; }
+
+/* ---------- 2. velocity marquee ---------- */
+.marquee { padding: 5rem 0; border-block: 1px solid var(--line); overflow: hidden; }
+.marquee__row { display: flex; width: max-content; white-space: nowrap; will-change: transform; font-size: clamp(3rem, 9vw, 8rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.05; }
+.marquee__row span { padding-right: .5em; }
+.marquee__row .o { -webkit-text-stroke: 1.5px var(--text); color: transparent; }
+.marquee__row .dot { color: var(--accent); }
+
+/* ---------- 3. word scrub ---------- */
+.scrub .stage__pin { display: grid; place-items: center; }
+.scrub p { margin: 0; max-width: 22ch; font-size: clamp(1.9rem, 4.6vw, 4.25rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; }
+.scrub p span { opacity: .14; }
+.scrub .eyebrow { margin-bottom: 1.5rem; }
+
+/* ---------- 4. iris ---------- */
+.iris-stage .stage__pin { display: grid; place-items: center; }
+.iris__pre { text-align: center; font-size: clamp(1.5rem, 3.6vw, 3rem); font-weight: 800; letter-spacing: -0.03em; }
+.iris__ring { position: absolute; left: 50%; top: 50%; border: 1px solid var(--accent); border-radius: 50%; transform: translate(-50%, -50%); width: 0; height: 0; pointer-events: none; }
+.iris { position: absolute; inset: 0; background: var(--paper); color: var(--ink); clip-path: circle(0px at 50% 50%); display: grid; place-items: center; text-align: center; }
+.iris h2 { font-size: clamp(3rem, 9vw, 8.5rem); line-height: .92; letter-spacing: -0.045em; font-weight: 900; }
+.iris__count { font-family: var(--mono); font-size: .75rem; letter-spacing: .16em; margin-top: 1.5rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- 5. stacking cards (paper) ---------- */
+.paper { background: var(--paper); color: var(--ink); }
+.paper .eyebrow { color: #c8430f; }
+.stack-sec { padding: 8rem 0 14rem; }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 4rem; flex-wrap: wrap; }
+.sec-head h2 { font-size: clamp(2.5rem, 5.4vw, 4.5rem); line-height: .98; letter-spacing: -0.04em; }
+.stack__card { position: sticky; top: calc(14svh + var(--i) * 28px); height: min(68svh, 560px); margin-bottom: 16svh; border-radius: 28px; background: var(--stone); padding: clamp(1.5rem, 4vw, 3.5rem); display: grid; grid-template-columns: 1fr auto; align-content: space-between; transform-origin: 50% 0; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 -20px 60px -30px rgb(0 0 0 / .25); overflow: hidden; }
+.stack__card:last-child { margin-bottom: 0; }
+.stack__card.dark { background: var(--ink-2); color: var(--text); box-shadow: inset 0 1px 0 rgb(255 255 255 / .06); }
+.stack__card h3 { font-size: clamp(2rem, 5vw, 4.25rem); letter-spacing: -0.04em; line-height: .95; grid-column: 1 / -1; }
+.stack__num { font-size: clamp(5rem, 14vw, 12rem); font-weight: 900; line-height: .8; letter-spacing: -0.06em; opacity: .12; }
+.stack__shade { position: absolute; inset: 0; background: #000; opacity: 0; pointer-events: none; border-radius: inherit; }
+
+/* ---------- 6. split headline + tilt tiles ---------- */
+.grid-sec { padding: 4rem 0 10rem; }
+.split { font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: .95; letter-spacing: -0.045em; font-weight: 900; max-width: 14ch; }
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+.split .w > span { display: inline-block; }
+.js .split .w > span { transform: translate3d(0, 110%, 0) rotate(6deg); transform-origin: 0 100%; transition: transform 1.1s var(--out); transition-delay: calc(var(--i) * 60ms); }
+.js .split.is-in .w > span { transform: none; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 4.5rem; perspective: 900px; }
+@media (max-width: 860px) { .tiles { grid-template-columns: 1fr; } }
+.tile__in { height: 100%; border-radius: 28px; background: var(--stone); padding: 2rem; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); transition: transform .6s var(--out); transform-style: preserve-3d; }
+.tile__in svg { width: 72px; height: 72px; }
+.tile__in h3 { font-size: 1.5rem; letter-spacing: -0.03em; }
+.tile__in p { margin: .5rem 0 0; color: rgb(7 8 11 / .6); font-size: .9375rem; }
+.js [data-reveal] { opacity: 0; transform: translate3d(0, 32px, 0); transition: opacity .9s var(--out), transform .9s var(--out); transition-delay: calc(var(--i, 0) * 90ms); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.cta-row { display: flex; gap: 1rem; margin-top: 4rem; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; border-radius: 999px; font-weight: 600; font-size: .9375rem; border: 1px solid currentColor; position: relative; overflow: hidden; isolation: isolate; transition: transform .5s var(--out), color .4s var(--out); }
+.btn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--ink); border-radius: inherit; transform: translate3d(0, 101%, 0); transition: transform .5s var(--out); }
+.btn:hover { color: var(--paper); }
+.btn:hover::before { transform: none; }
+.btn--fill { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn .arr { transition: transform .4s var(--spring); }
+.btn:hover .arr { transform: translateX(4px) rotate(-45deg); }
+
+/* ---------- rising sheet ---------- */
+.sheet { height: 34vh; background: var(--ink); border-radius: 48px 48px 0 0; margin-top: -48px; position: relative; transform-origin: 50% 0; }
+
+/* ---------- 7. reel ---------- */
+.reel { display: flex; align-items: center; }
+.reel__intro { flex: none; width: 32vw; padding-left: 6vw; padding-right: 2.5rem; position: relative; z-index: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, var(--ink) 78%, rgb(7 8 11 / 0)); margin-right: -3rem; }
+.reel__intro h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); line-height: .98; letter-spacing: -0.04em; margin: 1rem 0 1.5rem; }
+.reel__track { display: flex; gap: 1.75rem; will-change: transform; list-style: none; margin: 0; padding: 0; }
+.reel__card { flex: none; width: clamp(16rem, 24vw, 23rem); transform-origin: bottom; }
+.reel__card figure { margin: 0; }
+.reel__frame { aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px; background: var(--ink-2); box-shadow: inset 0 0 0 1px var(--line); }
+.reel__frame svg { width: 100%; height: 100%; display: block; will-change: transform; }
+.reel__card figcaption { margin-top: .9rem; }
+.bar { display: inline-block; position: relative; width: 8rem; height: 1px; background: var(--line); vertical-align: middle; margin-left: .75rem; }
+.bar > span { position: absolute; inset: 0; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+@media (max-width: 767px) {
+  .reel { flex-direction: column; align-items: stretch; justify-content: center; }
+  .reel__intro { width: auto; padding: 0 1.25rem; align-self: auto; background: none; margin-right: 0; }
+  .reel__track { margin-top: 1.5rem; padding-left: 1.25rem; gap: 1.25rem; }
+  .reel__card { width: 62vw; }
+}
+
+/* ---------- 8. drawn path ---------- */
+.route .stage__pin { display: flex; flex-direction: column; justify-content: center; padding: 0 1.5rem; }
+.route__head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; width: min(1240px, 100%); margin: 0 auto; }
+.route__head h2 { font-size: clamp(2.25rem, 4.6vw, 4rem); letter-spacing: -0.04em; line-height: .98; }
+.route__km { font-size: clamp(2rem, 5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+.route svg { width: min(1240px, 100%); margin: 2rem auto 0; display: block; overflow: visible; }
+.route__step { width: min(1240px, 100%); margin: 1rem auto 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: start; min-height: 5rem; }
+.route__step h3 { font-size: 1.375rem; letter-spacing: -0.03em; }
+.route__step p { margin: .25rem 0 0; color: var(--muted); max-width: 46ch; }
+.ticks { display: flex; gap: 6px; padding-top: .6rem; }
+.ticks i { width: 22px; height: 3px; border-radius: 2px; background: var(--line); transition: background .4s var(--out); }
+.ticks i.on { background: var(--accent); }
+
+/* ---------- 9. zoom-through ---------- */
+.zoom .stage__pin { display: grid; place-items: center; background: var(--ink); }
+.zoom__word { font-size: clamp(8rem, 30vw, 30rem); font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: var(--paper); transform-origin: 50% 50%; white-space: nowrap; }
+.zoom__hint { position: absolute; bottom: 12%; left: 0; right: 0; text-align: center; color: var(--muted); }
+.zoom__through { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; opacity: 0; pointer-events: none; }
+.zoom__through h2 { font-size: clamp(3rem, 9vw, 8.5rem); letter-spacing: -0.045em; line-height: .92; font-weight: 900; }
+
+/* ---------- 10. footer ---------- */
+footer { padding: 7rem 0 1.5rem; border-top: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; margin-bottom: 6rem; }
+@media (max-width: 767px) { .foot-grid { grid-template-columns: 1fr; } }
+.foot-grid h3 { font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.04em; line-height: 1; }
+.foot-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; color: var(--muted); }
+.foot-grid a:hover { color: var(--text); }
+.wordmark-box { overflow: hidden; }
+.wordmark { display: inline-block; white-space: nowrap; line-height: .8; letter-spacing: -0.06em; font-weight: 900; }
+.wordmark span { display: inline-block; }
+.js .wordmark span { transform: translate3d(0, 100%, 0); transition: transform 1.2s var(--out); transition-delay: calc(var(--i) * 70ms); }
+.js .wordmark.is-in span { transform: none; }
+.foot-base { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; color: var(--muted); flex-wrap: wrap; }
+.foot-base button { background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal], .js .split .w > span, .js .wordmark span, .js .hero-title .in { opacity: 1; transform: none; filter: none; letter-spacing: -0.04em; transition: none; }
+  .hero-hint i { animation: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="preloader" aria-hidden="true">
+  <span class="mono">NOCTA — loading the trial</span>
+  <div class="preloader__n">000</div>
+  <div class="preloader__bar"><span></span></div>
+</div>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+
+<header class="nav">
+  <a href="#hero" class="nav__logo">NOCTA®</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#scrub">Scrub</a><a href="#iris">Iris</a><a href="#stack">Stack</a><a href="#reel">Reel</a><a href="#route">Route</a>
+  </nav>
+  <span class="nav__label mono" aria-hidden="true">01 — Layers</span>
+</header>
+
+<main>
+  <!-- 1. Layered hero: one drawn scene cut into layers, far ones slow, near ones fast -->
+  <section class="stage hero" id="hero" style="height: 440svh" aria-label="Layered horizon" data-label="01 — Layers">
+    <div class="stage__pin">
+      <div class="layer" data-layer="sky" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07080b"/><stop offset=".7" stop-color="#151722"/><stop offset="1" stop-color="#2a1d1a"/></linearGradient></defs>
+          <rect width="1600" height="900" fill="url(#g-sky)"/><g class="stars" fill="#ece7dd"></g>
+        </svg>
+      </div>
+      <div class="layer" data-layer="sun" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+          <defs><radialGradient id="g-glow"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="800" cy="560" r="420" fill="url(#g-glow)"/><circle cx="800" cy="560" r="170" fill="#ff5a1f"/>
+          <g fill="#07080b"><rect x="600" y="600" width="400" height="9"/><rect x="600" y="628" width="400" height="13"/><rect x="600" y="660" width="400" height="18"/></g>
+        </svg>
+      </div>
+      <div class="layer" data-layer="far" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path fill="#1c1e28" d="M0 640 L140 570 L270 610 L420 520 L560 600 L700 540 L860 610 L1010 500 L1170 580 L1310 530 L1460 600 L1600 550 V900 H0Z"/></svg>
+      </div>
+      <div class="layer" data-layer="mid" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path fill="#13151c" d="M0 700 L180 630 L330 690 L520 600 L640 660 L820 640 L980 700 L1150 610 L1330 690 L1480 640 L1600 680 V900 H0Z"/></svg>
+      </div>
+      <h1 class="hero-title"><span class="in">Placeholder<br/><span class="serif">horizon</span></span></h1>
+      <p class="hero-caption" aria-hidden="true">LAYERS PART</p>
+      <div class="layer" data-layer="near" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path fill="#0c0d12" d="M0 760 L240 690 L420 770 L640 720 L800 780 L1000 700 L1220 770 L1400 720 L1600 760 V900 H0Z"/></svg>
+      </div>
+      <div class="layer" data-layer="ground" aria-hidden="true">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice"><path fill="#07080b" d="M0 830 Q400 800 800 826 T1600 818 V900 H0Z"/></svg>
+        <div class="apron"></div>
+      </div>
+      <div class="hud hud--tl" aria-hidden="true">ALT <span id="hud-alt">0000</span> M</div>
+      <div class="hud hud--tr" aria-hidden="true">T+ <span id="hud-clock">00:00:00</span></div>
+      <div class="hud hud--bl" aria-hidden="true">Scroll <span id="hud-pct">000</span>%</div>
+      <div class="hud hud--br" aria-hidden="true"><span id="hud-local">--:--</span> local</div>
+      <div class="hero-hint mono" aria-hidden="true">Scroll<i></i></div>
+    </div>
+  </section>
+
+  <!-- 2. Velocity marquee: speeds up and skews with scroll speed -->
+  <section class="marquee" aria-label="Marquee" data-label="02 — Velocity">
+    <div class="marquee__row" aria-hidden="true"><span>Placeholder</span><span class="o">motion</span><span class="dot">●</span><span>Placeholder</span><span class="o">motion</span><span class="dot">●</span><span>Placeholder</span><span class="o">motion</span><span class="dot">●</span><span>Placeholder</span><span class="o">motion</span><span class="dot">●</span></div>
+    <div class="marquee__row" aria-hidden="true"><span class="o">Velocity</span><span>skews</span><span class="dot">●</span><span class="o">Velocity</span><span>skews</span><span class="dot">●</span><span class="o">Velocity</span><span>skews</span><span class="dot">●</span><span class="o">Velocity</span><span>skews</span><span class="dot">●</span></div>
+  </section>
+
+  <!-- 3. Word scrub: each word lights as scroll reaches it -->
+  <section class="stage scrub" id="scrub" style="height: 260svh" aria-label="Word scrub" data-label="03 — Scrub">
+    <div class="stage__pin">
+      <div class="wrap">
+        <p class="eyebrow">03 · Scrub</p>
+        <p class="scrub__text">This paragraph is placeholder copy. Every word waits in the dark until the scrollbar reaches it, then lights up, one by one, so reading and scrolling become the same motion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Iris: a circle opens from the centre and changes the ground from ink to paper -->
+  <section class="stage iris-stage" id="iris" style="height: 300svh" aria-label="Iris wipe" data-label="04 — Iris">
+    <div class="stage__pin">
+      <p class="iris__pre">Hold still.<br/><span class="serif">Something</span> opens.</p>
+      <div class="iris__ring" aria-hidden="true"></div>
+      <div class="iris">
+        <div>
+          <h2>Ground<br/><span class="serif">changes</span></h2>
+          <p class="iris__count" aria-hidden="true">APERTURE <span>000</span>%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="paper">
+    <!-- 5. Stacking cards: each new card slides over the last, which sinks back -->
+    <section class="stack-sec" id="stack" data-label="05 — Stack">
+      <div class="wrap">
+        <div class="sec-head"><h2>Cards that<br/><span class="serif">stack</span></h2><p class="eyebrow">05 · Sticky stack</p></div>
+        <div class="stack">
+          <article class="stack__card" style="--i:0"><h3>Placeholder one</h3><p class="mono">Pinned · scales to .94</p><span class="stack__num">01</span><div class="stack__shade"></div></article>
+          <article class="stack__card dark" style="--i:1"><h3>Placeholder two</h3><p class="mono">Slides over · shades the last</p><span class="stack__num">02</span><div class="stack__shade"></div></article>
+          <article class="stack__card" style="--i:2"><h3>Placeholder three</h3><p class="mono">Offset by 28px each</p><span class="stack__num">03</span><div class="stack__shade"></div></article>
+          <article class="stack__card dark" style="--i:3"><h3>Placeholder four</h3><p class="mono">Last card stays put</p><span class="stack__num">04</span><div class="stack__shade"></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Split headline + tilt tiles + magnetic buttons -->
+    <section class="grid-sec" data-label="06 — Reveal">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>06 · Reveals</p>
+        <h2 class="split" data-split>Words rise from a <span class="serif">mask</span> one by one</h2>
+        <div class="tiles">
+          <div data-reveal style="--i:0"><div class="tile__in" data-tilt>
+            <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#07080b" stroke-width="2"/><circle cx="36" cy="36" r="12" fill="#ff5a1f"/></svg>
+            <div><h3>Tilt on hover</h3><p>Placeholder text. The tile leans toward the pointer.</p></div></div></div>
+          <div data-reveal style="--i:1"><div class="tile__in" data-tilt>
+            <svg viewBox="0 0 72 72" aria-hidden="true"><g stroke="#07080b" stroke-width="2"><path d="M6 66 66 6M6 46 46 6M26 66 66 26"/></g><rect x="44" y="44" width="16" height="16" fill="#ff5a1f"/></svg>
+            <div><h3>Staggered entry</h3><p>Placeholder text. Siblings arrive 90ms apart.</p></div></div></div>
+          <div data-reveal style="--i:2"><div class="tile__in" data-tilt>
+            <svg viewBox="0 0 72 72" aria-hidden="true"><path d="M6 50 Q 21 20 36 50 T 66 50" fill="none" stroke="#07080b" stroke-width="2"/><circle cx="36" cy="22" r="8" fill="#ff5a1f"/></svg>
+            <div><h3>Masked lines</h3><p>Placeholder text. Headline words rise and untwist.</p></div></div></div>
+        </div>
+        <div class="cta-row" data-reveal>
+          <a href="#reel" class="btn btn--fill magnet" data-hover>Magnetic button <span class="arr">→</span></a>
+          <a href="#route" class="btn magnet" data-hover>Fill on hover <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- rising sheet: the ink page climbs over the paper with rounded shoulders -->
+  <div class="sheet" aria-hidden="true"></div>
+
+  <!-- 7. Sideways reel with a focus line -->
+  <section class="stage" id="reel" style="height: 380svh" aria-labelledby="reel-title" data-label="07 — Reel">
+    <div class="stage__pin reel">
+      <div class="reel__intro">
+        <p class="eyebrow">07 · Reel</p>
+        <h2 id="reel-title">Five frames,<br/><span class="serif">sideways</span></h2>
+        <p class="mono" aria-hidden="true"><span class="now">01</span> / 05 <span class="bar"><span></span></span></p>
+      </div>
+      <ol class="reel__track">
+        <li class="reel__card"><figure><div class="reel__frame"><svg viewBox="0 0 300 400" role="img" aria-label="Placeholder art: rings">
+          <rect width="300" height="400" fill="#0e1016"/><g fill="none" stroke="#ece7dd" stroke-opacity=".5"><circle cx="150" cy="200" r="40"/><circle cx="150" cy="200" r="70"/><circle cx="150" cy="200" r="100"/><circle cx="150" cy="200" r="130"/><circle cx="150" cy="200" r="160"/></g><circle cx="150" cy="200" r="18" fill="#ff5a1f"/></svg></div>
+          <figcaption class="mono">01 · Rings</figcaption></figure></li>
+        <li class="reel__card"><figure><div class="reel__frame"><svg viewBox="0 0 300 400" role="img" aria-label="Placeholder art: stripes">
+          <rect width="300" height="400" fill="#0e1016"/><g stroke="#ece7dd" stroke-opacity=".35" stroke-width="10"><path d="M-100 0 200 400M-60 0 240 400M-20 0 280 400M20 0 320 400M60 0 360 400M100 0 400 400"/></g><rect x="40" y="290" width="80" height="80" fill="#ff5a1f"/></svg></div>
+          <figcaption class="mono">02 · Stripes</figcaption></figure></li>
+        <li class="reel__card"><figure><div class="reel__frame"><svg viewBox="0 0 300 400" role="img" aria-label="Placeholder art: dot grid">
+          <rect width="300" height="400" fill="#0e1016"/><g class="dots" fill="#ece7dd" fill-opacity=".4"></g><circle cx="210" cy="130" r="9" fill="#ff5a1f"/></svg></div>
+          <figcaption class="mono">03 · Grid</figcaption></figure></li>
+        <li class="reel__card"><figure><div class="reel__frame"><svg viewBox="0 0 300 400" role="img" aria-label="Placeholder art: waves">
+          <rect width="300" height="400" fill="#0e1016"/><g fill="none" stroke="#ece7dd" stroke-opacity=".45" stroke-width="2"><path d="M0 120 Q 37 90 75 120 T 150 120 T 225 120 T 300 120"/><path d="M0 170 Q 37 140 75 170 T 150 170 T 225 170 T 300 170"/><path d="M0 220 Q 37 190 75 220 T 150 220 T 225 220 T 300 220"/><path d="M0 270 Q 37 240 75 270 T 150 270 T 225 270 T 300 270"/></g><path d="M0 320 Q 37 290 75 320 T 150 320 T 225 320 T 300 320" fill="none" stroke="#ff5a1f" stroke-width="3"/></svg></div>
+          <figcaption class="mono">04 · Waves</figcaption></figure></li>
+        <li class="reel__card"><figure><div class="reel__frame"><svg viewBox="0 0 300 400" role="img" aria-label="Placeholder art: setting sun">
+          <rect width="300" height="400" fill="#0e1016"/><circle cx="150" cy="250" r="90" fill="#ff5a1f"/><g fill="#0e1016"><rect y="250" width="300" height="6"/><rect y="270" width="300" height="10"/><rect y="294" width="300" height="14"/><rect y="320" width="300" height="80"/></g></svg></div>
+          <figcaption class="mono">05 · Sunset</figcaption></figure></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 8. Drawn path: four legs ink themselves, a rider follows, a counter ticks -->
+  <section class="stage route" id="route" style="height: 380svh" aria-labelledby="route-title" data-label="08 — Route">
+    <div class="stage__pin">
+      <div class="route__head">
+        <div><p class="eyebrow">08 · Drawn path</p><h2 id="route-title">One line,<br/><span class="serif">four</span> legs</h2></div>
+        <p class="route__km" aria-live="off"><span class="km">0</span><span class="mono"> placeholder km</span></p>
+      </div>
+      <svg viewBox="0 0 1200 460" role="img" aria-label="A route drawn in four legs.">
+        <path fill="none" stroke="#ece7dd" stroke-opacity=".12" stroke-width="1.5" stroke-dasharray="3 7" d="M60 380 C 200 380, 220 140, 360 160 C 500 180, 520 360, 660 320 C 800 280, 760 80, 920 90 C 1040 98, 1080 240, 1140 200"/>
+        <g class="legs" fill="none" stroke-width="2.5" stroke-linecap="round">
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#ece7dd" d="M60 380 C 200 380, 220 140, 360 160"/>
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#ece7dd" d="M360 160 C 500 180, 520 360, 660 320"/>
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#ff5a1f" d="M660 320 C 800 280, 760 80, 920 90"/>
+          <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" stroke="#ece7dd" d="M920 90 C 1040 98, 1080 240, 1140 200"/>
+        </g>
+        <g fill="#07080b" stroke="#ece7dd" stroke-opacity=".5"><circle cx="60" cy="380" r="5"/><circle cx="360" cy="160" r="5"/><circle cx="660" cy="320" r="5"/><circle cx="920" cy="90" r="5"/><circle cx="1140" cy="200" r="5"/></g>
+        <g class="rider" transform="translate(60 380)"><circle r="14" fill="#ff5a1f" opacity=".25"/><circle r="5" fill="#fff"/></g>
+      </svg>
+      <div class="route__step">
+        <div class="ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div aria-live="polite"><h3 class="step-title">Leg one</h3><p class="step-body">Placeholder.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Zoom-through: scroll flies the camera into the O -->
+  <section class="stage zoom" id="zoom" style="height: 320svh" aria-label="Zoom through" data-label="09 — Zoom">
+    <div class="stage__pin">
+      <div class="zoom__word" aria-hidden="true">WOW</div>
+      <p class="zoom__hint mono" aria-hidden="true">Scroll into the O</p>
+      <div class="zoom__through"><h2>You're<br/><span class="serif">through</span></h2></div>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Footer: a wordmark fitted edge to edge, letters rising in -->
+<footer data-label="10 — End">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="eyebrow" data-reveal>10 · End</p><h3 data-reveal style="--i:1">Placeholder sign-off.<br/><span class="serif">That's</span> the trial.</h3></div>
+      <ul data-reveal style="--i:2"><li><a href="#hero">Layers</a></li><li><a href="#scrub">Scrub</a></li><li><a href="#iris">Iris</a></li><li><a href="#stack">Stack</a></li></ul>
+      <ul data-reveal style="--i:3"><li><a href="#reel">Reel</a></li><li><a href="#route">Route</a></li><li><a href="#zoom">Zoom</a></li></ul>
+    </div>
+    <div class="wordmark-box"><span class="wordmark" data-split aria-label="NOCTA">NOCTA</span></div>
+    <div class="foot-base mono"><span>Placeholder © 2026</span><span id="foot-time">--:--</span><button type="button" class="to-top" data-hover>Back to top ↑</button></div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+<script>
+(() => {
+  // ---------- helpers ----------
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const range = (v, a, b) => clamp((v - a) / (b - a));
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const eoc = (t) => 1 - (1 - t) ** 3;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const root = document.documentElement;
+
+  // ---------- one loop for the page ----------
+  const lenis = !reduced && window.Lenis ? new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 }) : null;
+  const subs = [];
+  const onFrame = (fn) => subs.push(fn);
+  const pinP = (el) => { const r = el.getBoundingClientRect(), vh = innerHeight; return { p: clamp(-r.top / Math.max(1, r.height - vh)), r, vh }; };
+  const drive = (el, fn) => {
+    let last = -1;
+    onFrame(() => {
+      const { p, r, vh } = pinP(el);
+      if (r.bottom < 0 || r.top > vh) return;
+      if (Math.abs(p - last) < 5e-5) return;
+      last = p; fn(p, r, vh);
+    });
+  };
+  requestAnimationFrame(function loop(t) { lenis?.raf(t); for (const f of subs) f(t); requestAnimationFrame(loop); });
+
+  // in-page links glide through Lenis
+  const goTo = (target) => lenis ? lenis.scrollTo(target, { duration: 1.6 }) : (typeof target === 'number' ? scrollTo({ top: target }) : target.scrollIntoView());
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); goTo(t); } }));
+  $('.to-top').addEventListener('click', () => goTo(0));
+
+  // ---------- preloader ----------
+  const pre = $('.preloader');
+  const finishLoad = () => root.classList.add('loaded');
+  if (reduced) { pre.remove(); finishLoad(); }
+  else {
+    const n = $('.preloader__n'), bar = $('.preloader__bar span'), t0 = performance.now(), D = 1100;
+    (function tick(t) {
+      const k = clamp((t - t0) / D);
+      n.textContent = String(Math.round(eoc(k) * 100)).padStart(3, '0');
+      bar.style.transform = `scaleX(${eoc(k)})`;
+      if (k < 1) return requestAnimationFrame(tick);
+      pre.classList.add('is-out'); finishLoad();
+      setTimeout(() => pre.remove(), 1400);
+    })(t0);
+  }
+
+  // ---------- chrome: progress bar, section label ----------
+  const progress = $('.progress');
+  onFrame(() => { const max = root.scrollHeight - innerHeight; progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`; });
+  const label = $('.nav__label');
+  const labelIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) label.textContent = e.target.dataset.label; }), { rootMargin: '-50% 0px -50% 0px' });
+  $$('[data-label]').forEach((s) => labelIO.observe(s));
+
+  // ---------- cursor, magnet, tilt (pointer-only) ----------
+  if (fine && !reduced) {
+    const dot = $('.cursor'); let mx = -100, my = -100, cx = mx, cy = my;
+    addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
+    onFrame(() => { cx = lerp(cx, mx, 0.2); cy = lerp(cy, my, 0.2); dot.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`; });
+    document.addEventListener('pointerover', (e) => dot.classList.toggle('is-big', !!e.target.closest('a, button, [data-hover], [data-tilt]')));
+    $$('.magnet').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.3}px, ${(e.clientY - r.top - r.height / 2) * 0.4}px)`; });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+    $$('[data-tilt]').forEach((t) => {
+      t.addEventListener('pointermove', (e) => { const r = t.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; t.style.transform = `rotateX(${-y * 12}deg) rotateY(${x * 14}deg) translateZ(10px)`; });
+      t.addEventListener('pointerleave', () => { t.style.transform = ''; });
+    });
+  }
+
+  // ---------- reveals and split text (once, never replays) ----------
+  $$('[data-split]').forEach((el) => {
+    if (el.classList.contains('wordmark')) { el.innerHTML = [...el.textContent].map((c, i) => `<span style="--i:${i}" aria-hidden="true">${c}</span>`).join(''); return; }
+    let i = 0;
+    const wrapWords = (node) => [...node.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.append(w); return; }
+          const o = document.createElement('span'); o.className = 'w';
+          const inner = document.createElement('span'); inner.style.setProperty('--i', i++); inner.textContent = w;
+          o.append(inner); frag.append(o);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) {
+        // an element (the serif word) becomes one masked word
+        const o = document.createElement('span'); o.className = 'w'; c.style.setProperty('--i', i++); c.style.display = 'inline-block';
+        c.replaceWith(o); o.append(c);
+      }
+    });
+    wrapWords(el);
+  });
+  // .split .w > span targets the inner spans; the serif element is the inner span itself
+  const revealIO = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); revealIO.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('[data-reveal], [data-split]').forEach((el) => revealIO.observe(el));
+  setTimeout(() => $$('[data-reveal]:not(.is-in), [data-split]:not(.is-in)').forEach((el) => el.getBoundingClientRect().top < innerHeight && el.classList.add('is-in')), 2000);
+
+  // ---------- clocks ----------
+  const localTime = () => new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  const tickClock = () => { $('#hud-local').textContent = localTime(); $('#foot-time').textContent = `${localTime()} where you are`; };
+  tickClock(); setInterval(tickClock, 30000);
+
+  // ---------- 1. layered hero ----------
+  const stars = $('.stars');
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', (Math.random() * 1600).toFixed(0)); c.setAttribute('cy', (Math.random() * 520).toFixed(0));
+    c.setAttribute('r', (Math.random() * 1.4 + 0.3).toFixed(2)); c.setAttribute('opacity', (Math.random() * 0.7 + 0.15).toFixed(2));
+    stars.append(c);
+  }
+  const hero = $('#hero');
+  const L = Object.fromEntries($$('[data-layer]', hero).map((e) => [e.dataset.layer, e]));
+  const setL = (n, y, s = 1) => { L[n].style.transform = `translate3d(0, ${y}vh, 0) scale(${s})`; };
+  const hTitle = $('.hero-title'), hCap = $('.hero-caption'), hHint = $('.hero-hint');
+  const hAlt = $('#hud-alt'), hClock = $('#hud-clock'), hPct = $('#hud-pct');
+  const hms = (s) => [s / 3600, (s % 3600) / 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, '0')).join(':');
+  // 0.00–0.50 scene settles; 0.00–0.45 sun climbs; 0.20–0.55 near ridge closes in
+  // 0.45–0.56 title leaves; 0.50–0.66 caption resolves; 0.70–1.00 everything lifts, ground apron fills
+  drive(hero, (p) => {
+    const settle = eoc(range(p, 0, 0.5)), exit = range(p, 0.7, 1);
+    setL('sky', lerp(0, -6, p), lerp(1.14, 1, settle));
+    const rise = eoc(range(p, 0, 0.45)); setL('sun', lerp(18, -6, rise) - exit * 10, lerp(0.9, 1.05, rise));
+    setL('far', lerp(8, 0, settle) - exit * 18);
+    setL('mid', lerp(14, 0, settle) - exit * 32);
+    const near = eoc(range(p, 0.2, 0.55)); setL('near', lerp(24, 0, near) - exit * 52, lerp(1.25, 1, near));
+    const up = eoc(range(p, 0.3, 0.6)); setL('ground', lerp(30, 0, up) - exit * 82);
+    hTitle.style.opacity = String(1 - range(p, 0.45, 0.56));
+    hTitle.style.transform = `translate3d(0, ${-p * 14}vh, 0) scale(${lerp(1, 0.9, range(p, 0.2, 0.56))})`;
+    const cIn = eoc(range(p, 0.5, 0.66));
+    hCap.style.opacity = String(cIn * (1 - range(p, 0.78, 0.88)));
+    hCap.style.letterSpacing = `${lerp(0.9, 0.2, cIn)}em`;
+    hCap.style.filter = cIn < 0.99 ? `blur(${(1 - cIn) * 10}px)` : '';
+    hHint.style.opacity = String(1 - range(p, 0, 0.06));
+    hAlt.textContent = String(Math.round(rise * 4200)).padStart(4, '0');
+    hClock.textContent = hms(p * 5400);
+    hPct.textContent = String(Math.round(p * 100)).padStart(3, '0');
+  });
+
+  // ---------- 2. velocity marquee ----------
+  const mq = $('.marquee'), rows = $$('.marquee__row');
+  rows.forEach((r) => (r.innerHTML += r.innerHTML)); // two copies, so the loop wraps seamlessly
+  const xs = [0, 0]; let lastY = scrollY, vel = 0;
+  onFrame(() => {
+    const y = scrollY; vel = lerp(vel, y - lastY, 0.2); lastY = y;
+    const r = mq.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    rows.forEach((row, i) => {
+      const w = row.scrollWidth / 2, dir = i ? 1 : -1;
+      if (!reduced) xs[i] += dir * (0.7 + Math.abs(vel) * 0.4);
+      xs[i] = (((xs[i] % w) + w) % w) - w;
+      row.style.transform = `translate3d(${xs[i]}px, 0, 0) skewX(${reduced ? 0 : clamp(-vel * 0.35, -12, 12)}deg)`;
+    });
+  });
+
+  // ---------- 3. word scrub ----------
+  const scrubText = $('.scrub__text');
+  scrubText.innerHTML = scrubText.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
+  const words = $$('span', scrubText);
+  drive($('#scrub'), (p) => {
+    const k = range(p, 0.05, 0.85) * words.length;
+    words.forEach((w, i) => { w.style.opacity = String(lerp(0.14, 1, clamp(k - i))); });
+  });
+
+  // ---------- 4. iris ----------
+  const irisSec = $('#iris'), iris = $('.iris'), ring = $('.iris__ring'), irisPre = $('.iris__pre'), irisN = $('.iris__count span'), irisH = $('.iris h2');
+  // 0.00–0.30 prompt fades; 0.08–0.70 aperture opens to the corners; 0.60–0.72 ring dissolves
+  drive(irisSec, (p, r, vh) => {
+    const diag = Math.hypot(innerWidth, vh) / 2;
+    const k = smooth(range(p, 0.08, 0.7)), R = k * diag * 1.02;
+    iris.style.clipPath = `circle(${R}px at 50% 50%)`;
+    ring.style.width = ring.style.height = `${2 * R + 24}px`;
+    ring.style.opacity = String((1 - range(p, 0.6, 0.72)) * range(p, 0.04, 0.1));
+    irisPre.style.opacity = String(1 - range(p, 0.05, 0.3));
+    irisPre.style.transform = `scale(${lerp(1, 0.85, range(p, 0, 0.3))})`;
+    irisH.style.transform = `scale(${lerp(1.3, 1, eoc(k))})`;
+    irisN.textContent = String(Math.round(k * 100)).padStart(3, '0');
+  });
+
+  // ---------- 5. stacking cards ----------
+  const stackSec = $('#stack'), cards = $$('.stack__card'), shades = cards.map((c) => $('.stack__shade', c));
+  onFrame(() => {
+    const sr = stackSec.getBoundingClientRect(), vh = innerHeight;
+    if (sr.bottom < 0 || sr.top > vh) return;
+    const rects = cards.map((c) => c.getBoundingClientRect());
+    cards.forEach((c, i) => {
+      const next = rects[i + 1];
+      // how far the next card has slid over this one: 0 at the bottom of the screen, 1 when it lands
+      const t = next ? clamp((vh - next.top) / Math.max(1, vh - rects[i].top - 28)) : 0;
+      c.style.transform = `scale(${1 - t * 0.06})`;
+      shades[i].style.opacity = String(t * 0.35);
+    });
+  });
+
+  // ---------- rising sheet ----------
+  const sheet = $('.sheet');
+  onFrame(() => {
+    const r = sheet.getBoundingClientRect(), vh = innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;
+    const t = eoc(range(vh - r.top, 0, vh * 0.8));
+    sheet.style.transform = `scaleX(${lerp(0.9, 1, t)})`;
+    sheet.style.borderRadius = `${lerp(48, 0, t)}px ${lerp(48, 0, t)}px 0 0`;
+  });
+
+  // ---------- 7. reel ----------
+  const dots = $('.dots');
+  for (let y = 40; y < 400; y += 30) for (let x = 30; x < 300; x += 30) dots.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="2.2"/>`);
+  const reelSec = $('#reel'), track = $('.reel__track'), rCards = $$('.reel__card'), rArt = rCards.map((c) => $('svg', c)), rBar = $('.bar > span', reelSec), rNow = $('.now', reelSec);
+  drive(reelSec, (p) => {
+    const vw = innerWidth, k = range(p, 0.04, 0.96);
+    const travel = Math.max(0, track.offsetLeft + track.scrollWidth - vw * 0.94);
+    track.style.transform = `translate3d(${-k * travel}px, 0, 0)`;
+    const rects = rCards.map((c) => c.getBoundingClientRect());
+    let nearest = 0, best = Infinity;
+    rects.forEach((r, i) => {
+      const off = (r.left + r.width / 2 - vw * 0.62) / vw, a = clamp(Math.abs(off) * 1.6);
+      rCards[i].style.opacity = String(1 - a * 0.55);
+      rCards[i].style.transform = `scale(${1 - a * 0.07}) rotate(${off * -3}deg)`;
+      rArt[i].style.transform = `translate3d(${reduced ? 0 : off * -50}px, 0, 0) scale(1.18)`;
+      if (Math.abs(off) < best) { best = Math.abs(off); nearest = i; }
+    });
+    rBar.style.transform = `scaleX(${k})`;
+    rNow.textContent = String(nearest + 1).padStart(2, '0');
+  });
+
+  // ---------- 8. drawn path ----------
+  const STEPS = [
+    { title: 'Leg one — the climb', body: 'Placeholder. The first leg inks itself as you scroll.' },
+    { title: 'Leg two — the dip', body: 'Placeholder. The rider follows the line exactly.' },
+    { title: 'Leg three — the accent', body: 'Placeholder. One leg in the accent colour, the one that matters.' },
+    { title: 'Leg four — arrival', body: 'Placeholder. The counter lands on its total.' },
+  ];
+  const routeSec = $('#route'), legs = $$('.legs path', routeSec), rider = $('.rider', routeSec), km = $('.km', routeSec);
+  const stepT = $('.step-title', routeSec), stepB = $('.step-body', routeSec), ticks = $$('.ticks i', routeSec);
+  const lens = legs.map((l) => l.getTotalLength());
+  let curStep = -1;
+  drive(routeSec, (p) => {
+    const u = range(p, 0.06, 0.92) * legs.length, active = clamp(Math.floor(u), 0, legs.length - 1);
+    legs.forEach((path, i) => {
+      const k = eoc(clamp(u - i));
+      path.style.strokeDashoffset = String(1 - k);
+      if (i === active) { const pt = path.getPointAtLength(lens[i] * k); rider.setAttribute('transform', `translate(${pt.x} ${pt.y})`); }
+    });
+    km.textContent = Math.round(eoc(clamp(u / legs.length)) * 1280).toLocaleString('en-US');
+    if (active !== curStep) {
+      curStep = active; stepT.textContent = STEPS[active].title; stepB.textContent = STEPS[active].body;
+      ticks.forEach((t, i) => t.classList.toggle('on', i <= active));
+    }
+  });
+
+  // ---------- 9. zoom-through ----------
+  const zoomSec = $('#zoom'), zWord = $('.zoom__word'), zHint = $('.zoom__hint'), zThrough = $('.zoom__through');
+  const ZMAX = Math.log(140);
+  // 0.00–0.12 hint fades; 0.08–0.72 scale grows exponentially into the O; 0.62–0.85 the far side appears
+  drive(zoomSec, (p) => {
+    const k = range(p, 0.08, 0.72);
+    zWord.style.transform = `scale(${Math.exp(k * k * ZMAX)})`;
+    zWord.style.opacity = String(1 - range(p, 0.72, 0.8));
+    zHint.style.opacity = String(1 - range(p, 0, 0.12));
+    const t = eoc(range(p, 0.62, 0.85));
+    zThrough.style.opacity = String(t);
+    zThrough.style.transform = `scale(${lerp(0.85, 1, t)})`;
+  });
+
+  // ---------- 10. fitted wordmark ----------
+  const wm = $('.wordmark');
+  const fit = () => { wm.style.fontSize = '100px'; const avail = wm.parentElement.clientWidth; const nat = wm.offsetWidth; if (nat > 0) wm.style.fontSize = `${(100 * avail) / nat}px`; };
+  fit(); document.fonts?.ready.then(fit); new ResizeObserver(fit).observe(wm.parentElement);
+})();
+</script>
+</body>
+</html>
