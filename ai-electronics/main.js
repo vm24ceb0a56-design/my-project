@@ -1,6 +1,6 @@
 // Timeline + compositor. Each scene draws into its own canvas under its own camera; fast moves get true
 // motion blur (the mean of sub-frame renders, which leaves the echo trails of the reference); transitions blend two scenes.
-import { setCtx, cl, seg, lerp, oCub, ioCub, hash } from './lib.js';
+import { setCtx, cl, seg, lerp, oCub, ioCub, oBack, hash, flare, spark } from './lib.js';
 import { SCENES_A } from './scenes_a.js';
 import { SCENES_B } from './scenes_b.js';
 import { SCENES_C } from './scenes_c.js';
@@ -52,6 +52,11 @@ function streaks(k, seed, dir = 1) { // horizontal light streaks over a whip
   }
 }
 
+function dotGlare(x, y, k) { // a small violet glint in screen space
+  if (k <= .01) return;
+  setCtx(M); M.save(); M.setTransform(S, 0, 0, S, 0, 0); M.filter = 'none'; M.globalAlpha = 1;
+  flare(x, y, k * .85, 300); spark(x, y, k, 9); M.restore();
+}
 function transition(tr, k, a, b, t) {
   const e = ioCub(k), pk = Math.sin(Math.PI * k);
   switch (tr.type) {
@@ -84,8 +89,20 @@ function transition(tr, k, a, b, t) {
       for (let j = 0; j < 16; j++) { if (hash(j + f * 13) > i) continue; const sy = hash(j * 7 + f) * H, sh = (8 + hash(j * 3 + f) * 70) * S; M.drawImage(base, 0, sy, W, sh, (hash(j + 5 + f) - .5) * 200 * S * i, sy, W, sh); }
       break;
     }
+    case 'dot': { // a violet dot glints on the old shot, then grows until the new shot fills the frame
+      const [ox, oy] = tr.at || [960, 540], x = seg(k, .25, .85), R = lerp(7, 1160, Math.pow(x, 2.4));
+      put(a, { blur: x * 8, s: lerp(1, 1.03, x) });
+      if (k < .25) { M.fillStyle = '#8B5CF6'; M.beginPath(); M.arc(ox * S, oy * S, 7 * oBack(seg(k, 0, .12), 2) * S, 0, 7); M.fill(); }
+      else {
+        M.save(); M.beginPath(); M.arc(ox * S, oy * S, R * S, 0, 7); M.clip(); put(b); M.restore();
+        M.save(); M.shadowColor = 'rgba(167,139,250,1)'; M.shadowBlur = 40 * S; M.strokeStyle = `rgba(221,208,255,${.9 * (1 - seg(k, .75, .9))})`; M.lineWidth = 5 * S;
+        M.beginPath(); M.arc(ox * S, oy * S, R * S, 0, 7); M.stroke(); M.restore();
+      }
+      dotGlare(ox, oy, Math.sin(Math.PI * seg(k, 0, .4)));
+      break; }
     default: put(k < .5 ? a : b);
   }
+  if (tr.glint) dotGlare(...tr.glint, Math.pow(Math.sin(Math.PI * k), 2));
 }
 
 let VIG = null;
@@ -109,10 +126,11 @@ window.render = (t) => {
   put(drawScene(i, t - START[i], A)); vignette(SC[i].vig ?? .6);
 };
 
-const TSND = { fade: 'swell', defocus: 'swell', whip: 'whip', tiltUp: 'whoosh', zoomThrough: 'tunnel', glare: 'glare', glitch: 'glitch' };
+const TSND = { dot: 'dotgrow', fade: 'swell', defocus: 'swell', whip: 'whip', tiltUp: 'whoosh', zoomThrough: 'tunnel', glare: 'glare', glitch: 'glitch' };
 window.EV = SC.flatMap((s, i) => [
   ...s.ev.map(([t, type]) => ({ t: START[i] + t, type, scene: i + 1 })),
   ...(s.trans && TSND[s.trans.type] ? [{ t: START[i + 1] - s.trans.h, type: TSND[s.trans.type], scene: i + 1 }] : []),
+  ...(s.trans?.glint ? [{ t: START[i + 1] - .05, type: 'glint', scene: i + 1 }] : []),
   { t: START[i], type: 'section', scene: i + 1 },
 ]).filter((e) => e.t >= 0 && e.t < window.DUR).sort((a, b) => a.t - b.t);
 window.SECTIONS = START.map((t, i) => ({ t, scene: i + 1 }));

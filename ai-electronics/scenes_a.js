@@ -28,7 +28,7 @@ const s1 = {
 
 // 2 — comet → laser crosshair → big hot letters
 const s2 = {
-  dur: 3.15, trans: { type: 'defocus', h: .2 },
+  dur: 3.15, trans: { type: 'defocus', h: .2, glint: [1460, 300] },
   cam: (u) => ({ x: 960 + u * 14, z: lerp(1.05, 1, oCub(seg(u, 0, 3))) }),
   draw(u) {
     stage();
@@ -105,7 +105,7 @@ const s4 = {
 
 // 5 — dotted comet → a laser rule draws → "This is" → EDGE AI slams hot and cools → number scramble
 const s5 = {
-  dur: 4.0, trans: { type: 'defocus', h: .25 },
+  dur: 4.0, trans: { type: 'defocus', h: .25, glint: [1500, 760] },
   cam: (u) => ({ x: 960 + u * 8, z: lerp(1.04, 1, oCub(seg(u, 0, 4))) }),
   draw(u) {
     stage();
@@ -164,7 +164,7 @@ const s6 = {
 // 7 — two-line heading; prompt box draws in; a glowing write head types the prompt
 const P7 = '> 10,000 photos of good and bad solder joints';
 const s7 = {
-  dur: 5.2, trans: { type: 'defocus', h: .2 },
+  dur: 5.2, trans: { type: 'defocus', h: .2, glint: [960, 540] },
   cam: (u) => ({ x: 960 + follow7(u), z: lerp(1.02, 1.08, ioCub(seg(u, .5, 5.2))) }),
   draw(u) {
     stage();

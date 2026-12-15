@@ -69,7 +69,7 @@ const s14 = {
 
 // 15 — dictionary entry: the head word cools from grey to violet, definitions write in
 const s15 = {
-  dur: 5.8, trans: { type: 'defocus', h: .15 },
+  dur: 5.8, trans: { type: 'defocus', h: .15, glint: [420, 820] },
   cam: (u) => ({ x: 960 + u * 8, z: lerp(1, 1.04, u / 5.8) }),
   draw(u) {
     stage({ grid: .7 });
@@ -93,7 +93,7 @@ const CMDS = [['"Make it more sensitive."', '- threshold: 0.70', '+ threshold: 0
   ['"Glow violet when it fires."', '- led: white', '+ led: violet'], ['"Loop it on every sample."', '- run: once', '+ run: forever']];
 const T16 = [1.2, 3.2, 5.2, 7.2], DONE = T16.map((t, i) => t + .1 + CMDS[i][0].length / 26);
 const s16 = {
-  dur: 13.2, trans: { type: 'defocus', h: .15 },
+  dur: 13.2, trans: { type: 'defocus', h: .15, glint: [1480, 520] },
   cam: (u) => ({ x: 960 + Math.sin(u * .35) * 18, y: 545, z: 1 + .025 * Math.sin(u * .5) }),
   draw(u) {
     stage();
@@ -175,7 +175,7 @@ const s17 = {
 const ITEMS = ['anomaly detection', 'keyword spotting', 'predictive maintenance', 'smart sensors'];
 const T18 = [5.0, 5.4, 5.8, 6.2];
 const s18 = {
-  dur: 9.0, trans: { type: 'defocus', h: .2 }, vig: .3,
+  dur: 9.0, trans: { type: 'defocus', h: .2, glint: [960, 540] }, vig: .3,
   cam: (u) => ({ x: 900 + Math.sin(u * .8) * 8, y: 560 + ioCub(seg(u, 3.8, 4.6)) * 520 + Math.sin(u * 1.1) * 5, z: 1.06, r: -.012 + Math.sin(u * .6) * .004 }),
   mb: (u) => (u > 3.8 && u < 4.6 ? .05 : 0),
   draw(u) {
@@ -204,7 +204,7 @@ const s18 = {
 
 // 19 — a spark becomes a ring node; an arc of light runs to the decision box; a laser rule underlines the punchline
 const s19 = {
-  dur: 6.8, trans: { type: 'defocus', h: .15 },
+  dur: 6.8, trans: { type: 'defocus', h: .15, glint: [1560, 300] },
   cam: (u) => ({ x: 960 + u * 6, y: 560, z: lerp(1, 1.04, u / 6.8) }),
   draw(u) {
     stage();

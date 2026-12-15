@@ -15,8 +15,8 @@ data = json.load(open(os.path.join(HERE, "events.json")))
 DUR, EV = data["dur"], data["ev"]
 START = {e["scene"]: e["t"] for e in EV if e["type"] == "section"}
 SLAM_S, FINAL_S, END_S = 9, 20, 21   # word slam, PRETTY SMART., end card
-SLAM = START[SLAM_S]
-SILENCE = (SLAM - .32, SLAM)          # digital zero before the slam
+SLAM = START[SLAM_S] + .3              # the violet dot has filled the frame
+SILENCE = (SLAM - .12, SLAM)          # digital zero before the slam
 PAPER = {14, 18}                      # paper forms: lighter music, no pulse
 BREATH = {15}                         # one breath: pad only
 BEAT = .5                             # 120 bpm
@@ -155,6 +155,8 @@ for e in EV:
     elif k == "word": add(fx, thump(.55, 58), t); add(fx, whoosh(.12, .2), t - .03)
     elif k == "stamp": add(fx, thump(.8, 64), t); add(fx, paper(.4), t)
     elif k == "fall": [add(fx, click(1.8 + rng.random(), .07), t + j * .045, pan=(rng.random() - .5)) for j in range(16)]
+    elif k == "glint": add(fx, shimmer(.3, .7), t - .2, pan=p)
+    elif k == "dotgrow": add(fx, shimmer(.35, .5), t); add(fx, riser(.4, .38), t + .25)
     elif k == "ding": add(fx, zap(.25), t - .25); add(fx, ding(.3), t + .1)
 
 a, b = int(SILENCE[0] * SR), int(SILENCE[1] * SR)

@@ -27,7 +27,7 @@ function cam8(u) {
   };
 }
 const s8 = {
-  dur: 9.6, trans: { type: 'glitch', h: .2 },
+  dur: 9.6, trans: { type: 'dot', h: .45 },
   mb: (u) => {
     if ((u > .5 && u < 1.7) || (u > 7.9 && u < 8.9)) return .06;
     const v = Math.abs(follow(head8, u, .55) - follow(head8, u - .04, .55));
@@ -50,8 +50,6 @@ const s8 = {
       panel(0, 0, PW, PH, { title: 'terminal', right: 'edge-cam · npu-m4' });
       L8.forEach((l, i) => heat(l, 60, 120 + i * 70, F8, u, LT8[i], { cps: CPS8, head: true, acc: ACC8 }));
       txt('$ model joint-cnn-int8.tflite   ram 312 kB   power 40 mW', 60, PH - 26, '500 16px Mono', MUTE);
-      const sq = seg(u, 8.8, 9.1);
-      if (sq > 0) { g.save(); g.shadowColor = V; g.shadowBlur = 60; g.fillStyle = mixC('#FFFFFF', V, sq); const s = 46 * oBack(sq); g.fillRect(640 - s / 2, 330 - s / 2, s, s); g.restore(); }
     }
     g.restore();
   },
@@ -60,7 +58,7 @@ const s8 = {
     heat('For example:', 300, 200, '700 54px Inter', u, .1, { cps: 24, acc: ['example:'] }); g.restore();
   },
   texts: [['ex', 'For example:', .1, 2.6, [300, 150, 700, 210]], ['p', L8.join(' '), T8, 9.6, [300, 300, 1620, 720]]],
-  ev: [[.1, 'wipe'], [.5, 'whoosh'], ...L8.flatMap((l, i) => keys(LT8[i], l.length, CPS8)), ...LT8.slice(1).map((t) => [t - .05, 'whip']), [7.9, 'whoosh'], [8.8, 'land']],
+  ev: [[.1, 'wipe'], [.5, 'whoosh'], ...L8.flatMap((l, i) => keys(LT8[i], l.length, CPS8)), ...LT8.slice(1).map((t) => [t - .05, 'whip']), [7.9, 'whoosh']],
 };
 
 // 9 — ↵ on violet, then a word-by-word slam with ghost blur between words
@@ -84,7 +82,7 @@ const s9 = {
     txt('LATENCY  3 ms', 120, 130, '700 20px Mono', 'rgba(255,255,255,.85)'); txt('ON-DEVICE · NO NETWORK', 1800, 130, '700 20px Mono', 'rgba(255,255,255,.85)', 'right');
   },
   texts: [['w', 'AND THIS IS WHERE IT GETS CRAZY.', T9, 2.8, [200, 380, 1720, 700], true]],
-  ev: [[0, 'slam'], ...WORDS.map((_, i) => [T9 + i * DW, i === WORDS.length - 1 ? 'slam' : 'word'])],
+  ev: [[.3, 'slam'], ...WORDS.map((_, i) => [T9 + i * DW, i === WORDS.length - 1 ? 'slam' : 'word'])],
 };
 
 // 10 — the data never leaves: a spark runs at the cloud, gets crossed out; a glowing L-line drops into the NPU
@@ -148,7 +146,7 @@ const s11 = {
 
 // 12 — close on the preview: labels heat in, the panel glares; the camera pulls back to show code + preview + formula
 const s12 = {
-  dur: 9.4, trans: { type: 'defocus', h: .2 },
+  dur: 9.4, trans: { type: 'defocus', h: .2, glint: [1700, 260] },
   cam: (u) => {
     const pb = ioCub(seg(u, 4.0, 4.8)), push = ioCub(seg(u, 2.0, 2.6));
     return { x: lerp(1380 + Math.sin(u * .7) * 14, 960, pb), y: lerp(565, 600, pb), z: lerp(lerp(1.5, 1.68, push), 1.0, pb), r: lerp(-.01, 0, pb) };
