@@ -180,8 +180,8 @@ export function sparkles(pts, u, t0, { col = INKD } = {}) {
 // tiny grey paragraph lines (poster body copy) that type on row by row
 export function bodyCopy(x, y, w, rows, u, t0, { col = inkA(.45), font = '500 12px Inter', text = 'AI reads every signal, every test and every board, and learns from each one so the next is better.' } = {}) {
   for (let r = 0; r < rows; r++) {
-    const k = seg(u, t0 + r * .08, t0 + r * .08 + .3); if (k <= 0) continue;
-    g.save(); g.beginPath(); g.rect(x, y + r * 17 - 13, w * k * (r === rows - 1 ? .6 : 1), 17); g.clip();
-    txt(text.slice((r * 23) % 40) + ' ' + text, x, y + r * 17, font, col); g.restore();
+    const k = seg(u, t0 + r * .08, t0 + r * .08 + .3), lh = sizeOf(font) * 1.42; if (k <= 0) continue;
+    g.save(); g.beginPath(); g.rect(x, y + r * lh - lh * .78, w * k * (r === rows - 1 ? .6 : 1), lh); g.clip();
+    txt(text.slice((r * 23) % 40) + ' ' + text, x, y + r * lh, font, col); g.restore();
   }
 }

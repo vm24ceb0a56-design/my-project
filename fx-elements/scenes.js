@@ -54,45 +54,64 @@ shot(5.0, { type: 'iris', h: .6 }, grad('#3B0764', '#6D28D9'), (u) => E.uiCard(u
 
 shot(6.0, { type: 'ink', h: .5, at: [960, 540], col: '#0B0814' }, grad('#A78BFA', '#6D28D9'), (u) => E.blobDots(960, 540, u, .1), 'blobDots (superformula)');
 
-// editorial collage: three paper cards drifting at different speeds; each card's content is f(u, w, h)
-const collage = (cards) => (u) => cards.forEach(([fn, fill], i) =>
-  D.card(200 + i * 520, [130, 70, 170][i] - u * (6 + i * 4), 470, 800, (w, h) => fn(u, w, h), { fill: fill || D.PAPER }));
-const ink = D.INKD, title = 'italic 900 118px Display';
+// editorial slides: the poster-template elements laid out across the full 16:9 frame
+const ink = D.INKD, paper = flat(D.PAPER), night = flat(D.NIGHT), body = '500 17px Inter';
+const scaled = (x, y, k, fn) => { g.save(); g.translate(x, y); g.scale(k, k); fn(); g.restore(); };
 
-shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
-  [(u, w) => { D.barcode(36, 34, 150, 44, u, .1); D.crossGrid(44, 300, 380, 240, u, .3); heat('Signal', 40, 250, title, u, .3, { cps: 12, fin: ink, paper: true });
-    E.blurIn('Clean', 46, 292, '400 30px Display', u, .9, { col: D.INKD + '99' }); D.tagPop('AI-filtered', 128, 292, '700 24px Display', u, 1.3); D.bodyCopy(44, 600, 330, 4, u, 1.0); }],
-  [(u, w, h) => D.dropBand(300, 110, h * .55, u, .1, { over: (col) => { E.blurIn('too many', 120, 150, 'italic 400 34px Display', u, .3, { col });
-    E.riseType('PARTS', 36, 270, 'italic 900 104px Display', u, .7, { col }); D.ghostSnap('CHAOS', 36, 370, 'italic 900 104px Display', u, 1.2, { col }); } })],
-  [(u, w, h) => { E.blurIn('your board finally  in one', w / 2, 420, '400 26px Display', u, .2, { col: ink, align: 'center', stagger: .02 });
-    D.trackIn('FRAME', w / 2, 505, '700 84px Display', u, .8, { track: .1 }); D.wedge(w, h, u, 1.2); }],
-]), 'card · tagPop · ghostSnap · trackIn · wedge · barcode');
+shot(3.2, { type: 'blocks', h: .45 }, paper, (u) => {
+  D.barcode(160, 150, 230, 60, u, .1); D.crossGrid(1040, 200, 720, 640, u, .2, { step: 48 });
+  heat('Signal', 150, 560, 'italic 900 270px Display', u, .3, { cps: 12, fin: ink, paper: true });
+  E.blurIn('Clean', 166, 650, '400 48px Display', u, .9, { col: ink + '99' }); D.tagPop('AI-filtered', 300, 650, '700 40px Display', u, 1.3);
+  D.bodyCopy(166, 790, 640, 4, u, 1.1, { font: body });
+}, 'tagPop · barcode · crossGrid · bodyCopy', true);
 
-shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
-  [(u, w, h) => { g.strokeStyle = 'rgba(245,243,255,.1)'; g.lineWidth = 1.5; g.beginPath(); g.arc(w * .2, h * .55, 420, 0, 7); g.stroke();
-    E.blurIn('It never', w - 40, 120, '400 24px Inter', u, .2, { col: 'rgba(245,243,255,.8)', align: 'right' });
-    D.trackIn('SLEEPS', w / 2, 400, '700 62px Display', u, .4, { col: INK, track: .2 }); D.trackIn('LEARNS', w / 2, 478, '700 62px Display', u, 1.1, { col: V2, track: .2 });
-    D.bodyCopy(70, 640, 330, 4, u, 1.4, { col: 'rgba(245,243,255,.4)' }); }, D.NIGHT],
-  [(u, w, h) => { D.dropBand(180, 110, h * .6, u, .1, { text: 'what if?' }); D.trackIn('ALL TESTS IN ONE', w / 2, 560, '700 26px Display', u, .8, { track: .06 });
-    E.riseType('PLACE', 40, 680, title, u, 1.1, { col: ink }); }],
-  [(u) => D.labelBurst(235, 420, [['DESIGN', -130, -180], ['TEST', 140, -110], ['REPAIR', -20, 210]], u, .2)],
-]), 'trackIn · dropBand · labelBurst');
+shot(3.2, { type: 'smear', h: .4, dir: 1 }, paper, (u) => {
+  D.dropBand(620, 190, 1080, u, .1, { over: (col) => {
+    E.blurIn('too many', 330, 260, 'italic 400 64px Display', u, .3, { col });
+    E.riseType('PARTS', 150, 520, 'italic 900 230px Display', u, .6, { col });
+    D.ghostSnap('CHAOS', 150, 760, 'italic 900 230px Display', u, 1.1, { col }); } });
+  D.sparkles([[1500, 300, 60], [1700, 720, 34], [1320, 820, 22]], u, .3); D.bodyCopy(1240, 480, 480, 5, u, 1.0, { font: body });
+}, 'dropBand (knockout) · riseType · ghostSnap', true);
 
-shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
-  [(u) => { D.crossGrid(40, 40, 400, 120, u, .1); D.elbowLabel('Some', 'DESIGN', 'it', 60, 250, 330, u, .2, { ty: 330 });
-    D.puzzle(235, 420, 120, u, .5); D.elbowLabel('Some', 'DEBUG', 'it', 60, 600, 300, u, 1.2, { ty: 500 }); D.bodyCopy(44, 700, 380, 3, u, 1.6); }],
-  [(u, w) => { D.sparkles([[380, 150, 22], [90, 560, 16]], u, .2); D.tickerBand('TRACK DEFECTS', 300, w, u, .3); D.crossGrid(40, 420, 400, 300, u, .6, { step: 46 }); }],
-  [(u, w) => D.spreadType('SILICON', 'CHIP', w / 2, 420, '700 70px Display', '500 24px Display', u, .3)],
-]), 'elbowLabel · puzzle · tickerBand · spreadType');
+shot(3.0, { type: 'flash', h: .14, cols: [V, D.PAPER] }, paper, (u) => {
+  E.blurIn('your board finally  in one', 960, 430, '400 46px Display', u, .2, { col: ink, align: 'center', stagger: .02 });
+  D.trackIn('FRAME', 960, 600, '700 190px Display', u, .7, { track: .1 }); D.wedge(1920, 1080, u, 1.2);
+}, 'trackIn · wedge', true);
 
-shot(4.4, { type: 'fade', h: .5 }, flat('#140F22'), collage([
-  [(u, w) => { D.tagPop('Which one are you?', w / 2, 120, '700 26px Display', u, .2, { align: 'center' }); D.crossGrid(60, 190, 350, 380, u, .1);
-    D.bigGlyph('?', w / 2, 400, '900 330px Display', u, .5); D.barcode(130, 640, 210, 70, u, 1.0, { seed: 3 }); }],
-  [(u) => { D.sparkles([[120, 220, 46], [380, 160, 30], [340, 620, 60], [90, 670, 24]], u, .1);
-    E.blurIn('meet', 150, 330, 'italic 400 46px Display', u, .4, { col: ink }); E.riseType('NEURACHIP', 34, 420, 'italic 900 62px Display', u, .8, { col: ink }); }],
-  [(u, w) => { D.tagPop('Human or AI', w / 2, 150, '700 28px Display', u, .2, { align: 'center' }); D.puzzle(w / 2 + 60, 360, 110, u, .5, { a: V, b: ink });
-    heat('Everyone gets the', w / 2, 560, '600 30px Inter', u, 1.1, { cps: 16, align: 'center', fin: ink, paper: true }); D.tagPop('SAME', w / 2, 618, '800 30px Inter', u, 2.3, { bg: ink, align: 'center' }); }],
-]), 'tagPop · bigGlyph · sparkles · barcode');
+shot(3.2, { type: 'slices', h: .3 }, night, (u) => {
+  g.strokeStyle = 'rgba(245,243,255,.1)'; g.lineWidth = 1.5; g.beginPath(); g.arc(380, 700, 760, 0, 7); g.stroke();
+  E.blurIn('It never', 1760, 200, '400 36px Inter', u, .2, { col: 'rgba(245,243,255,.8)', align: 'right' });
+  D.trackIn('SLEEPS', 960, 520, '700 130px Display', u, .4, { col: INK, track: .2 }); D.trackIn('LEARNS', 960, 680, '700 130px Display', u, 1.1, { col: V2, track: .2 });
+  D.bodyCopy(160, 900, 560, 3, u, 1.4, { font: body, col: 'rgba(245,243,255,.4)' });
+}, 'trackIn');
+
+shot(3.4, { type: 'blocks', h: .45 }, paper, (u) => {
+  scaled(520, 560, 1.7, () => D.labelBurst(0, 0, [['DESIGN', -150, -170], ['TEST', 170, -110], ['REPAIR', -20, 190]], u, .2));
+  D.dropBand(1180, 150, 470, u, .4, { text: 'what if?', font: 'italic 40px Display' });
+  D.trackIn('ALL TESTS IN ONE', 1255, 640, '700 44px Display', u, 1.0, { track: .06 });
+  E.riseType('PLACE', 1000, 840, 'italic 900 210px Display', u, 1.3, { col: ink });
+}, 'labelBurst · dropBand · riseType', true);
+
+shot(3.4, { type: 'ink', h: .5, at: [960, 470], col: D.PAPER }, paper, (u) => {
+  D.crossGrid(120, 120, 1680, 160, u, .1, { step: 52 });
+  D.elbowLabel('Some', 'DESIGN', 'it', 260, 380, 820, u, .2, { ty: 450, font: '500 34px Mono' });
+  D.puzzle(960, 560, 210, u, .5);
+  D.elbowLabel('Some', 'DEBUG', 'it', 260, 840, 1065, u, 1.1, { ty: 740, font: '500 34px Mono' });
+  D.tickerBand('TRACK DEFECTS', 920, 1920, u, 1.3, { h: 96, font: 'italic 800 56px Display' });
+}, 'elbowLabel · puzzle · tickerBand', true);
+
+shot(3.4, { type: 'leak', h: .5 }, paper, (u) => {
+  D.tagPop('Which one are you?', 480, 230, '700 40px Display', u, .2, { align: 'center' }); D.crossGrid(220, 290, 520, 520, u, .1);
+  D.bigGlyph('?', 480, 560, '900 520px Display', u, .5); D.barcode(330, 880, 300, 80, u, 1.0, { seed: 3 });
+  D.sparkles([[1180, 260, 54], [1760, 230, 34], [1680, 820, 70], [1120, 840, 26]], u, .1);
+  E.blurIn('meet', 1200, 470, 'italic 400 80px Display', u, .4, { col: ink }); E.riseType('NEURACHIP', 1010, 640, 'italic 900 118px Display', u, .8, { col: ink });
+}, 'tagPop · bigGlyph · barcode · sparkles', true);
+
+shot(3.4, { type: 'fade', h: .5 }, paper, (u) => {
+  D.tagPop('Human or AI', 960, 230, '700 44px Display', u, .2, { align: 'center' });
+  D.spreadType('SILICON', 'CHIP', 960, 520, '700 170px Display', '500 46px Display', u, .4);
+  heat('Everyone gets the', 960, 820, '600 46px Inter', u, 1.3, { cps: 18, align: 'center', fin: ink, paper: true }); D.tagPop('SAME', 960, 900, '800 46px Inter', u, 2.4, { bg: ink, align: 'center' });
+}, 'tagPop · spreadType', true);
 
 shot(3.6, { type: 'fade', h: .5 }, dark, (u) => E.lockup('AI × Electronics', 'motion kit', 'EVERY FRAME, ON PURPOSE.', 960, 560, u, .2), 'lockup');
 
