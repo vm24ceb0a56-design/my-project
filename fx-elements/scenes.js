@@ -57,15 +57,16 @@ shot(3.6, { type: 'fade', h: .5 }, dark, (u) => E.lockup('AI × Electronics', 'm
 
 shot(3.4, null, dark, (u) => E.dotDrop(960, 500, 'ai × electronics /// motion kit', u, .1), 'dotDrop');
 
+const SPEED = 1.2; // every shot plays on a 1.2x clock (rendered, not retimed, so each frame stays smooth)
 let acc = 0;
 export const SC = SHOTS.map((s, i) => {
-  const tc0 = acc; acc += s.dur;
+  const dur = s.dur / SPEED, tc0 = acc; acc += dur;
   const col = s.light ? inkA(.7) : wA(.75), scene = `ELEMENT ${String(i + 1).padStart(2, '0')} / ${SHOTS.length}`;
   return {
-    dur: s.dur, trans: s.trans, vig: s.light ? .25 : .6, ev: [],
-    cam: (u) => ({ z: lerp(1, 1.03, ioCub(seg(u, 0, s.dur))) }),
-    draw: (u) => { s.bg(u); s.draw(u); },
+    dur, trans: s.trans && { ...s.trans, h: s.trans.h / SPEED }, vig: s.light ? .25 : .6, ev: [],
+    cam: (u) => ({ z: lerp(1, 1.03, ioCub(seg(u, 0, dur))) }),
+    draw: (u) => { s.bg(u * SPEED); s.draw(u * SPEED); },
     hud: (u) => E.reelHud(u, { scene, tag: `└ ${s.tag}`, tc0, col, dot: s.light ? VD : V2 }),
-    texts: [['tag' + i, s.tag, 0, s.dur, [80, 1000, 900, 1030], true]],
+    texts: [['tag' + i, s.tag, 0, dur, [80, 1000, 900, 1030], true]],
   };
 });
