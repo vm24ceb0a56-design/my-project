@@ -4,6 +4,7 @@ import { g, INK, V, V2, VD, wA, inkA, seg, lerp, ioCub, stage, heat } from './li
 import * as E from './elements.js';
 import * as D from './editorial.js';
 import { laserWrite } from './laser.js';
+import { liquidMetal } from './liquid.js';
 
 const PAPER = '#17131F';
 const grad = (a, b) => () => { const gr = g.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-200, -200, 2320, 1480); };
@@ -25,6 +26,8 @@ shot(5.6, { type: 'slices', h: .3 }, () => stage({ grid: .4, light: .8 }), (u) =
   laserWrite('Written by light', 960, 480, 160, u, .3, { font: 'italic', align: 'center', cps: 7 });
   laserWrite('AI × ELECTRONICS', 960, 690, 100, u, 2.8, { font: 'black', align: 'center', cps: 9 });
 }, 'laserWrite');
+
+shot(7.6, { type: 'fade', h: .4 }, () => stage({ grid: .25, light: .6 }), (u) => liquidMetal('Liquid Logic', u, .2), 'liquidMetal');
 
 shot(5.6, { type: 'slices', h: .3 }, dark, (u) => E.tileWave(u, 0), 'tileWave · orb');
 
