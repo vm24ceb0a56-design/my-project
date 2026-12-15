@@ -6,8 +6,8 @@ import {
 } from './lib.js';
 
 const DARK = '#0B0814', BLUE = '#60A5FA';
-const sizeOf = (font) => parseFloat(font.match(/(\d+(?:\.\d+)?)px/)[1]);
-const left = (x, W, align) => (align === 'center' ? x - W / 2 : align === 'right' ? x - W : x);
+export const sizeOf = (font) => parseFloat(font.match(/(\d+(?:\.\d+)?)px/)[1]);
+export const left = (x, W, align) => (align === 'center' ? x - W / 2 : align === 'right' ? x - W : x);
 const colAt = (col, i) => (typeof col === 'function' ? col(i) : col);
 
 // ---------------------------------------------------------------- letters

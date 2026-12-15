@@ -2,6 +2,7 @@
 // The elements live in ../ai-electronics/elements.js; every call below is a ready-to-copy example.
 import { g, INK, V, V2, VD, wA, inkA, seg, lerp, ioCub, stage, heat } from './lib.js';
 import * as E from './elements.js';
+import * as D from './editorial.js';
 
 const PAPER = '#17131F';
 const grad = (a, b) => () => { const gr = g.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-200, -200, 2320, 1480); };
@@ -52,6 +53,46 @@ shot(6.2, { type: 'radial', h: .5 }, dark, (u) => E.particleMorph(960, 540, u, 0
 shot(5.0, { type: 'iris', h: .6 }, grad('#3B0764', '#6D28D9'), (u) => E.uiCard(u, .1), 'uiCard');
 
 shot(6.0, { type: 'ink', h: .5, at: [960, 540], col: '#0B0814' }, grad('#A78BFA', '#6D28D9'), (u) => E.blobDots(960, 540, u, .1), 'blobDots (superformula)');
+
+// editorial collage: three paper cards drifting at different speeds; each card's content is f(u, w, h)
+const collage = (cards) => (u) => cards.forEach(([fn, fill], i) =>
+  D.card(200 + i * 520, [130, 70, 170][i] - u * (6 + i * 4), 470, 800, (w, h) => fn(u, w, h), { fill: fill || D.PAPER }));
+const ink = D.INKD, title = 'italic 900 118px Display';
+
+shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
+  [(u, w) => { D.barcode(36, 34, 150, 44, u, .1); D.crossGrid(44, 300, 380, 240, u, .3); heat('Signal', 40, 250, title, u, .3, { cps: 12, fin: ink, paper: true });
+    E.blurIn('Clean', 46, 292, '400 30px Display', u, .9, { col: D.INKD + '99' }); D.tagPop('AI-filtered', 128, 292, '700 24px Display', u, 1.3); D.bodyCopy(44, 600, 330, 4, u, 1.0); }],
+  [(u, w, h) => D.dropBand(300, 110, h * .55, u, .1, { over: (col) => { E.blurIn('too many', 120, 150, 'italic 400 34px Display', u, .3, { col });
+    E.riseType('PARTS', 36, 270, 'italic 900 104px Display', u, .7, { col }); D.ghostSnap('CHAOS', 36, 370, 'italic 900 104px Display', u, 1.2, { col }); } })],
+  [(u, w, h) => { E.blurIn('your board finally  in one', w / 2, 420, '400 26px Display', u, .2, { col: ink, align: 'center', stagger: .02 });
+    D.trackIn('FRAME', w / 2, 505, '700 84px Display', u, .8, { track: .1 }); D.wedge(w, h, u, 1.2); }],
+]), 'card · tagPop · ghostSnap · trackIn · wedge · barcode');
+
+shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
+  [(u, w, h) => { g.strokeStyle = 'rgba(245,243,255,.1)'; g.lineWidth = 1.5; g.beginPath(); g.arc(w * .2, h * .55, 420, 0, 7); g.stroke();
+    E.blurIn('It never', w - 40, 120, '400 24px Inter', u, .2, { col: 'rgba(245,243,255,.8)', align: 'right' });
+    D.trackIn('SLEEPS', w / 2, 400, '700 62px Display', u, .4, { col: INK, track: .2 }); D.trackIn('LEARNS', w / 2, 478, '700 62px Display', u, 1.1, { col: V2, track: .2 });
+    D.bodyCopy(70, 640, 330, 4, u, 1.4, { col: 'rgba(245,243,255,.4)' }); }, D.NIGHT],
+  [(u, w, h) => { D.dropBand(180, 110, h * .6, u, .1, { text: 'what if?' }); D.trackIn('ALL TESTS IN ONE', w / 2, 560, '700 26px Display', u, .8, { track: .06 });
+    E.riseType('PLACE', 40, 680, title, u, 1.1, { col: ink }); }],
+  [(u) => D.labelBurst(235, 420, [['DESIGN', -130, -180], ['TEST', 140, -110], ['REPAIR', -20, 210]], u, .2)],
+]), 'trackIn · dropBand · labelBurst');
+
+shot(4.4, { type: 'blocks', h: .45 }, flat('#140F22'), collage([
+  [(u) => { D.crossGrid(40, 40, 400, 120, u, .1); D.elbowLabel('Some', 'DESIGN', 'it', 60, 250, 330, u, .2, { ty: 330 });
+    D.puzzle(235, 420, 120, u, .5); D.elbowLabel('Some', 'DEBUG', 'it', 60, 600, 300, u, 1.2, { ty: 500 }); D.bodyCopy(44, 700, 380, 3, u, 1.6); }],
+  [(u, w) => { D.sparkles([[380, 150, 22], [90, 560, 16]], u, .2); D.tickerBand('TRACK DEFECTS', 300, w, u, .3); D.crossGrid(40, 420, 400, 300, u, .6, { step: 46 }); }],
+  [(u, w) => D.spreadType('SILICON', 'CHIP', w / 2, 420, '700 70px Display', '500 24px Display', u, .3)],
+]), 'elbowLabel · puzzle · tickerBand · spreadType');
+
+shot(4.4, { type: 'fade', h: .5 }, flat('#140F22'), collage([
+  [(u, w) => { D.tagPop('Which one are you?', w / 2, 120, '700 26px Display', u, .2, { align: 'center' }); D.crossGrid(60, 190, 350, 380, u, .1);
+    D.bigGlyph('?', w / 2, 400, '900 330px Display', u, .5); D.barcode(130, 640, 210, 70, u, 1.0, { seed: 3 }); }],
+  [(u) => { D.sparkles([[120, 220, 46], [380, 160, 30], [340, 620, 60], [90, 670, 24]], u, .1);
+    E.blurIn('meet', 150, 330, 'italic 400 46px Display', u, .4, { col: ink }); E.riseType('NEURACHIP', 34, 420, 'italic 900 62px Display', u, .8, { col: ink }); }],
+  [(u, w) => { D.tagPop('Human or AI', w / 2, 150, '700 28px Display', u, .2, { align: 'center' }); D.puzzle(w / 2 + 60, 360, 110, u, .5, { a: V, b: ink });
+    heat('Everyone gets the', w / 2, 560, '600 30px Inter', u, 1.1, { cps: 16, align: 'center', fin: ink, paper: true }); D.tagPop('SAME', w / 2, 618, '800 30px Inter', u, 2.3, { bg: ink, align: 'center' }); }],
+]), 'tagPop · bigGlyph · sparkles · barcode');
 
 shot(3.6, { type: 'fade', h: .5 }, dark, (u) => E.lockup('AI × Electronics', 'motion kit', 'EVERY FRAME, ON PURPOSE.', 960, 560, u, .2), 'lockup');
 
