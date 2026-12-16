@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corner notch, five levels</title>
+<style>
+  :root { --bg: #0f1218; --card: #16213a; --line: #4a7dff; --ink: #e9edf5; --muted: #9aa6bd; }
+  body { margin: 0; padding: 48px; background: var(--bg); color: var(--ink); font: 15px/1.4 system-ui, sans-serif;
+         display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 56px 40px; }
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; color: var(--muted); }
+  .wrap { position: relative; padding: 0; }
+  .check { position: absolute; left: 0; top: 0; translate: -50% -50%; width: 1.5em; height: 1.5em; border-radius: 50%;
+           background: var(--line); display: grid; place-items: center; color: white; font-size: 24px; z-index: 1; }
+  .card { --check: 1.5em; --gap: 0.25em; --r: calc(var(--check) / 2 + var(--gap));
+          font-size: 24px; min-height: 5.5em; padding: 1em 0.8em 0.8em 1em; box-sizing: border-box;
+          background: var(--card); border: 2px solid var(--line); }
+  .card p { margin: 0; font-size: 15px; } .card p:first-child { text-align: right; } .card b { display: block; font-size: 16px; margin-top: 1.6em; }
+
+  /* 1. radius */
+  .l1 { border-radius: var(--r); }
+  /* 2. scoop */
+  .l2 { border-radius: var(--r); corner-top-left-shape: scoop; }
+  /* 3. shape(): scoop with filleted joins */
+  .l3 { /* unitless n (notch) and f (fillet) in em, since sqrt() cannot take a length squared */
+        --n: calc(1.5 / 2 + 0.25); --f: 0.25;
+        --yc: calc(sqrt(var(--n) * var(--n) + 2 * var(--n) * var(--f)) * 1em);
+        --px: calc(var(--f) * var(--n) / (var(--n) + var(--f)) * 1em);
+        --py: calc(sqrt(var(--n) * var(--n) + 2 * var(--n) * var(--f)) * var(--n) / (var(--n) + var(--f)) * 1em);
+        border-shape: shape(from var(--yc) 0,
+          hline to calc(100% - var(--r)), arc to 100% var(--r) of var(--r) cw,
+          vline to calc(100% - var(--r)), arc to calc(100% - var(--r)) 100% of var(--r) cw,
+          hline to var(--r), arc to 0 calc(100% - var(--r)) of var(--r) cw,
+          vline to var(--yc),
+          arc to var(--px) var(--py) of calc(var(--f) * 1em) cw,
+          arc to var(--py) var(--px) of calc(var(--n) * 1em) ccw,
+          arc to var(--yc) 0 of calc(var(--f) * 1em) cw,
+          close); }
+  /* 4. polygon(round): a 30deg-faceted cut */
+  .l4 { --c: calc(var(--r) * tan(15deg)); --e: calc(var(--r) + var(--c));
+        border-shape: polygon(round var(--r),
+          0 var(--e), calc(var(--c) * 2) var(--e), var(--r) var(--r), var(--e) calc(var(--c) * 2), var(--e) 0,
+          100% 0, 100% 100%, 0 100%); }
+  /* 5. diamond: move the points */
+  .l5 { --c: calc(var(--r) * sqrt(2));
+        border-shape: polygon(round var(--r),
+          0 var(--c), var(--c) calc(var(--c) * 2), calc(var(--c) * 2) var(--c), var(--c) 0,
+          100% 0, 100% 100%, 0 100%); }
+  .wrap.d .check { left: calc(1em * sqrt(2)); top: calc(1em * sqrt(2)); } /* the diamond centre (c, c), c = r * sqrt(2) with r = 1em */
+</style>
+</head>
+<body>
+  <figure><div class="wrap"><span class="check">✓</span><div class="card l1"><p>$49</p><b>Extended warranty</b><p>Two more years of free repairs</p></div></div><figcaption>1. radius</figcaption></figure>
+  <figure><div class="wrap"><span class="check">✓</span><div class="card l2"><p>$49</p><b>Extended warranty</b><p>Two more years of free repairs</p></div></div><figcaption>2. scoop</figcaption></figure>
+  <figure><div class="wrap"><span class="check">✓</span><div class="card l3"><p>$49</p><b>Extended warranty</b><p>Two more years of free repairs</p></div></div><figcaption>3. shape()</figcaption></figure>
+  <figure><div class="wrap"><span class="check">✓</span><div class="card l4"><p>$49</p><b>Extended warranty</b><p>Two more years of free repairs</p></div></div><figcaption>4. polygon(round)</figcaption></figure>
+  <figure><div class="wrap d"><span class="check">✓</span><div class="card l5"><p>$49</p><b>Extended warranty</b><p>Two more years of free repairs</p></div></div><figcaption>5. diamond</figcaption></figure>
+</body>
+</html>
