@@ -1,0 +1,10 @@
+AI × Electronics: 123.75 s film. Picture, score and sound effects are generated in code (Canvas 2D + numpy synthesis); no samples, stock footage or generated images.
+
+Fonts (SIL Open Font License 1.1, from github.com/google/fonts):
+- Inter (Rasmus Andersson)
+- JetBrains Mono (JetBrains)
+- Archivo Black (Omnibus-Type)
+- Instrument Serif, regular and italic (Instrument)
+
+Tools: Lemo-Opuscar render/sfx tools (github.com/lemomo-ai/lemo-opuscar), headless Chromium, ffmpeg.
+Element and transition vocabulary studied from a reel by visionaryclown.tv / fivelaps_ (grammar only; script, content and theme are new).
