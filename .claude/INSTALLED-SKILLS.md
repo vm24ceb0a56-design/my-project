@@ -14,6 +14,8 @@ Third-party skills run with full agent permissions; review before trusting them.
 - Automation: n8n-skills, browser-use (browser-use, remote-browser, qa)
 - Growth: knowledge-work-plugins (25 sales/finance/support picked), hormozi-ai-skill, wondelai/skills (21 picked)
 
+- Motion: motion-design (uploaded Motion Design skill pack; renders code-built ads to 4K with Node, Python, ffmpeg and Chrome)
+
 ## MCP servers (.mcp.json), keyless
 playwright, context7, shopify-dev-mcp
 
