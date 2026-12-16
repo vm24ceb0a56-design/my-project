@@ -171,7 +171,7 @@ function wedge(ang, half, len) {
 }
 function darkScene(t) {
   [OX, OY] = [cardPivot(t).x, cardPivot(t).y];
-  const lt = t - CUT, drift = lt * 0.025, grow = (len) => Math.min(len * 1.6, 900 + 2600 * lt * lt);
+  const lt = t - CUT, drift = lt * 0.025, grow = (len) => len * 1.6 * Math.min(1, (lt / 0.1) ** 1.5); // shoots out in ~0.1 s
   const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -183,9 +183,10 @@ function darkScene(t) {
   ctx.closePath(); ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
   for (const [a, hw, len, cols] of BEAMS) {
-    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * (1 + lt * 0.05);
-    const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * L, OY + Math.sin(ang) * L);
-    g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2]);
+    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.25, easeInOut(seg(lt, 0, 1.0))); // widens: speeds up, then settles
+    // colours fixed along the full beam (painted, not stretched by the growth) and solid to the tail
+    const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * len, OY + Math.sin(ang) * len);
+    g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2].replace(/,\s*0\)$/, ',1)'));
     ctx.fillStyle = g; wedge(ang, half, L); ctx.fill();
   }
   ctx.strokeStyle = 'rgba(255,220,235,0.55)'; ctx.lineWidth = 1.5; // hairlines
