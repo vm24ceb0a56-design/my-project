@@ -1,11 +1,12 @@
 ---
 name: reel-replicate
-description: Replicate a shot from a reference reel or screen recording as a code animation (Canvas 2D, Lemo-Opuscar page contract), matched by measurement - per-frame timing, acceleration, physics-real easing, anime impact frames, crisp light beams - then add it to the element reel. Use when the user sends a reel or clip and asks to copy, imitate or replicate a transition, intro or motion, or asks to tune its acceleration, impact or beams.
+description: Replicate a shot from a reference reel or screen recording as a code animation (Canvas 2D, Lemo-Opuscar page contract), matched by measurement - per-frame timing, acceleration, physics-real easing, anime impact frames, crisp light beams, shockwaves - then add it to the element reel. Use when the user sends a reel or clip and asks to copy, imitate or replicate a transition, intro or motion, asks to tune its acceleration, impact, beams or shockwave, or asks to reuse an effect from elements.mp4 in another piece (e.g. a logo reveal).
 ---
 
 # Reel replicate
 
-How the keyhole intro (`keyhole-intro/`) was matched to a lambodar_motion reel, as a repeatable method. Use it
+How the keyhole intro (`keyhole-intro/`) was matched to a lambodar_motion reel, and how its effects were reused in
+the Orbit logo reveal (`orbit/`, element 02 of the reel), as a repeatable method. Use it
 with the `lemo-opuscar` skill (page contract, renderer). The motion feel is what the user judges: get it from
 measurement, not from guesses.
 
@@ -49,6 +50,13 @@ No GitHub skill covers drawing them; the rules come from `lemo-opuscar` styles `
 - Focus lines aimed at the hit point (thin wedges from radius r0 out past the frame edge).
 - Any big shapes the reference shows (here a shaded diagonal tube and an embossed disc), in mono.
 - After the frames: shards kicked out of the hit point, screen shake decaying over ~0.3 s, and a ~5% punch-in.
+- The approved code is `fx-elements/keyhole.js` (`focusLines`, the diagonal tube in `impactFrame`, `sparks`); Orbit
+  ports it in `orbit/index.html` (`focusLines`, `tube`). When the user says "take the reference from elements.mp4",
+  copy that, not a new invention: they rejected fire bands and wavy rings as substitutes.
+- Over busy lines, give the silhouette a halo: stroke/fill the shapes in the background colour a little wider first.
+- **One full impact per piece.** Two impact frames close together read as "impact two times". A secondary hit (a ring
+  closing) gets a shockwave instead (section 4b); the full impact is kept for the main hit.
+- Quantize each impact to the output frame grid (`Math.ceil(at * FPS - 1e-6) / FPS`) so its two frames are whole frames.
 
 ## 4. Light beams
 
@@ -60,6 +68,38 @@ No GitHub skill covers drawing them; the rules come from `lemo-opuscar` styles `
   within the band.
 - Vivid colours (crimson `#e8264f`, hot pink, white cores). A large faint glare ring behind, bokeh, and a
   star flare at the origin, with `lighter` used for glow only.
+- **As a burst at a hit (Orbit):** `beams(ox, oy, centre, u, life)` in `orbit/index.html`, the same bands in black
+  and white (paper core to grey tail, dark inner slivers, hairlines, white flare). Length shoots out with
+  `smooth9(u / 0.22)`, width opens over 0.35 s, then the whole fan narrows and fades so the frame is clean black
+  again within ~1 s. Two opposite fans from behind a planet read as light bursting past it.
+
+## 4b. Shockwave
+
+For a hit that should feel lighter than impact frames (the Orbit ring closing on itself):
+- Rings race out of the shape **in its own plane** (ellipse with the ring's tilt and rotation), radius
+  `R + 1000 * outCubic(k)` over ~1.2 s, a lead ring and a fainter lagging one, line width thinning, alpha `(1-k)^1.4`.
+- A soft band of light trails each front (radial gradient over the last ~160 px, rising to the front). Thin fast
+  rings alone vanish under motion blur: the band and a bright 5 px lead are what make it read.
+- A brief white flare (~0.35 s) where the two ends met, a small camera nudge (amp ~5, punch ~1%), and a soft sound
+  (sub hit + whoosh), not the impact crack.
+
+## 4c. A shape drawn by one dot (logo reveals)
+
+The Orbit ring is traced by a single glowing dot, not assembled from parts:
+- Fraction drawn = normalized integral of a speed curve, precomputed once:
+  `v(u) = 0.9 sin²(1.5πu) + 2.2u⁶` starts at rest, speeds up, eases near two thirds, then rushes into the start point.
+- The trail is `arc(cx, 0, R, ENTRY, ENTRY + TAU * f)`; the dot is a paper core, a soft radial glow and a faint
+  four-point glare. Start it on the side nearest the light.
+- The hit lands exactly when `f` reaches 1, on a whole frame; drawing switches to the closed shape on that frame.
+- Anything that arrives afterwards (pieces falling into a planet) starts only after the close, so each action reads alone.
+
+## 4d. What this user wants from a piece (Orbit notes, 2026-12-16)
+
+- Pitch-black (`#000`) background, clean and sleek: no background waves, specks, light wedges, grain bands or
+  ambient effects. "More work only at impact": effects live in the ~1 s around a hit and clear to black.
+- Flat 2D black and white. No screentone dots, no shading on spheres, no katakana lettering ("too anime").
+- Thin lines (the ring went from 18 to 6 px).
+- `smooth9` on every ease that comes to rest (camera, tilt, slide, growth, text fades).
 
 ## 5. Check, render, ship
 
@@ -78,12 +118,19 @@ No GitHub skill covers drawing them; the rules come from `lemo-opuscar` styles `
 
 `fx-elements/` is the ~1 min reel, one shot per element (`scenes.js`, `shot(dur, trans, bg, draw, tag, light)`).
 Its shared code is in `ai-electronics/`.
-- Put the clip's code in an ES module exporting `draw(ctx, t)` (see `keyhole-intro/keyhole.js`), symlink it
-  into `fx-elements/`, and add a shot.
+- Put the clip's code in an ES module exporting `draw(ctx, t)` (see `keyhole-intro/keyhole.js`), copy it
+  into `fx-elements/`, and add a shot. For a page with its own canvases and motion blur (Orbit), the module renders
+  into its own offscreen canvas sized `ctx.canvas.width / 1920` on the first call, then draws it with
+  `drawImage(cv, 0, 0, 1920, 1080)` without resetting the transform, so the reel's slow push still applies
+  (`fx-elements/orbit.js`). Map the page's font family to the reel's (`Brand` → `Inter`) and add the weights to
+  the font list in `fx-elements/index.html`. The page stays the source; re-copy rather than edit the copy.
 - The reel runs on a `SPEED` clock (currently 1.7). A clip timed by physics plays at real speed:
   `shot(DUR * SPEED, ..., (v) => draw(g, v / SPEED), ...)`.
 - `light` can be a function of shot time, so the HUD ink can flip when the clip goes from light to dark.
-- `sh fx-elements/build.sh` renders the reel (it splits the mp4 into two parts if it goes over 60 MB).
+- `sh fx-elements/build.sh` renders the reel (it splits the mp4 into two parts if it goes over 60 MB). In a fresh
+  cloud container: `npm install` in the lemolab folder (`/root/.claude/plugins/marketplaces/lemolab`, it needs
+  `playwright-core`), then run with `LIB=<that folder> PLAYWRIGHT_CHROME=/opt/pw-browsers/chromium-*/chrome-linux64/chrome`.
+  The 66 s reel took ~5 min with 6 workers.
 
 ## Worked examples
 
