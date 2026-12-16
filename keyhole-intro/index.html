@@ -67,17 +67,18 @@ const SQ = 390, H2 = SQ / 2, CX = W * 0.5, CY = H * 0.5, TR = [CX + H2, CY - H2]
 // one gravity for the whole keyhole: the ball is thrown up from the bottom edge, overshoots the middle a little,
 // falls back and sticks there; its fall carries on as the slit tip, still accelerating, and when the tip
 // hits the bottom edge the dart shoots out at that speed and brakes with the same g
-const G = 2222, BALL_Y = -30, OVER = 40, SLIT_TOP = BALL_Y + 24;
+const G = 2222, BALL_Y = -30, OVER = 95, SLIT_TOP = BALL_Y + 24, TIP0 = BALL_Y + 50; // big overshoot = hard landing; the tip starts at the ball's underside
 const T_UP = Math.sqrt(2 * (H2 - BALL_Y + OVER) / G), T_BACK = Math.sqrt(2 * OVER / G), V_STICK = G * T_BACK;
-const T_SLIT = (-V_STICK + Math.sqrt(V_STICK * V_STICK + 2 * G * (H2 - BALL_Y))) / G, V_EXIT = V_STICK + G * T_SLIT;
+const T_SLIT = (-V_STICK + Math.sqrt(V_STICK * V_STICK + 2 * G * (H2 - TIP0))) / G, V_EXIT = V_STICK + G * T_SLIT;
+const landK = (t) => { const u = t - (EMERGE - T_SLIT); return u < 0 ? 0 : Math.exp(-u / 0.05) * Math.cos(u * 40); }; // landing shock, rings out in ~0.15s
 function keyholePath(t) {
   const p = new Path2D(), t0 = EMERGE - T_SLIT - T_BACK - T_UP, tb = t - t0; // whole chain ends exactly when the dart emerges
   if (tb >= 0) {
     const u = Math.min(tb, T_UP + T_BACK), y = H2 - (G * T_UP * u - 0.5 * G * u * u); // one throw: up, over, back down to the middle
-    p.arc(0, tb < T_UP + T_BACK ? y : BALL_Y, 64, 0, Math.PI * 2);
+    const k = landK(t); p.ellipse(0, tb < T_UP + T_BACK ? y : BALL_Y + 10 * k, 64 * (1 + 0.22 * k), 64 * (1 - 0.18 * k), 0, 0, Math.PI * 2); // squash on landing
   }
   const ts = tb - T_UP - T_BACK;
-  if (ts > 0) { const w = 50, tip = Math.min(H2, BALL_Y + V_STICK * ts + 0.5 * G * ts * ts); if (tip > SLIT_TOP) p.rect(-w / 2, SLIT_TOP, w, tip - SLIT_TOP); }
+  if (ts > 0) { const w = 50, tip = Math.min(H2, TIP0 + V_STICK * ts + 0.5 * G * ts * ts); if (tip > SLIT_TOP) p.rect(-w / 2, SLIT_TOP, w, tip - SLIT_TOP); }
   return p;
 }
 function drawCard(t, clip, mono) { // card centred on the origin; mono = flat silhouette colour
@@ -106,7 +107,7 @@ function cardPivot(t) {
 function cardZoom(t) { return (1 + 0.165 * clamp((t - TAP) / 0.8)) * (1 + 0.6 * seg(t, T_ACC, CUT) ** 2); }
 function card(t, mono) {
   if (t < TAP) {
-    ctx.save(); ctx.translate(CX, CY); const s = lerp(0.92, 1, easeOut(seg(t, 0, 0.3))); ctx.scale(s, s); drawCard(t); ctx.restore();
+    ctx.save(); ctx.translate(CX, CY + 7 * landK(t)); const s = lerp(0.92, 1, easeOut(seg(t, 0, 0.3))); ctx.scale(s, s); drawCard(t); ctx.restore();
     return;
   }
   const { x, y } = cardPivot(t), th = swingDeg(t) * Math.PI / 180, z = cardZoom(t), h = H2 + 1;
