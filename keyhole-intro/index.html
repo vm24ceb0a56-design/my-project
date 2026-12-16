@@ -92,7 +92,8 @@ function swingDeg(t) {
 function cardPivot(t) {
   const dt = Math.max(0, t - TAP), f = 0.35 * (1 - Math.exp(-dt / 0.07)) + 0.65 * clamp(dt / 0.805);
   const bx = TR[0] - 250 * f, by = TR[1] + 195 * f, u = seg(t, T_ACC, CUT) ** 2;
-  return { x: lerp(bx, FX, u), y: lerp(by, FY, u) };
+  const lt = Math.max(0, t - CUT); // after the cut the corner keeps sliding down-left, gently speeding up (measured ~60px over 1.5s)
+  return { x: lerp(bx, FX, u) - 30 * lt - 8 * lt * lt, y: lerp(by, FY, u) + 20 * lt + 5 * lt * lt };
 }
 function cardZoom(t) { return (1 + 0.165 * clamp((t - TAP) / 0.8)) * (1 + 0.6 * seg(t, T_ACC, CUT) ** 2); }
 function card(t, mono) {
@@ -183,27 +184,33 @@ function cursor(t, ink = '#fff') {
 }
 
 // ---------- dark scene: light-beam burst from a flare ----------
-const BEAMS = [ // angle (rad, from +x toward up), half-width, length, colours
-  [-0.98, 0.10, 2400, ['rgba(255,255,255,1)', 'rgba(255,190,210,0.9)', 'rgba(255,60,110,0)']],
-  [-0.86, 0.05, 2400, ['rgba(255,255,255,1)', 'rgba(255,140,175,0.85)', 'rgba(240,30,85,0)']],
-  [-1.12, 0.07, 2200, ['rgba(255,110,150,1)', 'rgba(255,40,95,0.85)', 'rgba(200,15,65,0)']],
-  [-0.74, 0.08, 2300, ['rgba(255,95,140,0.95)', 'rgba(245,30,85,0.8)', 'rgba(170,10,55,0)']],
-  [-1.25, 0.035, 2000, ['rgba(255,215,230,0.9)', 'rgba(255,70,120,0.6)', 'rgba(200,15,65,0)']],
+// separate bands measured on an arc around the flare in the reference (deg, half-width deg, inner->tail colours, inner sliver):
+// crisp edges, dark gaps between them, nothing blended together
+const D = Math.PI / 180;
+const BANDS = [
+  [-70, 4.0, ['#ff4f78', '#e8264f'], 'rgba(120,10,45,0.55)'],
+  [-53, 5.5, ['#ff7ea3', '#8c1a40'], 'rgba(255,170,200,0.45)'],
+  [-39, 7.0, ['#ffffff', '#ffd3df'], 'rgba(255,150,185,0.55)'],
+  [-25, 6.0, ['#ff5a82', '#c81c44'], 'rgba(60,6,30,0.7)'],
 ];
-const RED_BANDS = [[-1.18, 0.13, 0.3], [-0.66, 0.11, 2.1], [-0.93, 0.16, 4.2]]; // solid crimson bands under the light, wavy edges
 // wedge whose two edges flow: each edge bends by a travelling wave that grows toward the tail
-function wavyWedge(ang, half, len, ph, lt) {
+// smooth step that bulges an edge outward past fraction p of the beam
+const bulge = (k, p) => 1 / (1 + Math.exp(-(k - p) / 0.045));
+// wedge whose edges carry soft step-bulges that slide out along the beam, plus a slow ripple: the flowing curves
+function wavyWedge(ang, half, len, ph, lt, amp = 0.05) {
   ctx.beginPath(); ctx.moveTo(OX, OY);
   for (const [side, dir] of [[-1, 1], [1, -1]]) {
-    for (let i = 0; i <= 24; i++) {
-      const k = dir > 0 ? i / 24 : 1 - i / 24, d = k * len;
-      const a = ang + side * half + 0.12 * k * Math.sin(k * 5 + ph + side - lt * 2.6);
+    const p1 = 0.22 + 0.18 * (0.5 + 0.5 * Math.sin(ph * 3.1 + side)) + lt * 0.14, p2 = p1 + 0.28 + 0.1 * Math.sin(ph * 1.7 - side);
+    const s1 = Math.sin(ph * 2.3 + side * 1.9) > 0 ? 1 : -1;
+    for (let i = 0; i <= 48; i++) {
+      const k = dir > 0 ? i / 48 : 1 - i / 48, d = k * len;
+      const off = amp * (s1 * bulge(k, p1) - 0.6 * s1 * bulge(k, p2)) + 0.02 * k * Math.sin(k * 6 + ph - lt * 2.2);
+      const a = ang + side * (half + off * Math.min(1, k * 4));
       ctx.lineTo(OX + Math.cos(a) * d, OY + Math.sin(a) * d);
     }
   }
   ctx.closePath();
-}
-let OX = FX, OY = FY; // beam origin = the shooting corner
+}let OX = FX, OY = FY; // beam origin = the shooting corner
 function wedge(ang, half, len) {
   ctx.beginPath(); ctx.moveTo(OX, OY);
   ctx.lineTo(OX + Math.cos(ang - half) * len, OY + Math.sin(ang - half) * len);
@@ -221,26 +228,21 @@ function darkScene(t) {
   const gx = OX + 180 + lt * 30, gy = OY - 520, ring = ctx.createRadialGradient(gx, gy, 380, gx, gy, 560);
   ring.addColorStop(0, 'rgba(120,60,150,0.10)'); ring.addColorStop(0.85, 'rgba(160,80,170,0.16)'); ring.addColorStop(0.92, 'rgba(255,170,220,0.22)'); ring.addColorStop(1, 'rgba(120,60,150,0)');
   ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(gx, gy, 560, 0, 7); ctx.fill();
-  for (const [a, hw, ph] of RED_BANDS) {
-    const half = hw * lerp(0.12, 1.9, smooth9(seg(lt + 0.56, 0, 0.8)));
-    const g = ctx.createLinearGradient(OX, OY, OX + Math.cos(a) * 2000, OY + Math.sin(a) * 2000);
-    g.addColorStop(0, '#ff4d7a'); g.addColorStop(0.5, '#e8264f'); g.addColorStop(1, '#b3143c');
-    ctx.fillStyle = g; wavyWedge(a + drift, half, grow(2600), ph, lt); ctx.fill();
-  }
   // red ribbon swell along the lower right
   ctx.fillStyle = '#ec2a58';
   ctx.beginPath(); ctx.moveTo(OX, OY);
   for (let x = OX; x <= W + 20; x += 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
   for (let x = W + 20; x >= OX; x -= 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
   ctx.closePath(); ctx.fill();
+  const widen = lerp(0.12, 1, smooth9(seg(lt + 0.56, 0, 0.8))); // ~90% wide on the first frame, then settles
+  BANDS.forEach(([deg, hw, [c0, c1], inner], i) => {
+    const ang = deg * D + drift * (deg < -50 ? -1 : 1), half = hw * D * widen, L = grow(2600);
+    const g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * 1800, OY + Math.sin(ang) * 1800);
+    g.addColorStop(0, c0); g.addColorStop(1, c1);
+    ctx.fillStyle = g; wavyWedge(ang, half, L, i * 1.7, lt, half * 0.35); ctx.fill();
+    if (inner) { ctx.fillStyle = inner; wavyWedge(ang + half * 0.25, half * 0.45, L, i * 1.7 + 2, lt, half * 0.5); ctx.fill(); }
+  });
   ctx.globalCompositeOperation = 'lighter';
-  for (const [a, hw, len, cols] of BEAMS) {
-    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.9, smooth9(seg(lt + 0.56, 0, 0.8))); // widening also starts before the cut: ~90% wide on the first frame // widens: speeds up, then settles
-    // colours fixed along the full beam (painted, not stretched by the growth) and solid to the tail
-    const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * len, OY + Math.sin(ang) * len);
-    g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2].replace(/,\s*0\)$/, ',1)'));
-    ctx.fillStyle = g; wavyWedge(ang, half, L, a * 9, lt); ctx.fill();
-  }
   ctx.strokeStyle = 'rgba(255,220,235,0.55)'; ctx.lineWidth = 1.5; // hairlines
   for (const a of [-1.05, -0.62, -0.42]) { const ang = a + drift; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + Math.cos(ang) * grow(2400), OY + Math.sin(ang) * grow(2400)); ctx.stroke(); }
   // flare: glow, four-point star, bokeh
