@@ -185,7 +185,7 @@ function darkScene(t) {
   ctx.closePath(); ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
   for (const [a, hw, len, cols] of BEAMS) {
-    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.25, smooth9(seg(lt + 0.56, 0, 0.8))); // widening also starts before the cut: ~90% wide on the first frame // widens: speeds up, then settles
+    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.9, smooth9(seg(lt + 0.56, 0, 0.8))); // widening also starts before the cut: ~90% wide on the first frame // widens: speeds up, then settles
     // colours fixed along the full beam (painted, not stretched by the growth) and solid to the tail
     const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * len, OY + Math.sin(ang) * len);
     g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2].replace(/,\s*0\)$/, ',1)'));
