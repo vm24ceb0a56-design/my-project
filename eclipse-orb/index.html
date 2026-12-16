@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eclipse orb</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;height:100vh;margin:auto}</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<script type="module">
+import { draw, DUR } from './orb.js';
+const ctx = document.getElementById('c').getContext('2d');
+window.render = (t) => draw(ctx, t);
+window.DUR = DUR;
+window.READY = true;
+if (!navigator.webdriver) { const t0 = performance.now(); (function loop() { window.render(((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(loop); })(); }
+</script>
+</body>
+</html>
