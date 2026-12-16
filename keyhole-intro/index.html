@@ -9,9 +9,9 @@
 <canvas id="c" width="1920" height="1080"></canvas>
 <script>
 // Standalone 5.6 s intro: cream flowers + red keyhole square that splits, hard cut to a pink light-beam burst.
-const W = 1920, H = 1080, DUR = 5.6, CUT = 4.3; // hard cut just after the swung halves collide
+const W = 1920, H = 1080, DUR = 5.6, CUT = 4.11; // hard cut as the swung halves collide
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-const FX = 620, FY = 860; // the corner the card breaks at ends here and becomes the flare
+const FX = 540, FY = 845; // the corner the card breaks at ends here and becomes the flare
 const RED = '#c8193c', KEY = '#e9e6e0', CREAM = '#efece5';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -70,37 +70,60 @@ function keyholePath(t) {
   if (slot > 0) { const w = 50, top = dy + 24, bottom = lerp(top, H2, slot); p.rect(-w / 2, top, w, bottom - top); }
   return p;
 }
-function drawCard(t, clip) { // card centred on the origin
+function drawCard(t, clip, mono) { // card centred on the origin; mono = flat silhouette colour
   ctx.save();
   if (clip) { ctx.beginPath(); clip.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.clip(); }
+  if (mono) { ctx.fillStyle = mono; ctx.fillRect(-H2, -H2, SQ, SQ); ctx.restore(); return; }
   ctx.shadowColor = 'rgba(120,10,30,0.22)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
   ctx.fillStyle = RED; ctx.fillRect(-H2, -H2, SQ, SQ);
   ctx.shadowColor = 'transparent'; ctx.fillStyle = KEY; ctx.fill(keyholePath(t));
   ctx.restore();
 }
-const TAP = 3.12, COL = 3.9, SWING = 2.356; // halves swing 135° each, until their outer legs meet
-// the tap is an impact at the corner: the cut card breaks there like a stick; both halves swing about the corner,
-// still fast when their far legs slam together into one right-angled triangle that opens up and to the right
-function cardPivot(t) {
-  const x = seg(t, TAP + 0.02, COL), d = easeOut(x), m = seg(t, COL - 0.12, CUT) ** 2.6; // m: the corner shoots off, accelerating
-  const k = x * (1.4 - 0.4 * x) - 0.035 * Math.sin(Math.PI * seg(t, COL, COL + 0.12)); // small rebound after they slam
-  return { k, x: lerp(TR[0] - 110 * d, FX, m), y: lerp(TR[1] + 210 * d, FY, m) };
+// ---------- motion measured frame by frame from the reference (its pts, not frame counts: it is a variable-rate screen recording) ----------
+const TAP = 3.155, T_ACC = 3.96, IMP1 = 3.19, IMP2 = 3.222, IMP_END = 3.255;
+// swing per half (deg): snaps ~60° within 0.1 s of the hit, drifts ~42°/s, then accelerates (~3400°/s²) until the outer legs collide at 135°
+function swingDeg(t) {
+  const dt = Math.max(0, t - TAP), acc = Math.max(0, t - T_ACC);
+  return Math.min(135, 62 * (1 - Math.exp(-dt / 0.055)) + 42 * dt + 1700 * acc * acc);
 }
-function card(t) {
-  if (t < TAP + 0.02) {
+// the joint (tapped corner): jolts, creeps down-left, then shoots to the flare spot with acceleration
+function cardPivot(t) {
+  const dt = Math.max(0, t - TAP), f = 0.35 * (1 - Math.exp(-dt / 0.07)) + 0.65 * clamp(dt / 0.805);
+  const bx = TR[0] - 250 * f, by = TR[1] + 195 * f, u = seg(t, T_ACC, CUT) ** 2;
+  return { x: lerp(bx, FX, u), y: lerp(by, FY, u) };
+}
+function cardZoom(t) { return (1 + 0.165 * clamp((t - TAP) / 0.8)) * (1 + 0.6 * seg(t, T_ACC, CUT) ** 2); }
+function card(t, mono) {
+  if (t < TAP) {
     ctx.save(); ctx.translate(CX, CY); const s = lerp(0.92, 1, easeOut(seg(t, 0, 0.3))); ctx.scale(s, s); drawCard(t); ctx.restore();
     return;
   }
-  const { k, x, y } = cardPivot(t), h = H2 + 1;
+  const { x, y } = cardPivot(t), th = swingDeg(t) * Math.PI / 180, z = cardZoom(t), h = H2 + 1;
   for (const [dir, clip] of [[1, [[-h, -h], [h, -h], [-h, h]]], [-1, [[h, -h], [h, h], [-h, h]]]]) {
-    const zoom = 1 + 0.6 * seg(t, COL - 0.3, CUT) ** 3; // the joined triangle rushes at the camera before the cut
-    ctx.save(); ctx.translate(x, y); ctx.rotate(dir * SWING * k); ctx.scale(zoom, zoom); ctx.translate(-H2, H2); drawCard(t, clip); ctx.restore();
+    ctx.save(); ctx.translate(x, y); ctx.rotate(dir * th); ctx.scale(z, z); ctx.translate(-H2, H2); drawCard(t, clip, mono); ctx.restore();
   }
 }
+// two impact frames right after the hit: black with white halves, then the inverse, with a light streak along the cut
+function impactFrame(t) {
+  const dark = t < IMP2, bg = dark ? '#050505' : '#f4f4f4', ink = dark ? '#ffffff' : '#0a0a0a';
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const { x, y } = cardPivot(t);
+  ctx.save(); ctx.translate(x, y + 120); ctx.rotate(-Math.PI / 4);
+  const band = ctx.createLinearGradient(0, -110, 0, 110);
+  const lit = dark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)';
+  band.addColorStop(0, 'rgba(128,128,128,0)'); band.addColorStop(0.5, lit); band.addColorStop(1, 'rgba(128,128,128,0)');
+  ctx.fillStyle = band; ctx.fillRect(-2400, -110, 4800, 220); ctx.restore();
+  const rg = ctx.createRadialGradient(x + 380, y - 420, 120, x + 380, y - 420, 520);
+  rg.addColorStop(0, 'rgba(128,128,128,0)'); rg.addColorStop(0.8, dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.18)'); rg.addColorStop(1, 'rgba(128,128,128,0)');
+  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  card(t, ink);
+}
 
-// ---------- dart: slides out of the slot, runs a circular arc (speeding up, then easing off) and bumps the top-right corner ----------
-const EMERGE = 1.6, ARC0 = 1.85;
-const SLOT = [CX, CY + H2 - 24], S0 = [CX, CY + H2 + 44];
+// ---------- dart: slides out of the slot, lingers along the bottom, then accelerates round the arc and hits the corner at full speed ----------
+const EMERGE = 1.62, ARC0 = 1.773;
+const SLOT = [CX, CY + H2 - 24], S0 = [CX + 30, CY + H2 + 70];
+// progress along the arc, taken from the reference track's arc length at each timestamp
+const DART_U = [[1.773, 0], [1.84, 0.047], [1.906, 0.079], [2.006, 0.117], [2.106, 0.148], [2.206, 0.171], [2.306, 0.188], [2.405, 0.202], [2.504, 0.219], [2.604, 0.244], [2.671, 0.27], [2.897, 0.426], [3.098, 0.763], [3.131, 0.893], [3.155, 1]];
 const ARC = (() => { // circle through S0 and the corner, centre pushed out to the right
   const mx = (S0[0] + TR[0]) / 2, my = (S0[1] + TR[1]) / 2, dx = TR[0] - S0[0], dy = TR[1] - S0[1], n = Math.hypot(dx, dy);
   const cx = mx + (-dy / n) * 240, cy = my + (dx / n) * 240, r = Math.hypot(S0[0] - cx, S0[1] - cy);
@@ -108,23 +131,26 @@ const ARC = (() => { // circle through S0 and the corner, centre pushed out to t
   if (a1 > a0) a1 -= Math.PI * 2;
   return { cx, cy, r, a0, a1 };
 })();
+function dartU(t) {
+  for (let i = 1; i < DART_U.length; i++) if (t <= DART_U[i][0]) { const [t0, u0] = DART_U[i - 1], [t1, u1] = DART_U[i]; return lerp(u0, u1, (t - t0) / (t1 - t0)); }
+  return 1;
+}
 function dartPos(t) {
   if (t < ARC0) { const k = easeOut(seg(t, EMERGE, ARC0)); return [lerp(SLOT[0], S0[0], k), lerp(SLOT[1], S0[1], k)]; }
-  if (t < TAP) { const a = lerp(ARC.a0, ARC.a1, easeInOut(seg(t, ARC0, TAP))); return [ARC.cx + Math.cos(a) * ARC.r, ARC.cy + Math.sin(a) * ARC.r]; }
+  if (t < TAP) { const a = lerp(ARC.a0, ARC.a1, dartU(t)); return [ARC.cx + Math.cos(a) * ARC.r, ARC.cy + Math.sin(a) * ARC.r]; }
   const { x, y } = cardPivot(t); return [x, y];
 }
-function cursor(t) {
-  if (t < EMERGE) return;
-  const [x, y] = dartPos(t), [px, py] = dartPos(Math.max(EMERGE, Math.min(t, TAP - 0.005) - 0.02));
+function cursor(t, ink = '#fff') {
+  if (t < EMERGE || t >= CUT) return;
+  const [x, y] = dartPos(t), [px, py] = dartPos(Math.max(EMERGE, Math.min(t, TAP - 0.004) - 0.012));
   const head = t < TAP ? Math.atan2(y - py, x - px) : Math.atan2(TR[1] - py, TR[0] - px);
-  const squash = 1 - 0.35 * Math.sin(Math.PI * seg(t, TAP - 0.03, TAP + 0.1));
+  const squash = 1 - 0.35 * Math.sin(Math.PI * seg(t, TAP - 0.02, TAP + 0.1));
   const ring = seg(t, TAP, TAP + 0.35);
-  if (ring > 0 && ring < 1) { ctx.strokeStyle = `rgba(255,255,255,${0.85 * (1 - ring)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(TR[0], TR[1], 10 + ring * 50, 0, 7); ctx.stroke(); }
+  if (ring > 0 && ring < 1 && ink === '#fff') { ctx.strokeStyle = `rgba(255,255,255,${0.85 * (1 - ring)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(TR[0], TR[1], 10 + ring * 50, 0, 7); ctx.stroke(); }
   ctx.save(); ctx.translate(x, y); ctx.rotate(head); ctx.scale(1.6, 1.6);
   ctx.scale(squash * easeOut(seg(t, EMERGE, EMERGE + 0.2)), 1 / squash);
-  ctx.globalAlpha = 1 - seg(t, COL - 0.2, COL);
   ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 9; ctx.lineJoin = 'round';
+  ctx.fillStyle = ink; ctx.strokeStyle = ink; ctx.lineWidth = 9; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-17, -15); ctx.lineTo(19, 0); ctx.lineTo(-17, 15); ctx.closePath();
   ctx.stroke(); ctx.fill(); ctx.restore();
 }
@@ -145,7 +171,7 @@ function wedge(ang, half, len) {
 }
 function darkScene(t) {
   [OX, OY] = [cardPivot(t).x, cardPivot(t).y];
-  const lt = t - COL, drift = lt * 0.025, grow = (len) => Math.min(len * 1.6, 990 + 2600 * lt * lt);
+  const lt = t - CUT, drift = lt * 0.025, grow = (len) => Math.min(len * 1.6, 900 + 2600 * lt * lt);
   const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -155,7 +181,7 @@ function darkScene(t) {
   for (let x = OX; x <= W + 20; x += 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
   for (let x = W + 20; x >= OX; x -= 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
   ctx.closePath(); ctx.fill();
-  const tri = 990 + 2600 * lt * lt, tg = ctx.createLinearGradient(OX, OY, OX + tri * 0.5, OY - tri * 0.5);
+  const tri = 900 + 2600 * lt * lt, tg = ctx.createLinearGradient(OX, OY, OX + tri * 0.5, OY - tri * 0.5);
   tg.addColorStop(0, RED); tg.addColorStop(1, 'rgba(200,25,60,0.55)');
   const ga = ctx.globalAlpha; ctx.globalAlpha = ga * (1 - easeOut(seg(lt, 0, 0.9))); ctx.fillStyle = tg;
   ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX, OY - tri); ctx.lineTo(OX + tri, OY); ctx.closePath(); ctx.fill(); ctx.globalAlpha = ga;
@@ -188,18 +214,18 @@ function darkScene(t) {
   if (out > 0) { ctx.fillStyle = `rgba(0,0,0,${out})`; ctx.fillRect(0, 0, W, H); }
 }
 
-function cornerGlow(t) {
-  const g = seg(t, COL - 0.3, COL + 0.05);
+function cornerGlow(t) { // the joint heats up as it shoots off
+  const g = seg(t, T_ACC, CUT);
   if (!g) return;
-  const { x, y } = cardPivot(t), r = 60 + 220 * g;
+  const { x, y } = cardPivot(t), r = 60 + 260 * g;
   const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
   rg.addColorStop(0, `rgba(255,255,255,${g})`); rg.addColorStop(0.15, `rgba(255,60,110,${0.95 * g})`); rg.addColorStop(1, 'rgba(220,20,70,0)');
   ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
 }
 window.render = (t) => {
-  const mix = easeInOut(seg(t, COL, CUT)); // 0: cream scene, 1: beams
-  if (mix < 1) { creamScene(t); card(t); cursor(t); cornerGlow(t); }
-  if (mix > 0) { ctx.save(); ctx.globalAlpha = mix; darkScene(t); ctx.restore(); }
+  if (t >= IMP1 && t < IMP_END) { impactFrame(t); cursor(t, t < IMP2 ? '#fff' : '#0a0a0a'); return; }
+  if (t < CUT) { creamScene(t); card(t); cursor(t); cornerGlow(t); return; }
+  darkScene(t); // hard cut, as in the reference
 };
 window.DUR = DUR;
 window.READY = true;
