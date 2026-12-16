@@ -30,3 +30,7 @@
 | Hard lines around filled gaps in a frame | the fill stops at the anti-aliased edge | dilate the fill mask a few pixels |
 | A render stopped halfway or the computer crashed | it's a heavy job | re-run the same command: finished frames are skipped. Test at 1080 before going higher |
 | A blank contact sheet from ffmpeg | `-frames:v N` with `tile` counts sheets, not frames | trim with `-t`, then `tile`, then `-frames:v 1` |
+| A fast shockwave ring is invisible in the video | thin rings smear away under motion blur | a bright 5 px lead ring plus a soft band of light trailing it |
+| "Impact two times" | two impact frames a second apart | one full impact per piece; the lighter hit gets a shockwave |
+| Silhouette lost in the impact frame | shapes drawn in the same colour as the lines behind them | a background-coloured halo around the shapes first |
+| `contact_sheet.py` writes an empty image | stills named `t_5.5.jpg` (lemolab `still.mjs`) | rename to `5.5.jpg` first |
