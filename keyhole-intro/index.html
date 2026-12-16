@@ -171,7 +171,7 @@ function wedge(ang, half, len) {
 }
 function darkScene(t) {
   [OX, OY] = [cardPivot(t).x, cardPivot(t).y];
-  const lt = t - CUT, drift = lt * 0.025, grow = (len) => len * 1.6 * Math.min(1, (lt / 0.1) ** 1.5); // shoots out in ~0.1 s
+  const lt = t - CUT, drift = lt * 0.025, grow = (len) => len * 1.6 * Math.min(1, ((lt + 0.093) / 0.1) ** 1.5); // shot started before the cut: ~90% out on the first frame, only the tail end shows
   const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
