@@ -1,31 +1,34 @@
 ---
 name: design-polish
-description: Final pre-publish polish pass for a web UI — a 17-point checklist (alignment edges, meta/OG tags, frame rate, single-hue shades, one-line buttons, eased gradients, slashed zeros, grouped fades, contrasting highlights, design-system tokens, focus rings, no horizontal scroll, no thin small text, non-color urgency, svh heights, tinted shadows, hanging quotes). Use when the user asks to polish, finish or ship-check a site or page before publishing.
+description: Quick 20-point pre-publish checklist for a web UI (alignment lines, meta/preview image, 24+ fps, one gray temperature, no wrapping buttons, eased gradients, middle-truncated file names, slashed zeros, grouped fades, highlights, palette status colors, five font sizes, focus ring, no sideways scroll, no image-swap flash, no thin small text, urgency in words, svh, tinted shadows, hanging quotes). Use for a fast ship-check before publishing; for a full scored, frame-by-frame pass use charles-polish.
 metadata:
-  source: Transcribed from the Instagram reel "17 Design Polish Tips to Give Claude (Before you publish)" by @charles.unemployed (instagram.com/reel/Dg2mDu4Rx75). Not the author's private "polish skill", which is only sent by DM.
+  source: Charles Liu's "20 Design Polish Tips to Give Claude" prompt (sheet sent via @charles.unemployed's Instagram reel Dg2mDu4Rx75). His note says the prompt's frame is Niki Aroca's. Tips come from charles-polish, charles-design-principles, MDN, Apple, Vercel and web.dev.
 ---
 
 # Design polish
 
-Run this after the page works, before publishing. Go through every item, fix what fails, and report each as pass / fixed / n/a.
+I don't want this vibe-coded site to look vibe-coded. Go through all 20, fix what fails, and report each as pass / fixed / n/a. For the exact values behind a tip, read `charles-design-principles` (and `charles-polish` for motion and states).
 
-1. **Fewer alignment lines.** Content in a block shares one left edge. Icon, title, subtitle, list and button should not each start at a different x. One stray edge is what looks off.
-2. **Meta tags + preview image.** `<title>`, `meta description`, `og:title`, `og:description`, `og:image` (1200×630), `twitter:card=summary_large_image`, favicon.
-3. **24 fps or more.** Animations run at 60 fps: animate only `transform` and `opacity`, no stepped/throttled JS loops. Below 24 fps motion looks choppy.
-4. **All shades the same hue.** Tints, borders and text in a colored area come from one hue (vary lightness/chroma, e.g. in `oklch`), not unrelated grays or hues.
-5. **Buttons on one line.** Button labels never wrap: `white-space: nowrap`, short labels, and let buttons stack or go full width on small phones instead.
-6. **Eased gradients.** Fades to a color use several stops on an ease curve (or a scrim with many stops), not a straight two-stop linear fade that leaves a hard line.
-7. **Slashed zeros in code.** Codes, IDs, keys and numbers people copy use `font-variant-numeric: slashed-zero` (and `tabular-nums` where they align), so nobody mixes up 0 and O.
-8. **Fade overlaps as a group.** Overlapping items (avatar stacks, layered cards) fade/animate their container's `opacity`, not each item's, or the overlaps show through.
-9. **Highlights stick out.** The active/selected state has clear contrast and sits on the same edges as its siblings, so the active row doesn't jump sideways.
-10. **Use my design system.** Every color, space, radius, font size and shadow comes from the project's tokens/variables. No one-off hex values or magic pixel numbers.
-11. **Keep the focus ring.** Never `outline: none` without a replacement. Use a visible `:focus-visible` style on every interactive element.
-12. **Nothing scrolls sideways.** No horizontal overflow at 320px: wrap long URLs/words (`overflow-wrap: anywhere`), `max-width: 100%` on media, check fixed widths.
-13. **No thin small text.** No light/thin weights (≤300) below ~18px; small text uses regular weight or heavier, since thin strokes vanish at small sizes.
-14. **Urgency in words.** Status and errors never rely on color alone. Pair red/green with a word, icon or label ("Overdue", "Card declined"), since not everyone can see red.
-15. **Full screens in svh.** Full-height sections use `100svh` (or `dvh` where it should resize), not `100vh`, which mobile browser bars overflow.
-16. **Tint shadows on color.** Shadows on a colored background are a darker shade of that color, not gray/black, which look dirty.
-17. **Hang the quote marks.** Opening quote marks hang outside the text edge (`hanging-punctuation: first` plus a negative text-indent fallback), so every line starts on one edge.
+1. **Use fewer alignment lines.** "Off" is usually one stray line.
+2. **Add meta tags and a preview image.** A search result or a shared link shows a real title, a description and a picture (`<title>`, description, `og:*`, `twitter:card`, 1200×630 image, favicon).
+3. **Don't let animations drop below 24 fps.** Motion stays smooth instead of stuttering: animate only `transform` and `opacity`.
+4. **Keep all grays one temperature.** One cool gray in a warm page feels wrong even when nobody can say why.
+5. **Never let button text wrap.** Buttons stop breaking onto two lines on small phones.
+6. **Use eased gradients, not linear ones.** No hard line where a fade ends, on any gradient: a color band fading into the page, a hero background, an overlay.
+7. **Truncate file names in the middle, not the end.** Files that start the same stop looking identical: the version and file type at the end still show.
+8. **Use slashed zeros in codes.** Nobody misreads 0 and O in a code or key (`font-variant-numeric: slashed-zero`).
+9. **Fade overlapping things as one group.** Stacked avatars and cards stop showing through each other mid-fade.
+10. **Let highlights stick out past the text.** The selected row's icon and text stay on the same line as the rest.
+11. **Match status colors to my palette.** Success and error colors stop looking borrowed from a template.
+12. **Use five font sizes at most.** A calmer page with a clear order.
+13. **Never remove the focus ring.** Keyboard users keep their place.
+14. **Make sure nothing scrolls sideways.** A long link can't push the whole page sideways on a phone.
+15. **Stop image swaps from flashing.** Image swaps stop flashing the background mid-swap.
+16. **No thin fonts on small text.** Small text stays readable.
+17. **Show urgency in words, not just red.** A due date can't be missed.
+18. **Switch to svh so pages don't jump.** Full-screen sections fit the phone and hold still when the address bar hides on scroll.
+19. **Tint shadows on colored backgrounds.** Shadows stop looking like gray smudges on color.
+20. **Hang quote marks outside the text.** A quote's lines share one clean edge.
 
 ## Check
 
