@@ -175,12 +175,12 @@ export function donut(cx, cy, R, pct, u, t0, { dur = 1.4, lw = 18, col = V, trac
 // bar chart: axis + grid, bars rise in a travelling wave with overshoot (then keep a gentle ripple),
 // last bar is the accent; a trend line then draws across with a tooltip pill riding its head
 export function barChart(x, y, w, h, vals, u, t0, o = {}) {
-  const { stagger = .07, dur = .7, ink = INK, bar = INK, acc = V, line = BLUE, title = '', months = 'JFMAMJJASOND', fmt = (v) => `↑ ${v.toFixed(1)}k`, trend = vals } = o;
+  const { stagger = .07, dur = .7, ink = INK, bar = INK, acc = V, line = BLUE, title = '', months = 'JFMAMJJASOND', fmt = (v) => `↑ ${v.toFixed(1)}k`, trend = vals, labels = true } = o; // labels: false = graphic only, no numbers or text
   const n = vals.length, sw = w / n, bw = sw * .58, ga = seg(u, t0 - .4, t0);
   g.save(); g.globalAlpha = ga; g.lineWidth = 1;
-  for (let q = 0; q <= 4; q++) { const yy = y - h * q / 4; g.globalAlpha = ga * (q ? .14 : .5); g.strokeStyle = ink; g.beginPath(); g.moveTo(x, yy + .5); g.lineTo(x + w, yy + .5); g.stroke(); g.globalAlpha = ga * .55; txt(String(q * 25), x - 14, yy + 5, '500 13px Mono', ink, 'right'); }
+  for (let q = 0; q <= 4; q++) { const yy = y - h * q / 4; g.globalAlpha = ga * (q ? .14 : .5); g.strokeStyle = ink; g.beginPath(); g.moveTo(x, yy + .5); g.lineTo(x + w, yy + .5); g.stroke(); if (labels) { g.globalAlpha = ga * .55; txt(String(q * 25), x - 14, yy + 5, '500 13px Mono', ink, 'right'); } }
   if (title) txt(title, x, y - h - 30, '700 16px Mono', ink);
-  for (let i = 0; i < n; i++) txt(months[i % months.length], x + (i + .5) * sw, y + 28, '500 13px Mono', ink, 'center');
+  if (labels) for (let i = 0; i < n; i++) txt(months[i % months.length], x + (i + .5) * sw, y + 28, '500 13px Mono', ink, 'center');
   g.restore();
   for (let i = 0; i < n; i++) {
     const k = seg(u, t0 + i * stagger, t0 + i * stagger + dur); if (k <= 0) continue;
@@ -194,6 +194,7 @@ export function barChart(x, y, w, h, vals, u, t0, o = {}) {
   g.save(); g.strokeStyle = line; g.lineWidth = 3.5; g.lineJoin = 'round'; g.beginPath(); g.moveTo(P[0][0], P[0][1]);
   for (let i = 1; i <= j; i++) g.lineTo(P[i][0], P[i][1]); g.lineTo(hx, hy); g.stroke();
   g.fillStyle = line; g.beginPath(); g.arc(hx, hy, 7, 0, 7); g.fill(); g.restore();
+  if (!labels) return;
   const s = fmt(lerp(trend[j], trend[j + 1], f) * 10), tw = width(s, '700 15px Mono') + 26;
   g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 14; rr(hx - tw / 2, hy - 56, tw, 32, 16); g.fillStyle = DARK; g.fill(); g.restore();
   txt(s, hx, hy - 35, '700 15px Mono', INK, 'center');
