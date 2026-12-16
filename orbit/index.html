@@ -25,7 +25,7 @@ const B = {
   cam: [0, 6.4],         // camera pull-back and roll; locked after this
 };
 const FPS = 25, END = 8, W = 1920, H = 1080, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
-const IMPACTS = [{ at: B.trace[1], amp: 18, punch: 0.035, seed: 3 }, { at: B.gather[1], amp: 38, punch: 0.06, seed: 7 }]
+const IMPACTS = [{ at: B.trace[1], amp: 5, punch: 0.012, seed: 3, frames: false }, { at: B.gather[1], amp: 38, punch: 0.06, seed: 7, frames: true }]   // ring close: a shockwave only; planet hit: impact frames
   .map(m => ({ ...m, at: Math.ceil(m.at * FPS - 1e-6) / FPS }));   // each impact starts on a whole frame
 const INK = '#000000', PAPER = '#F3F0E8', GREY = '#8E8C88';
 const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const MAIN = cv.getContext('2d');
@@ -96,9 +96,22 @@ function beams(ox, oy, centre, u, life, seed) {   // u: seconds since the hit; s
     ctx.fillStyle = g; ctx.fillRect(ox - sx * len - sy * 2.5, oy - sy * len - sx * 2.5, sx * len * 2 + sy * 5, sy * len * 2 + sx * 5); }
   ctx.restore();
 }
+function shockwave(u, cx) {   // thin rings racing out of the closed orbit, in its plane, thinning and fading; a brief flare where the dot joined
+  if (u < 0 || u > 1.3) return; const ry = ringRy(IMPACTS[0].at + u), rot = ringRot(IMPACTS[0].at + u);
+  ctx.save(); ctx.translate(cx, 0); ctx.rotate(rot); ctx.scale(1, ry);
+  [[0, 1, 5], [0.1, 0.45, 2.5]].forEach(([lag, a, w]) => { const k = clamp01((u - lag) / 1.2); if (k <= 0 || k >= 1) return; const r = R + 1000 * outCubic(k), fade = a * Math.pow(1 - k, 1.4), band = 160 * (1 - 0.5 * k);
+    const g = ctx.createRadialGradient(0, 0, r - band, 0, 0, r);   // a soft band of light trailing the front
+    g.addColorStop(0, 'rgba(243,240,232,0)'); g.addColorStop(0.85, `rgba(243,240,232,${0.16 * fade})`); g.addColorStop(1, `rgba(243,240,232,${0.3 * fade})`);
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.arc(0, 0, r - band, 0, TAU, true); ctx.fill();
+    ctx.globalAlpha = fade; ctx.strokeStyle = PAPER; ctx.lineWidth = w * (1 - 0.6 * k); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.stroke(); ctx.globalAlpha = 1; });
+  ctx.restore(); ctx.save();
+  const f = 1 - smooth9(u / 0.35); if (f > 0) { const [x, y] = contact(cx), g = ctx.createRadialGradient(x, y, 0, x, y, 140);
+    g.addColorStop(0, `rgba(255,255,255,${f})`); g.addColorStop(0.15, `rgba(255,255,255,${0.5 * f})`); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 140, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
 function burst(t, cx) {   // the only background effect: beams out of each hit, gone within a second
-  const u0 = t - IMPACTS[0].at - 2 / FPS, u1 = t - IMPACTS[1].at - 2 / FPS, [hx, hy] = contact(cx);
-  beams(hx, hy, 0.25, u0, 0.8, 0);                                         // ring closes: a fan from the contact point across the frame
+  const u1 = t - IMPACTS[1].at - 2 / FPS;
+  shockwave(t - IMPACTS[0].at, cx);                                        // ring closes: a shockwave out of the orbit
   beams(cx, 0, -0.82, u1, 1.0, 3); beams(cx, 0, -0.82 + Math.PI, u1, 1.0, 5);   // planet hit: two fans out from behind the planet
 }
 
@@ -177,7 +190,7 @@ function words(t) {   // wordmark, tagline, CTA: each fades up from blurred to s
     star(wx + u * L.wm.w, base + v * L.wm.asc, s * Math.sin(Math.PI * k), k * 1.2); });
 }
 function shards(t, col = PAPER) {   // paper shards kicked out of the hit, then falling
-  const m = IMPACTS.find(m => t >= m.at && t < m.at + 0.55); if (!m) return; const u = t - m.at, cx = markOffset(m.at) * A.L.markX, r = rng(m.seed * 31), first = m === IMPACTS[0];
+  const m = IMPACTS.find(m => m.frames && t >= m.at && t < m.at + 0.55); if (!m) return; const u = t - m.at, cx = markOffset(m.at) * A.L.markX, r = rng(m.seed * 31), first = m === IMPACTS[0];
   const hits = first ? [[...contact(cx), ENTRY + Math.PI / 2]] : [[cx, 0, null]];   // the first hit sprays along the dot's travel
   ctx.fillStyle = col; ctx.globalAlpha = 1 - u / 0.55;
   hits.forEach(([hx, hy, out]) => { for (let i = 0; i < (first ? 18 : 24); i++) { const a = out === null ? r() * TAU : out + (r() - 0.5) * 1.6, v = 700 + r() * 1300, sz = 4 + r() * 8, d = (first ? 0 : PR) + v * u * (1 - u * 0.9);
@@ -205,13 +218,13 @@ const NORMAL = { bg: INK, fg: PAPER, shade: true, fx: true }, SUB = 6, SHUTTER =
 let built = false;
 function render(t) {
   if (!built) { build(); built = true; }
-  const im = IMPACTS.find(m => t >= m.at && t < m.at + 2 / FPS);
+  const im = IMPACTS.find(m => m.frames && t >= m.at && t < m.at + 2 / FPS);
   if (im) {   // impact frame: frame 1 black with paper silhouettes, frame 2 the inverse; the pose holds on the hit
     const dark = t < im.at + 1 / FPS, first = im === IMPACTS[0], [fx0, fy0] = first ? contact(markOffset(im.at) * A.L.markX) : [markOffset(im.at) * A.L.markX, 0]; ctx = MAIN;
     scene(im.at, { bg: dark ? INK : '#f6f5f2', fg: dark ? '#ffffff' : '#0a0a0a', dark, shade: false, fx: false, focus: true, seed: im.seed * 10 + (dark ? 11 : 23), fx0, fy0, rx: first ? 140 : PR * 1.25 });
     return finish(t);
   }
-  const m = IMPACTS.find(m => t >= m.at + 2 / FPS && t < m.at + 0.6), u = m ? t - m.at - 2 / FPS : 0, sr = rng(Math.round(t * FPS) * 13 + (m ? m.seed : 0));
+  const m = IMPACTS.find(m => t >= m.at + (m.frames ? 2 / FPS : 0) && t < m.at + 0.6), u = m ? t - m.at - (m.frames ? 2 / FPS : 0) : 0, sr = rng(Math.round(t * FPS) * 13 + (m ? m.seed : 0));
   const e = m ? m.amp * Math.exp(-u / 0.07) : 0, sx = (sr() * 2 - 1) * e, sy = (sr() * 2 - 1) * e, zz = m ? 1 + m.punch * Math.exp(-u / 0.12) : 1;   // shake (manga-panels, tau 0.07 s) and punch-in
   const Ac = ACC.getContext('2d'); Ac.setTransform(1, 0, 0, 1, 0, 0); Ac.globalAlpha = 1; Ac.clearRect(0, 0, ACC.width, ACC.height);
   for (let i = 0; i < SUB; i++) { const ts = Math.max(0, Math.min(END, t + (i / (SUB - 1) - 0.5) * SHUTTER)); ctx = FR.getContext('2d'); ctx.globalAlpha = 1; scene(ts, NORMAL, sx, sy, zz); Ac.globalAlpha = 1 / (i + 1); Ac.drawImage(FR, 0, 0); }
