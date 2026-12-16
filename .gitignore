@@ -2,3 +2,4 @@
 .playwright-cli/
 __pycache__/
 *.pyc
+keyhole-intro/stills/
