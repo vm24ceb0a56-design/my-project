@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>render(t): motion rebuilt in code</title>
+  <meta name="claude:search" content="A dark, cinematic one-page showcase for motion graphics made in code. It walks through a keyhole animation at four timestamps, shows the reference-to-render pipeline as a diagram with the physics numbers, and plays the element reel. Crimson accents on a deep plum ground, like a film studio portfolio or reel page.">
+  <meta name="description" content="Motion graphics measured from a reference reel and rebuilt in code, frame by frame.">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="media/hero.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <nav class="container" aria-label="Main">
+    <a class="wordmark" href="#top">render(t)</a>
+    <ul>
+      <li><a href="#keyhole">Keyhole</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#reel">Reel</a></li>
+      <li><a class="btn" href="#reel">Watch the reel</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <img src="media/hero.jpg" width="1920" height="1080" alt="Crimson and pink beams fanning out from a glowing corner on a dark plum ground" fetchpriority="high">
+    <div class="container">
+      <h1 id="hero-h">Every frame is a function of time</h1>
+      <p>Motion graphics measured from a reference reel, then rebuilt in code.</p>
+      <div class="actions">
+        <a class="btn" href="#reel">Watch the reel</a>
+        <a class="link" href="#method">How a clip is built</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="keyhole" aria-labelledby="kh-h">
+    <div class="container">
+      <h2 id="kh-h">The keyhole, at four timestamps</h2>
+      <p class="lede">Five and a half seconds, cut at 4.11. Each moment below is what <span class="mono">render(t)</span> draws at that t.</p>
+      <div class="frames">
+        <figure>
+          <img src="media/kh_pre.jpg" width="1920" height="1080" loading="lazy" alt="The red card split along its diagonal, both halves folding outward around a glowing corner">
+          <figcaption><span class="mono">t = 4.05 s</span>The halves fold on a hinge and the corner they meet at starts to glow red.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/kh_0.9.jpg" width="1920" height="1080" loading="lazy" alt="A pale ball stuck in the centre of a red square card">
+          <figcaption><span class="mono">t = 0.90 s</span>Thrown up under gravity, the ball overshoots and slams into the centre.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/kh_1.5.jpg" width="1920" height="1080" loading="lazy" alt="The red card with a keyhole slit torn below the ball">
+          <figcaption><span class="mono">t = 1.50 s</span>The impact tears the slit down at the same g.</figcaption>
+        </figure>
+        <figure>
+          <img src="media/kh_cut.jpg" width="1920" height="1080" loading="lazy" alt="Crimson beams bursting from the lower left corner">
+          <figcaption><span class="mono">t = 4.16 s</span>Two inverted impact frames, then the corner fires its beams.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="method" aria-labelledby="m-h">
+    <div class="container">
+      <h2 id="m-h">Measured first, then written as physics</h2>
+      <p class="lede">The reference is timed by each frame’s timestamp, never by counting frames. Anything that misses goes back to the model.</p>
+      <div class="diagram">
+        <svg class="dg" viewBox="0 64 1000 324" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-title pipeline-desc">
+          <title id="pipeline-title">From reference reel to rendered clip</title>
+          <desc id="pipeline-desc">A reference reel is measured frame by frame, modelled with physics, written as code and rendered, then compared with the reference until it matches and ships.</desc>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip" points="0 0, 8 3, 0 6"/></marker>
+            <marker id="arrow-hot" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="tip hot" points="0 0, 8 3, 0 6"/></marker>
+          </defs>
+          <line class="wire" x1="196" y1="112" x2="234" y2="112" marker-end="url(#arrow)"/>
+          <line class="wire" x1="388" y1="112" x2="426" y2="112" marker-end="url(#arrow)"/>
+          <line class="wire" x1="580" y1="112" x2="618" y2="112" marker-end="url(#arrow)"/>
+          <line class="wire" x1="772" y1="112" x2="810" y2="112" marker-end="url(#arrow)"/>
+          <line class="wire" x1="888" y1="144" x2="888" y2="190" marker-end="url(#arrow)"/>
+          <path class="wire dash" d="M 832 236 L 512 236 Q 504 236 504 228 L 504 150" marker-end="url(#arrow)"/>
+          <line class="wire hot" x1="888" y1="284" x2="888" y2="326" marker-end="url(#arrow-hot)"/>
+          <rect class="mask" x="644" y="244" width="68" height="18"/>
+          <text class="m" x="678" y="257">NO, TUNE</text>
+          <rect class="mask" x="898" y="296" width="40" height="18"/>
+          <text class="m hot" x="918" y="309">YES</text>
+
+          <rect class="node in" x="44" y="80" width="152" height="64" rx="6"/>
+          <text x="120" y="108">Reference reel</text><text class="m" x="120" y="126">screen recording</text>
+          <rect class="node" x="236" y="80" width="152" height="64" rx="6"/>
+          <text x="312" y="108">Measure</text><text class="m" x="312" y="126">per-frame pts</text>
+          <rect class="node" x="428" y="80" width="152" height="64" rx="6"/>
+          <text x="504" y="108">Model</text><text class="m" x="504" y="126">G = 2222 px/s²</text>
+          <rect class="node" x="620" y="80" width="152" height="64" rx="6"/>
+          <text x="696" y="108">Code</text><text class="m" x="696" y="126">render(t)</text>
+          <rect class="node" x="812" y="80" width="152" height="64" rx="6"/>
+          <text x="888" y="108">Render</text><text class="m" x="888" y="126">60 fps</text>
+          <polygon class="mask" points="888,192 944,238 888,284 832,238"/>
+          <polygon class="node focal" points="888,192 944,238 888,284 832,238"/>
+          <text x="888" y="236">Matches</text><text x="888" y="251">the ref?</text>
+          <rect class="mask" x="824" y="328" width="128" height="44" rx="20"/>
+          <rect class="node focal" x="824" y="328" width="128" height="44" rx="20"/>
+          <text x="888" y="355">Ship the clip</text>
+        </svg>
+      </div>
+      <div class="figures">
+        <div><b class="num">2222</b><span>px/s², one g for the ball, the slit and the cursor</span></div>
+        <div><b class="num hot">2</b><span>inverted impact frames at the cut</span></div>
+        <div><b class="num">60</b><span>frames a second on every render</span></div>
+        <div><b class="num">1.7×</b><span>the speed the element reel plays at</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="reel" aria-labelledby="r-h">
+    <div class="container">
+      <h2 id="r-h">The element reel</h2>
+      <p class="lede">Fifty-eight seconds of elements, the keyhole first.</p>
+      <div class="reel">
+        <video controls preload="none" playsinline poster="media/poster.jpg" width="1280" height="720">
+          <source src="media/reel.mp4" type="video/mp4">
+          <a href="media/reel.mp4">Download the reel</a>
+        </video>
+      </div>
+      <div class="strip">
+        <figure><img src="media/dm_3.8.jpg" width="1920" height="1080" loading="lazy" alt="Text reading that is why electronics skills are in such high demand, beside a rising bar chart"><figcaption>High demand, a chart with no numbers on it</figcaption></figure>
+        <figure><img src="media/fx_15.jpg" width="1280" height="720" loading="lazy" alt="Chrome liquid-metal lettering reading Liquid Logic"><figcaption>Liquid metal type</figcaption></figure>
+        <figure><img src="media/fx_30.jpg" width="1280" height="720" loading="lazy" alt="A tangle of white and violet lines forming a sphere"><figcaption>Particles morphing into a sphere</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Built with hallmark, ui-ux-pro-max, awesome-design-md and diagram-design. Every frame comes from the clips themselves.</p>
+    <p class="mono foot-mark">render(t)</p>
+  </div>
+</footer>
+</body>
+</html>
