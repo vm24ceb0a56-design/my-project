@@ -66,6 +66,11 @@ No GitHub skill covers drawing them; the rules come from `lemo-opuscar` styles `
 - Before each render: stills at the reference's timestamps, put on one contact sheet with the reference
   frames (`core/render/still.mjs`, `core/render/sheet.py`). Compare, then render
   (`core/render/video.mjs <proj> --fps 60 --workers 4`).
+- If the Lemo-Opuscar library (`core/render`) is not on the machine, copy `eclipse-orb/render.mjs`: it serves the
+  clip folder, calls `window.render(t)` in the installed Playwright and writes PNGs (`node render.mjs 60 <dir>`
+  for every frame, or `node render.mjs 60 <dir> 2.4,3.2,7.1` for stills). Run it with `NODE_PATH=$(npm root -g)`,
+  then encode with `ffmpeg -framerate 60 -i <dir>/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16`. Tile stills
+  next to a reference frame with `ffmpeg ... -filter_complex hstack=N`.
 - The user sends notes mid-render: stop only your own render, apply the note, render again.
 - Keep `stills/` out of git. Commit the source and the mp4, push, then send the file with `SendUserFile`.
 
@@ -79,6 +84,23 @@ Its shared code is in `ai-electronics/`.
   `shot(DUR * SPEED, ..., (v) => draw(g, v / SPEED), ...)`.
 - `light` can be a function of shot time, so the HUD ink can flip when the clip goes from light to dark.
 - `sh fx-elements/build.sh` renders the reel (it splits the mp4 into two parts if it goes over 60 MB).
+
+## Worked examples
+
+- `keyhole-intro/` (1920×1080): physics chain, impact frames, crisp light beams. Sections 2 to 4 come from it.
+- `eclipse-orb/` (1080×1350, 7.2 s): from an After Effects breakdown reel (smoke ring, radial scale wipe, contrast,
+  rays). Rebuild the **finished** look and leave out the breakdown's own overlays (guide circles, vertex squares,
+  layer titles). Recipe for a backlit crescent:
+  - The crescent is the sphere minus a shadow circle of radius 1.12 R. Centred, it hides the whole sphere; sliding it
+    away (a distance of 0.78 R at 200°) opens the light. One radial gradient centred on the shadow circle draws
+    the whole fringe: a broad faint cream haze inside the edge, a thin white line on it, then cyan to blue to navy
+    falling off within ~0.35 R. Keep the bands thin: thick saturated orange/blue reads as cartoon.
+  - A fresnel rim on the lit side only (clip `evenodd` outside the shadow circle), a faint glass rim on the dark side.
+  - The shadow accelerates (`a·t²/2`) until the hit, then brakes with `v = V1(1-u)²` (same speed across the hit, zero
+    acceleration at rest), then creeps at 5 px/s. Before the hit the light is drawn through
+    `filter: saturate(c) contrast(...)` with c ≈ 0.25; the hit snaps c to 1, with a bloom pulse (blurred copy, `lighter`).
+  - The impact frames show the crescent silhouette and one thin wavy shock ring, not heavy shapes.
+  - The ray above is a wide, very blurred (44 px) trapezoid with a faint gradient. A thin column looks wrong.
 
 ## Scripts
 
