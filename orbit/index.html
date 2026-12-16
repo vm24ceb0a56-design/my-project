@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Orbit · logo reveal</title>
+<style>
+  @font-face { font-family: Brand; src: url("fonts/Inter-SemiBold.otf"); font-weight: 600; }
+  @font-face { font-family: Brand; src: url("fonts/Inter-Medium.otf"); font-weight: 500; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="gl3d.js"></script>
+<script>
+// Orbit: 8s logo reveal. Three arcs fly in and close into a ring, pieces spiral in and become the planet, the ring tilts
+// into its orbit, a moon runs round it, the mark slides left and the wordmark fades up. One warm key light (top left),
+// shallow depth of field on one continuous camera. Page contract: renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+
+// ---- every beat, in seconds: re-time here ----
+const B = {
+  light: [0.0, 0.9],     // key light fades up
+  arcs: [0.15, 1.8],     // three arcs fly in from deep space
+  spin: [0.15, 2.9],     // their shared spin (one curve, ends at rest)
+  close: [1.25, 2.4],    // arcs grow from 36° to 120°: the ring closes at close[1]
+  gather: [1.7, 3.45],   // planet pieces spiral in; the planet is whole at gather[1]
+  tilt: [2.4, 3.95],     // ring tilts from face-on into its orbit plane
+  moon: [3.55, 4.6],     // the moon runs round the ring, then keeps a slow orbit
+  slide: [4.45, 6.2],    // the mark slides left to make room
+  word: 5.05,            // wordmark fades up (it rides in with the slide)
+  sheen: [5.75, 7.1],    // light sweep across the wordmark
+  tag: 5.95, cta: 6.75,  // tagline words, then "Coming soon."
+  cam: [0, 6.3],         // camera pull-back and swing; locked after this
+};
+const END = 8, W = 1920, H = 1080, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const MAIN = cv.getContext('2d'); let ctx = MAIN;
+const mk = () => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; return c; };
+const BG = mk(), TMP = mk(), ACC = mk(), S3 = GL3D.create(W * SCALE, H * SCALE);
+const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, b) => clamp01((t - a) / (b - a));
+const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3), inOutCubic = k => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const outSoft = k => (1 - Math.pow(2, -6 * clamp01(k))) / (1 - Math.pow(2, -6)), sine = k => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+const TAU = Math.PI * 2, TS = 3;   // texture supersampling (3x keeps the 4K close-ups sharp)
+
+// ---- the mark's geometry (world units ~ px at the end framing) ----
+const R = 300, LW = 17, PR = 150, MR = 24, TILT = -1.2, SPIN = 2.6, MOON_W = 0.38;   // ring radius, stroke, planet, moon radius, tilt (rad), arc spin (rad), moon's resting speed (rad/s)
+const LIGHT = [0.2, 0.11];   // key light, screen fraction (top left); every texture is shaded from this side
+
+function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+function panel(w, h, pad, draw) {   // a 2D-canvas texture; .redraw(args) skips identical args
+  const c = document.createElement('canvas'); c.width = (w + pad * 2) * TS; c.height = (h + pad * 2) * TS; const p = { c, w: w + pad * 2, h: h + pad * 2, tex: null, key: null };
+  p.redraw = (...a) => { const key = JSON.stringify(a); if (key === p.key && p.tex) return p; p.key = key; const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height);
+    g.setTransform(TS, 0, 0, TS, pad * TS, pad * TS); const keep = ctx; ctx = g; draw(...a); ctx = keep; if (p.tex) p.tex.update(); else p.tex = S3.texture(c); return p; };
+  return p;
+}
+function sphere(r, stops, rim) {   // a sphere lit from the top left: highlight offset toward the light, terminator falling to the lower right
+  const g = ctx.createRadialGradient(r * 0.62, r * 0.55, r * 0.05, r * 0.9, r * 0.9, r * 1.25);
+  stops.forEach(([o, c]) => g.addColorStop(o, c)); ctx.beginPath(); ctx.arc(r, r, r, 0, TAU); ctx.fillStyle = g; ctx.fill();
+  if (rim) { ctx.save(); ctx.clip(); const e = ctx.createLinearGradient(0, 0, r * 2, r * 2); e.addColorStop(0, rim); e.addColorStop(0.35, 'rgba(255,255,255,0)'); ctx.lineWidth = r * 0.06; ctx.strokeStyle = e; ctx.beginPath(); ctx.arc(r, r, r * 0.985, 0, TAU); ctx.stroke(); ctx.restore(); }
+}
+const PLANET = [[0, '#FFF4E8'], [0.18, '#C9B8FF'], [0.45, '#7656F2'], [0.75, '#2A1677'], [1, '#090619']];
+const T = {}; let WM = null;
+function build() {
+  // ring: draws the three arcs (phi = shared angle, len = arc length in rad) or, once closed, the full ring; half = 'back' | 'front'
+  const ringDraw = (phi, len, half) => {
+    const c = R + LW; ctx.save(); ctx.beginPath(); half === 'back' ? ctx.rect(-10, -10, c * 2 + 20, c + 10) : ctx.rect(-10, c, c * 2 + 20, c + 10); ctx.clip();
+    const g = ctx.createLinearGradient(0, 0, c * 2, c * 2); g.addColorStop(0, '#9FF0FF'); g.addColorStop(0.45, '#6F7DFF'); g.addColorStop(1, '#3C22B8');
+    ctx.strokeStyle = g; ctx.lineWidth = LW; ctx.lineCap = 'round'; ctx.beginPath();
+    if (len >= TAU / 3 - 1e-4) ctx.arc(c, c, R, 0, TAU); else for (let k = 0; k < 3; k++) { const a = phi + k * TAU / 3; ctx.moveTo(c + R * Math.cos(a - len / 2), c + R * Math.sin(a - len / 2)); ctx.arc(c, c, R, a - len / 2, a + len / 2); }
+    ctx.stroke(); ctx.restore(); };
+  T.ringBack = panel(2 * (R + LW), 2 * (R + LW), 4, (phi, len) => ringDraw(phi, len, 'back'));
+  T.ringFront = panel(2 * (R + LW), 2 * (R + LW), 4, (phi, len) => ringDraw(phi, len, 'front'));
+  T.planet = panel(PR * 2, PR * 2, 4, shadow => {   // shadow: the front of the ring casting onto the planet, 0..1
+    sphere(PR, PLANET, 'rgba(255,236,214,0.55)'); if (shadow <= 0) return;
+    ctx.save(); ctx.beginPath(); ctx.arc(PR, PR, PR, 0, TAU); ctx.clip(); ctx.filter = `blur(${5}px)`; ctx.strokeStyle = `rgba(6,3,20,${0.55 * shadow})`; ctx.lineWidth = LW * 1.1;
+    ctx.beginPath(); ctx.ellipse(PR + 12, PR + 28, R, R * Math.cos(TILT), 0, 0.05, Math.PI - 0.05); ctx.stroke(); ctx.restore(); });
+  T.piece = panel(40, 40, 2, () => { ctx.scale(1, 1); sphere(20, PLANET, null); }).redraw();
+  T.moon = panel(MR * 2, MR * 2, 2, () => sphere(MR, [[0, '#FFF6E6'], [0.3, '#FFC98A'], [0.7, '#E8734A'], [1, '#3A1208']], null)).redraw();
+  T.mote = panel(64, 64, 0, () => { const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,240,224,1)'); g.addColorStop(0.55, 'rgba(255,240,224,0.75)'); g.addColorStop(1, 'rgba(255,240,224,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, 64, 64); }).redraw();
+  // text: one panel per word, measured so the end card centres by its visible bounds
+  const word = (txt, size, weight, grad) => { const m = document.createElement('canvas').getContext('2d'); m.font = `${weight} ${size}px Brand`; m.letterSpacing = `${-0.03 * size}px`;
+    const mm = m.measureText(txt), w = Math.ceil(mm.actualBoundingBoxRight + mm.actualBoundingBoxLeft), asc = Math.ceil(mm.actualBoundingBoxAscent), dsc = Math.ceil(mm.actualBoundingBoxDescent);
+    const p = panel(w, asc + dsc, 8, () => { ctx.font = `${weight} ${size}px Brand`; ctx.letterSpacing = `${-0.03 * size}px`; ctx.textBaseline = 'alphabetic';
+      const g = ctx.createLinearGradient(0, 0, 0, asc + dsc); g.addColorStop(0, grad[0]); g.addColorStop(0.5, grad[0]); g.addColorStop(1, grad[1]); ctx.fillStyle = g; ctx.fillText(txt, mm.actualBoundingBoxLeft, asc); }).redraw();
+    p.ink = { w, asc, dsc }; return p; };
+  const wm = word('Orbit', 230, 600, ['#FFFFFF', '#8E94AB']);
+  const tag = ['Keep', 'everything', 'in', 'orbit.'].map(s => word(s, 46, 500, ['#D9DCE8', '#8C91A6'])), cta = word('Coming soon.', 30, 500, ['#8D92A6', '#6B7086']);
+  // layout: mark + gap + wordmark centred as one group by visible bounds; tagline and CTA centred under it
+  const markW = 2 * (R + LW), gap = 80, total = markW + gap + wm.ink.w, markX = -total / 2 + markW / 2, wmX = markX + markW / 2 + gap + wm.ink.w / 2;
+  const space = 13, tagW = tag.reduce((s, p) => s + p.ink.w, 0) + space * (tag.length - 1); let x = -tagW / 2;
+  WM = { wm, markX, wmX, wmY: (wm.ink.asc - wm.ink.dsc) / 2 - (wm.ink.asc + wm.ink.dsc) / 2, tag: tag.map(p => { const cx = x + p.ink.w / 2; x += p.ink.w + space; return { p, x: cx }; }), cta };
+  // planet pieces and background motes (seeded, so every render is identical)
+  const r = rng(7); T.pieces = Array.from({ length: 26 }, (_, i) => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u);
+    const arrive = lerp(B.gather[0] + 0.55, B.gather[1] - 0.05, i / 25) + (r() - 0.5) * 0.08; return { dir: [s * Math.cos(a), u * 0.7, s * Math.sin(a)], r0: 1100 + r() * 900, size: 0.35 + r() * 0.75, arrive, dur: 1.15 + r() * 0.3, swirl: 1.6 + r() * 1.2 }; });
+  const r2 = rng(21); T.motes = Array.from({ length: 46 }, () => ({ pos: [(r2() * 2 - 1) * 2800, (r2() * 2 - 1) * 1500, -4200 + r2() * 5200], size: 0.15 + r2() * 0.6, a: 0.12 + r2() * 0.35, drift: 10 + r2() * 25 }));
+}
+
+// ---- motion ----
+function camera(t) {   // one continuous move: fast pull-back that slows for a long time, swinging from high right to dead front; locked after B.cam[1]
+  const k = prog(t, B.cam[0], B.cam[1]), D = Math.exp(lerp(Math.log(760), Math.log(1820), outSoft(k))), th = 0.5 * (1 - outCubic(k)), ph = 0.24 * (1 - outCubic(k));
+  return { eye: [D * Math.sin(th) * Math.cos(ph), D * Math.sin(ph), D * Math.cos(th) * Math.cos(ph)], target: [0, 0, 0], fov: 34, focus: D, aperture: 1.6, fog: { near: 2600, far: 7000, color: [0.024, 0.027, 0.047] } };
+}
+const markOffset = t => lerp(0, 1, sine(prog(t, ...B.slide)));
+const arcPhi = t => -Math.PI / 2 + SPIN * outCubic(prog(t, ...B.spin));
+const arcLen = t => lerp(0.2 * Math.PI, TAU / 3 - LW / R, inOutCubic(prog(t, ...B.close))) + (t >= B.close[1] ? 1 : 0);   // round caps meet exactly at close[1], then the full ring takes over
+const rx = t => TILT * sine(prog(t, ...B.tilt));
+const moonAngle = t => Math.PI * 0.15 + 5.2 * outCubic(prog(t, ...B.moon)) + MOON_W * Math.max(0, t - B.moon[0]);   // fast run decaying into a steady orbit: velocity never jumps
+const planetScale = t => sine(prog(t, B.gather[0] + 0.45, B.gather[1] + 0.15));
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+
+function scene(t, cam) {
+  const mx = markOffset(t) * (WM ? WM.markX : 0), C = [mx, 0, 0], ps = [];
+  const fwd = (() => { const d = sub3(cam.target, cam.eye), l = Math.hypot(...d); return d.map(v => v / l); })();
+  // background motes: slow drift, out of focus by distance from the logo
+  T.motes.forEach(m => { const p = [m.pos[0] + m.drift * t, m.pos[1], m.pos[2]]; if (dot3(sub3(p, cam.eye), fwd) < 120) return;
+    const lit = 0.55 + 0.45 * clamp01(1 - (p[0] + 2800) / 5600 + (p[1] - 0) / 3000); ps.push({ tex: T.mote.tex, w: T.mote.w, h: T.mote.h, pos: p, scale: m.size * 2.2, alpha: m.a * lit * sine(prog(t, 0, 1.4)), light: lit, reflect: false }); });
+  // ring (two halves so the planet can sit between them once it tilts)
+  const zIn = lerp(-2900, 0, outSoft(prog(t, ...B.arcs))), phi = arcPhi(t), len = arcLen(t), a = rx(t);
+  if (t >= B.arcs[0]) { const al = sine(prog(t, B.arcs[0], B.arcs[0] + 0.35)), pos = [mx, 0, zIn];
+    T.ringBack.redraw(+phi.toFixed(4), +len.toFixed(4)); T.ringFront.redraw(+phi.toFixed(4), +len.toFixed(4));
+    ps.push({ tex: T.ringBack.tex, w: T.ringBack.w, h: T.ringBack.h, pos, rot: [a, 0, 0], alpha: al, bias: -60, sheen: 0.18, sheenPos: 0.2 });
+    ps.push({ tex: T.ringFront.tex, w: T.ringFront.w, h: T.ringFront.h, pos, rot: [a, 0, 0], alpha: al, bias: 60, sheen: 0.18, sheenPos: 0.2 }); }
+  // planet pieces spiral in and merge
+  T.pieces.forEach(pc => { const k = prog(t, pc.arrive - pc.dur, pc.arrive); if (k <= 0 || k >= 1) return;
+    const e = inOutCubic(k), r = pc.r0 * (1 - e), sw = pc.swirl * (1 - e), c = Math.cos(sw), s = Math.sin(sw), d = pc.dir;
+    const p = [C[0] + r * (d[0] * c - d[2] * s), r * d[1], r * (d[0] * s + d[2] * c)]; if (dot3(sub3(p, cam.eye), fwd) < 90) return;
+    ps.push({ tex: T.piece.tex, w: T.piece.w, h: T.piece.h, pos: p, scale: pc.size * lerp(1.6, 0.6, e), alpha: sine(k / 0.12) * (1 - prog(k, 0.8, 1)), bias: 5 }); });
+  const sp = planetScale(t);
+  if (sp > 0.001) { T.planet.redraw(+(sine(prog(t, B.tilt[1] - 0.4, B.tilt[1] + 0.4))).toFixed(2)); ps.push({ tex: T.planet.tex, w: T.planet.w, h: T.planet.h, pos: C, scale: sp, alpha: clamp01(sp * 2.5) }); }
+  // moon on the tilted ring: local (R cos, R sin) -> world through the ring's x-rotation (canvas y is down, world y is up)
+  if (t >= B.moon[0]) { const m = moonAngle(t), ly = -R * Math.sin(m), p = [C[0] + R * Math.cos(m), ly * Math.cos(a), ly * Math.sin(a)];
+    const front = p[2] > 0, depth = dot3(sub3(p, cam.eye), fwd) - dot3(sub3(C, cam.eye), fwd);   // sits on top of the ring; hides behind the planet only on the far side
+    ps.push({ tex: T.moon.tex, w: T.moon.w, h: T.moon.h, pos: p, scale: sine(prog(t, B.moon[0], B.moon[0] + 0.3)), bias: depth + (front ? 110 : -30) }); }
+  // wordmark, tagline, CTA: each word fades up from blurred to sharp with a small rise
+  const wordP = (p, x, y, t0, extra = {}) => { const k = sine(prog(t, t0, t0 + 0.75)); if (k <= 0) return;
+    ps.push(Object.assign({ tex: p.tex, w: p.w, h: p.h, pos: [x, y - 26 * (1 - k), 0], alpha: k, blur: 4.5 * (1 - k), bias: 500, reflect: false }, extra)); };
+  wordP(WM.wm, WM.wmX - (1 - markOffset(t)) * WM.markX, WM.wmY, B.word, { sheen: 0.42 * sine(prog(t, B.sheen[0], B.sheen[0] + 0.2)) * (1 - prog(t, B.sheen[1] - 0.2, B.sheen[1])), sheenPos: lerp(-0.4, 1.4, prog(t, ...B.sheen)) });
+  const base = (p, y) => y + (p.ink.asc - p.ink.dsc) / 2;   // panels are ink-centred: put every word on one baseline
+  WM.tag.forEach((w, i) => wordP(w.p, w.x, base(w.p, -272), B.tag + i * 0.08));
+  wordP(WM.cta, 0, base(WM.cta, -336), B.cta);
+  return ps;
+}
+
+// ---- frame ----
+function background(t, cam) {
+  ctx.fillStyle = '#06070C'; ctx.fillRect(0, 0, W, H);
+  const on = sine(prog(t, ...B.light)), [lx, ly] = [LIGHT[0] * W, LIGHT[1] * H];
+  let g = ctx.createRadialGradient(lx, ly, 0, lx, ly, 1250); g.addColorStop(0, `rgba(255,232,208,${0.2 * on})`); g.addColorStop(0.35, `rgba(150,130,255,${0.07 * on})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const tf = B.gather[1], flash = t < tf ? sine(prog(t, tf - 0.12, tf)) : Math.exp(-(t - tf) / 0.45);   // glow swell as the planet lands
+  const [px, py] = S3.project([markOffset(t) * WM.markX, 0, 0], cam).map(v => v / SCALE), gl = 0.1 + 0.16 * flash * (t > tf - 0.12 ? 1 : 0);
+  g = ctx.createRadialGradient(px, py, 0, px, py, 560); g.addColorStop(0, `rgba(120,100,255,${gl * planetScale(t)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  g = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);   // vignette
+}
+const SUB = 12, SHUTTER = 0.5 / 25;   // 12 sub-frames over a 180-degree shutter at 25 fps
+let built = false;
+function render(t) {
+  if (!built) { build(); built = true; }
+  const A = ACC.getContext('2d'); A.setTransform(1, 0, 0, 1, 0, 0); A.globalAlpha = 1; A.clearRect(0, 0, ACC.width, ACC.height);
+  for (let i = 0; i < SUB; i++) { const ts = Math.max(0, Math.min(END, t + (i / (SUB - 1) - 0.5) * SHUTTER)), cam = camera(ts);
+    ctx = BG.getContext('2d'); ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); background(ts, cam);
+    ctx = TMP.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(BG, 0, 0); ctx.drawImage(S3.render(scene(ts, cam), cam), 0, 0);
+    A.globalAlpha = 1 / (i + 1); A.drawImage(TMP, 0, 0); }
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(ACC, 0, 0);
+}
+// sound beats, from the same constants that drive the picture
+function events() {
+  if (!built) { build(); built = true; }
+  const E = [['light.on', B.light[0]], ['arcs.in', B.arcs[0]], ['arcs.arrive', B.arcs[1] - 0.35], ['ring.close', B.close[1]], ['ring.tilt', B.tilt[0]], ['planet.form', B.gather[1]],
+    ['moon.launch', B.moon[0]], ['slide', B.slide[0]], ['word', B.word], ['sheen', B.sheen[0]], ['cta', B.cta], ['end', END]];
+  [...T.pieces].sort((a, b) => a.arrive - b.arrive).forEach((p, i) => E.push([`piece.${i}`, p.arrive]));
+  ['Keep', 'everything', 'in', 'orbit.'].forEach((w, i) => E.push([`tag.${i}`, B.tag + i * 0.08]));
+  return E.map(([name, t]) => ({ name, t: +t.toFixed(4) })).sort((a, b) => a.t - b.t);
+}
+window.TOTAL = END; window.renderAt = t => render(t);
+window.ready = Promise.all([document.fonts.load('600 230px Brand'), document.fonts.load('500 46px Brand')]).catch(() => {}).then(() => { window.EVENTS = events();
+  if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % END); requestAnimationFrame(tick); })(0); return true; });
+</script></body></html>

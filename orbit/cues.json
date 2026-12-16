@@ -1,0 +1,291 @@
+[
+ {
+  "type": "bed",
+  "file": "Orbit Pad D",
+  "event": "light.on",
+  "to_event": "end",
+  "db": -23,
+  "fade_in": 1.4,
+  "fade_out": 1.2,
+  "lp": 5000,
+  "env": [
+   [
+    0,
+    -4
+   ],
+   [
+    "planet.form",
+    0
+   ],
+   [
+    "word",
+    2
+   ],
+   [
+    "end",
+    2
+   ]
+  ]
+ },
+ {
+  "type": "bed",
+  "file": "Synth Air Bed",
+  "event": "light.on",
+  "to_event": "end",
+  "db": -31,
+  "fade_in": 1.0,
+  "fade_out": 1.0,
+  "hp": 2500
+ },
+ {
+  "event": "light.on",
+  "offset": 0.25,
+  "file": "Orbit Swell",
+  "db": -27,
+  "align": "start",
+  "lp": 3000
+ },
+ {
+  "event": "arcs.in",
+  "offset": 0.55,
+  "file": "Whoosh 3",
+  "db": -19,
+  "align": "peak"
+ },
+ {
+  "event": "ring.close",
+  "file": "Orbit Tonal Click",
+  "db": -12
+ },
+ {
+  "event": "ring.close",
+  "file": "Synth Pop",
+  "db": -19,
+  "pitch": 0.9
+ },
+ {
+  "event": "ring.tilt",
+  "offset": 0.6,
+  "file": "Whoosh 2",
+  "db": -28,
+  "align": "peak",
+  "lp": 6000
+ },
+ {
+  "event": "planet.form",
+  "file": "Synth Riser",
+  "db": -21,
+  "align": "end",
+  "dur": 2.5
+ },
+ {
+  "event": "planet.form",
+  "file": "Synth Soft Hit",
+  "db": -14
+ },
+ {
+  "event": "planet.form",
+  "file": "Orbit Swell",
+  "db": -21,
+  "align": "start"
+ },
+ {
+  "event": "moon.launch",
+  "offset": 0.3,
+  "file": "Whoosh 1",
+  "db": -25,
+  "align": "peak",
+  "pan": 0.3
+ },
+ {
+  "event": "moon.launch",
+  "file": "Orbit Tonal Click",
+  "db": -17,
+  "pitch": 1.5,
+  "pan": 0.3
+ },
+ {
+  "event": "slide",
+  "offset": 0.85,
+  "file": "Whoosh 2",
+  "db": -29,
+  "align": "peak",
+  "pan": -0.2
+ },
+ {
+  "event": "word",
+  "offset": 0.35,
+  "file": "Synth Riser",
+  "db": -24,
+  "align": "end",
+  "pitch": 1.2
+ },
+ {
+  "event": "word",
+  "offset": 0.35,
+  "file": "Orbit Sub Hit",
+  "db": -13
+ },
+ {
+  "event": "word",
+  "offset": 0.35,
+  "file": "Orbit Swell",
+  "db": -19,
+  "align": "start"
+ },
+ {
+  "event": "word",
+  "offset": 0.35,
+  "file": "Synth Pop",
+  "db": -21,
+  "pitch": 1.2
+ },
+ {
+  "event": "sheen",
+  "offset": 0.65,
+  "file": "Whoosh 1",
+  "db": -33,
+  "align": "peak",
+  "hp": 2000
+ },
+ {
+  "event": "cta",
+  "offset": 0.2,
+  "file": "Orbit Tonal Click",
+  "db": -21,
+  "pitch": 2.0,
+  "lp": 5000
+ },
+ {
+  "event": "piece.0",
+  "file": "Orbit Tonal Click",
+  "db": -25.0,
+  "pitch": 0.9,
+  "lp": 6000,
+  "pan": -0.4
+ },
+ {
+  "event": "piece.2",
+  "file": "Orbit Tonal Click",
+  "db": -24.6,
+  "pitch": 0.933,
+  "lp": 6000,
+  "pan": -0.2
+ },
+ {
+  "event": "piece.4",
+  "file": "Orbit Tonal Click",
+  "db": -24.2,
+  "pitch": 0.967,
+  "lp": 6000,
+  "pan": 0.0
+ },
+ {
+  "event": "piece.6",
+  "file": "Orbit Tonal Click",
+  "db": -23.8,
+  "pitch": 1.0,
+  "lp": 6000,
+  "pan": 0.2
+ },
+ {
+  "event": "piece.8",
+  "file": "Orbit Tonal Click",
+  "db": -23.4,
+  "pitch": 1.033,
+  "lp": 6000,
+  "pan": 0.4
+ },
+ {
+  "event": "piece.10",
+  "file": "Orbit Tonal Click",
+  "db": -23.0,
+  "pitch": 1.067,
+  "lp": 6000,
+  "pan": -0.3
+ },
+ {
+  "event": "piece.12",
+  "file": "Orbit Tonal Click",
+  "db": -22.6,
+  "pitch": 1.1,
+  "lp": 6000,
+  "pan": -0.1
+ },
+ {
+  "event": "piece.14",
+  "file": "Orbit Tonal Click",
+  "db": -22.2,
+  "pitch": 1.133,
+  "lp": 6000,
+  "pan": 0.1
+ },
+ {
+  "event": "piece.16",
+  "file": "Orbit Tonal Click",
+  "db": -21.8,
+  "pitch": 1.167,
+  "lp": 6000,
+  "pan": 0.3
+ },
+ {
+  "event": "piece.18",
+  "file": "Orbit Tonal Click",
+  "db": -21.4,
+  "pitch": 1.2,
+  "lp": 6000,
+  "pan": -0.4
+ },
+ {
+  "event": "piece.20",
+  "file": "Orbit Tonal Click",
+  "db": -21.0,
+  "pitch": 1.233,
+  "lp": 6000,
+  "pan": -0.2
+ },
+ {
+  "event": "piece.22",
+  "file": "Orbit Tonal Click",
+  "db": -20.6,
+  "pitch": 1.267,
+  "lp": 6000,
+  "pan": 0.0
+ },
+ {
+  "event": "piece.24",
+  "file": "Orbit Tonal Click",
+  "db": -20.2,
+  "pitch": 1.3,
+  "lp": 6000,
+  "pan": 0.2
+ },
+ {
+  "event": "tag.0",
+  "offset": 0.25,
+  "file": "Synth Tick",
+  "db": -27,
+  "pitch": 1.0
+ },
+ {
+  "event": "tag.1",
+  "offset": 0.25,
+  "file": "Synth Tick",
+  "db": -27,
+  "pitch": 1.06
+ },
+ {
+  "event": "tag.2",
+  "offset": 0.25,
+  "file": "Synth Tick",
+  "db": -27,
+  "pitch": 0.97
+ },
+ {
+  "event": "tag.3",
+  "offset": 0.25,
+  "file": "Synth Tick",
+  "db": -27,
+  "pitch": 1.12
+ }
+]
