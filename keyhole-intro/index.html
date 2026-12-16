@@ -181,10 +181,6 @@ function darkScene(t) {
   for (let x = OX; x <= W + 20; x += 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
   for (let x = W + 20; x >= OX; x -= 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
   ctx.closePath(); ctx.fill();
-  const tri = 900 + 2600 * lt * lt, tg = ctx.createLinearGradient(OX, OY, OX + tri * 0.5, OY - tri * 0.5);
-  tg.addColorStop(0, RED); tg.addColorStop(1, 'rgba(200,25,60,0.55)');
-  const ga = ctx.globalAlpha; ctx.globalAlpha = ga * (1 - easeOut(seg(lt, 0, 0.9))); ctx.fillStyle = tg;
-  ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX, OY - tri); ctx.lineTo(OX + tri, OY); ctx.closePath(); ctx.fill(); ctx.globalAlpha = ga;
   ctx.globalCompositeOperation = 'lighter';
   for (const [a, hw, len, cols] of BEAMS) {
     const ang = a + drift * (a < -1 ? -1 : 1), half = hw * (1 + lt * 0.05);
