@@ -18,6 +18,8 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const seg = (t, a, b) => clamp((t - a) / (b - a));
 const easeOut = (k) => 1 - (1 - k) ** 3;
+// 9th-order ease: velocity, acceleration, jerk and snap are all zero at both ends
+const smooth9 = (x) => x ** 5 * (126 - 420 * x + 540 * x * x - 315 * x ** 3 + 70 * x ** 4);
 const easeInOut = (k) => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
 const backOut = (k) => { const s = 1.9; return 1 + (s + 1) * (k - 1) ** 3 + s * (k - 1) ** 2; };
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -171,7 +173,7 @@ function wedge(ang, half, len) {
 }
 function darkScene(t) {
   [OX, OY] = [cardPivot(t).x, cardPivot(t).y];
-  const lt = t - CUT, drift = lt * 0.025, grow = (len) => len * 1.6 * Math.min(1, ((lt + 0.093) / 0.1) ** 1.5); // shot started before the cut: ~90% out on the first frame, only the tail end shows
+  const lt = t - CUT, drift = lt * 0.025, grow = (len) => len * 1.6 * smooth9(seg(lt + 0.28, 0, 0.4)); // shot starts before the cut: 90% out on the first frame, then settles with no jolt
   const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
@@ -183,7 +185,7 @@ function darkScene(t) {
   ctx.closePath(); ctx.fill();
   ctx.globalCompositeOperation = 'lighter';
   for (const [a, hw, len, cols] of BEAMS) {
-    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.25, easeInOut(seg(lt, 0, 1.0))); // widens: speeds up, then settles
+    const ang = a + drift * (a < -1 ? -1 : 1), half = hw * lerp(0.12, 1.25, smooth9(seg(lt, 0, 1.1))); // widens: speeds up, then settles
     // colours fixed along the full beam (painted, not stretched by the growth) and solid to the tail
     const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * len, OY + Math.sin(ang) * len);
     g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2].replace(/,\s*0\)$/, ',1)'));
