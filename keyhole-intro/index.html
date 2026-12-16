@@ -9,8 +9,9 @@
 <canvas id="c" width="1920" height="1080"></canvas>
 <script>
 // Standalone 5.6 s intro: cream flowers + red keyhole square that splits, hard cut to a pink light-beam burst.
-const W = 1920, H = 1080, DUR = 5.6, CUT = 3.75;
+const W = 1920, H = 1080, DUR = 5.6, CUT = 4.3; // hard cut just after the swung halves collide
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const FX = 620, FY = 860; // the corner the card breaks at ends here and becomes the flare
 const RED = '#c8193c', KEY = '#e9e6e0', CREAM = '#efece5';
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -77,47 +78,58 @@ function drawCard(t, clip) { // card centred on the origin
   ctx.shadowColor = 'transparent'; ctx.fillStyle = KEY; ctx.fill(keyholePath(t));
   ctx.restore();
 }
-const TAP = 3.12;
-// after the tap: cut from the top-right corner to the bottom-left; both halves swing open around that corner
-// (fast start, long deceleration), growing a little and drifting toward the centre, still joined at the corner
+const TAP = 3.12, COL = 3.9, SWING = 2.356; // halves swing 135° each, until their outer legs meet
+// the tap is an impact at the corner: the cut card breaks there like a stick; both halves swing about the corner,
+// still fast when their far legs slam together into one right-angled triangle that opens up and to the right
 function cardPivot(t) {
-  const k = 1 - (1 - seg(t, TAP + 0.04, CUT)) ** 4;
-  return { k, x: TR[0] - 150 * k, y: TR[1] + 110 * k };
+  const x = seg(t, TAP + 0.02, COL), d = easeOut(x), m = seg(t, COL - 0.12, CUT) ** 2.6; // m: the corner shoots off, accelerating
+  const k = x * (1.4 - 0.4 * x) - 0.035 * Math.sin(Math.PI * seg(t, COL, COL + 0.12)); // small rebound after they slam
+  return { k, x: lerp(TR[0] - 110 * d, FX, m), y: lerp(TR[1] + 210 * d, FY, m) };
 }
 function card(t) {
-  if (t < TAP + 0.04) {
+  if (t < TAP + 0.02) {
     ctx.save(); ctx.translate(CX, CY); const s = lerp(0.92, 1, easeOut(seg(t, 0, 0.3))); ctx.scale(s, s); drawCard(t); ctx.restore();
     return;
   }
-  const { k, x, y } = cardPivot(t), s = 1 + 0.3 * k, h = H2 + 1;
-  for (const [ang, clip] of [[0.95, [[-h, -h], [h, -h], [-h, h]]], [-0.95, [[h, -h], [h, h], [-h, h]]]]) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(ang * k); ctx.scale(s, s); ctx.translate(-H2, H2); drawCard(t, clip); ctx.restore();
+  const { k, x, y } = cardPivot(t), h = H2 + 1;
+  for (const [dir, clip] of [[1, [[-h, -h], [h, -h], [-h, h]]], [-1, [[h, -h], [h, h], [-h, h]]]]) {
+    const zoom = 1 + 0.6 * seg(t, COL - 0.3, CUT) ** 3; // the joined triangle rushes at the camera before the cut
+    ctx.save(); ctx.translate(x, y); ctx.rotate(dir * SWING * k); ctx.scale(zoom, zoom); ctx.translate(-H2, H2); drawCard(t, clip); ctx.restore();
   }
 }
 
-// ---------- cursor: eases between hover points, darts to the corner, taps, then rides the joint ----------
-const CUR = [[1.75, 1536, 961], [2.0, 1267, 972], [2.25, 1325, 961], [2.5, 1421, 961], [2.78, 1594, 767], [3.0, 1459, 216], [TAP, TR[0], TR[1]]];
-function cursorPos(t) {
-  if (t >= TAP) { const { x, y } = cardPivot(t); return [x, y]; }
-  for (let i = 1; i < CUR.length; i++) if (t <= CUR[i][0]) {
-    const [t0, x0, y0] = CUR[i - 1], [t1, x1, y1] = CUR[i], k = easeInOut(seg(t, t0, t1));
-    return [lerp(x0, x1, k), lerp(y0, y1, k)];
-  }
+// ---------- dart: slides out of the slot, runs a circular arc (speeding up, then easing off) and bumps the top-right corner ----------
+const EMERGE = 1.6, ARC0 = 1.85;
+const SLOT = [CX, CY + H2 - 24], S0 = [CX, CY + H2 + 44];
+const ARC = (() => { // circle through S0 and the corner, centre pushed out to the right
+  const mx = (S0[0] + TR[0]) / 2, my = (S0[1] + TR[1]) / 2, dx = TR[0] - S0[0], dy = TR[1] - S0[1], n = Math.hypot(dx, dy);
+  const cx = mx + (-dy / n) * 240, cy = my + (dx / n) * 240, r = Math.hypot(S0[0] - cx, S0[1] - cy);
+  const a0 = Math.atan2(S0[1] - cy, S0[0] - cx); let a1 = Math.atan2(TR[1] - cy, TR[0] - cx);
+  if (a1 > a0) a1 -= Math.PI * 2;
+  return { cx, cy, r, a0, a1 };
+})();
+function dartPos(t) {
+  if (t < ARC0) { const k = easeOut(seg(t, EMERGE, ARC0)); return [lerp(SLOT[0], S0[0], k), lerp(SLOT[1], S0[1], k)]; }
+  if (t < TAP) { const a = lerp(ARC.a0, ARC.a1, easeInOut(seg(t, ARC0, TAP))); return [ARC.cx + Math.cos(a) * ARC.r, ARC.cy + Math.sin(a) * ARC.r]; }
+  const { x, y } = cardPivot(t); return [x, y];
 }
 function cursor(t) {
-  if (t < CUR[0][0]) return;
-  const [x, y] = cursorPos(t), press = 1 - 0.22 * Math.sin(Math.PI * seg(t, TAP - 0.02, TAP + 0.12));
+  if (t < EMERGE) return;
+  const [x, y] = dartPos(t), [px, py] = dartPos(Math.max(EMERGE, Math.min(t, TAP - 0.005) - 0.02));
+  const head = t < TAP ? Math.atan2(y - py, x - px) : Math.atan2(TR[1] - py, TR[0] - px);
+  const squash = 1 - 0.35 * Math.sin(Math.PI * seg(t, TAP - 0.03, TAP + 0.1));
   const ring = seg(t, TAP, TAP + 0.35);
-  if (ring > 0 && ring < 1) { ctx.strokeStyle = `rgba(255,255,255,${0.8 * (1 - ring)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(TR[0], TR[1], 12 + ring * 46, 0, 7); ctx.stroke(); }
-  ctx.save(); ctx.translate(x, y); ctx.scale(2.6 * press, 2.6 * press); ctx.globalAlpha = seg(t, CUR[0][0], CUR[0][0] + 0.15);
-  ctx.shadowColor = 'rgba(0,0,0,0.3)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
-  ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1;
-  ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.lineTo(6, 18); ctx.lineTo(10.5, 27); ctx.lineTo(14, 25.5); ctx.lineTo(9.5, 16.5); ctx.lineTo(17, 16.5); ctx.closePath();
-  ctx.fill(); ctx.stroke(); ctx.restore();
+  if (ring > 0 && ring < 1) { ctx.strokeStyle = `rgba(255,255,255,${0.85 * (1 - ring)})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(TR[0], TR[1], 10 + ring * 50, 0, 7); ctx.stroke(); }
+  ctx.save(); ctx.translate(x, y); ctx.rotate(head); ctx.scale(1.6, 1.6);
+  ctx.scale(squash * easeOut(seg(t, EMERGE, EMERGE + 0.2)), 1 / squash);
+  ctx.globalAlpha = 1 - seg(t, COL - 0.2, COL);
+  ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 9; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(-17, -15); ctx.lineTo(19, 0); ctx.lineTo(-17, 15); ctx.closePath();
+  ctx.stroke(); ctx.fill(); ctx.restore();
 }
 
 // ---------- dark scene: light-beam burst from a flare ----------
-const FX = W * 0.27, FY = H * 0.8;
 const BEAMS = [ // angle (rad, from +x toward up), half-width, length, colours
   [-0.98, 0.10, 2400, ['rgba(255,255,255,0.95)', 'rgba(255,170,200,0.7)', 'rgba(220,40,90,0)']],
   [-0.86, 0.05, 2400, ['rgba(255,240,245,0.9)', 'rgba(255,120,160,0.6)', 'rgba(200,20,70,0)']],
@@ -125,54 +137,69 @@ const BEAMS = [ // angle (rad, from +x toward up), half-width, length, colours
   [-0.74, 0.08, 2300, ['rgba(255,80,120,0.8)', 'rgba(200,20,70,0.55)', 'rgba(120,10,40,0)']],
   [-1.25, 0.035, 2000, ['rgba(255,200,220,0.7)', 'rgba(230,60,110,0.4)', 'rgba(150,10,50,0)']],
 ];
+let OX = FX, OY = FY; // beam origin = the shooting corner
 function wedge(ang, half, len) {
-  ctx.beginPath(); ctx.moveTo(FX, FY);
-  ctx.lineTo(FX + Math.cos(ang - half) * len, FY + Math.sin(ang - half) * len);
-  ctx.lineTo(FX + Math.cos(ang + half) * len, FY + Math.sin(ang + half) * len); ctx.closePath();
+  ctx.beginPath(); ctx.moveTo(OX, OY);
+  ctx.lineTo(OX + Math.cos(ang - half) * len, OY + Math.sin(ang - half) * len);
+  ctx.lineTo(OX + Math.cos(ang + half) * len, OY + Math.sin(ang + half) * len); ctx.closePath();
 }
 function darkScene(t) {
-  const lt = t - CUT, drift = lt * 0.025;
-  const bg = ctx.createRadialGradient(FX, FY, 50, FX + 300, FY - 400, 1700);
+  [OX, OY] = [cardPivot(t).x, cardPivot(t).y];
+  const lt = t - COL, drift = lt * 0.025, grow = (len) => Math.min(len * 1.6, 990 + 2600 * lt * lt);
+  const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   // red ribbon swell along the lower right
   ctx.fillStyle = '#d0234d';
-  ctx.beginPath(); ctx.moveTo(FX, FY);
-  for (let x = FX; x <= W + 20; x += 20) { const k = (x - FX) / (W - FX); ctx.lineTo(x, FY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
-  for (let x = W + 20; x >= FX; x -= 20) { const k = (x - FX) / (W - FX); ctx.lineTo(x, FY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
+  ctx.beginPath(); ctx.moveTo(OX, OY);
+  for (let x = OX; x <= W + 20; x += 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
+  for (let x = W + 20; x >= OX; x -= 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
   ctx.closePath(); ctx.fill();
+  const tri = 990 + 2600 * lt * lt, tg = ctx.createLinearGradient(OX, OY, OX + tri * 0.5, OY - tri * 0.5);
+  tg.addColorStop(0, RED); tg.addColorStop(1, 'rgba(200,25,60,0.55)');
+  const ga = ctx.globalAlpha; ctx.globalAlpha = ga * (1 - easeOut(seg(lt, 0, 0.9))); ctx.fillStyle = tg;
+  ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX, OY - tri); ctx.lineTo(OX + tri, OY); ctx.closePath(); ctx.fill(); ctx.globalAlpha = ga;
   ctx.globalCompositeOperation = 'lighter';
   for (const [a, hw, len, cols] of BEAMS) {
     const ang = a + drift * (a < -1 ? -1 : 1), half = hw * (1 + lt * 0.05);
-    const g = ctx.createLinearGradient(FX, FY, FX + Math.cos(ang) * len, FY + Math.sin(ang) * len);
+    const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * L, OY + Math.sin(ang) * L);
     g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2]);
-    ctx.fillStyle = g; wedge(ang, half, len); ctx.fill();
+    ctx.fillStyle = g; wedge(ang, half, L); ctx.fill();
   }
   ctx.strokeStyle = 'rgba(255,220,235,0.55)'; ctx.lineWidth = 1.5; // hairlines
-  for (const a of [-1.05, -0.62, -0.42]) { const ang = a + drift; ctx.beginPath(); ctx.moveTo(FX, FY); ctx.lineTo(FX + Math.cos(ang) * 2400, FY + Math.sin(ang) * 2400); ctx.stroke(); }
+  for (const a of [-1.05, -0.62, -0.42]) { const ang = a + drift; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + Math.cos(ang) * grow(2400), OY + Math.sin(ang) * grow(2400)); ctx.stroke(); }
   // flare: glow, four-point star, bokeh
   const pulse = 1 + Math.sin(lt * 5) * 0.06;
-  const glow = ctx.createRadialGradient(FX, FY, 0, FX, FY, 260 * pulse);
+  const glow = ctx.createRadialGradient(OX, OY, 0, OX, OY, 260 * pulse);
   glow.addColorStop(0, 'rgba(255,255,255,1)'); glow.addColorStop(0.08, 'rgba(255,150,220,0.9)'); glow.addColorStop(0.4, 'rgba(255,40,140,0.25)'); glow.addColorStop(1, 'rgba(255,0,100,0)');
-  ctx.fillStyle = glow; ctx.fillRect(FX - 300, FY - 300, 600, 600);
+  ctx.fillStyle = glow; ctx.fillRect(OX - 300, OY - 300, 600, 600);
   for (const [sx, sy, len] of [[1, 0, 520], [0, 1, 210]]) {
-    const g = ctx.createLinearGradient(FX - sx * len, FY - sy * len, FX + sx * len, FY + sy * len);
+    const g = ctx.createLinearGradient(OX - sx * len, OY - sy * len, OX + sx * len, OY + sy * len);
     g.addColorStop(0, 'rgba(255,120,200,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,120,200,0)');
-    ctx.fillStyle = g; ctx.fillRect(FX - sx * len - sy * 3, FY - sy * len - sx * 3, sx * len * 2 + sy * 6, sy * len * 2 + sx * 6);
+    ctx.fillStyle = g; ctx.fillRect(OX - sx * len - sy * 3, OY - sy * len - sx * 3, sx * len * 2 + sy * 6, sy * len * 2 + sx * 6);
   }
   ctx.fillStyle = 'rgba(255,170,210,0.08)';
-  for (const [d, r] of [[0.3, 80], [0.55, 46], [0.8, 120]]) { ctx.beginPath(); ctx.arc(FX + 520 * d, FY - 420 * d, r, 0, 7); ctx.fill(); }
+  for (const [d, r] of [[0.3, 80], [0.55, 46], [0.8, 120]]) { ctx.beginPath(); ctx.arc(OX + 520 * d, OY - 420 * d, r, 0, 7); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over';
   // white bloom on the cut, fade to black at the end
-  const flash = 1 - seg(lt, 0, 0.16);
-  if (flash > 0) { ctx.fillStyle = `rgba(255,225,240,${flash * 0.45})`; ctx.fillRect(0, 0, W, H); }
+  const flash = 0;
+  if (flash > 0) { ctx.fillStyle = `rgba(255,225,240,${flash * 0.22})`; ctx.fillRect(0, 0, W, H); }
   const out = seg(t, DUR - 0.35, DUR);
   if (out > 0) { ctx.fillStyle = `rgba(0,0,0,${out})`; ctx.fillRect(0, 0, W, H); }
 }
 
+function cornerGlow(t) {
+  const g = seg(t, COL - 0.3, COL + 0.05);
+  if (!g) return;
+  const { x, y } = cardPivot(t), r = 60 + 220 * g;
+  const rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+  rg.addColorStop(0, `rgba(255,255,255,${g})`); rg.addColorStop(0.15, `rgba(255,60,110,${0.95 * g})`); rg.addColorStop(1, 'rgba(220,20,70,0)');
+  ctx.fillStyle = rg; ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
 window.render = (t) => {
-  if (t < CUT) { creamScene(t); card(t); cursor(t); }
-  else darkScene(t);
+  const mix = easeInOut(seg(t, COL, CUT)); // 0: cream scene, 1: beams
+  if (mix < 1) { creamScene(t); card(t); cursor(t); cornerGlow(t); }
+  if (mix > 0) { ctx.save(); ctx.globalAlpha = mix; darkScene(t); ctx.restore(); }
 };
 window.DUR = DUR;
 window.READY = true;
