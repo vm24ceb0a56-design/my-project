@@ -6,6 +6,7 @@ import * as D from './editorial.js';
 import { laserWrite } from './laser.js';
 import { liquidMetal } from './liquid.js';
 import { keyhole, DUR as KEY_DUR, CUT as KEY_CUT } from './keyhole.js';
+import { orbit, DUR as ORBIT_DUR } from './orbit.js';
 
 const PAPER = '#17131F';
 const grad = (a, b) => () => { const gr = g.createLinearGradient(0, 0, 1920, 1080); gr.addColorStop(0, a); gr.addColorStop(1, b); g.fillStyle = gr; g.fillRect(-200, -200, 2320, 1480); };
@@ -17,6 +18,8 @@ const shot = (dur, trans, bg, draw, tag, light = false) => SHOTS.push({ dur, tra
 
 // keyhole intro plays at real speed: its timing is physics (gravity throw, measured tap and burst), so undo the reel clock (keep in step with SPEED)
 shot(KEY_DUR * 1.7, { type: 'fade', h: .4 }, () => {}, (v) => keyhole(g, v / 1.7), 'keyhole · impact frames · beam burst', (v) => v / 1.7 < KEY_CUT); // light HUD ink on cream, white after the cut to the dark beams
+// Orbit logo reveal also plays at real speed (its timing is the dot's speed curve and the hits), black throughout so the HUD stays white
+shot(ORBIT_DUR * 1.7, { type: 'fade', h: .4 }, () => {}, (v) => orbit(g, v / 1.7), 'orbit · dot trace · shockwave · impact frames · beam burst');
 
 shot(4.8, { type: 'ink', h: .6, at: [1290, 585], col: '#0B0814' }, grad('#C4B5FD', '#7C3AED'), (u) => { // letters
   heat('MOTION KIT  ——  2026', 386, 360, '700 20px Mono', u, .2, { cps: 40, fin: inkA(.75) });
