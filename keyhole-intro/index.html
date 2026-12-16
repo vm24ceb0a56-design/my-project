@@ -64,12 +64,15 @@ function creamScene(t) {
 
 // ---------- red card with keyhole ----------
 const SQ = 390, H2 = SQ / 2, CX = W * 0.5, CY = H * 0.5, TR = [CX + H2, CY - H2];
+// one gravity for the whole keyhole: the ball is thrown up from the bottom edge and stops at its spot,
+// the slit falls open from rest with the same g, and the dart leaves the slit at that speed and brakes with g
+const G = 2222, BALL_Y = -30, BALL_T0 = 0.5, BALL_RISE = Math.sqrt(2 * (H2 - BALL_Y) / G); // 225px rise -> 0.45s
+const SLIT_TOP = BALL_Y + 24, SLIT_FALL = Math.sqrt(2 * (H2 - SLIT_TOP) / G), V_EXIT = G * SLIT_FALL;
 function keyholePath(t) {
-  const r = 64 * backOut(seg(t, 0.35, 0.62));
-  const slot = easeInOut(seg(t, 1.1, 1.75)), dy = -30;
-  const p = new Path2D();
-  if (r > 0) p.arc(0, dy, r, 0, Math.PI * 2);
-  if (slot > 0) { const w = 50, top = dy + 24, bottom = lerp(top, H2, slot); p.rect(-w / 2, top, w, bottom - top); }
+  const p = new Path2D(), tb = clamp(t - BALL_T0, 0, BALL_RISE);
+  if (t >= BALL_T0) p.arc(0, H2 - (G * BALL_RISE * tb - 0.5 * G * tb * tb), 64, 0, Math.PI * 2);
+  const ts = t - (EMERGE - SLIT_FALL); // slit edge reaches the bottom exactly when the dart emerges
+  if (ts > 0) { const w = 50, bottom = Math.min(H2, SLIT_TOP + 0.5 * G * ts * ts); p.rect(-w / 2, SLIT_TOP, w, bottom - SLIT_TOP); }
   return p;
 }
 function drawCard(t, clip, mono) { // card centred on the origin; mono = flat silhouette colour
@@ -148,7 +151,7 @@ function sparks(t, col = '#fff') {
 }
 
 // ---------- dart: slides out of the slot, lingers along the bottom, then accelerates round the arc and hits the corner at full speed ----------
-const EMERGE = 1.62, ARC0 = 1.773;
+const EMERGE = 1.62, V_SLOW = 250, T_BRAKE = EMERGE + (Math.sqrt(2 * 201 / 2222) * 2222 - V_SLOW) / 2222; // brake at g from exit speed to the measured cruise
 const SLOT = [CX, CY + H2 - 24], S0 = [CX + 30, CY + H2 + 70];
 // progress along the arc, taken from the reference track's arc length at each timestamp
 const DART_U = [[1.773, 0], [1.84, 0.047], [1.906, 0.079], [2.006, 0.117], [2.106, 0.148], [2.206, 0.171], [2.306, 0.188], [2.405, 0.202], [2.504, 0.219], [2.604, 0.244], [2.671, 0.27], [2.897, 0.426], [3.098, 0.763], [3.131, 0.893], [3.155, 1]];
@@ -163,9 +166,14 @@ function dartU(t) {
   for (let i = 1; i < DART_U.length; i++) if (t <= DART_U[i][0]) { const [t0, u0] = DART_U[i - 1], [t1, u1] = DART_U[i]; return lerp(u0, u1, (t - t0) / (t1 - t0)); }
   return 1;
 }
+const L0 = Math.hypot(S0[0] - SLOT[0], S0[1] - SLOT[1]), L_ARC = ARC.r * Math.abs(ARC.a1 - ARC.a0);
+const sBrake = (t) => { const u = Math.min(t, T_BRAKE) - EMERGE; return V_EXIT * u - 0.5 * G * u * u; };
+const U_J = (sBrake(T_BRAKE) - L0) / L_ARC, U_M = dartU(T_BRAKE); // hand over to the measured arc progress
 function dartPos(t) {
-  if (t < ARC0) { const k = easeOut(seg(t, EMERGE, ARC0)); return [lerp(SLOT[0], S0[0], k), lerp(SLOT[1], S0[1], k)]; }
-  if (t < TAP) { const a = lerp(ARC.a0, ARC.a1, dartU(t)); return [ARC.cx + Math.cos(a) * ARC.r, ARC.cy + Math.sin(a) * ARC.r]; }
+  let u;
+  if (t < T_BRAKE) { const s = sBrake(t); if (s < L0) { const k = s / L0; return [lerp(SLOT[0], S0[0], k), lerp(SLOT[1], S0[1], k)]; } u = (s - L0) / L_ARC; }
+  else u = U_J + (dartU(t) - U_M) * (1 - U_J) / (1 - U_M);
+  if (t < TAP) { const a = lerp(ARC.a0, ARC.a1, u); return [ARC.cx + Math.cos(a) * ARC.r, ARC.cy + Math.sin(a) * ARC.r]; }
   const { x, y } = cardPivot(t); return [x, y];
 }
 function cursor(t, ink = '#fff') {
