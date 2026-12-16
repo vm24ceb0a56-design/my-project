@@ -89,3 +89,8 @@ footer .foot-mark { margin-top: var(--space-md); }
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero::after { background: linear-gradient(0deg, var(--color-scrim) 20%, var(--color-scrim-0) 80%); }
 }
+
+/* method: pipeline story (pipeline-motion.js). Helpers are invisible at rest, so the still is the design */
+.dg .fx, .dg .pulse { opacity: 0; pointer-events: none; }
+.dg .fx-lit .fx { fill: none; stroke: var(--color-accent-hi); stroke-width: 2; }
+.dg .pulse { fill: var(--color-accent-hi); }

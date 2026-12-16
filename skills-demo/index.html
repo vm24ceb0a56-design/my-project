@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="media/hero.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="pipeline-motion.js"></script>
 </head>
 <body>
 <header class="nav">
@@ -81,6 +82,8 @@
           <line class="wire" x1="888" y1="144" x2="888" y2="190" marker-end="url(#arrow)"/>
           <path class="wire dash" d="M 832 236 L 512 236 Q 504 236 504 228 L 504 150" marker-end="url(#arrow)"/>
           <line class="wire hot" x1="888" y1="284" x2="888" y2="326" marker-end="url(#arrow-hot)"/>
+          <path class="wire dash hot fx" data-fx="tune" d="M 832 236 L 512 236 Q 504 236 504 228 L 504 150" aria-hidden="true"/>
+          <circle class="pulse" r="4.5" cx="0" cy="0" aria-hidden="true"/>
           <rect class="mask" x="644" y="244" width="68" height="18"/>
           <text class="m" x="678" y="257">NO, TUNE</text>
           <rect class="mask" x="898" y="296" width="40" height="18"/>
@@ -102,6 +105,15 @@
           <rect class="mask" x="824" y="328" width="128" height="44" rx="20"/>
           <rect class="node focal" x="824" y="328" width="128" height="44" rx="20"/>
           <text x="888" y="355">Ship the clip</text>
+          <g class="fx-lit" aria-hidden="true">
+            <rect class="fx" data-fx="ref" x="44" y="80" width="152" height="64" rx="6"/>
+            <rect class="fx" data-fx="measure" x="236" y="80" width="152" height="64" rx="6"/>
+            <rect class="fx" data-fx="model" x="428" y="80" width="152" height="64" rx="6"/>
+            <rect class="fx" data-fx="code" x="620" y="80" width="152" height="64" rx="6"/>
+            <rect class="fx" data-fx="render" x="812" y="80" width="152" height="64" rx="6"/>
+            <polygon class="fx" data-fx="match" points="888,192 944,238 888,284 832,238"/>
+            <rect class="fx" data-fx="ship" x="824" y="328" width="128" height="44" rx="20"/>
+          </g>
         </svg>
       </div>
       <div class="figures">
