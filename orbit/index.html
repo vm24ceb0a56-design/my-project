@@ -17,7 +17,7 @@ const B = {
   arcs: [0.15, 1.8],     // three arcs fly in from deep space
   spin: [0.15, 2.9],     // their shared spin (one curve, ends at rest)
   close: [1.25, 2.4],    // arcs grow from 36° to 120°: the ring closes at close[1]
-  gather: [1.7, 3.45],   // planet pieces spiral in; the planet is whole at gather[1]
+  gather: [1.7, 3.44],   // planet pieces fall in; the last one hits at gather[1] (on the 25 fps grid)
   tilt: [2.4, 3.95],     // ring tilts from face-on into its orbit plane
   moon: [3.55, 4.6],     // the moon runs round the ring, then keeps a slow orbit
   slide: [4.45, 6.2],    // the mark slides left to make room
@@ -26,6 +26,8 @@ const B = {
   tag: 5.95, cta: 6.75,  // tagline words, then "Coming soon."
   cam: [0, 6.3],         // camera pull-back and swing; locked after this
 };
+const FPS = 25, IMPACTS = [{ at: B.close[1], amp: 16, punch: 0.03, seed: 3 }, { at: B.gather[1], amp: 34, punch: 0.05, seed: 7 }]   // anime impact frames: arcs slam shut, last piece hits the planet
+  .map(m => ({ ...m, at: Math.ceil(m.at * FPS - 1e-6) / FPS }));   // each impact starts on a whole frame
 const END = 8, W = 1920, H = 1080, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
 const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const MAIN = cv.getContext('2d'); let ctx = MAIN;
 const mk = () => { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; return c; };
@@ -84,7 +86,8 @@ function build() {
   WM = { wm, markX, wmX, wmY: (wm.ink.asc - wm.ink.dsc) / 2 - (wm.ink.asc + wm.ink.dsc) / 2, tag: tag.map(p => { const cx = x + p.ink.w / 2; x += p.ink.w + space; return { p, x: cx }; }), cta };
   // planet pieces and background motes (seeded, so every render is identical)
   const r = rng(7); T.pieces = Array.from({ length: 26 }, (_, i) => { const u = r() * 2 - 1, a = r() * TAU, s = Math.sqrt(1 - u * u);
-    const arrive = lerp(B.gather[0] + 0.55, B.gather[1] - 0.05, i / 25) + (r() - 0.5) * 0.08; return { dir: [s * Math.cos(a), u * 0.7, s * Math.sin(a)], r0: 1100 + r() * 900, size: 0.35 + r() * 0.75, arrive, dur: 1.15 + r() * 0.3, swirl: 1.6 + r() * 1.2 }; });
+    const last = i === 25, arrive = last ? B.gather[1] : lerp(B.gather[0] + 0.55, B.gather[1] - 0.12, i / 24) + (r() - 0.5) * 0.08;
+    return { dir: [s * Math.cos(a), u * 0.7, s * Math.sin(a)], r0: 1100 + r() * 900, size: last ? 1.3 : 0.35 + r() * 0.75, arrive, dur: 1.15 + r() * 0.3, swirl: 1.6 + r() * 1.2, last }; });
   const r2 = rng(21); T.motes = Array.from({ length: 46 }, () => ({ pos: [(r2() * 2 - 1) * 2800, (r2() * 2 - 1) * 1500, -4200 + r2() * 5200], size: 0.15 + r2() * 0.6, a: 0.12 + r2() * 0.35, drift: 10 + r2() * 25 }));
 }
 
@@ -95,10 +98,10 @@ function camera(t) {   // one continuous move: fast pull-back that slows for a l
 }
 const markOffset = t => lerp(0, 1, sine(prog(t, ...B.slide)));
 const arcPhi = t => -Math.PI / 2 + SPIN * outCubic(prog(t, ...B.spin));
-const arcLen = t => lerp(0.2 * Math.PI, TAU / 3 - LW / R, inOutCubic(prog(t, ...B.close))) + (t >= B.close[1] ? 1 : 0);   // round caps meet exactly at close[1], then the full ring takes over
+const arcLen = t => lerp(0.2 * Math.PI, TAU / 3 - LW / R, Math.pow(prog(t, ...B.close), 3)) + (t >= B.close[1] ? 1 : 0);   // round caps meet exactly at close[1], then the full ring takes over
 const rx = t => TILT * sine(prog(t, ...B.tilt));
 const moonAngle = t => Math.PI * 0.15 + 5.2 * outCubic(prog(t, ...B.moon)) + MOON_W * Math.max(0, t - B.moon[0]);   // fast run decaying into a steady orbit: velocity never jumps
-const planetScale = t => sine(prog(t, B.gather[0] + 0.45, B.gather[1] + 0.15));
+const planetScale = t => sine(prog(t, B.gather[0] + 0.45, B.gather[1]));
 const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], sub3 = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 
 function scene(t, cam) {
@@ -115,9 +118,9 @@ function scene(t, cam) {
     ps.push({ tex: T.ringFront.tex, w: T.ringFront.w, h: T.ringFront.h, pos, rot: [a, 0, 0], alpha: al, bias: 60, sheen: 0.18, sheenPos: 0.2 }); }
   // planet pieces spiral in and merge
   T.pieces.forEach(pc => { const k = prog(t, pc.arrive - pc.dur, pc.arrive); if (k <= 0 || k >= 1) return;
-    const e = inOutCubic(k), r = pc.r0 * (1 - e), sw = pc.swirl * (1 - e), c = Math.cos(sw), s = Math.sin(sw), d = pc.dir;
+    const e = k * k, r = pc.r0 * (1 - e), sw = pc.swirl * (1 - e), c = Math.cos(sw), s = Math.sin(sw), d = pc.dir;
     const p = [C[0] + r * (d[0] * c - d[2] * s), r * d[1], r * (d[0] * s + d[2] * c)]; if (dot3(sub3(p, cam.eye), fwd) < 90) return;
-    ps.push({ tex: T.piece.tex, w: T.piece.w, h: T.piece.h, pos: p, scale: pc.size * lerp(1.6, 0.6, e), alpha: sine(k / 0.12) * (1 - prog(k, 0.8, 1)), bias: 5 }); });
+    ps.push({ tex: T.piece.tex, w: T.piece.w, h: T.piece.h, pos: p, scale: pc.size * lerp(1.6, 0.6, e), alpha: sine(k / 0.12) * (pc.last ? 1 : 1 - prog(k, 0.8, 1)), bias: 5 }); });
   const sp = planetScale(t);
   if (sp > 0.001) { T.planet.redraw(+(sine(prog(t, B.tilt[1] - 0.4, B.tilt[1] + 0.4))).toFixed(2)); ps.push({ tex: T.planet.tex, w: T.planet.w, h: T.planet.h, pos: C, scale: sp, alpha: clamp01(sp * 2.5) }); }
   // moon on the tilted ring: local (R cos, R sin) -> world through the ring's x-rotation (canvas y is down, world y is up)
@@ -144,21 +147,53 @@ function background(t, cam) {
   g = ctx.createRadialGradient(px, py, 0, px, py, 560); g.addColorStop(0, `rgba(120,100,255,${gl * planetScale(t)})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   g = ctx.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.05); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);   // vignette
 }
+// ---- impact (reel-replicate §3, lemo-opuscar manga-panels focus/flash): 2 inverted silhouette frames over focus lines, then shards, shake and punch-in ----
+const SIL = mk();
+function focus(cx, cy, rx, ry, n, seed, col, wmax = 10, rout = 2600) {   // ported from manga-panels kit.js: thin wedges aimed at the hit
+  const r = rng(seed); ctx.fillStyle = col;
+  for (let i = 0; i < n; i++) { const a = r() * TAU, k = 0.85 + r() * 0.55, w = r() ** 2 * wmax + 0.8, px = -Math.sin(a) * w, py = Math.cos(a) * w;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k); ctx.lineTo(cx + Math.cos(a) * rout + px, cy + Math.sin(a) * rout + py); ctx.lineTo(cx + Math.cos(a) * rout - px, cy + Math.sin(a) * rout - py); ctx.closePath(); ctx.fill(); }
+}
+const markAt = t => [markOffset(t) * (WM ? WM.markX : 0), 0, 0], px = (w, cam) => S3.project(w, cam).map(v => v / SCALE);
+function impactFrame(m, t) {   // frame 1: black, white silhouette; frame 2: the inverse. The pose holds on the hit.
+  const dark = t < m.at + 1 / FPS, ink = dark ? '#FFFFFF' : '#08070D', cam = camera(m.at), C = markAt(m.at), [cx, cy] = px(C, cam);
+  const rx = Math.hypot(...px([C[0] + R * 1.15, 0, 0], cam).map((v, i) => v - [cx, cy][i])), ry = m === IMPACTS[0] ? rx : rx * 0.7;
+  const S = SIL.getContext('2d'); S.globalCompositeOperation = 'source-over'; S.clearRect(0, 0, SIL.width, SIL.height);
+  S.drawImage(S3.render(scene(m.at, cam).filter(p => p.tex !== T.mote.tex && (p.alpha ?? 1) > 0.3).map(p => ({ ...p, alpha: 1, blur: 0 })), { ...cam, aperture: 0 }), 0, 0); S.globalCompositeOperation = 'source-in'; S.fillStyle = ink; S.fillRect(0, 0, SIL.width, SIL.height); S.globalCompositeOperation = 'source-over';   // hard silhouettes: no fades, no depth of field
+  ctx = MAIN; ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = dark ? '#040406' : '#F4F2EE'; ctx.fillRect(0, 0, W, H);
+  focus(cx, cy, rx, ry, 260, m.seed * 10 + (dark ? 0 : 1), dark ? 'rgba(255,255,255,0.92)' : 'rgba(8,7,13,0.88)');
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(SIL, 0, 0);
+}
+function shards(t) {   // light-coloured shards kicked out of the hit point(s), then falling off
+  const m = IMPACTS.find(m => t >= m.at && t < m.at + 0.5); if (!m) return; const u = t - m.at, cam = camera(m.at), C = markAt(m.at), [cx, cy] = px(C, cam), r = rng(m.seed * 31);
+  const hits = m === IMPACTS[0] ? [0, 1, 2].map(k => { const a = arcPhi(m.at) + k * TAU / 3 + TAU / 6; return px([C[0] + R * Math.cos(a), -R * Math.sin(a), 0], cam); })   // the three joins where the arcs slammed
+    : [[cx, cy]], rim = m === IMPACTS[0] ? 0 : Math.hypot(px([C[0] + PR, 0, 0], cam)[0] - cx, 0);
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.fillStyle = '#FFF1E2'; ctx.globalAlpha = 1 - u / 0.5;
+  hits.forEach(([hx, hy]) => { const out = Math.atan2(hy - cy, hx - cx), n = rim ? 22 : 7;
+    for (let i = 0; i < n; i++) { const a = rim ? r() * TAU : out + (r() - 0.5) * 1.6, v = 700 + r() * 1300, sz = 5 + r() * 9, d = rim + v * u * (1 - u * 0.9);
+      ctx.save(); ctx.translate(hx + Math.cos(a) * d, hy + Math.sin(a) * d + 900 * u * u); ctx.rotate(a + u * 9); ctx.beginPath(); ctx.moveTo(sz * 2.2, 0); ctx.lineTo(-sz, sz * 0.6); ctx.lineTo(-sz, -sz * 0.6); ctx.fill(); ctx.restore(); } });
+  ctx.globalAlpha = 1;
+}
 const SUB = 12, SHUTTER = 0.5 / 25;   // 12 sub-frames over a 180-degree shutter at 25 fps
 let built = false;
 function render(t) {
   if (!built) { build(); built = true; }
+  const im = IMPACTS.find(m => t >= m.at && t < m.at + 2 / FPS); if (im) return impactFrame(im, t);
   const A = ACC.getContext('2d'); A.setTransform(1, 0, 0, 1, 0, 0); A.globalAlpha = 1; A.clearRect(0, 0, ACC.width, ACC.height);
   for (let i = 0; i < SUB; i++) { const ts = Math.max(0, Math.min(END, t + (i / (SUB - 1) - 0.5) * SHUTTER)), cam = camera(ts);
     ctx = BG.getContext('2d'); ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); background(ts, cam);
-    ctx = TMP.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(BG, 0, 0); ctx.drawImage(S3.render(scene(ts, cam), cam), 0, 0);
+    ctx = TMP.getContext('2d'); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(BG, 0, 0); ctx.drawImage(S3.render(scene(ts, cam), cam), 0, 0); shards(ts);
     A.globalAlpha = 1 / (i + 1); A.drawImage(TMP, 0, 0); }
-  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(ACC, 0, 0);
+  ctx = MAIN; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  const m = IMPACTS.find(m => t >= m.at + 2 / FPS && t < m.at + 0.6);   // after the hit: shake (decay 0.07 s, manga-panels) and a punch-in that eases back
+  if (m) { const u = t - m.at - 2 / FPS, r = rng(Math.round(t * FPS) * 13 + m.seed), a = m.amp * Math.exp(-u / 0.07) * SCALE, z = 1 + m.punch * Math.exp(-u / 0.12);
+    ctx.fillStyle = '#06070C'; ctx.fillRect(0, 0, cv.width, cv.height); ctx.translate(cv.width / 2 + (r() * 2 - 1) * a, cv.height / 2 + (r() * 2 - 1) * a); ctx.scale(z, z); ctx.translate(-cv.width / 2, -cv.height / 2); }
+  ctx.drawImage(ACC, 0, 0);
 }
 // sound beats, from the same constants that drive the picture
 function events() {
   if (!built) { build(); built = true; }
-  const E = [['light.on', B.light[0]], ['arcs.in', B.arcs[0]], ['arcs.arrive', B.arcs[1] - 0.35], ['ring.close', B.close[1]], ['ring.tilt', B.tilt[0]], ['planet.form', B.gather[1]],
+  const E = [['light.on', B.light[0]], ['arcs.in', B.arcs[0]], ['arcs.arrive', B.arcs[1] - 0.35], ['ring.close', B.close[1]], ['ring.tilt', B.tilt[0]], ['planet.form', B.gather[1]], ['impact.0', IMPACTS[0].at], ['impact.1', IMPACTS[1].at],
     ['moon.launch', B.moon[0]], ['slide', B.slide[0]], ['word', B.word], ['sheen', B.sheen[0]], ['cta', B.cta], ['end', END]];
   [...T.pieces].sort((a, b) => a.arrive - b.arrive).forEach((p, i) => E.push([`piece.${i}`, p.arrive]));
   ['Keep', 'everything', 'in', 'orbit.'].forEach((w, i) => E.push([`tag.${i}`, B.tag + i * 0.08]));

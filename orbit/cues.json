@@ -14,7 +14,27 @@
     -4
    ],
    [
-    "planet.form",
+    2.1999999999999997,
+    -4
+   ],
+   [
+    2.38,
+    -12
+   ],
+   [
+    2.65,
+    -3
+   ],
+   [
+    3.2399999999999998,
+    -2
+   ],
+   [
+    3.42,
+    -12
+   ],
+   [
+    3.7399999999999998,
     0
    ],
    [
@@ -287,5 +307,23 @@
   "file": "Synth Tick",
   "db": -27,
   "pitch": 1.12
+ },
+ {
+  "event": "impact.0",
+  "file": "Orbit Impact",
+  "db": -13
+ },
+ {
+  "event": "impact.1",
+  "file": "Orbit Impact",
+  "db": -8,
+  "pitch": 0.85
+ },
+ {
+  "event": "ring.close",
+  "file": "Whoosh 1",
+  "db": -24,
+  "align": "end",
+  "hp": 400
  }
 ]

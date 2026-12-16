@@ -21,3 +21,8 @@ x = sum(sin(f, t) for f in [293.66, 440.0, 587.33, 739.99]) * np.sin(np.pi * np.
 t = np.arange(int(1.4 * SR)) / SR   # sub hit: pitched-down sine thump
 f = 55 + 60 * np.exp(-t / 0.05); x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.35); x[:48] *= np.linspace(0, 1, 48); save('Orbit Sub Hit', x, x, folder)
 print('Wrote the Orbit extras to', folder)
+
+rng = np.random.default_rng(5); t = np.arange(int(1.2 * SR)) / SR   # impact: noise crack + pitched-down sub + short metallic ring, for the anime impact frames
+crack = rng.standard_normal(len(t)) * np.exp(-t / 0.018); f = 48 + 90 * np.exp(-t / 0.04); sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.4)
+ring = sum(sin(fr, t) for fr in [1240, 1987, 2731]) / 3 * np.exp(-t / 0.12); x = 0.6 * crack + sub + 0.25 * ring; x[:16] *= np.linspace(0, 1, 16)
+save('Orbit Impact', x, np.roll(x, 90) * 0.97, folder); print('Wrote Orbit Impact')
