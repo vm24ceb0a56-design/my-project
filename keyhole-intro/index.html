@@ -106,19 +106,44 @@ function card(t, mono) {
   }
 }
 // two impact frames right after the hit: black with white halves, then the inverse, with a light streak along the cut
+function rngOf(k) { let v = k; return () => ((v = (v * 16807) % 2147483647) - 1) / 2147483646; }
+function focusLines(cx, cy, r0, n, k, col, wmax = 12) { // manga focus lines: thin wedges aimed at the hit
+  const r = rngOf(k); ctx.fillStyle = col;
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2, ri = r0 * (0.8 + r() * 0.7), w = r() ** 2 * wmax + 1;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * ri, cy + Math.sin(a) * ri);
+    ctx.lineTo(cx + Math.cos(a) * 2600 - Math.sin(a) * w, cy + Math.sin(a) * 2600 + Math.cos(a) * w);
+    ctx.lineTo(cx + Math.cos(a) * 2600 + Math.sin(a) * w, cy + Math.sin(a) * 2600 - Math.cos(a) * w); ctx.fill();
+  }
+}
 function impactFrame(t) {
-  const dark = t < IMP2, bg = dark ? '#050505' : '#f4f4f4', ink = dark ? '#ffffff' : '#0a0a0a';
+  const dark = t < IMP2, bg = dark ? '#050505' : '#f6f5f2', ink = dark ? '#ffffff' : '#0a0a0a';
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
   const { x, y } = cardPivot(t);
-  ctx.save(); ctx.translate(x, y + 120); ctx.rotate(-Math.PI / 4);
-  const band = ctx.createLinearGradient(0, -110, 0, 110);
-  const lit = dark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.6)';
-  band.addColorStop(0, 'rgba(128,128,128,0)'); band.addColorStop(0.5, lit); band.addColorStop(1, 'rgba(128,128,128,0)');
-  ctx.fillStyle = band; ctx.fillRect(-2400, -110, 4800, 220); ctx.restore();
-  const rg = ctx.createRadialGradient(x + 380, y - 420, 120, x + 380, y - 420, 520);
-  rg.addColorStop(0, 'rgba(128,128,128,0)'); rg.addColorStop(0.8, dark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.18)'); rg.addColorStop(1, 'rgba(128,128,128,0)');
-  ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+  // embossed disc top right (shaded rim, as in the reference)
+  const dx = x + 420, dy = y - 330, rg = ctx.createRadialGradient(dx - 60, dy + 60, 150, dx, dy, 420);
+  rg.addColorStop(0, dark ? '#0d0d0d' : '#ffffff'); rg.addColorStop(0.75, dark ? '#1c1c1c' : '#e4e3e0'); rg.addColorStop(0.93, dark ? '#9a9a9a' : '#8a8986'); rg.addColorStop(1, bg);
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(dx, dy, 420, 0, 7); ctx.fill();
+  // diagonal tube: pale core, hard shaded rims
+  ctx.save(); ctx.translate(x - 80, y + 80); ctx.rotate(-Math.PI / 4);
+  const tube = ctx.createLinearGradient(0, -330, 0, 330), rim = dark ? '#d8d8d8' : '#121212', core = dark ? '#0a0a0a' : '#fbfbf9';
+  tube.addColorStop(0, bg); tube.addColorStop(0.02, rim); tube.addColorStop(0.12, core); tube.addColorStop(0.88, core); tube.addColorStop(0.98, rim); tube.addColorStop(1, bg);
+  ctx.fillStyle = tube; ctx.fillRect(-2600, -330, 5200, 660); ctx.restore();
+  focusLines(x, y, 230, 170, dark ? 11 : 23, dark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)');
   card(t, ink);
+  sparks(t + 0.06, ink);
+}
+// white shards kicked out of the tapped corner, then falling off
+function sparks(t, col = '#fff') {
+  const u = t - IMP1; if (u < 0 || u > 0.45) return;
+  const r = rngOf(99); ctx.fillStyle = col;
+  for (let i = 0; i < 14; i++) {
+    const a = -Math.PI * (0.05 + r() * 0.75), v = 900 + r() * 1500, s = 6 + r() * 14, d = v * u * (1 - u * 0.9);
+    const P = cardPivot(t), px = P.x + Math.cos(a) * d, py = P.y + Math.sin(a) * d + 900 * u * u;
+    ctx.globalAlpha = 1 - u / 0.45; ctx.save(); ctx.translate(px, py); ctx.rotate(a + u * 9);
+    ctx.beginPath(); ctx.moveTo(s * 2.2, 0); ctx.lineTo(-s, s * 0.6); ctx.lineTo(-s, -s * 0.6); ctx.fill(); ctx.restore();
+  }
+  ctx.globalAlpha = 1;
 }
 
 // ---------- dart: slides out of the slot, lingers along the bottom, then accelerates round the arc and hits the corner at full speed ----------
@@ -159,12 +184,25 @@ function cursor(t, ink = '#fff') {
 
 // ---------- dark scene: light-beam burst from a flare ----------
 const BEAMS = [ // angle (rad, from +x toward up), half-width, length, colours
-  [-0.98, 0.10, 2400, ['rgba(255,255,255,0.95)', 'rgba(255,170,200,0.7)', 'rgba(220,40,90,0)']],
-  [-0.86, 0.05, 2400, ['rgba(255,240,245,0.9)', 'rgba(255,120,160,0.6)', 'rgba(200,20,70,0)']],
-  [-1.12, 0.07, 2200, ['rgba(255,90,130,0.85)', 'rgba(220,30,80,0.6)', 'rgba(150,10,50,0)']],
-  [-0.74, 0.08, 2300, ['rgba(255,80,120,0.8)', 'rgba(200,20,70,0.55)', 'rgba(120,10,40,0)']],
-  [-1.25, 0.035, 2000, ['rgba(255,200,220,0.7)', 'rgba(230,60,110,0.4)', 'rgba(150,10,50,0)']],
+  [-0.98, 0.10, 2400, ['rgba(255,255,255,1)', 'rgba(255,190,210,0.9)', 'rgba(255,60,110,0)']],
+  [-0.86, 0.05, 2400, ['rgba(255,255,255,1)', 'rgba(255,140,175,0.85)', 'rgba(240,30,85,0)']],
+  [-1.12, 0.07, 2200, ['rgba(255,110,150,1)', 'rgba(255,40,95,0.85)', 'rgba(200,15,65,0)']],
+  [-0.74, 0.08, 2300, ['rgba(255,95,140,0.95)', 'rgba(245,30,85,0.8)', 'rgba(170,10,55,0)']],
+  [-1.25, 0.035, 2000, ['rgba(255,215,230,0.9)', 'rgba(255,70,120,0.6)', 'rgba(200,15,65,0)']],
 ];
+const RED_BANDS = [[-1.18, 0.13, 0.3], [-0.66, 0.11, 2.1], [-0.93, 0.16, 4.2]]; // solid crimson bands under the light, wavy edges
+// wedge whose two edges flow: each edge bends by a travelling wave that grows toward the tail
+function wavyWedge(ang, half, len, ph, lt) {
+  ctx.beginPath(); ctx.moveTo(OX, OY);
+  for (const [side, dir] of [[-1, 1], [1, -1]]) {
+    for (let i = 0; i <= 24; i++) {
+      const k = dir > 0 ? i / 24 : 1 - i / 24, d = k * len;
+      const a = ang + side * half + 0.12 * k * Math.sin(k * 5 + ph + side - lt * 2.6);
+      ctx.lineTo(OX + Math.cos(a) * d, OY + Math.sin(a) * d);
+    }
+  }
+  ctx.closePath();
+}
 let OX = FX, OY = FY; // beam origin = the shooting corner
 function wedge(ang, half, len) {
   ctx.beginPath(); ctx.moveTo(OX, OY);
@@ -177,8 +215,20 @@ function darkScene(t) {
   const bg = ctx.createRadialGradient(OX, OY, 50, OX + 300, OY - 400, 1700);
   bg.addColorStop(0, '#4a0c22'); bg.addColorStop(0.45, '#170b22'); bg.addColorStop(1, '#07071a');
   ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  const side = ctx.createLinearGradient(0, 0, 520, 0); side.addColorStop(0, 'rgba(190,25,60,0.55)'); side.addColorStop(1, 'rgba(190,25,60,0)');
+  ctx.fillStyle = side; ctx.fillRect(0, 0, 520, H);
+  // big soft circle glare behind the beams, drifting slowly
+  const gx = OX + 180 + lt * 30, gy = OY - 520, ring = ctx.createRadialGradient(gx, gy, 380, gx, gy, 560);
+  ring.addColorStop(0, 'rgba(120,60,150,0.10)'); ring.addColorStop(0.85, 'rgba(160,80,170,0.16)'); ring.addColorStop(0.92, 'rgba(255,170,220,0.22)'); ring.addColorStop(1, 'rgba(120,60,150,0)');
+  ctx.fillStyle = ring; ctx.beginPath(); ctx.arc(gx, gy, 560, 0, 7); ctx.fill();
+  for (const [a, hw, ph] of RED_BANDS) {
+    const half = hw * lerp(0.12, 1.9, smooth9(seg(lt + 0.56, 0, 0.8)));
+    const g = ctx.createLinearGradient(OX, OY, OX + Math.cos(a) * 2000, OY + Math.sin(a) * 2000);
+    g.addColorStop(0, '#ff4d7a'); g.addColorStop(0.5, '#e8264f'); g.addColorStop(1, '#b3143c');
+    ctx.fillStyle = g; wavyWedge(a + drift, half, grow(2600), ph, lt); ctx.fill();
+  }
   // red ribbon swell along the lower right
-  ctx.fillStyle = '#d0234d';
+  ctx.fillStyle = '#ec2a58';
   ctx.beginPath(); ctx.moveTo(OX, OY);
   for (let x = OX; x <= W + 20; x += 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 330 + Math.sin(k * 9 - lt * 2.2) * 34 * k); }
   for (let x = W + 20; x >= OX; x -= 20) { const k = (x - OX) / (W - OX); ctx.lineTo(x, OY - k * 170 + Math.sin(k * 7 - lt * 1.7 + 1) * 26 * k); }
@@ -189,7 +239,7 @@ function darkScene(t) {
     // colours fixed along the full beam (painted, not stretched by the growth) and solid to the tail
     const L = grow(len), g = ctx.createLinearGradient(OX, OY, OX + Math.cos(ang) * len, OY + Math.sin(ang) * len);
     g.addColorStop(0, cols[0]); g.addColorStop(0.45, cols[1]); g.addColorStop(1, cols[2].replace(/,\s*0\)$/, ',1)'));
-    ctx.fillStyle = g; wedge(ang, half, L); ctx.fill();
+    ctx.fillStyle = g; wavyWedge(ang, half, L, a * 9, lt); ctx.fill();
   }
   ctx.strokeStyle = 'rgba(255,220,235,0.55)'; ctx.lineWidth = 1.5; // hairlines
   for (const a of [-1.05, -0.62, -0.42]) { const ang = a + drift; ctx.beginPath(); ctx.moveTo(OX, OY); ctx.lineTo(OX + Math.cos(ang) * grow(2400), OY + Math.sin(ang) * grow(2400)); ctx.stroke(); }
@@ -203,8 +253,8 @@ function darkScene(t) {
     g.addColorStop(0, 'rgba(255,120,200,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,120,200,0)');
     ctx.fillStyle = g; ctx.fillRect(OX - sx * len - sy * 3, OY - sy * len - sx * 3, sx * len * 2 + sy * 6, sy * len * 2 + sx * 6);
   }
-  ctx.fillStyle = 'rgba(255,170,210,0.08)';
-  for (const [d, r] of [[0.3, 80], [0.55, 46], [0.8, 120]]) { ctx.beginPath(); ctx.arc(OX + 520 * d, OY - 420 * d, r, 0, 7); ctx.fill(); }
+  ctx.fillStyle = 'rgba(255,170,210,0.13)';
+  for (const [d, r] of [[-0.25, 110], [0.3, 80], [0.55, 46], [0.8, 120], [1.2, 70]]) { ctx.beginPath(); ctx.arc(OX + 520 * d, OY - 420 * d, r, 0, 7); ctx.fill(); }
   ctx.globalCompositeOperation = 'source-over';
   // white bloom on the cut, fade to black at the end
   const flash = 0;
@@ -223,7 +273,12 @@ function cornerGlow(t) { // the joint heats up as it shoots off
 }
 window.render = (t) => {
   if (t >= IMP1 && t < IMP_END) { impactFrame(t); cursor(t, t < IMP2 ? '#fff' : '#0a0a0a'); return; }
-  if (t < CUT) { creamScene(t); card(t); cursor(t); cornerGlow(t); return; }
+  if (t < CUT) {
+    const k = seg(t, IMP_END, IMP_END + 0.3), amp = t >= IMP_END ? 26 * (1 - k) ** 2 : 0, zz = 1 + 0.05 * (1 - k) ** 3 * (t >= IMP_END);
+    ctx.fillStyle = CREAM; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.translate(TR[0], TR[1]); ctx.scale(zz, zz); ctx.translate(-TR[0] + Math.sin(t * 173) * amp, -TR[1] + Math.cos(t * 131) * amp);
+    creamScene(t); card(t); cursor(t); cornerGlow(t); sparks(t); ctx.restore(); return;
+  }
   darkScene(t); // hard cut, as in the reference
 };
 window.DUR = DUR;
