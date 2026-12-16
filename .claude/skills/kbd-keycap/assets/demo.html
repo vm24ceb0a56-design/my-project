@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-tag keycaps</title>
+<style>
+  body { margin: 0; padding: 40px; background: #121318; color: #e8eaf0; font: 32px/1.5 system-ui, sans-serif; }
+  kbd {
+    --face: #2f3136;
+    --light: clamp(0, (l - 0.65) * 100, 1);           /* 0 on dark faces, 1 on light ones */
+    --lip: oklch(from var(--face) calc(l - 0.08 - 0.09 * var(--light)) c h);
+    --dish: oklch(from var(--face) calc(l + 0.08 - 0.03 * var(--light)) c h);
+    --text: contrast-color(var(--face));
+    font: inherit; font-size: 0.875em; vertical-align: 0.08em;
+    display: inline-block; min-width: 1.5em; padding: 0 0.35em; text-align: center; line-height: 1.4;
+    color: var(--text);
+    background: linear-gradient(var(--dish), var(--face));
+    border-radius: 0.3em;
+    border-bottom: max(1px, 0.2em) solid var(--lip);
+    box-shadow: 0 min(-1px, -0.06em) #ffffff29, 0 0 0 max(1px, 0.06em) #ffffff29;
+  }
+  .sizes { display: flex; gap: 24px; align-items: end; }
+  .sizes kbd:nth-child(1) { font-size: 12px } .sizes kbd:nth-child(2) { font-size: 16px } .sizes kbd:nth-child(3) { font-size: 24px }
+  .sizes kbd:nth-child(4) { font-size: 48px } .sizes kbd:nth-child(5) { font-size: 96px }
+  .colors kbd:nth-child(1) { --face: #f7d22a } .colors kbd:nth-child(2) { --face: #eff2f8 }
+  .colors kbd:nth-child(3) { --face: #d73337 } .colors kbd:nth-child(4) { --face: #2f3136 } .colors kbd:nth-child(5) { --face: #1d5fb8 }
+  .colors { display: flex; gap: 16px; font-size: 56px; }
+</style>
+</head>
+<body>
+  <div class="sizes"><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd></div>
+  <p>Press <kbd>K</kbd> to search,<br><kbd>Shift</kbd> <kbd>K</kbd> to filter,<br>or <kbd>Esc</kbd> to close.</p>
+  <div class="colors"><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd><kbd>K</kbd></div>
+</body>
+</html>

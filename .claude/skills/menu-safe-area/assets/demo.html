@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu safe area</title>
+<style>
+  body { margin: 0; padding: 40px; background: #15171c; color: #e8eaf0; font: 14px/1.4 system-ui, sans-serif; }
+  .menu { position: relative; display: flex; gap: 8px; align-items: start; }
+  [role="menu"] { list-style: none; margin: 0; padding: 4px; width: 160px; background: #1c1f26; border: 1px solid #2c303a; border-radius: 10px; }
+  [role="menuitem"] { display: flex; justify-content: space-between; padding: 6px 10px; border-radius: 6px; cursor: default; }
+  [role="menuitem"].active { background: #2a2e38; }
+  .sub { display: none; }
+  .sub.open { display: block; }
+</style>
+</head>
+<body>
+  <div class="menu">
+    <ul role="menu" id="main">
+      <li role="menuitem" data-sub="s1">Analytics</li>
+      <li role="menuitem" data-sub="s2" aria-haspopup="menu">Automation <span aria-hidden="true">›</span></li>
+      <li role="menuitem">Integrations</li>
+      <li role="menuitem">Security</li>
+      <li role="menuitem">Mobile apps</li>
+      <li role="menuitem">Changelog</li>
+    </ul>
+    <ul role="menu" class="sub" id="s2" aria-label="Automation">
+      <li role="menuitem">Workflows</li><li role="menuitem">Triggers</li><li role="menuitem">Schedules</li>
+      <li role="menuitem">Approvals</li><li role="menuitem">Templates</li>
+    </ul>
+  </div>
+<script type="module">
+  import { safeArea } from '../scripts/safe-area.js';
+  const main = document.getElementById('main');
+  const guard = safeArea();
+  let open = null;                                   // the open submenu element, if any
+
+  function activate(item) {
+    main.querySelectorAll('.active').forEach((el) => el.classList.remove('active'));
+    item?.classList.add('active');
+    const next = item?.dataset.sub ? document.getElementById(item.dataset.sub) : null;
+    if (open && open !== next) open.classList.remove('open');
+    open = next;
+    open?.classList.add('open');
+    document.body.dataset.state = (item?.textContent.trim().split(' ')[0] ?? '') + '|' + (open ? open.id : '');
+  }
+  const itemAt = (x, y) => document.elementFromPoint(x, y)?.closest('#main [role="menuitem"]');
+
+  guard.onRest((x, y) => { const it = itemAt(x, y); if (it) activate(it); });   // resting wakes the item up
+  main.addEventListener('pointerleave', () => guard.reset());   // reached the submenu (or left): no rest wake-up
+  main.addEventListener('pointermove', (e) => {
+    const heading = open && guard.move(e.clientX, e.clientY, open.getBoundingClientRect());
+    if (!open) guard.move(e.clientX, e.clientY, { left: 0, top: 0, right: 0, bottom: 0 });
+    if (heading) return;                             // on the way to the submenu: hold everything
+    activate(itemAt(e.clientX, e.clientY));
+  });
+</script>
+</body>
+</html>
