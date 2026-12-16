@@ -38,7 +38,7 @@ const boil = t => Math.floor(t * 12), TAU = Math.PI * 2;   // effect lines and l
 function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 // ---- the mark (world units = px at the end framing; y is down) ----
-const R = 300, LW = 18, PR = 150, MR = 26, TILT = 0.34, SLANT = -0.18, MOON_W = 0.38;
+const R = 300, LW = 6, PR = 150, MR = 26, TILT = 0.34, SLANT = -0.18, MOON_W = 0.38;
 const markOffset = t => smooth9(prog(t, ...B.slide));
 const ENTRY = -0.75 * Math.PI;   // the dot starts (and ends) upper left, nearest the light, and runs clockwise
 const DOT = (() => {   // traced fraction of the ring: speed v(u) starts at rest, peaks near u=1/3, eases near 2/3, fastest at contact
@@ -52,25 +52,54 @@ const moonAngle = t => Math.PI * 0.15 + 5.2 * outCubic(prog(t, ...B.moon)) + MOO
 const planetScale = t => smooth9(prog(t, B.gather[1] - 0.42, B.gather[1]));
 const ellPt = (cx, a, r, ry, rot) => { const x = r * Math.cos(a), y = r * ry * Math.sin(a); return [cx + x * Math.cos(rot) - y * Math.sin(rot), x * Math.sin(rot) + y * Math.cos(rot)]; };
 
-// ---- wave and flame shapes, drawing on ctx ----
-function wobble(cx, cy, r, amp, lobes, ph) {   // a closed ring whose radius ripples: flame tongues when amp is large
-  ctx.beginPath();
-  for (let i = 0; i <= 180; i++) { const a = i / 180 * TAU, rr = r + amp * (0.6 * Math.sin(lobes * a + ph) + 0.4 * Math.sin((2 * lobes + 1) * a - ph * 1.3));
-    ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
+// ---- impact frame pieces, ported from the keyhole intro (fx-elements/keyhole.js) ----
+function focusLines(cx, cy, r0, n, seed, col, wmax = 12) {   // thin wedges aimed at the hit
+  const r = rng(seed); ctx.fillStyle = col;
+  for (let i = 0; i < n; i++) { const a = r() * TAU, ri = r0 * (0.8 + r() * 0.7), w = r() ** 2 * wmax + 1;
+    ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * ri, cy + Math.sin(a) * ri);
+    ctx.lineTo(cx + Math.cos(a) * 2600 - Math.sin(a) * w, cy + Math.sin(a) * 2600 + Math.cos(a) * w);
+    ctx.lineTo(cx + Math.cos(a) * 2600 + Math.sin(a) * w, cy + Math.sin(a) * 2600 - Math.cos(a) * w); ctx.fill(); }
+}
+function tube(x, y, dark, bg) {   // one diagonal tube through the hit: pale core, hard shaded rims
+  ctx.save(); ctx.translate(x - 80, y + 80); ctx.rotate(-Math.PI / 4);
+  const g = ctx.createLinearGradient(0, -330, 0, 330), rim = dark ? '#d8d8d8' : '#121212', core = dark ? '#0a0a0a' : '#fbfbf9';
+  g.addColorStop(0, bg); g.addColorStop(0.02, rim); g.addColorStop(0.12, core); g.addColorStop(0.88, core); g.addColorStop(0.98, rim); g.addColorStop(1, bg);
+  ctx.fillStyle = g; ctx.fillRect(-2600, -330, 5200, 660); ctx.restore();
+}
+
+// ---- beam burst, ported from the keyhole intro's beam shot, in black and white ----
+// separate crisp wedges with dark gaps, edges that flow, a flare star at the source: [offset from the fan's centre (deg), half width (deg), core, tail, inner sliver]
+const BANDS = [[-23, 4.0, '#d9d6ce', '#5c5b58', 'rgba(0,0,0,0.5)'], [-6, 5.5, '#f3f0e8', '#3a3936', 'rgba(255,255,255,0.35)'], [8, 7.0, '#ffffff', '#b9b6ae', 'rgba(0,0,0,0.35)'], [22, 6.0, '#a8a59e', '#262524', 'rgba(0,0,0,0.6)']];
+const bulge = (k, p) => 1 / (1 + Math.exp(-(k - p) / 0.045));   // smooth step that bulges an edge past fraction p of the beam
+function wavyWedge(ox, oy, ang, half, len, ph, lt, amp) {   // wedge whose edges carry soft bulges that slide out along it, plus a slow ripple
+  ctx.beginPath(); ctx.moveTo(ox, oy);
+  for (const [side, dir] of [[-1, 1], [1, -1]]) {
+    const p1 = 0.22 + 0.18 * (0.5 + 0.5 * Math.sin(ph * 3.1 + side)) + lt * 0.14, p2 = p1 + 0.28 + 0.1 * Math.sin(ph * 1.7 - side), s1 = Math.sin(ph * 2.3 + side * 1.9) > 0 ? 1 : -1;
+    for (let i = 0; i <= 48; i++) { const k = dir > 0 ? i / 48 : 1 - i / 48, d = k * len, off = amp * (s1 * bulge(k, p1) - 0.6 * s1 * bulge(k, p2)) + 0.02 * k * Math.sin(k * 6 + ph - lt * 2.2), a = ang + side * (half + off * Math.min(1, k * 4));
+      ctx.lineTo(ox + Math.cos(a) * d, oy + Math.sin(a) * d); } }
   ctx.closePath();
 }
-function flame(cx, cy, r0, n, ph, col, bg) {   // impact-frame burst: soft fire bands alternating colour, licking upward, biggest first
-  for (let i = n; i >= 0; i--) { const r = r0 * Math.pow(1.5, i); ctx.beginPath();
-    for (let k = 0; k <= 200; k++) { const a = k / 200 * TAU, up = Math.max(0, -Math.sin(a)), rr = r * (1 + up * 0.55) + r * (0.05 + 0.13 * up) * (Math.sin(5 * a + ph + i * 1.7) + 0.3 * Math.sin(11 * a - ph));
-      ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
-    ctx.closePath(); ctx.fillStyle = i % 2 ? bg : col; ctx.fill(); }
-}
-function waves(t, n, amp, alpha, cy0 = 0) {   // flowing sine bands across the frame, drifting with the light
-  ctx.save(); ctx.strokeStyle = PAPER; ctx.lineCap = 'round';
-  for (let j = 0; j < n; j++) { const y0 = cy0 + (j - (n - 1) / 2) * 1500 / n, k = 1 - Math.abs(j - (n - 1) / 2) / n; ctx.globalAlpha = alpha * (0.35 + 0.65 * k); ctx.lineWidth = 1.5 + 2.5 * k; ctx.beginPath();
-    for (let x = -1700; x <= 1700; x += 24) ctx.lineTo(x, y0 + amp * (Math.sin(x * 0.0035 + t * 1.6 + j * 0.8) + 0.45 * Math.sin(x * 0.009 - t * 2.4 + j * 1.9)));
-    ctx.stroke(); }
+function beams(ox, oy, centre, u, life, seed) {   // u: seconds since the hit; shoots out, holds, then pulls back to nothing
+  if (u < 0 || u > life) return; const D = Math.PI / 180, grow = smooth9(u / 0.22), widen = lerp(0.15, 1, smooth9(u / 0.35)), out = 1 - smooth9((u - life * 0.55) / (life * 0.45)), L = 2600 * grow;
+  ctx.save(); ctx.globalAlpha = out;
+  BANDS.forEach(([deg, hw, c0, c1, inner], i) => { const ang = centre + deg * D + u * 0.03 * (deg < 0 ? -1 : 1), half = hw * D * widen * (0.4 + 0.6 * out);
+    const g = ctx.createLinearGradient(ox, oy, ox + Math.cos(ang) * 1800, oy + Math.sin(ang) * 1800); g.addColorStop(0, c0); g.addColorStop(1, c1);
+    ctx.fillStyle = g; wavyWedge(ox, oy, ang, half, L, i * 1.7 + seed, u, half * 0.35); ctx.fill();
+    ctx.fillStyle = inner; wavyWedge(ox, oy, ang + half * 0.25, half * 0.45, L, i * 1.7 + seed + 2, u, half * 0.5); ctx.fill(); });
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1.2;   // hairlines between the bands
+  for (const a of [-15, 1, 15]) { const ang = centre + a * D; ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox + Math.cos(ang) * L * 0.92, oy + Math.sin(ang) * L * 0.92); ctx.stroke(); }
+  const fl = ctx.createRadialGradient(ox, oy, 0, ox, oy, 170);   // flare at the source: glow and a four-point star
+  fl.addColorStop(0, 'rgba(255,255,255,1)'); fl.addColorStop(0.1, 'rgba(255,255,255,0.8)'); fl.addColorStop(0.45, 'rgba(255,255,255,0.12)'); fl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = fl; ctx.beginPath(); ctx.arc(ox, oy, 170, 0, TAU); ctx.fill();
+  for (const [sx, sy, len] of [[1, 0, 420], [0, 1, 170]]) { const g = ctx.createLinearGradient(ox - sx * len, oy - sy * len, ox + sx * len, oy + sy * len);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.95)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(ox - sx * len - sy * 2.5, oy - sy * len - sx * 2.5, sx * len * 2 + sy * 5, sy * len * 2 + sx * 5); }
   ctx.restore();
+}
+function burst(t, cx) {   // the only background effect: beams out of each hit, gone within a second
+  const u0 = t - IMPACTS[0].at - 2 / FPS, u1 = t - IMPACTS[1].at - 2 / FPS, [hx, hy] = contact(cx);
+  beams(hx, hy, 0.25, u0, 0.8, 0);                                         // ring closes: a fan from the contact point across the frame
+  beams(cx, 0, -0.82, u1, 1.0, 3); beams(cx, 0, -0.82 + Math.PI, u1, 1.0, 5);   // planet hit: two fans out from behind the planet
 }
 
 // ---- sparkle (from the manga-panels kit) ----
@@ -115,7 +144,7 @@ function moon(t, cx, ry, rot, pal, back) {
 }
 function mark(t, pal) {
   const cx = markOffset(t) * A.L.markX, ry = ringRy(t), rot = ringRot(t), closed = t >= B.trace[1];
-  if (pal.focus) { ctx.strokeStyle = pal.bg; ctx.lineWidth = LW + 30; ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, 0, TAU); ctx.stroke(); if (planetScale(t) > 0) { ctx.fillStyle = pal.bg; ctx.beginPath(); ctx.arc(cx, 0, PR * planetScale(t) + 15, 0, TAU); ctx.fill(); } }   // impact frames: a halo keeps the silhouette readable over the fire
+  if (pal.focus) { ctx.strokeStyle = pal.bg; ctx.lineWidth = LW + 16; ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, 0, TAU); ctx.stroke(); if (planetScale(t) > 0) { ctx.fillStyle = pal.bg; ctx.beginPath(); ctx.arc(cx, 0, PR * planetScale(t) + 15, 0, TAU); ctx.fill(); } }   // impact frames: a halo keeps the silhouette readable over the lines
   ctx.lineCap = 'round'; ctx.strokeStyle = pal.fg; ctx.lineWidth = LW;
   if (!closed) dot(t, cx, pal);
   if (closed) { ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, Math.PI, TAU); ctx.stroke(); }
@@ -124,7 +153,7 @@ function mark(t, pal) {
   A.pieces.forEach(pc => { const { k, p } = piecePos(pc, t, cx); if (k <= 0 || k >= 1) return; const q0 = piecePos(pc, t - 0.05, cx).p, sz = pc.size * lerp(1.4, 0.8, k * k);
     if (pal.fx) { ctx.strokeStyle = pal.fg; ctx.globalAlpha = 0.55; ctx.lineWidth = sz * 0.9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(q0[0], q0[1]); ctx.lineTo(p[0], p[1]); ctx.stroke(); ctx.globalAlpha = 1; }
     ctx.fillStyle = pal.fg; ctx.beginPath(); ctx.arc(p[0], p[1], sz, 0, TAU); ctx.fill(); if (pal.shade) { ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.stroke(); } });
-  if (closed) { ctx.lineCap = 'butt'; ctx.strokeStyle = pal.bg; ctx.lineWidth = LW + 16; ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, 0.4, Math.PI - 0.4); ctx.stroke();
+  if (closed) { ctx.lineCap = 'butt'; ctx.strokeStyle = pal.bg; ctx.lineWidth = LW + 10; ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, 0.4, Math.PI - 0.4); ctx.stroke();
     ctx.lineCap = 'round'; ctx.strokeStyle = pal.fg; ctx.lineWidth = LW; ctx.beginPath(); ctx.ellipse(cx, 0, R, R * ry, rot, 0, Math.PI); ctx.stroke(); }
   moon(t, cx, ry, rot, pal, false);
 }
@@ -133,7 +162,7 @@ function dot(t, cx, pal) {   // the ring drawn so far, and the dot drawing it: p
   if (f > 0.002) { ctx.beginPath(); ctx.arc(cx, 0, R, ENTRY, a); ctx.stroke(); }
   if (pal.fx) { const g = ctx.createRadialGradient(x, y, 0, x, y, 120 * pop); g.addColorStop(0, 'rgba(243,240,232,0.45)'); g.addColorStop(0.25, 'rgba(243,240,232,0.14)'); g.addColorStop(1, 'rgba(243,240,232,0)');
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 120 * pop, 0, TAU); ctx.fill(); ctx.globalAlpha = 0.75; star(x, y, 46 * pop, a, PAPER, null); ctx.globalAlpha = 1; }
-  ctx.fillStyle = pal.fg; ctx.beginPath(); ctx.arc(x, y, 13 * pop, 0, TAU); ctx.fill();
+  ctx.fillStyle = pal.fg; ctx.beginPath(); ctx.arc(x, y, 8 * pop, 0, TAU); ctx.fill();
 }
 function words(t) {   // wordmark, tagline, CTA: each fades up from blurred to sharp with a small rise
   const L = A.L, mo = markOffset(t);
@@ -147,18 +176,11 @@ function words(t) {   // wordmark, tagline, CTA: each fades up from blurred to s
   [[0.08, -0.55, 46], [0.62, -0.95, 30], [0.96, -0.35, 38]].forEach(([u, v, s], i) => { const t0 = B.sheen[0] + i * 0.22, k = prog(t, t0, t0 + 0.5); if (k <= 0 || k >= 1) return;
     star(wx + u * L.wm.w, base + v * L.wm.asc, s * Math.sin(Math.PI * k), k * 1.2); });
 }
-function fx(t, cx) {   // effect layer under the mark: nothing but black, except around the two hits
-  const surge = IMPACTS.reduce((a, m) => Math.max(a, smooth9(prog(t, m.at - 0.5, m.at)) * (1 - smooth9(prog(t, m.at, m.at + 0.7)))), 0);   // waves swell into each hit, then clear
-  if (surge > 0.01) waves(t, 14, 26 + 50 * surge, 0.2 * surge);
-  IMPACTS.forEach((m, i) => { const [hx, hy] = i ? [cx, 0] : contact(cx), k = prog(t, m.at - 0.22, m.at);
-    if (k > 0 && t < m.at) { ctx.globalAlpha = 0.18 * k; for (let w = 0; w < 3; w++) { wobble(hx, hy, (i ? 520 : 170) * (1 + w * 0.35) * (1.4 - 0.4 * k), 14, 9 + w * 2, t * 9 + w); ctx.strokeStyle = PAPER; ctx.lineWidth = 3; ctx.stroke(); } ctx.globalAlpha = 1; }   // heat ripples closing in
-    const u = t - m.at - 2 / FPS; if (u > 0 && u < 0.7) { ctx.globalAlpha = 1 - u / 0.7; for (let w = 0; w < 3; w++) { wobble(hx, hy, (i ? PR * 1.1 : 40) + u * 1100 - w * 60, 10 + u * 30, 11, t * 6 + w * 2); ctx.strokeStyle = PAPER; ctx.lineWidth = 6 - w * 1.5; ctx.stroke(); } ctx.globalAlpha = 1; } });   // the hit sends out a wavy shock front
-}
-function shards(t) {   // paper shards kicked out of the hit, then falling
+function shards(t, col = PAPER) {   // paper shards kicked out of the hit, then falling
   const m = IMPACTS.find(m => t >= m.at && t < m.at + 0.55); if (!m) return; const u = t - m.at, cx = markOffset(m.at) * A.L.markX, r = rng(m.seed * 31), first = m === IMPACTS[0];
   const hits = first ? [[...contact(cx), ENTRY + Math.PI / 2]] : [[cx, 0, null]];   // the first hit sprays along the dot's travel
-  ctx.fillStyle = PAPER; ctx.globalAlpha = 1 - u / 0.55;
-  hits.forEach(([hx, hy, out]) => { for (let i = 0; i < (first ? 18 : 24); i++) { const a = out === null ? r() * TAU : out + (r() - 0.5) * 1.6, v = 700 + r() * 1300, sz = 6 + r() * 10, d = (first ? 0 : PR) + v * u * (1 - u * 0.9);
+  ctx.fillStyle = col; ctx.globalAlpha = 1 - u / 0.55;
+  hits.forEach(([hx, hy, out]) => { for (let i = 0; i < (first ? 18 : 24); i++) { const a = out === null ? r() * TAU : out + (r() - 0.5) * 1.6, v = 700 + r() * 1300, sz = 4 + r() * 8, d = (first ? 0 : PR) + v * u * (1 - u * 0.9);
     ctx.save(); ctx.translate(hx + Math.cos(a) * d, hy + Math.sin(a) * d + 900 * u * u); ctx.rotate(a + u * 9); ctx.beginPath(); ctx.moveTo(sz * 2.2, 0); ctx.lineTo(-sz, sz * 0.6); ctx.lineTo(-sz, -sz * 0.6); ctx.fill(); ctx.restore(); } });
   ctx.globalAlpha = 1;
 }
@@ -168,9 +190,9 @@ function camera(t) {   // one continuous pull-back with a roll that settles; loc
 function scene(t, pal, sx = 0, sy = 0, zz = 1) {
   const c = camera(t), cx = markOffset(t) * A.L.markX; ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
   ctx.translate(W / 2 + sx, H / 2 + sy); ctx.scale(c.Z * zz, c.Z * zz); ctx.rotate(c.roll);
-  if (pal.fx) fx(t, cx);
-  if (pal.focus) flame(pal.fx0, pal.fy0, pal.rx, 5, pal.seed, pal.fg, pal.bg);
-  mark(t, pal); if (!pal.fx) return;
+  if (pal.fx) burst(t, cx);
+  if (pal.focus) { tube(pal.fx0, pal.fy0, pal.dark, pal.bg); focusLines(pal.fx0, pal.fy0, pal.rx, 170, pal.seed, pal.dark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)'); }
+  mark(t, pal); if (pal.focus) shards(t + 0.06, pal.fg); if (!pal.fx) return;
   shards(t); words(t);
 }
 function finish(t) {   // grain on twos and a soft vignette over the whole frame
@@ -186,7 +208,7 @@ function render(t) {
   const im = IMPACTS.find(m => t >= m.at && t < m.at + 2 / FPS);
   if (im) {   // impact frame: frame 1 black with paper silhouettes, frame 2 the inverse; the pose holds on the hit
     const dark = t < im.at + 1 / FPS, first = im === IMPACTS[0], [fx0, fy0] = first ? contact(markOffset(im.at) * A.L.markX) : [markOffset(im.at) * A.L.markX, 0]; ctx = MAIN;
-    scene(im.at, { bg: dark ? INK : PAPER, fg: dark ? PAPER : INK, shade: false, fx: false, focus: true, seed: im.seed * 10 + (dark ? 0 : 1), fx0, fy0, rx: first ? 80 : 150 });
+    scene(im.at, { bg: dark ? INK : '#f6f5f2', fg: dark ? '#ffffff' : '#0a0a0a', dark, shade: false, fx: false, focus: true, seed: im.seed * 10 + (dark ? 11 : 23), fx0, fy0, rx: first ? 140 : PR * 1.25 });
     return finish(t);
   }
   const m = IMPACTS.find(m => t >= m.at + 2 / FPS && t < m.at + 0.6), u = m ? t - m.at - 2 / FPS : 0, sr = rng(Math.round(t * FPS) * 13 + (m ? m.seed : 0));
