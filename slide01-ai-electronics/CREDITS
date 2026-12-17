@@ -1,0 +1,10 @@
+Slide 01 · "AI in Electronics and Electronics in AI": 28.2 s silent motion slide (1920×1080, 60 fps, no audio track).
+Picture drawn entirely in code (Canvas 2D); no stock footage, samples or generated images.
+
+Fonts (SIL Open Font License 1.1, from github.com/google/fonts):
+- Inter (Rasmus Andersson)
+- JetBrains Mono (JetBrains)
+
+Tools: Lemo-Opuscar render tools (github.com/lemomo-ai/lemo-opuscar), headless Chromium, ffmpeg.
+Visual kit (violet heat-reveal type, lasers, comets, glare) shared with ../ai-electronics.
+Beat timing was estimated from a temporary Kokoro (Apache-2.0) read of the script; that audio is not in the video.
