@@ -122,7 +122,6 @@ function build() {
   L.t1 = layout([['AI'], ' in Electronics'], '600 78px UI');
   L.t2 = layout(['and Electronics in ', ['AI']], '600 78px UI');
   L.b1 = layout(['A learning module for ', ['ESDM'], ' trainees'], '500 28px UI');
-  L.b2 = layout(['Proof of Concept e-content'], '500 28px UI');
   L.head = layout(['a ', ['two-way'], ' relationship'], '600 46px UI');
   L.capT = layout(['electronics makes ', ['AI'], ' possible'], '600 28px UI');
   L.capB = layout([['AI'], ' is changing electronics'], '600 30px UI');
@@ -155,8 +154,8 @@ function shotTitle(t) {   // 1–2: spark → rule → title (0 – 6.0)
     const out = { tOut: B.titleOut, stOut: 0.03 };
     words(t, L.t1, { y: 500, size: 78, t0: B.title, st: 0.09, ...out });
     words(t, L.t2, { y: 592, size: 78, t0: B.title + 0.3, st: 0.09, ...out });
-    const bx = 960 - Math.max(L.b1.tw, L.b2.tw) / 2 + 14;
-    for (const [Lb, yy, d] of [[L.b1, 668, 0], [L.b2, 712, 0.25]]) {
+    const bx = 960 - L.b1.tw / 2 + 14;
+    for (const [Lb, yy, d] of [[L.b1, 676, 0]]) {
       words(t, Lb, { y: yy, size: 28, t0: B.bullets + d, st: 0.05, rise: 10, blur: 6, align: 'left', x: bx, colors: [C.soft, '#A9A3C4'], ...out });
       const k = outCubic(prog(t, B.bullets + d, B.bullets + d + 0.5)) * (1 - prog(t, B.titleOut, B.titleOut + 0.4));
       if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = C.violet; ctx.beginPath(); ctx.arc(bx - 22, yy - 9, 4, 0, 7); ctx.fill(); ctx.restore(); }
