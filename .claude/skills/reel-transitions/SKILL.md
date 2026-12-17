@@ -44,6 +44,7 @@ Fonts: Six Caps (title), Allura (script), Nunito Sans/Avenir (body).
 | File | What |
 |---|---|
 | `assets/journey.html` | Full 9:16 replica (placeholder name "Rivera"). Edit `COPY` (lines, pillar words/positions, title, script, roles). Swap `#hero` for an `<img>` cutout (PNG with alpha) to put a car or product in the sandwich. `?t=2.2` freezes a frame. |
+| `references/editorial-effects.md` | 11 editorial effects (guidelines and crosshairs, macro push, pixel-block dissolve, crops on a curved path, glyph mosaic, image-in-a-letter…) and the light countdown-explainer style (kinetic captions with highlight boxes, italic serif numerals, pager, circle wipes, node graphs). |
 | `../brand-reveal/scripts/render.cjs` | Renders it to MP4: `node render.cjs journey.html out.mp4 30` (reads `window.SIZE` = 1080×1920). |
 
 Each move is a function of `t` (`writeOn`, `dot`/`dotX`, `rewind`, `pillarScene`, `titleScene`). To reuse one elsewhere, copy the function and its time window. The same deterministic pattern (`render(t)`, no CSS animations) ports directly to Remotion (`useCurrentFrame()/fps` as `t`) or Hyperframes.

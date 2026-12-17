@@ -151,3 +151,4 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 - Don't use more than one accent, or a rainbow of chart colours: data is the accent and its tints.
 - Don't ship without the fallbacks: no `backdrop-filter` support or reduced transparency gets
   solid panels in the same colours.
+| `assets/age-wheel.html` | Ruler-wheel picker ("How old are you?") from the *Removing AI slop* reel: drag, momentum, snap to the nearest value, blur-swap on the big tabular number, a click/haptic per value, ticks bent on a cylinder with faded edges. Keyboard and screen-reader slider. Use it for any numeric choice instead of a plain slider. |

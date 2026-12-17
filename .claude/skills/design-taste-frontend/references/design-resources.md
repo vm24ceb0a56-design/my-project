@@ -24,3 +24,10 @@ domain.
   `scripts/perf.mjs`, and keep violet out (`system.md`, Colour).
 - **Using a site's MCP or account** (Screens Design offers one) is the user's call: ask before
   connecting it, never sign in for them.
+
+## Type Garden: type-garden.vercel.app
+
+Type a word and vines and flowers grow around the letters while they type in. Export as PNG frames or MP4 (1:1 poster, 3–4 s loop, 30 fps).
+- **Motions**: Breathe (slow sway), Grow & wither, Typed, Gust (wind sweeps through), Reach (stems follow a light), Scatter (random blooms), Visitor (a butterfly drops by).
+- **Palettes** (ground + bloom): Rose noir, Paper, Midnight, Citrus, Orchid, Moss (deep green with pink/orange blooms), Tomato, Butter.
+- Use it for organic hero words, wedding/florist/beauty brands, and soft intros. Serif display type (high contrast) suits it best.
