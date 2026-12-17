@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colour room poster: a set built from flat walls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* A product poster whose "studio" is five flat polygons: ceiling, left wall, back wall, right wall, floor.
+   render(t) builds it wall by wall like the designer did, then drops the hero in, adds a light beam and the type.
+   ?t=7 shows the finished poster. Swap the hero for any PNG cutout with "Use my cutout". */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #140303; overflow: hidden; font-family: Inter, sans-serif; }
+#view { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; overflow: hidden; }
+#cam { position: absolute; inset: 0; transform-origin: 540px 760px; }
+svg { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+#hero { position: absolute; left: 190px; top: 520px; width: 700px; }
+.lab { position: absolute; top: 92px; font: 400 21px Michroma, sans-serif; color: #fff; letter-spacing: .12em; font-style: italic; }
+#mark { position: absolute; left: 0; right: 0; top: 1010px; text-align: center; font: 400 76px Michroma, sans-serif; color: #2a0a06; letter-spacing: .08em; }
+#para { position: absolute; left: 150px; right: 150px; top: 1112px; text-align: center; font: 400 19px/1.5 Inter, sans-serif; color: #3a1608; }
+#spec { position: absolute; left: 0; right: 0; top: 1230px; text-align: center; font: 600 15px Inter, sans-serif; color: #3a1608; letter-spacing: .08em; }
+#spec b { margin: 0 6px 0 4px; }
+#spec i { display: inline-block; width: 1px; height: 14px; background: #3a1608; margin: 0 22px; vertical-align: -2px; }
+#ui { position: fixed; right: 10px; bottom: 10px; display: flex; gap: 8px; z-index: 2; }
+#ui button, #ui label { font: 600 13px Inter, sans-serif; color: #fff; background: rgba(40,10,10,.75); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+#ui input { display: none; }
+</style>
+</head>
+<body>
+<div id="view"><div id="stage"><div id="cam">
+  <svg viewBox="0 0 1080 1350">
+    <defs>
+      <linearGradient id="gL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2e0505"/><stop offset="1" stop-color="#6e0c0c"/></linearGradient>
+      <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b3121a"/><stop offset="1" stop-color="#e5221d"/></linearGradient>
+      <linearGradient id="gR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f13a2a"/><stop offset="1" stop-color="#ff5a3a"/></linearGradient>
+      <linearGradient id="gF" x1="0" y1="716" x2="0" y2="1350" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stop-color="#d9261b"/><stop offset=".3" stop-color="#ff6a1a"/><stop offset=".62" stop-color="#ffb21c"/><stop offset="1" stop-color="#f0d21e"/></linearGradient>
+      <linearGradient id="gBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".35" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <radialGradient id="gShadow"><stop offset="0" stop-color="#4a0d02" stop-opacity=".75"/><stop offset="1" stop-color="#4a0d02" stop-opacity="0"/></radialGradient>
+      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+      <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .09 0"/></filter>
+    </defs>
+    <rect width="1080" height="1350" fill="#1c0404"/>
+    <polygon id="ceil" points="0,0 1080,0 1080,160 830,206 370,206 0,150" fill="#3a0606"/>
+    <polygon id="wallL" points="0,150 370,206 370,716 0,770" fill="url(#gL)"/>
+    <polygon id="wallB" points="370,206 830,206 830,716 370,716" fill="url(#gB)"/>
+    <polygon id="wallR" points="830,206 1080,160 1080,790 830,716" fill="url(#gR)"/>
+    <polygon id="floorY" points="0,770 370,716 830,716 1080,790 1080,1350 0,1350" fill="#f3d11c"/>
+    <polygon id="floor" points="0,770 370,716 830,716 1080,790 1080,1350 0,1350" fill="url(#gF)"/>
+    <ellipse id="shadow" cx="560" cy="948" rx="380" ry="46" fill="url(#gShadow)"/>
+    <polygon id="beam" points="610,0 790,0 1080,760 1080,980 760,940" fill="url(#gBeam)" filter="url(#soft)" style="mix-blend-mode:screen"/>
+    <rect width="1080" height="1350" filter="url(#grain)"/>
+  </svg>
+  <svg id="heroSvg" viewBox="0 0 1080 1350"><g id="heroG"></g></svg>
+  <img id="hero" alt="" hidden>
+  <div class="lab" style="left:110px">POSTER NO. 17</div><div class="lab" style="left:0;right:0;text-align:center">VANTO 73</div><div class="lab" style="right:100px">NORTHFOLD</div>
+  <div id="mark">VANTO</div>
+  <div id="para">The Vanto 73 is a small coupe drawn around one idea: a long, low roof and nothing extra. Rear engine, round lamps and a narrow waist give it the stance of a much older car, built with today's quiet precision.</div>
+  <div id="spec">POWER <b>210 HP</b><i></i>TORQUE <b>290 NM</b><i></i>WEIGHT <b>1,040 KG</b></div>
+</div></div></div>
+<div id="ui"><button id="replay" type="button">Replay</button><label>Use my cutout<input id="file" type="file" accept="image/png,image/webp"></label></div>
+
+<script>
+"use strict";
+const DURATION = 7.5, SIZE = { w: 1080, h: 1350 };
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = (k) => 1 - Math.pow(1 - k, 3);
+const expo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+
+/* default hero: a generic small retro coupe in cream, drawn as a few SVG shapes (replace with a real cutout) */
+$("#heroG").innerHTML = `
+  <g transform="translate(160 655) scale(1.1)">
+    <path d="M40 190 C30 150 60 120 120 112 L250 96 C300 40 380 22 470 30 C540 36 590 70 625 112 L660 118 C690 124 700 150 696 186 L690 214 L50 220 Z" fill="#f1e5cf"/>
+    <path d="M270 98 C315 52 385 40 455 46 C505 50 545 76 572 108 Z" fill="#2b2422"/>
+    <path d="M420 48 L428 106" stroke="#f1e5cf" stroke-width="10"/>
+    <path d="M60 182 L690 176" stroke="#c9b89a" stroke-width="4"/>
+    <path d="M50 214 L690 208" stroke="#2b1c14" stroke-width="10"/>
+    <circle cx="80" cy="150" r="22" fill="#fff6e0" stroke="#bfae90" stroke-width="5"/>
+    <rect x="600" y="122" width="56" height="14" rx="7" fill="#d84a1a"/>
+    <g id="wheels"><circle cx="170" cy="218" r="58" fill="#1d1715"/><circle cx="170" cy="218" r="30" fill="#b9b2a8"/><circle cx="170" cy="218" r="9" fill="#3b3330"/>
+      <circle cx="560" cy="214" r="58" fill="#1d1715"/><circle cx="560" cy="214" r="30" fill="#b9b2a8"/><circle cx="560" cy="214" r="9" fill="#3b3330"/></g>
+    <path d="M120 112 C180 100 240 98 262 100" stroke="#fffaf0" stroke-width="6" opacity=".7" fill="none"/>
+  </g>`;
+let custom = false;
+
+function poly(id, k, ox, oy) {   // a wall grows from an anchor point: scale about (ox, oy)
+  const e = $(id); e.style.transformOrigin = `${ox}px ${oy}px`; e.style.transform = `scale(${k})`; e.style.opacity = k > 0 ? 1 : 0;
+}
+function render(t) {
+  t = clamp(t, 0, DURATION);
+  poly("#wallL", eo(p(t, .1, .6)), 370, 460);
+  poly("#wallB", eo(p(t, .5, 1.0)), 600, 460);
+  poly("#wallR", eo(p(t, .9, 1.35)), 830, 460);
+  poly("#ceil", eo(p(t, 1.25, 1.65)), 600, 206);
+  const fy = expo(p(t, 1.6, 2.2));
+  $("#floorY").style.clipPath = `inset(${(1 - fy) * 100}% 0 0 0)`;
+  $("#floor").style.opacity = eio(p(t, 2.2, 3.0));
+  // hero drops in, shadow tightens under it
+  const h = expo(p(t, 2.9, 3.6)), heroEl = custom ? $("#hero") : $("#heroSvg");
+  heroEl.style.opacity = p(t, 2.9, 3.0);
+  heroEl.style.transform = `translateY(${(1 - h) * -260}px) scale(${1 + (1 - h) * .15})`;
+  $("#heroSvg").style.transformOrigin = "560px 940px";
+  $("#shadow").style.opacity = h; $("#shadow").style.transformOrigin = "560px 948px"; $("#shadow").style.transform = `scale(${1.6 - .6 * h})`;
+  // light beam sweeps in from the top right
+  const b = eo(p(t, 3.5, 4.3));
+  $("#beam").style.opacity = b; $("#beam").style.transform = `translateX(${(1 - b) * 260}px)`;
+  // type: labels, wide wordmark tracking in, copy, spec row
+  document.querySelectorAll(".lab").forEach((l, i) => { const k = eo(p(t, 4.2 + i * .08, 4.6 + i * .08)); l.style.opacity = k; l.style.transform = `translateY(${(1 - k) * -14}px)`; });
+  const m = eo(p(t, 4.4, 5.1)); $("#mark").style.opacity = m; $("#mark").style.letterSpacing = `${.08 + (1 - m) * .5}em`; $("#mark").style.filter = m < 1 ? `blur(${(1 - m) * 8}px)` : "none";
+  const c = eo(p(t, 4.9, 5.4)); $("#para").style.opacity = c; $("#spec").style.opacity = eo(p(t, 5.1, 5.6));
+  // camera: starts close on the hero with vertical motion blur, pulls back to the full poster
+  const z = expo(p(t, 5.4, 6.4)), pre = t < 5.4;
+  const sc = pre ? 1.18 - .06 * p(t, 0, 5.4) : 1.12 - .12 * z;
+  $("#cam").style.transform = `scale(${sc})`;
+  const blurY = !pre && z < .9 ? Math.sin(z * Math.PI) * 10 : 0;
+  $("#cam").style.filter = blurY > .3 ? `blur(${blurY}px)` : "none";
+}
+function fit() {
+  const v = $("#view"), s = Math.min(v.clientWidth / 1080, v.clientHeight / 1350), st = $("#stage");
+  st.style.transform = `scale(${s})`; st.style.left = `${(v.clientWidth - 1080 * s) / 2}px`; st.style.top = `${(v.clientHeight - 1350 * s) / 2}px`;
+}
+addEventListener("resize", fit); fit();
+window.render = render; window.DURATION = DURATION; window.SIZE = SIZE;
+let t0 = null, playing = true;
+const q = new URLSearchParams(location.search);
+function loop(now) { if (!playing) return; t0 ??= now; const t = (now - t0) / 1000; render(t); if (t < DURATION) requestAnimationFrame(loop); }
+$("#replay").addEventListener("click", () => { t0 = null; playing = true; requestAnimationFrame(loop); });
+$("#file").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0]; if (!f || !f.type.startsWith("image/")) return;
+  const url = URL.createObjectURL(f), im = $("#hero");
+  im.onload = () => { custom = true; im.hidden = false; $("#heroSvg").style.display = "none"; render(DURATION); };
+  im.src = url;
+});
+document.fonts.ready.then(() => {
+  if (q.has("t")) return render(parseFloat(q.get("t")) || 0);
+  if (q.has("render")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return render(DURATION);
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

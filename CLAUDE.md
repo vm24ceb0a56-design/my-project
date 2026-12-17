@@ -9,6 +9,7 @@ At the start of every task, pick the skill that best fits the request and invoke
 | "Glassy UI", glass / glassmorphism / frosted UI; a premium, animated dashboard, admin or app screen | `glassy-ui` |
 | Logo reveal / logo animation, brand launch or rebrand video, branding reel, animated brand guidelines or palette reveal | `brand-reveal` |
 | Reel / video transitions, reel intro or showreel opener, After Effects-style text animation, scenes flowing into each other | `reel-transitions` |
+| Posters or social posts from one product photo: "one photo, 9 posts", Instagram grid, pixel stretch / streak / swirl background, product hero poster | `product-posters` |
 | Launching or planning a real app / SaaS: which stack, launch checklist, missing jobs (auth, email, payments, errors) | `launch-stack` |
 | Writing, fixing or refactoring code; "keep it simple" | `ponytail:ponytail` |
 | Review a change, commit or PR | `ponytail:ponytail-review` |

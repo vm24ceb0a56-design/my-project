@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel stretch: streaks from one row of the product</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* The "pixel stretch" poster effect, in code:
+   1) select a 1-px row of the product, 2) stretch it up into streaks, 3) warp the streaks,
+   4) full version: every background pixel takes the product's edge colour along its angle, twisted into a swirl or a wave. */
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #120607; color: #fff; font-family: Inter, system-ui, sans-serif; overflow: hidden; }
+#wrap { position: fixed; inset: 0; display: grid; grid-template-rows: 1fr auto; place-items: center; }
+canvas { height: min(84vh, 150vw); width: auto; aspect-ratio: 4 / 5; display: block; border-radius: 6px; }
+#bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px; }
+#bar button, #bar label { font: 600 13px Inter, sans-serif; color: #fff; background: #2a1416; border: 1px solid #4a2a2d; border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+#bar button[aria-pressed="true"] { background: #f2c230; color: #2a0b06; border-color: #f2c230; }
+#bar input[type=file] { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c" width="1080" height="1350"></canvas>
+  <div id="bar">
+    <button data-mode="story" aria-pressed="true">Play the steps</button>
+    <button data-mode="vertical" aria-pressed="false">Stretch</button>
+    <button data-mode="swirl" aria-pressed="false">Swirl</button>
+    <button data-mode="wave" aria-pressed="false">Wave</button>
+    <label>Use my cutout (PNG)<input id="file" type="file" accept="image/png,image/webp"></label>
+  </div>
+</div>
+<script>
+"use strict";
+const W = 1080, H = 1350, S = 3;                      // effect is computed at 1/S resolution, then smoothed up
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const fx = document.createElement("canvas"); fx.width = W / S; fx.height = H / S;
+const fg = fx.getContext("2d"), img = fg.createImageData(fx.width, fx.height);
+const prod = document.createElement("canvas"); prod.width = W; prod.height = H;
+const pg = prod.getContext("2d");
+let pix = null, CX = 540, CY = 760, R0 = 300, mode = "story", t0 = performance.now(), edge = null, SEL = null;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+/* ---------- default product: a colourful bowl, drawn once (any PNG cutout can replace it) ---------- */
+function drawBowl() {
+  pg.clearRect(0, 0, W, H);
+  const cx = 540, top = 600, rx = 300, ry = 86;
+  pg.fillStyle = "#b98a52"; pg.beginPath(); pg.moveTo(cx - rx, top); pg.bezierCurveTo(cx - rx + 10, top + 260, cx - 150, top + 330, cx, top + 330);
+  pg.bezierCurveTo(cx + 150, top + 330, cx + rx - 10, top + 260, cx + rx, top); pg.closePath(); pg.fill();
+  const sh = pg.createLinearGradient(cx - rx, 0, cx + rx, 0); sh.addColorStop(0, "rgba(60,30,10,.35)"); sh.addColorStop(.45, "rgba(255,230,190,.12)"); sh.addColorStop(1, "rgba(60,30,10,.45)");
+  pg.fillStyle = sh; pg.fill();
+  pg.fillStyle = "#2f7a3a"; pg.font = "700 46px Inter, sans-serif"; pg.textAlign = "center"; pg.fillText("POKE·BAR", cx, top + 200);
+  pg.save(); pg.beginPath(); pg.ellipse(cx, top, rx - 6, ry, 0, 0, 7); pg.clip();
+  pg.fillStyle = "#f4efe4"; pg.fillRect(cx - rx, top - ry, rx * 2, ry * 2);                          // rice
+  const groups = [["#ef7a3c", -230, -20, 22], ["#76c043", -110, -40, 26], ["#f6d43a", 10, -30, 22], ["#8b3a7a", 120, -20, 24], ["#a8d672", 220, 0, 22], ["#d9442c", -40, 40, 24], ["#3e8f3e", 160, 50, 20]];
+  groups.forEach(([col, ox, oy, s], gi) => { for (let i = 0; i < 26; i++) { const a = hash(gi * 99 + i) * 6.28, d = hash(gi * 7 + i * 3) * 70;
+    pg.fillStyle = col; pg.beginPath(); pg.ellipse(cx + ox + Math.cos(a) * d, top + oy + Math.sin(a) * d * .45, s * (.6 + hash(i) * .5), s * .5, a, 0, 7); pg.fill(); } });
+  for (let i = 0; i < 160; i++) { pg.fillStyle = "rgba(255,255,255,.7)"; pg.fillRect(cx - rx + hash(i * 5) * rx * 2, top - ry + hash(i * 9) * ry * 2, 6, 3); }
+  pg.restore();
+  pg.strokeStyle = "#a07440"; pg.lineWidth = 10; pg.beginPath(); pg.ellipse(cx, top, rx - 4, ry, 0, 0, 7); pg.stroke();
+  CX = cx; CY = top + 90; R0 = 300;
+  ready();
+}
+function ready() {
+  pix = pg.getImageData(0, 0, W, H).data;
+  // the selected row: the widest opaque run on a line through the top of the product
+  const y = Math.round(CY - Math.max(80, R0 * .4));
+  let x0 = -1, x1 = -1;
+  for (let x = 0; x < W; x++) if (pix[(y * W + x) * 4 + 3] > 140) { if (x0 < 0) x0 = x; x1 = x; }
+  SEL = x0 < 0 ? { x0: CX - 200, x1: CX + 200, y } : { x0: x0 + 6, x1: x1 - 6, y };
+  // polar colours: the angle walks along the selected row and back (a triangle wave keeps the circle seamless)
+  edge = new Uint8ClampedArray(720 * 3);
+  for (let i = 0; i < 720; i++) {
+    const u = i / 720, tri = u < .5 ? u * 2 : 2 - u * 2;
+    const k = ((y * W) + Math.round(SEL.x0 + tri * (SEL.x1 - SEL.x0))) * 4;
+    edge.set([pix[k], pix[k + 1], pix[k + 2]], i * 3);
+  }
+}
+const at = (x, y) => { x = clamp(Math.round(x), 0, W - 1); y = clamp(Math.round(y), 0, H - 1); const k = (y * W + x) * 4; return k; };
+
+/* ---------- backgrounds ---------- */
+function cloth() {
+  const gr = g.createRadialGradient(540, 760, 80, 540, 760, 900); gr.addColorStop(0, "#b3123a"); gr.addColorStop(.6, "#7a0a25"); gr.addColorStop(1, "#3a0410");
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgba(0,0,0,.18)"; for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(540, 1100 + i * 30, 640 - i * 20, 90, 0, 0, Math.PI); g.fill(); }
+}
+
+/* vertical stretch of one row (stage 2-3). grow = 0..1 height, warp = 0..1 flare/bend */
+function stretch(grow, warp, sel) {
+  const d = img.data, w = fx.width, h = fx.height, sliceY = sel.y, x0 = sel.x0, x1 = sel.x1, cxs = (x0 + x1) / 2, hw = (x1 - x0) / 2;
+  const topY = sliceY - grow * sliceY;
+  for (let j = 0; j < h; j++) {
+    const y = j * S;
+    for (let i = 0; i < w; i++) {
+      const o = (j * w + i) * 4; d[o + 3] = 0;
+      if (y > sliceY || y < topY) continue;
+      const s = (sliceY - y) / sliceY;                       // 0 at the slice, 1 at the top
+      const half = hw * (1 + warp * 1.1 * s * s), bend = warp * 70 * Math.sin(s * Math.PI * .9);
+      const x = i * S - bend;
+      if (Math.abs(x - cxs) > half) continue;
+      const src = cxs + (x - cxs) * (hw / half);              // flare: the same row, spread wider toward the top
+      const k = at(src, sliceY);
+      d[o] = pix[k]; d[o + 1] = pix[k + 1]; d[o + 2] = pix[k + 2]; d[o + 3] = pix[k + 3] > 0 ? 255 : 0;
+    }
+  }
+  fg.putImageData(img, 0, 0);
+}
+/* full-frame polar stretch (stage 4): background pixel -> edge colour along its (twisted) angle */
+function polar(twist, wave, t) {
+  const d = img.data, w = fx.width, h = fx.height;
+  for (let j = 0; j < h; j++) {
+    const y = j * S;
+    for (let i = 0; i < w; i++) {
+      const x = i * S, dx = x - CX, dy = (y - CY) / .8, r = Math.hypot(dx, dy);
+      let a = Math.atan2(dy, dx);
+      a += twist * Math.max(0, r - R0) / 520 + wave * .35 * Math.sin(r / 70 - t * 1.6) + wave * .18 * Math.sin(dx / 160 + t);
+      let n = Math.floor(((a / (Math.PI * 2)) % 1 + 1) % 1 * 720);
+      const o = (j * w + i) * 4, e = n * 3, shade = .78 + .22 * Math.cos(r / 23 + a * 9);   // fine streak texture
+      d[o] = edge[e] * shade; d[o + 1] = edge[e + 1] * shade; d[o + 2] = edge[e + 2] * shade; d[o + 3] = 255;
+    }
+  }
+  fg.putImageData(img, 0, 0);
+}
+
+function title(alpha) {
+  if (alpha <= 0) return;
+  g.globalAlpha = alpha; g.textAlign = "center"; g.fillStyle = "#fff"; g.font = "64px 'Bowlby One', Impact, sans-serif";
+  g.fillText("POV:", 540, 180); g.font = "70px 'Bowlby One', Impact, sans-serif";
+  const parts = [["TRYING ", "#fff"], ["PIXEL ", "#f2c230"], ["STRETCH", "#fff"]];
+  const total = parts.reduce((a, [w]) => a + g.measureText(w).width, 0); let x = 540 - total / 2; g.textAlign = "left";
+  parts.forEach(([w, c]) => { g.fillStyle = c; g.fillText(w, x, 262); x += g.measureText(w).width; });
+  g.globalAlpha = 1;
+}
+function marquee(sel, k, t) {
+  if (k <= 0) return;
+  const x0 = sel.x0, x1 = sel.x1, y = sel.y, w = (x1 - x0) * k;
+  g.save(); g.setLineDash([12, 8]); g.lineDashOffset = -t * 40; g.strokeStyle = "#fff"; g.lineWidth = 3; g.strokeRect(x0, y - 2, w, 4);
+  g.setLineDash([]); g.strokeStyle = "#5b8cff"; g.lineWidth = 2; g.strokeRect(x0 - 4, y - 6, w + 8, 12);
+  g.fillStyle = "#1c1c1c"; g.fillRect(x0 + w + 12, y - 52, 150, 44); g.fillStyle = "#fff"; g.font = "600 20px Inter"; g.textAlign = "left";
+  g.fillText(`W: ${Math.round(x1 - x0)} px`, x0 + w + 22, y - 33); g.fillText("H: 1 px", x0 + w + 22, y - 13);
+  g.restore();
+}
+
+function frame(now) {
+  const t = (now - t0) / 1000;
+  const sel = SEL;
+  let m = mode, st = t;
+  if (m === "story") { st = t % 12; m = st < 4.6 ? "vertical" : st < 8.6 ? "swirl" : "wave"; }
+  if (m === "vertical") {
+    const loopT = mode === "story" ? st : t % 4.6;
+    cloth(); title(1);
+    const grow = eio(p(loopT, 1.0, 2.4)), warp = eio(p(loopT, 2.6, 4.0));
+    if (grow > 0) { stretch(grow, warp, sel); g.imageSmoothingEnabled = true; g.drawImage(fx, 0, 0, W, H); }
+    g.drawImage(prod, 0, 0);
+    marquee(sel, p(loopT, .2, .9), t);
+  } else {
+    const k = mode === "story" ? eio(p(st, 4.6, 6.4)) : 1;
+    const twist = m === "swirl" ? 2.2 * k + .25 * Math.sin(t * .7) : .6, wave = m === "wave" ? 1 : .25 * k;
+    polar(twist, wave, t); g.imageSmoothingEnabled = true; g.drawImage(fx, 0, 0, W, H);
+    g.save(); g.shadowColor = "rgba(0,0,0,.45)"; g.shadowBlur = 40; g.shadowOffsetY = 24; g.drawImage(prod, 0, 0); g.restore();
+  }
+  requestAnimationFrame(frame);
+}
+
+document.getElementById("bar").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-mode]"); if (!b) return;
+  mode = b.dataset.mode; t0 = performance.now();
+  document.querySelectorAll("button[data-mode]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+document.getElementById("file").addEventListener("change", (e) => {
+  const f = e.target.files && e.target.files[0]; if (!f || !f.type.startsWith("image/")) return;
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const s = Math.min(760 / im.width, 760 / im.height), w = im.width * s, h = im.height * s;
+    pg.clearRect(0, 0, W, H); pg.drawImage(im, (W - w) / 2, 700 - h / 2, w, h);
+    CX = W / 2; CY = 700; R0 = Math.min(w, h) * .45; URL.revokeObjectURL(url); ready();
+  };
+  im.src = url;
+});
+document.fonts.ready.then(() => { drawBowl(); requestAnimationFrame(frame); });
+</script>
+</body>
+</html>
