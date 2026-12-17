@@ -75,6 +75,7 @@ It downloads with yt-dlp (installed via `uv tool` on first use), extracts audio 
 - A transcript of one stray line ("Thank you for watching!", "Subtitles by ...") on a music-only reel is Whisper inventing words over silence: the content is on screen, so read the frames instead.
 - On-screen text is not in the transcript. If it matters, pull frames (`ffmpeg -i video.mp4 -vf fps=1/3 f_%02d.jpg`) and read them, or say you did not check.
 - **Image carousels (`/p/` posts):** yt-dlp only handles video and fails with "No video formats found"; gallery-dl needs a login. Open the post in the Playwright browser, click the "Next" button through every slide while collecting each `img` with `naturalWidth >= 1000` (the carousel only keeps nearby slides loaded, so collect as you go), then download those image URLs and read them.
+- **Reel that yt-dlp can't fetch ("Instagram sent an empty media response"):** the page still plays it from a `blob:` URL. Open the reel in the Playwright browser, start the `<video>` (muted) and wait ~6 s, then list `performance.getEntriesByType('resource')` names containing `.mp4`, strip `&bytestart=…&byteend=…`, and de-duplicate. You get separate streams (two video qualities plus one AAC audio). curl each, check them with ffprobe, then `ffmpeg -i video.mp4 -i audio.mp4 -c copy out.mp4`. The caption and author are in the `og:title` / `og:description` meta tags.
 - When the user asks to "remember" the points, save them to a notes file in the repo and commit; the session itself does not persist.
 
 ## Platform notes
