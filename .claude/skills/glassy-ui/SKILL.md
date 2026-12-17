@@ -154,7 +154,8 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 - Don't ship without the fallbacks: no `backdrop-filter` support or reduced transparency gets
   solid panels in the same colours.
 | `assets/age-wheel.html` | Ruler-wheel picker ("How old are you?") from the *Removing AI slop* reel: drag, momentum, snap to the nearest value, blur-swap on the big tabular number, a click/haptic per value, ticks bent on a cylinder with faded edges. Keyboard and screen-reader slider. Use it for any numeric choice instead of a plain slider. |
-| `assets/glass-orb.html` | Thick glass AI button: clear glass rim, smoky face, 4-point sparkle (yellow↔red → white → blue), slow 3D wobble, 8 s seamless loop. Deterministic `render(t)`, so it exports to MP4 with `brand-reveal/scripts/render.cjs`. |
+| `assets/glass-orb.html` | Thick glass AI button: clear glass rim, smoky face, 4-point sparkle (yellow↔red → white → blue), slow wobble faked in 2D (phone-safe), 8 s seamless loop. Deterministic `render(t)`, so it exports to MP4 with `brand-reveal/scripts/render.cjs`. |
+| `assets/marble-theme.js` + `marble-theme.html` | Marbled-ink dark/light switch: the new theme floods out from the toggle with a swirling ink edge and crisp filaments (View Transition + per-frame canvas mask). `marbleTheme(button, apply, {duration})`; call `prepareMarble()` on idle. Demo page "Northfold"; `?ms=4000` slows it down for review. |
 
 ## Thick glass objects (the glass orb)
 
@@ -166,3 +167,12 @@ From a reel of a floating glass AI button. Things that make glass read as *thick
 - **Dispersion**: every refraction band is a dark core with a red copy offset one way and a blue copy the other, through `feTurbulence` + `feDisplacementMap` for the liquid wobble. The rim's rainbow appears only at two narrow conic arcs that follow the light direction.
 - **Ring gradients**: use `radial-gradient(circle closest-side, …)`. Plain `circle` measures to the farthest corner, so ring stops land outside the disc and the rim disappears.
 - Loop seamlessly by driving every cycle from one phase `ph = t / DURATION · 2π` with integer harmonics.
+
+## Theme switch with a marbled-ink edge
+
+From the "what if dark/light mode had a transition like this" reel (`assets/marble-theme.js`):
+- `document.startViewTransition(apply)`, then mask `::view-transition-new(root)` with a canvas data URL redrawn every frame. Inside = distance from the toggle + domain-warped noise < radius(t).
+- **Compute the noise once**, at half resolution with a bilinear upsample (about 100 ms on desktop, done on idle). Each frame only thresholds it (under 10 ms at 560 px wide). Recomputing fbm per frame is what makes these wipes stutter.
+- **Crisp ink, not grey fog**: behind the front, a band where the coverage (1 → 0) is compared with marbling stripes `0.5 + 0.5·sin(field·k)`. Pixels are mostly 0 or 255 with a ±0.025 anti-alias, so the edge breaks into filaments and islands like ink, not a blur. Clamp outside the band to exactly 0 and 1, or faint vein lines leak over the whole page.
+- **Keep the transition alive**: if both snapshots have `animation: none`, the browser ends the transition after the group's default 0.25 s and the wipe gets cut off. Give the new snapshot an empty `@keyframes` lasting the full duration, then call `skipTransition()` at the end.
+- Ease in and out over about 1.8 s so the edge is on screen long enough to read. Under reduced motion, or without View Transitions, apply instantly.
