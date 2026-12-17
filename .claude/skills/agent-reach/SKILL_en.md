@@ -3,7 +3,7 @@ name: agent-reach
 description: >
   Read-only access to platform content: search, read posts, view comments, fetch subtitles, stock quotes and jobs.
   Use when the user mentions or pastes a link from Xiaohongshu, Bilibili, Twitter/X, Reddit,
-  YouTube (subtitles, transcripts), GitHub, V2EX, Xueqiu/stock quotes, LinkedIn/Boss Zhipin jobs,
+  YouTube (subtitles, transcripts), video posts/reels to transcribe, GitHub, V2EX, Xueqiu/stock quotes, LinkedIn/Boss Zhipin jobs,
   Instagram, Facebook or Xiaoyuzhou podcasts; or says "search / look up / read this link" and your built-in
   web search or fetch is unavailable, fails, or misses the body;
   or wants to install, add/remove a platform, log in/out, check status, update or uninstall Agent Reach.
@@ -59,6 +59,21 @@ On `PLATFORM_BLOCKED`, `RATE_LIMITED`, `NEED_LOGIN` or `BUSY`, stop this attempt
 All browser channels share one dedicated browser (CloakBrowser preferred, falling back to installed Chrome). It runs headless by default, closes after 10 idle minutes and reopens on the next call. Calls may run in parallel, including from subagents: up to 2 per platform and 4 in total run at once, the rest wait in line, and two searches on the same platform start at least 10 seconds apart.
 
 The first time a site is used, if the user's Chrome is connected to the OpenCLI extension, that site's login is copied once into the dedicated browser and reused afterwards; only that site is copied and the source browser is untouched. Only when the login has expired or there is no source to copy from does the user run `agent-reach login <channel>` and log in themselves. Refreshing, choosing a source and logging out are in [Sessions](references/sessions.md): read it when the user wants to log in, log out or switch accounts, or on `NEED_LOGIN`.
+
+## Video posts: getting what is said
+
+For a public video post (Instagram reel, TikTok, X video, Facebook video, or YouTube without subtitles), the page and caption rarely hold the content: it is spoken. When the user wants what the video says, and `agent-reach` is missing or returns only a login wall, caption or page shell, transcribe it with the script in this skill's folder:
+
+```bash
+scripts/video_transcript.sh "<url>" <scratch_dir>
+```
+
+It downloads with yt-dlp (installed via `uv tool` on first use), extracts audio with ffmpeg and prints a timestamped faster-whisper transcript, also saved as `transcript.txt` in that folder. Use model `medium` as the third argument for accented or noisy audio.
+
+- Works for public posts only; a private or login-only post fails, and that is where you stop: no cookies, no login.
+- Whisper mishears jargon (e.g. "nplusmon" for N+1, "connection polling" for pooling). Correct the obvious ones and mark corrections as guesses.
+- On-screen text is not in the transcript. If it matters, pull frames (`ffmpeg -i video.mp4 -vf fps=1/3 f_%02d.jpg`) and read them, or say you did not check.
+- When the user asks to "remember" the points, save them to a notes file in the repo and commit; the session itself does not persist.
 
 ## Platform notes
 
