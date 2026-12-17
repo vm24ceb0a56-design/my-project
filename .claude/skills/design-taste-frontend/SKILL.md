@@ -385,3 +385,5 @@ tells the brand's story; read it before signing off any hero.
 imagery, app screens, CTAs, heroes); for study, never copying.
 `shadows.md`: bad vs good shadows. Tint the shadow with the ground's hue, use a big soft low-opacity blur
 plus a faint contact shadow, never grey or black on a tinted ground; tokens included.
+`graphic-styles.md`: 20 named graphic styles (Minimalism, Maximalism, Swiss, Y2K, Aurora, Clay…) with look,
+palette, type and a web recipe for each; name one before designing.
