@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sonra: dark glass music-app promo (16:9, 9 s)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Deterministic: render(t) drives everything. ?t=3.8 freezes a frame.
+   Elements + transitions of a dark-glass music-app concept reel; placeholder brand "Sonra", fictional artists and tracks. */
+:root { --g: #22d36b; --f: Figtree, "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#view { position: fixed; inset: 0; overflow: hidden; background: #000; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; font-family: var(--f); color: #fff; background: #000; }
+#glow { position: absolute; inset: -20%; filter: blur(70px); }
+#cam { position: absolute; inset: 0; transform-origin: 960px 540px; }
+.abs { position: absolute; }
+.hide { display: none; }
+/* lockup */
+#icon { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: var(--g); }
+#icon i { position: absolute; bottom: 42px; width: 16px; border-radius: 8px; background: #06110a; }
+#ring { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; border: 6px solid var(--g);
+  background: rgba(255,255,255,.04); box-shadow: 0 0 24px rgba(34,211,107,.45), inset 0 0 18px rgba(255,255,255,.08); backdrop-filter: blur(6px); }
+#word { position: absolute; left: 0; top: 0; font: 600 62px/1 var(--f); white-space: nowrap; }
+#word span { display: inline-block; white-space: pre; }
+#word .of { font-size: 44px; font-weight: 500; }
+/* artists */
+.artist { position: absolute; width: 170px; margin-left: -85px; text-align: center; }
+.artist .face { width: 148px; height: 148px; margin: 0 auto; border-radius: 50%; border: 3px solid rgba(255,255,255,.35); box-shadow: inset 0 0 30px rgba(0,0,0,.6); }
+.artist b { display: block; font: 500 30px var(--f); margin-top: 12px; white-space: nowrap; }
+.artist small { display: block; font: 500 20px var(--f); color: #9a9a9a; text-transform: uppercase; letter-spacing: .02em; }
+/* title + copy */
+#title { left: 140px; top: 210px; font: 600 92px/1 var(--f); white-space: nowrap; text-shadow: 0 0 30px rgba(255,255,255,.25); }
+#title span { display: inline-block; white-space: pre; }
+#copy { left: 190px; top: 330px; width: 1100px; font: 500 34px/1.3 var(--f); color: #f2f2f2; }
+#go { left: 160px; top: 560px; padding: 12px 28px; border-radius: 999px; font: 500 30px var(--f); background: rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 12px 30px rgba(0,0,0,.5); }
+#go::before { content: "✕"; color: var(--g); margin-right: 12px; font-size: 24px; }
+/* track list */
+#tracks { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; perspective: 1400px; }
+.row { position: absolute; left: 640px; width: 760px; height: 112px; border-radius: 16px; display: flex; align-items: center; gap: 26px; padding: 0 22px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 20px 40px rgba(0,0,0,.5);
+  backdrop-filter: blur(14px); transform-origin: 50% 50% -500px; }
+.row .art { width: 78px; height: 78px; border-radius: 8px; flex: none; }
+.row b { display: block; font: 500 34px var(--f); }
+.row small { display: block; font: 500 24px var(--f); color: #a6a6a6; }
+.row .dots { margin-left: auto; color: #aaa; font-size: 30px; letter-spacing: 2px; }
+/* chips */
+.chip { position: absolute; padding: 14px 32px; border-radius: 999px; font: 500 36px var(--f); background: rgba(120,120,120,.45);
+  border: 1px solid rgba(255,255,255,.12); white-space: nowrap; transform-origin: 50% 50%; }
+#pillsel { position: absolute; border-radius: 999px; background: var(--g); box-shadow: 0 0 30px rgba(34,211,107,.45); }
+/* lines */
+.line { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font: 500 54px var(--f); white-space: nowrap; }
+.line span { display: inline-block; white-space: pre; }
+#replay { position: fixed; right: 12px; bottom: 12px; z-index: 3; font: 600 13px var(--f); color: #fff; background: rgba(40,40,40,.7);
+  border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+  <div id="glow"></div>
+  <div id="cam">
+    <div id="artists"></div>
+    <div id="title" class="abs"></div><div id="copy" class="abs">Step into a limitless listening space where sound goes past the speaker. Hear every layer and texture of the tracks you love, placed with surgical precision at the heart of the performance.</div>
+    <div id="go" class="abs">Go beyond</div>
+    <div id="tracks"></div>
+    <div id="chips"><div id="pillsel"></div></div>
+    <div id="word"></div>
+    <div id="ring"></div>
+    <div id="icon"><i style="left:44px;height:40px"></i><i style="left:67px;height:66px"></i><i style="left:90px;height:52px"></i></div>
+    <div class="line" id="l1"></div><div class="line" id="l2"></div>
+  </div>
+</div></div>
+<button id="replay" type="button">Replay</button>
+
+<script>
+"use strict";
+const DURATION = 9, SIZE = { w: 1920, h: 1080 };
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3);
+const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const expo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+const back = (k) => { const c = 1.6; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+function mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; parent.append(e); return e; }
+const vis = (el, on) => el.classList.toggle("hide", !on);
+const blur = (el, px) => { el.style.filter = px > .05 ? `blur(${px}px)` : "none"; };
+
+/* letters with their own spans (for type-ons) */
+function letters(el, text, cls) { return [...text].map((ch) => mk("span", cls || "", el, ch)); }
+const W1 = letters($("#word"), "Purity "), W2 = letters($("#word"), "of", "of"), W3 = letters($("#word"), " Motion.");
+const WORD = [...W1, ...W2, ...W3];
+
+/* artists: faces are generated gradients (no real photos) */
+const ARTISTS = [["Sale Mome", "NIRO", "radial-gradient(circle at 40% 35%,#c9772f,#3b1408 55%,#120603)"],
+  ["Diamant Noir", "Weren", "radial-gradient(circle at 50% 30%,#8a8a8a,#2b2b2b 50%,#0b0b0b)"],
+  ["Africa Jungle", "Soolk", "radial-gradient(circle at 60% 40%,#b0603a,#40160d 55%,#100504)"]];
+const artists = ARTISTS.map(([n, s, bg], i) => { const a = mk("div", "artist", $("#artists")); const f = mk("div", "face", a); f.style.background = bg;
+  mk("b", "", a, n); mk("small", "", a, s); a.style.left = 960 + (i - 1) * 260 + "px"; a.style.top = "455px"; return { a, f }; });
+
+const TITLE_A = "Global Sound", TITLE_B = "Global Immersion";
+
+/* track rows */
+const TRACKS = [["Light - Slowed", "Anor, Andonis", "#8fa7b8,#e9eef2"], ["The Days - Night Remix", "Chrystal, Nocturne", "#9aa6d6,#c9d6f0"],
+  ["#voyuit - slowed", "latex fruit", "#3fb27a,#c3f0cf"], ["Dynamite - Slowed", "Remzcore", "#222,#555"], ["I Don't Know - Slowed", "Veylow", "#c8c0b8,#5b5048"], ["Code A - Ultra Slowed", "Youthsending", "#2a2f5c,#9aa0d0"]];
+const rows = TRACKS.map(([n, a, g]) => { const r = mk("div", "row", $("#tracks")); const art = mk("div", "art", r); art.style.background = `linear-gradient(135deg,${g})`;
+  const tx = mk("div", "", r); mk("b", "", tx, n); mk("small", "", tx, a); mk("div", "dots", r, "•••"); return r; });
+
+/* chips */
+const CHIPS = ["All", "Friends", "Podcasts"];
+const chips = CHIPS.map((c) => mk("div", "chip", $("#chips"), c));
+const CHIP_X = [680, 860, 1080];
+
+function glow(t) {
+  const a = t * .5;
+  $("#glow").style.background = `radial-gradient(30% 35% at ${30 + Math.sin(a) * 8}% ${40 + Math.cos(a) * 10}%, rgba(20,120,50,.55), transparent 70%),
+    radial-gradient(28% 30% at ${78 + Math.cos(a * .8) * 6}% ${18 + Math.sin(a) * 6}%, rgba(15,90,40,.5), transparent 70%),
+    radial-gradient(35% 30% at ${20 + Math.sin(a * .6) * 6}% 90%, rgba(10,80,35,.5), transparent 70%), #000`;
+}
+
+function render(t) {
+  t = clamp(t, 0, DURATION);
+  glow(t);
+  /* ---------- 1. icon drops in blurred, then the wordmark types ---------- */
+  const icon = $("#icon"), ring = $("#ring"), word = $("#word");
+  const drop = expo(p(t, 0, .35));
+  const slideL = eio(p(t, .35, .65));               // icon moves left to make room
+  const over = eio(p(t, 1.05, 1.35));               // icon slides right OVER its own wordmark
+  const fall = eio(p(t, 1.3, 1.65));                // ...becomes a ring and drops into the artist row
+  let ix = lerp(960, 690, slideL), iy = lerp(230, 360, drop);
+  ix = lerp(ix, 1035, over);
+  icon.style.left = ix + "px"; icon.style.top = iy + "px";
+  icon.style.opacity = p(t, 0, .1) * (1 - p(t, 1.2, 1.4));
+  blur(icon, (1 - drop) * 18);
+  icon.style.transform = `scale(${lerp(.7, 1, drop)})`;
+  vis(word, t > .3 && t < 1.45);
+  word.style.left = "790px"; word.style.top = "330px";
+  WORD.forEach((s, i) => { const k = p(t, .45 + i * .035, .6 + i * .035); s.style.opacity = k; s.style.transform = `translateY(${(1 - eo(k)) * 16}px)`;
+    s.style.color = k < 1 ? "#9effbf" : "#fff"; });
+  // wordmark is wiped by the passing icon: letters left of the icon's right edge fade out
+  if (over > 0) WORD.forEach((s) => { const r = s.getBoundingClientRect(), stg = $("#stage").getBoundingClientRect(), sc = stg.width / 1920;
+    const cx = (r.left - stg.left) / sc; if (cx < ix + 40) s.style.opacity = Math.max(.15, 1 - over * 1.5); });
+  word.style.opacity = 1 - p(t, 1.25, 1.45);
+  // the glass ring takes over from the icon
+  vis(ring, t > 1.15 && t < 2.05);
+  const rx = lerp(ix, 960, fall), ry = lerp(iy, 530, fall);
+  ring.style.left = rx + "px"; ring.style.top = ry + "px";
+  ring.style.opacity = p(t, 1.15, 1.3);
+  ring.style.transform = `scale(${lerp(1, 1.05, fall)})`;
+
+  /* ---------- 2. artists ---------- */
+  vis($("#artists"), t > 1.5 && t < 2.75);
+  artists.forEach(({ a, f }, i) => {
+    const side = i !== 1, k = side ? eo(p(t, 1.75, 2.05)) : p(t, 1.55, 1.7);
+    a.style.opacity = (side ? lerp(.25, 1, p(t, 1.9, 2.1)) * k : k) * (1 - p(t, 2.45, 2.7));
+    a.style.transform = `translateX(${side ? (1 - k) * (i - 1) * -60 : 0}px) translateY(${-60 * p(t, 2.3, 2.75)}px)`;
+    f.style.borderColor = i === 1 ? "rgba(140,255,180,.9)" : "rgba(255,255,255,.35)";
+    a.querySelector("b").style.opacity = i === 1 ? p(t, 1.6, 1.8) : 1;
+  });
+
+  /* ---------- 3. title: Global Sound -> Global Immersion, copy, chip ---------- */
+  const T = $("#title");
+  vis(T, t > 1.9 && t < 3.6);
+  const second = t > 2.4;
+  const txt = second ? TITLE_B : TITLE_A;
+  if (T.dataset.txt !== txt) { T.replaceChildren(); letters(T, txt); T.dataset.txt = txt; }
+  [...T.children].forEach((s, i) => { const at = (second ? 2.4 + Math.max(0, i - 6) * .03 : 1.95 + i * .03); const k = i < 7 && second ? 1 : eo(p(t, at, at + .2));
+    s.style.opacity = k; s.style.transform = `translateY(${(1 - k) * -26}px)`; blur(s, (1 - k) * 6); });
+  T.style.transform = `translate(${lerp(-80, 0, eo(p(t, 1.9, 2.4)))}px,${lerp(0, 190, eio(p(t, 2.3, 2.75)))}px)`;
+  const C = $("#copy"); vis(C, t > 2.55 && t < 3.6);
+  const ck = eo(p(t, 2.6, 2.9)); C.style.opacity = ck; blur(C, (1 - ck) * 8); C.style.transform = `translateY(${190 + (1 - ck) * 20}px)`;
+  const G = $("#go"); vis(G, t > 2.7 && t < 3.6);
+  const gk = back(p(t, 2.7, 3.0)); G.style.transform = `translateY(190px) rotate(${lerp(-40, 8, gk)}deg) scale(${gk})`; G.style.opacity = p(t, 2.7, 2.8);
+  // whole block lifts and tilts away as the track list arrives
+  const lift = eio(p(t, 3.1, 3.55));
+  [T, C, G].forEach((e) => { e.style.marginTop = -lift * 420 + "px"; e.style.opacity = (e === T ? 1 : +e.style.opacity) * (1 - lift); });
+
+  /* ---------- 4. glass track list scrolling on a tilted wheel ---------- */
+  vis($("#tracks"), t > 3.15 && t < 4.35);
+  const scroll = lerp(900, -300, eio(p(t, 3.15, 4.3)));
+  rows.forEach((r, i) => {
+    const y = scroll + i * 138, d = (y - 480) / 600;
+    r.style.top = y + "px";
+    r.style.transform = `rotateX(${-d * 28}deg) translateX(${Math.sin(i * 1.3) * 18}px)`;
+    r.style.opacity = clamp(1 - Math.abs(d) * .9) * (1 - p(t, 4.1, 4.35));
+  });
+
+  /* ---------- 5. chips: All pops, the others join, the green pill slides, then zoom on Podcasts ---------- */
+  vis($("#chips"), t > 3.95 && t < 5.2);
+  const sel = t < 4.42 ? 0 : t < 4.68 ? 1 : 2;
+  const selMove = eio(p(t, sel === 1 ? 4.42 : 4.68, (sel === 1 ? 4.42 : 4.68) + .22));
+  chips.forEach((c, i) => {
+    const at = [3.95, 4.15, 4.3][i], k = back(p(t, at, at + .25));
+    c.style.left = CHIP_X[i] + "px"; c.style.top = (i === 0 ? lerp(640, 530, eo(p(t, 3.95, 4.2))) : 530) + "px";
+    c.style.transform = `scale(${k})`; c.style.opacity = p(t, at, at + .08) * (i === 2 ? 1 : 1 - p(t, 4.85, 5.0));
+  });
+  const ps = $("#pillsel"), from = sel === 0 ? 0 : sel - 1, to = sel;
+  const fx = (j) => chips[j].offsetLeft, fw = (j) => chips[j].offsetWidth;
+  const k2 = sel === 0 ? 1 : selMove;
+  ps.style.left = lerp(fx(from), fx(to), k2) + "px"; ps.style.width = lerp(fw(from), fw(to), k2) + "px";
+  ps.style.top = chips[0].offsetTop + "px"; ps.style.height = chips[0].offsetHeight + "px"; ps.style.opacity = p(t, 4.05, 4.15);
+  chips.forEach((c, i) => { const on = i === to && k2 > .97; c.style.background = on ? "transparent" : ""; c.style.zIndex = 1; c.style.color = on ? "#04180b" : "#fff"; });
+
+  /* camera: push in on the last chip and blow it out into the glow */
+  const push = t < 5.2 ? eio(p(t, 4.85, 5.2)) : 0;
+  $("#cam").style.transformOrigin = `${CHIP_X[2] + 90}px 560px`;
+  $("#cam").style.transform = `scale(${1 + push * 3})`;
+  blur($("#cam"), push * 14);
+
+  /* ---------- 6. lines ---------- */
+  const l1 = $("#l1"), l2 = $("#l2");
+  if (!l1.children.length) { letters(l1, "More than just audio"); letters(l2, "It's an experience"); }
+  vis(l1, t > 5.15 && t < 5.95); vis(l2, t > 5.95 && t < 6.65);
+  const a1 = eo(p(t, 5.2, 5.5)), o1 = p(t, 5.65, 5.9);
+  l1.style.opacity = a1 * (1 - o1); blur(l1, (1 - a1) * 14 + o1 * 14); l1.style.transform = `scale(${lerp(1.08, 1, a1)})`;
+  [...l2.children].forEach((s, i) => { const k = eo(p(t, 5.95 + i * .025, 6.25 + i * .025)); s.style.opacity = k; s.style.marginLeft = (1 - k) * 14 + "px"; });
+  l2.style.opacity = 1 - p(t, 6.5, 6.65);
+
+  /* ---------- 7. end card: icon pops, the wordmark slides out from behind it ---------- */
+  const endOn = t > 6.65;
+  if (endOn) {
+    const pop = back(p(t, 6.65, 6.95)), slide = eio(p(t, 7.0, 7.35));
+    icon.style.opacity = 1; blur(icon, 0);
+    icon.style.left = lerp(960, 820, slide) + "px"; icon.style.top = "540px"; icon.style.transform = `scale(${pop * .62})`;
+    vis(word, true); word.style.opacity = 1;
+    if (word.dataset.end !== "1") { word.replaceChildren(); letters(word, "Sonra"); word.dataset.end = "1"; word.style.font = "600 84px/1 var(--f)"; }
+    word.style.left = "880px"; word.style.top = "494px";
+    word.style.clipPath = `inset(-20px ${100 - slide * 100}% -20px 0)`;
+    word.style.transform = `translateX(${(1 - slide) * -120}px)`;
+    [...word.children].forEach((s) => { s.style.opacity = 1; s.style.transform = "none"; s.style.color = "#fff"; });
+  } else if (word.dataset.end === "1") { word.replaceChildren(...WORD); word.dataset.end = ""; word.style.font = ""; word.style.clipPath = ""; word.style.transform = ""; }
+}
+
+function fit() {
+  const v = $("#view"), s = Math.min(v.clientWidth / 1920, v.clientHeight / 1080), st = $("#stage");
+  st.style.transform = `scale(${s})`; st.style.left = `${(v.clientWidth - 1920 * s) / 2}px`; st.style.top = `${(v.clientHeight - 1080 * s) / 2}px`;
+}
+addEventListener("resize", fit); fit();
+window.render = render; window.DURATION = DURATION; window.SIZE = SIZE;
+let t0 = null; const q = new URLSearchParams(location.search);
+function start() {
+  if (q.has("t")) { render(parseFloat(q.get("t")) || 0); return; }
+  if (q.has("render")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(8); return; }
+  const loop = (now) => { t0 ??= now; render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+$("#replay").addEventListener("click", () => { t0 = null; });
+document.fonts.ready.then(start);
+</script>
+</body>
+</html>

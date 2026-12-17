@@ -155,6 +155,7 @@ particles, the spinner and the check). That is what makes it feel crafted rather
   solid panels in the same colours.
 | `assets/age-wheel.html` | Ruler-wheel picker ("How old are you?") from the *Removing AI slop* reel: drag, momentum, snap to the nearest value, blur-swap on the big tabular number, a click/haptic per value, ticks bent on a cylinder with faded edges. Keyboard and screen-reader slider. Use it for any numeric choice instead of a plain slider. |
 | `assets/glass-orb.html` | Thick glass AI button: clear glass rim, smoky face, 4-point sparkle (yellow↔red → white → blue), slow wobble faked in 2D (phone-safe), 8 s seamless loop. Deterministic `render(t)`, so it exports to MP4 with `brand-reveal/scripts/render.cjs`. |
+| `assets/sonra-promo.html` | Dark glass music-app promo (16:9, 9 s, `render(t)`, `?t=` freezes). Replica of a concept reel's elements and transitions with a placeholder brand. See "Dark glass promo moves" below. |
 | `assets/marble-theme.js` + `marble-theme.html` | Marbled-ink dark/light switch: the new theme floods out from the toggle with a swirling ink edge and crisp filaments (View Transition + per-frame `clip-path: path()` traced with marching squares). `marbleTheme(button, apply, {duration})`; call `prepareMarble()` on idle. Demo page "Northfold" is a single file (it inlines a copy of the module between BEGIN/END markers, so it opens straight from a phone; re-copy after editing the `.js`); `?ms=4000` slows it down for review. |
 | `assets/liquid-micro.html` | **Smoked optical glass**, 9 liquid micro-interactions from the reel of that name: liquid copy (a chip splits off), hold to delete (ruby front with meniscus and tremor), slide to pay (puck swells mid-track), voice note (chamber bulges at the loudest bar), elastic volume (rubber-band overstretch), share bloom (4 lenses bud out), live search (result bud rises), cart stepper (directional cap kick, rolling number), theme switch (velocity stretch). One shared SDF glass renderer. |
 
@@ -206,3 +207,15 @@ From the "comment PRISM for all 9" reel (`assets/liquid-micro.html`). Each contr
   - Drop the canvas's pixel ratio if a frame stays over 12 ms.
 - Text and icons are HTML laid over the canvas, placed by the same numbers as the SDF. Hidden satellites leave the tab order (`tabIndex = -1`, `aria-hidden`).
 - Done states collapse to a short tinted pill with a check: violet *Copied*, ruby *Deleted*, emerald *Paid*, crimson *Sent*, blue *Air sent*, teal *3 found*, amber *3 in bag*. Each card has one coloured status line above it (*Clipboard ready*, *68%*, *Listening*, *Max boost*, *Solar Quartz*).
+
+## Dark glass promo moves (`assets/sonra-promo.html`)
+
+Read at 1 fps and then 4 fps from a dark music-app concept reel. Black with slowly drifting green glows (3 radial gradients, blur 70 px), white type, one green.
+- **One ring is the protagonist**: the icon drops in blurred, slides left for its wordmark (letters type in tinted, 35 ms apart, the small word set smaller), then slides back **over** its own wordmark, turns into a glass ring (green stroke, faint fill, glow) and drops into the next scene as the **selected avatar's ring**.
+- **Selected vs. not**: the selected avatar lights up first with a green ring, and its neighbours fade in at 25 % then brighten. Selection is shown with light, not size.
+- **Word swap in a title**: "Global Sound" → "Global Immersion". The shared word stays; only the new letters drop in (−26 px, blur 6 → 0, 30 ms apart).
+- **Glass list on a wheel**: rows (white 7 %, 1 px border, backdrop blur) scroll up while each tilts by `rotateX(-d·28°)` from its distance to the centre, with a little sideways jitter and fading at the ends. It reads as a 3D scroller without any 3D engine.
+- **Filter chips**: chips pop in one by one (back-out), and **one green pill slides between them** (animate its left and width between the chip boxes). Swap the label colour only when the pill has fully arrived, or the label turns dark over black mid-slide.
+- **Zoom-through cut**: push the camera ×4 into the last chip while blurring it, and use the blurred green as the bridge to the next line. Reset the camera after, or every later scene inherits it.
+- **Two type moves for statements**: blur 14 → 0 and scale 1.08 → 1, then blur out; or letters with extra tracking that closes up from left to right.
+- **End card**: the icon pops (back-out), then slides left while the wordmark is revealed by a growing `clip-path: inset()` so it seems to come out from behind the icon.
