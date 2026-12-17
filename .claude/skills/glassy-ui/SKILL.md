@@ -159,8 +159,10 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 ## Thick glass objects (the glass orb)
 
 From a reel of a floating glass AI button. Things that make glass read as *thick* rather than as a frosted sheet:
-- **Depth layers with real parallax**: put the face deep (`translateZ(-40px)`), the rim near (`+18px`), and wobble the parent with `rotateX/rotateY` under `perspective`. The face then slides against the rim.
-- **Extruded wall**: stack 15–20 identical ring layers from the face's Z to the rim's Z (`transform-style: preserve-3d` on every wrapper). When tilted they form a solid edge that shows as a crescent on one side.
+- **Fake the depth in 2D (phone-safe)**: give each layer a depth (face −40, rim +18, sparkle +26) and shift it by `depth × sin(tilt)`; squash the puck by `scale(cos ry, cos rx)`. The face then slides against the rim like real thick glass. Do NOT stack 20 `preserve-3d` layers: on phones the GPU runs out of layer memory, drops the face and sparkle, and flickers (user-tested failure).
+- **Extruded wall**: ONE ring element with ~14 hard `box-shadow`s stepped along the tilt direction (offset = depth × sin tilt, light to dark). It reads as a solid edge crescent at the cost of one layer.
+- **Filters stay still**: pre-filter each refraction band in its own static SVG and move it only with `transform`. An `feTurbulence` that re-runs every frame is the other big mobile flicker source.
+- **Fixed-size stages on phones**: wrap a 1080 px stage in `#view {position: fixed; inset: 0; overflow: hidden}` and fit it to the view's `clientWidth/Height`. Otherwise the stage widens the page, mobile Chrome zooms out, `innerWidth` reads 1080 and nothing fits.
 - **Dispersion**: every refraction band is a dark core with a red copy offset one way and a blue copy the other, through `feTurbulence` + `feDisplacementMap` for the liquid wobble. The rim's rainbow appears only at two narrow conic arcs that follow the light direction.
 - **Ring gradients**: use `radial-gradient(circle closest-side, …)`. Plain `circle` measures to the farthest corner, so ring stops land outside the disc and the rim disappears.
 - Loop seamlessly by driving every cycle from one phase `ph = t / DURATION · 2π` with integer harmonics.
