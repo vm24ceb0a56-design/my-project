@@ -10,6 +10,7 @@ At the start of every task, pick the skill that best fits the request and invoke
 | Logo reveal / logo animation, brand launch or rebrand video, branding reel, animated brand guidelines or palette reveal | `brand-reveal` |
 | Reel / video transitions, reel intro or showreel opener, After Effects-style text animation, scenes flowing into each other | `reel-transitions` |
 | Posters or social posts from one product photo: "one photo, 9 posts", Instagram grid, pixel stretch / streak / swirl background, product hero poster | `product-posters` |
+| Presentation deck / slides that look designer-made | `frontend-slides` to build (pick a style first), `ui-ux-pro-max` for palette + font pairing, `impeccable` to check spacing/alignment, `humanizer` on the copy, `pptx` when an editable PowerPoint is needed. Ask for 3–4 reference decks first |
 | Launching or planning a real app / SaaS: which stack, launch checklist, missing jobs (auth, email, payments, errors) | `launch-stack` |
 | Writing, fixing or refactoring code; "keep it simple" | `ponytail:ponytail` |
 | Review a change, commit or PR | `ponytail:ponytail-review` |
