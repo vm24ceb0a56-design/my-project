@@ -3,3 +3,6 @@
 __pycache__/
 *.pyc
 keyhole-intro/stills/
+
+# graphify knowledge graph (~300 MB, rebuild with: graphify update .)
+graphify-out/
