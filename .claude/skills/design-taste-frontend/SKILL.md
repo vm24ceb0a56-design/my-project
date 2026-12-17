@@ -381,3 +381,5 @@ Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findi
 All in `references/`; section 3 names the one each asset needs.
 `hero-layers.md`: how to see what a hero lacks (flat, empty, dark) and finish it with one layer that
 tells the brand's story; read it before signing off any hero.
+`design-resources.md`: outside sites for references and generated assets (backgrounds, ASCII/pixel
+imagery, app screens, CTAs, heroes); for study, never copying.

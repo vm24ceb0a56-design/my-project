@@ -74,6 +74,7 @@ It downloads with yt-dlp (installed via `uv tool` on first use), extracts audio 
 - Whisper mishears jargon (e.g. "nplusmon" for N+1, "connection polling" for pooling). Correct the obvious ones and mark corrections as guesses.
 - A transcript of one stray line ("Thank you for watching!", "Subtitles by ...") on a music-only reel is Whisper inventing words over silence: the content is on screen, so read the frames instead.
 - On-screen text is not in the transcript. If it matters, pull frames (`ffmpeg -i video.mp4 -vf fps=1/3 f_%02d.jpg`) and read them, or say you did not check.
+- **Image carousels (`/p/` posts):** yt-dlp only handles video and fails with "No video formats found"; gallery-dl needs a login. Open the post in the Playwright browser, click the "Next" button through every slide while collecting each `img` with `naturalWidth >= 1000` (the carousel only keeps nearby slides loaded, so collect as you go), then download those image URLs and read them.
 - When the user asks to "remember" the points, save them to a notes file in the repo and commit; the session itself does not persist.
 
 ## Platform notes
