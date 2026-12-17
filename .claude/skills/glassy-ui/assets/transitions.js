@@ -5,23 +5,47 @@ const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const EASE = 'cubic-bezier(.22,1,.36,1)';
 const SPRING = 'cubic-bezier(.34,1.56,.64,1)'; // small overshoot
 
-// 1. Dark-mode wipe: the new theme spreads from the toggle like ink (organic blot, not a circle).
-const INK = 'data:image/svg+xml,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 18c18 0 22 14 36 16s30-6 38 8-6 26 0 40 22 20 12 36-28 6-34 20 4 34-14 40-26-12-40-10-26 22-40 12 2-28-10-38-34-4-36-22 18-22 18-38-20-26-8-38 28 4 40-6 20-14 38-14z" fill="#000"/><circle cx="28" cy="40" r="7"/><circle cx="176" cy="150" r="6"/><circle cx="40" cy="176" r="5"/><circle cx="170" cy="30" r="4"/></svg>');
-export function inkWipe(toggle, apply) {
+// 1. Dark-mode wipe: the new theme spreads from the toggle like ink. Read at 1 fps: a bubbly blot
+// (a union of round lobes, not a circle), droplets splattered AHEAD of the edge that the edge then
+// swallows, and the last of the old theme hangs on as drips at the far edge. Each frame paints that
+// union of circles on a small canvas and uses it as the mask of the new snapshot.
+export function inkWipe(toggle, apply, { duration = 1100 } = {}) {
   if (!document.startViewTransition || reduced()) { apply(); return; }
   const r = toggle.getBoundingClientRect();
-  const x = r.left + r.width / 2, y = r.top + r.height / 2;
-  const size = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 3.2;
+  const ox = r.left + r.width / 2, oy = r.top + r.height / 2;
+  const reach = Math.hypot(Math.max(ox, innerWidth - ox), Math.max(oy, innerHeight - oy));
+  const S = 0.5, cw = Math.ceil(innerWidth * S), ch = Math.ceil(innerHeight * S);
+  const cv = Object.assign(document.createElement('canvas'), { width: cw, height: ch });
+  const ctx = cv.getContext('2d');
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const lobes = Array.from({ length: 26 }, (_, i) => ({ a: (i / 26) * Math.PI * 2 + rnd(-.1, .1), k: rnd(.16, .3), w: rnd(.9, 1.12) }));
+  const drops = Array.from({ length: 24 }, () => ({ a: rnd(0, Math.PI * 2), d: rnd(.15, .95), r: rnd(4, 14), born: rnd(.02, .45), x: null, y: null }));
+  const style = document.createElement('style'); document.head.append(style);
+  const paint = p => {
+    const e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;    // inOutCubic
+    const R = e * reach * 1.25;
+    ctx.clearRect(0, 0, cw, ch); ctx.fillStyle = '#000'; ctx.beginPath();
+    const circ = (x, y, rr) => { ctx.moveTo((x + rr) * S, y * S); ctx.arc(x * S, y * S, Math.max(0, rr) * S, 0, Math.PI * 2); };
+    circ(ox, oy, R * .86);
+    for (const l of lobes) circ(ox + Math.cos(l.a) * R * .86 * l.w, oy + Math.sin(l.a) * R * .86 * l.w, R * l.k);
+    for (const d of drops) {                          // splatter: lands just ahead of the edge when born, stays, gets swallowed
+      if (p < d.born) continue;
+      if (d.x === null) { const dist = R * (1.15 + d.d) + 30; d.x = ox + Math.cos(d.a) * dist; d.y = oy + Math.sin(d.a) * dist; }
+      circ(d.x, d.y, d.r * Math.min(1, (p - d.born) * 10));
+    }
+    ctx.fill();
+    const url = cv.toDataURL();
+    style.textContent = `@keyframes ink-hold{}
+      ::view-transition-new(root){animation:ink-hold ${duration + 200}ms linear;-webkit-mask:url(${url}) 0 0/100% 100% no-repeat;mask:url(${url}) 0 0/100% 100% no-repeat}
+      ::view-transition-old(root){animation:none}`;
+  };
+  paint(0);
   const t = document.startViewTransition(apply);
-  t.ready.then(() => {
-    document.documentElement.animate({
-      maskImage: [`url("${INK}")`, `url("${INK}")`],
-      maskRepeat: ['no-repeat', 'no-repeat'],
-      maskSize: ['0px 0px', `${size}px ${size}px`],
-      maskPosition: [`${x}px ${y}px`, `${x - size / 2}px ${y - size / 2}px`],
-    }, { duration: 900, easing: 'cubic-bezier(.5,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
-  });
+  t.ready.then(() => new Promise(done => {
+    const t0 = performance.now();
+    const step = now => { const p = Math.min(1, (now - t0) / duration); paint(p); p < 1 ? requestAnimationFrame(step) : done(); };
+    requestAnimationFrame(step);
+  })).finally(() => { t.skipTransition?.(); style.remove(); });
 }
 
 // 2. Number odometer: every digit is a 0-9 strip that rolls to its value; never a swap.

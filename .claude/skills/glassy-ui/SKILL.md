@@ -68,14 +68,14 @@ Rules that make or break it:
 
 ## The motion: five moves
 
-Measured from the reels at 6 fps. Use `motion.js`; the numbers are already in it.
+Measured from the reels at 6 fps, re-checked frame by frame at 1 fps. Use `motion.js`; the numbers are already in it.
 
 | Move | Function | Timing | What it looks like |
 |---|---|---|---|
 | Page change | `swapView(view, render)` | out 280 ms, in ~700 ms | content blurs (14px) and fades out, the empty sheet holds a beat, then the new header and cards rise from blur one by one, ~45-80 ms apart, left to right, row by row |
 | Nav | `slidePill(track, item)` | 450 ms | the active pill glides and stretches from the old item to the new one; it never jumps |
-| Numbers | `countUp(root)` (`data-count`) | 900 ms ease-out after the card lands | counts from ~82% of the value, so it reads as a live update, not a slot machine |
-| Charts | `growData(root)` | bars 700 ms, 45 ms wave; donut 900 ms | bars grow from zero left to right; a donut arc draws; on a tab switch inside a page they re-grow |
+| Numbers | `countUp(root)` (`data-count`) | 900 ms ease-out after the card lands | counts from ~75-82% of the value, so it reads as a live update, not a slot machine; on a metric tab switch it re-counts from the **old value to the new** (£152,889 → £227,573), never from zero |
+| Charts | `growData(root)` | bars 700 ms, 45 ms wave; donut 900 ms | bars grow from zero left to right; a donut arc draws; on a tab switch inside a page they re-grow. Mono charts: the current bar solid ink, the rest mid grey; a second series as a dashed line |
 | Theme | `revealTheme(button, apply)` | 700 ms | a circle grows out of the toggle and uncovers the new theme (View Transitions; instant where unsupported) |
 
 Plus: cards lift 4px on hover with a deeper shadow; buttons press to 0.97; toasts rise from blur.
@@ -89,7 +89,7 @@ From a reel titled "AI won't do these unless you ask", rebuilt in `assets/transi
 
 | Transition | Function | What sells it |
 |---|---|---|
-| Dark-mode wipe | `inkWipe(toggle, apply)` | an ink blot with splatter dots grows from the toggle (View Transitions mask), not a clean circle |
+| Dark-mode wipe | `inkWipe(toggle, apply, {duration})` | 1.1 s. A bubbly blot (a union of ~26 round lobes) grows from the toggle; droplets land just ahead of the edge, stay put and get swallowed; the far corners go last, like drips. Per-frame canvas mask on the View Transition, with the keep-alive animation |
 | Number odometer | `odometer(el, n)` | each digit is a 0-9 strip that rolls, later digits a little slower, slight overshoot |
 | Text decode | `decode(el, text)` | monospace; unsettled glyphs scramble in the accent, the line resolves left to right |
 | Drag lift | `dragList(ul)` | the card scales 1.03, tilts −1.2°, its shadow deepens, siblings slide aside (FLIP), drop springs back |

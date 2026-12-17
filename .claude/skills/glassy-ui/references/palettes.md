@@ -10,9 +10,23 @@ palettes). 60% main, 30% second, 10% loud. "The 10% is what you remember": with 
 | Navy & powder | Midnight Navy `#131D38` | Powder Blue `#ADC7E9` | Sunflower Yellow `#FFC20D` | night, technical, awake |
 | Blush & ink | Blush Pink `#F3C3C8` | Charcoal Ink `#2A2A2F` | Fresh Mint `#22E3A2` | soft, playful, a whole mood |
 
+### Product-page set (reel DhDF61DIUpt, sampled at 1 fps)
+
+Same rule, built in three beats per page: the 60 swatch alone on an empty card → add the 30 and the page appears fully in 60 + 30 (product in grey/black) → add the 10 and **only the product, one headline word and the button** recolour to it → a close-up payoff shot in the same three colours. The scene ground is a perspective grid floor tinted with the page's 60.
+
+| Page | 60% main | 30% second | 10% loud | 10% lands on |
+|---|---|---|---|---|
+| Espresso "PRESSURE, PERFECTED." | Deep Teal `#0C262E` | Black `#090909` | Orange `#FE7215` | the machine body, "PERFECTED.", nav button |
+| Jacket "VANTA" | Bone `#E9E7E3` | Ink `#141414` | Cobalt `#1D4EFC` | a disc behind the jacket, button |
+| Headphones "Hear nothing else." | Butter `#F1DA72` | Black `#101010` | Violet `#6D47FD` | the headphones, the stat panel |
+
+(Under `design-taste-frontend` violet stays banned: swap that 10 for cobalt or rose there.)
+
 How the reel spends each 10%: the word that matters in the headline ("What's **inside**",
 "Type **loud**"), a few keys on the product, the gauge needle, the active dot in the pager, the
 one chip. Never a whole panel.
+
+**How the keyboard reel presents it (1 fps, 21 frames):** each colour drops in as a frosted swatch card (name, %, CMYK / RGB / HEX) stacked on the previous one, over a satin-fabric 3D ground dyed that colour. The product page under the stack is first blank in the 60, then shows everything in 60 + 30, then the 10 lands on the headline word and a few keys. The caption word for the 10 is set in the 10 colour ("Add **tomato red**"). Finale: three rows, a page thumbnail plus proportion bars sized exactly 60 / 30 / 10, with a "10% loud" tag in a red→green gradient. Copy this structure for any palette or theme explainer.
 
 ## In a glassy UI
 

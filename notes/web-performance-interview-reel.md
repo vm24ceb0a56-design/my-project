@@ -37,3 +37,10 @@ Taken from a speech-to-text transcript, so a few terms are best-guess correction
 - Automated rollbacks
 
 Punchline: the manager quits and hands the intern the role; intern asks, "Should I take your Jira tickets too?"
+
+## Format (1 fps pass, all 45 frames)
+- One creator plays three roles; costume = character: **Manager** (orange-tinted sunglasses, cream hoodie), **Team Lead** (black hoodie, laptop in frame, shot from a different angle), **Intern** (track jacket).
+- Fixed white title card at the top for the whole reel ("Intern No One Wants"), a small role tag under it coloured per speaker (Manager white, Team Lead yellow, Intern pink).
+- Captions are 1–3 words at a time, centred low on the face, in the speaker's colour.
+- Hard cut on every speaker change (every 1–3 s). The Team Lead's single lines ("well first", "so basically", "I think we can") set up each Intern answer, so the Intern visibly carries every answer. The joke builds from that.
+- Reuse for any "who actually knows the answer" explainer: questions from one character, a stalled answer from a second, the full checklist from the third.

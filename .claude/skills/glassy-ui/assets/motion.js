@@ -27,8 +27,11 @@ export function countUp(root = document) {
     const format = v => (el.dataset.prefix || '') +
       v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) +
       (el.dataset.suffix || '');
-    if (reduced() || !Number.isFinite(target)) { el.textContent = format(target || 0); return; }
-    const from = Number(el.dataset.from ?? target * 0.82); // start near the value, not at zero: reads as a live update
+    if (reduced() || !Number.isFinite(target)) { el.textContent = format(target || 0); el.dataset.shown = target || 0; return; }
+    // start near the value, not at zero (reads as a live update); on a re-count (a metric tab
+    // switch) start from the value already on screen, so £152,889 rolls on to £227,573
+    const from = Number(el.dataset.from ?? el.dataset.shown ?? target * 0.82);
+    el.dataset.shown = target;
     const start = performance.now() + 120;
     const dur = 900;
     const tick = now => {

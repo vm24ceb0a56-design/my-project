@@ -14,6 +14,13 @@ lesson is the diagnosis, not the three effects.
 
 The closing line: **make your page feel like a real object.**
 
+## Seen at 1 fps (all 19 frames)
+
+- **"Pops off the screen" is literal**: with the parallax on, the subject's head rises *above the hero's top edge* and overlaps the frame. Cut the subject out on its own layer and let it overflow the clipped ground (`overflow: visible` on the subject layer only).
+- **The brush stroke is painted live**: an ensō circle drawn around the characters, with the brush tip visible as it moves, not a static PNG. Animate a stroke path (`stroke-dashoffset` on a textured mask) once on load.
+- **The god rays move**: soft diagonal shafts drift slowly through the water and light up the underwater ice. The light is the motion.
+- **Presentation**: each added layer appears as a labelled thumbnail chip stacked at the top right (*Grainy gradient → Prism → 3D parallax*), so the viewer sees the stack grow. The ending shows the three finished heroes side by side. Worth copying for any before/after design reel.
+
 ## What to take from it
 
 1. **Build the hero as a stack, then name what is missing.** Ground, subject, one depth cue, one
