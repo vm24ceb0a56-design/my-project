@@ -103,7 +103,7 @@ Gate: the user picks. CTA: **Pick one, or tell me your own.**
 
 ### Step 4 · Storyboard, then wait
 
-Read `references/style-rules.md` now. Write 5–10 numbered shots, each with a time range, a frame made with real assets,
+Read `references/style-rules.md` now (and `references/launch-reels-learned.md` for beat maps of real launch reels, with replica templates such as `templates/notes-launch.html`). Write 5–10 numbered shots, each with a time range, a frame made with real assets,
 any on-screen line, what moves, and how it turns into the next shot. Fill `templates/storyboard.html` and screenshot it (headless Chrome
 `--screenshot --window-size=1920,<height>` works), then show the image plus a compact table (#, time, shot, moves,
 becomes).
