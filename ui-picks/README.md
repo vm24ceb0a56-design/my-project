@@ -31,13 +31,17 @@ These libraries can't be installed this way:
 
 ## The demo site
 
-`src/App.tsx` is Lantern Line, a fictional night train from Amsterdam to Vienna, built from five of these libraries:
+Lantern Line, a fictional night train from Amsterdam to Vienna. Each section lives in
+`src/sections/` and is built around components from these libraries:
 
-- Aceternity UI `text-flipping-board`: the departures board in the hero
-- Spell UI `light-rays`: the platform-lamp glow, loaded lazily because it uses three.js
-- Magic UI `marquee`: the scrolling list of stops
-- Smooth UI `number-flow`: the travellers stepper
-- Cult UI `texture-button`: the booking button
+| Section | Components | What moves |
+|---|---|---|
+| Hero | Aceternity `text-flipping-board`, `stars-background`, `shooting-stars`; Magic UI `text-animate`; Spell UI `light-rays` | Board flips into the timetable, headline blurs in word by word, stars twinkle and shoot, nav shrinks to a pill on scroll |
+| Route strip | Magic UI `scroll-based-velocity` | Station names drift and speed up with your scroll |
+| Journey | Aceternity `timeline`, `stars-background` | Amber line fills as you scroll; the sky turns from dusk to dawn and a sun rises at Vienna |
+| Cabins | Cult UI `direction-aware-tabs`, Smooth UI `number-flow`, Magic UI `number-ticker` | Tabs slide by direction, berths in the cabin plan light up per traveller, total rolls to the new price |
+| Booking | Cult UI `texture-button`, Magic UI `confetti` (canvas-confetti) | Confetti from the button and a ticket printing out of a slot |
+| Footer | Aceternity `text-hover-effect` | Outlined LANTERN draws itself in and glows under the cursor or finger |
 
 ```bash
 npm install
@@ -45,6 +49,10 @@ npm run dev      # http://localhost:5173
 npm run build
 ```
 
-Local fixes to library code:
-- `smoothui/number-flow`: the digits used `text-foreground` on `bg-primary`, which made them
-  invisible. They now use `text-primary-foreground`.
+Local changes to library code (it's copied in, so it's ours to fix):
+- `smoothui/number-flow`: digits were invisible (`text-foreground` on `bg-primary`).
+- `aceternity/timeline`: removed the demo heading text and white background, re-measures on resize, amber colors.
+- `aceternity/text-hover-effect`: amber gradient, thicker strokes, touch support.
+- `magicui/text-animate`: spaces between words were inline blocks, which indented wrapped lines.
+- `cult/direction-aware-tabs`: reports the active tab, takes a `defaultTab`, amber active pill.
+- Strict TypeScript fixes in `stars-background`, `timeline`, `text-hover-effect`, `direction-aware-tabs`.
