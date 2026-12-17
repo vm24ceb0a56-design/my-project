@@ -156,6 +156,7 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 | `assets/age-wheel.html` | Ruler-wheel picker ("How old are you?") from the *Removing AI slop* reel: drag, momentum, snap to the nearest value, blur-swap on the big tabular number, a click/haptic per value, ticks bent on a cylinder with faded edges. Keyboard and screen-reader slider. Use it for any numeric choice instead of a plain slider. |
 | `assets/glass-orb.html` | Thick glass AI button: clear glass rim, smoky face, 4-point sparkle (yellow↔red → white → blue), slow wobble faked in 2D (phone-safe), 8 s seamless loop. Deterministic `render(t)`, so it exports to MP4 with `brand-reveal/scripts/render.cjs`. |
 | `assets/marble-theme.js` + `marble-theme.html` | Marbled-ink dark/light switch: the new theme floods out from the toggle with a swirling ink edge and crisp filaments (View Transition + per-frame canvas mask). `marbleTheme(button, apply, {duration})`; call `prepareMarble()` on idle. Demo page "Northfold"; `?ms=4000` slows it down for review. |
+| `assets/liquid-micro.html` | **Smoked optical glass**, 9 liquid micro-interactions from the reel of that name: liquid copy (a chip splits off), hold to delete (ruby front with meniscus and tremor), slide to pay (puck swells mid-track), voice note (chamber bulges at the loudest bar), elastic volume (rubber-band overstretch), share bloom (4 lenses bud out), live search (result bud rises), cart stepper (directional cap kick, rolling number), theme switch (velocity stretch). One shared SDF glass renderer. |
 
 ## Thick glass objects (the glass orb)
 
@@ -176,3 +177,30 @@ From the "what if dark/light mode had a transition like this" reel (`assets/marb
 - **Crisp ink, not grey fog**: behind the front, a band where the coverage (1 → 0) is compared with marbling stripes `0.5 + 0.5·sin(field·k)`. Pixels are mostly 0 or 255 with a ±0.025 anti-alias, so the edge breaks into filaments and islands like ink, not a blur. Clamp outside the band to exactly 0 and 1, or faint vein lines leak over the whole page.
 - **Keep the transition alive**: if both snapshots have `animation: none`, the browser ends the transition after the group's default 0.25 s and the wipe gets cut off. Give the new snapshot an empty `@keyframes` lasting the full duration, then call `skipTransition()` at the end.
 - Ease in and out over about 1.8 s so the edge is on screen long enough to read. Under reduced motion, or without View Transitions, apply instantly.
+
+## Liquid glass with signed-distance fields (smoked optical glass)
+
+From the "comment PRISM for all 9" reel (`assets/liquid-micro.html`). Each control is **one SDF**: a pill plus a part that springs out of it, joined with a smooth union so it buds, bulges and pinches off like liquid.
+- Primitives: `sdCapsuleH(px,py,cx,cy,w,h)`, `sdCircle`, `sdRoundBox`; join with `smin(a,b,k)` (polynomial). **Animate k**: a large k (34–40) means a fat liquid bridge; dropping it to about 9–10 lets the part snap off (mitosis). That one number is the whole "liquid" effect.
+- Drive the shapes with springs (`x, v, target, k, c`, substepped at 240 Hz), never with fixed tweens. Hold-to-confirm fills linearly while held, and the spring only handles the snap back.
+- Recipes:
+  - Chip split: chipY = lerp(Y, Y−54, inOutCubic) − 34·outBack.
+  - Bulging front: a circle of radius r + sin(p·π)·5.8 at the fill edge.
+  - Velocity stretch: w + |v|·0.65, h − stretch·0.2.
+  - Rubber band: w + |over|·30, h − |over|·9.5, cx + over·18, with `over = tanh(px past the end / 70)`.
+  - Directional cap: a circle kicked out at the end you tapped, its radius growing with |nudge|.
+- **applyGlass(sdf)** (canvas, per pixel):
+  - smoked body graded top to bottom (#191a1f → #08080a);
+  - an inner highlight just inside the edge, on the top normal;
+  - a hairline rim lit from above, tinted by the fill;
+  - the tint fill blended to about 92%;
+  - a shadow taken from the SDF shifted down 8 px;
+  - an optional tinted halo for "done" states.
+  The normal comes from forward differences of the SDF.
+- **Speed**:
+  - Sample once per 4 px block and skip empty blocks.
+  - Skip edge work in deep-interior blocks.
+  - Redraw only widgets that are moving or were just touched.
+  - Drop the canvas's pixel ratio if a frame stays over 12 ms.
+- Text and icons are HTML laid over the canvas, placed by the same numbers as the SDF. Hidden satellites leave the tab order (`tabIndex = -1`, `aria-hidden`).
+- Done states collapse to a short tinted pill with a check: violet *Copied*, ruby *Deleted*, emerald *Paid*, crimson *Sent*, blue *Air sent*, teal *3 found*, amber *3 in bag*. Each card has one coloured status line above it (*Clipboard ready*, *68%*, *Listening*, *Max boost*, *Solar Quartz*).

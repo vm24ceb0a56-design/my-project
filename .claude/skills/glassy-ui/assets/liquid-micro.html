@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoked optical glass: nine liquid micro-interactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Nine micro-interactions in "smoked optical glass", from the reel of the same name.
+   Every widget is ONE signed-distance field: a capsule smooth-unioned (smin) with a
+   circle or chip that springs out of it, so parts bud, bulge and split like liquid.
+   applyGlass() rasterises the SDF on a canvas: dark body, top-lit hairline rim, inner
+   highlight, tinted fill, soft shadow. HTML on top carries text and icons. */
+:root { --bg: #050506; --ink: #f2f3f5; --mute: #8a8d96; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 500 15px/1.3 Inter, system-ui, sans-serif; min-height: 100vh; }
+header { text-align: center; padding: 48px 20px 8px; }
+header h1 { font-size: 28px; font-weight: 600; letter-spacing: -.02em; }
+header p { color: var(--mute); margin-top: 6px; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 28px 20px; max-width: 1180px; margin: 24px auto 64px; padding: 0 16px; justify-items: center; }
+.card { width: 360px; text-align: center; }
+.card h2 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; }
+.status { height: 20px; margin-top: 6px; font-size: 13px; font-weight: 600; transition: opacity .25s; }
+.stage { position: relative; width: 360px; height: 200px; margin-top: 4px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.stage canvas { position: absolute; inset: 0; width: 360px; height: 200px; }
+.ui { position: absolute; inset: 0; pointer-events: none; }
+.ui > * { position: absolute; left: 0; top: 0; white-space: nowrap; transition: opacity .25s; }
+.lbl { font-size: 15px; font-weight: 500; transform-origin: 0 50%; }
+.ico { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+.hit { pointer-events: auto; cursor: pointer; }
+.hit:focus-visible { outline: 2px solid #8fa8ff; outline-offset: 4px; border-radius: 40px; }
+.knob { border-radius: 50%; border: 1.5px solid rgba(255,255,255,.28); background: radial-gradient(circle at 50% 30%, #2a2c33, #0c0c0f 70%); box-shadow: 0 6px 16px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18); display: grid; place-items: center; }
+.bars { display: flex; gap: 5px; align-items: center; height: 40px; }
+.bars i { width: 4px; border-radius: 3px; background: #ff5b73; box-shadow: 0 0 8px rgba(255,80,110,.6); }
+footer { text-align: center; color: #50535b; font-size: 13px; padding-bottom: 40px; }
+@media (max-width: 400px) { .card { transform: scale(.94); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Smoked Optical Glass</h1>
+  <p>Nine liquid micro-interactions. Every shape is one signed-distance field.</p>
+</header>
+<main id="grid"></main>
+<footer>Press, hold, drag or type. Each widget resets on the next click.</footer>
+
+<template id="tpl-card">
+  <section class="card"><h2></h2><div class="status" aria-live="polite"></div>
+    <div class="stage"><canvas></canvas><div class="ui"></div></div></section>
+</template>
+
+<script>
+// ---------- math ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const smoothstep = x => x * x * (3 - 2 * x);
+const sm = (a, b, x) => smoothstep(clamp((x - a) / (b - a)));
+const ease = {
+  inOutCubic: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  outBack: x => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+  inCubic: x => clamp(x) ** 3,
+};
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---------- SDF primitives ----------
+function sdCapsuleH(px, py, cx, cy, w, h) {        // horizontal pill, w × h, centred
+  const r = h / 2, dx = Math.max(Math.abs(px - cx) - (w / 2 - r), 0);
+  return Math.hypot(dx, py - cy) - r;
+}
+const sdCircle = (px, py, cx, cy, r) => Math.hypot(px - cx, py - cy) - r;
+function sdRoundBox(px, py, cx, cy, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  const qx = Math.abs(px - cx) - w / 2 + r, qy = Math.abs(py - cy) - h / 2 + r;
+  return Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r;
+}
+function smin(a, b, k) {                           // polynomial smooth union: the "liquid" join
+  const h = Math.max(k - Math.abs(a - b), 0) / k;
+  return Math.min(a, b) - h * h * k * 0.25;
+}
+
+// ---------- springs ----------
+class Spring {
+  constructor(x = 0, k = 170, c = 18) { this.x = x; this.v = 0; this.target = x; this.k = k; this.c = c; }
+  step(dt) {
+    if (REDUCED) { this.x = this.target; this.v = 0; return this.x; }
+    const n = Math.ceil(dt / (1 / 240));            // substeps keep stiff springs stable
+    for (let i = 0; i < n; i++) {
+      const a = -this.k * (this.x - this.target) - this.c * this.v;
+      this.v += a * dt / n; this.x += this.v * dt / n;
+    }
+    return this.x;
+  }
+  get rest() { return Math.abs(this.x - this.target) < 1e-3 && Math.abs(this.v) < 1e-3; }
+}
+
+// ---------- the glass ----------
+const W = 360, H = 200;
+class Glass {
+  constructor(canvas) {
+    this.canvas = canvas; this.slow = 0;
+    this.resize(Math.min(2, devicePixelRatio || 1));
+  }
+  resize(scale) {
+    this.s = scale; this.canvas.width = W * scale; this.canvas.height = H * scale;
+    this.ctx = this.canvas.getContext('2d');
+    this.img = this.ctx.createImageData(this.canvas.width, this.canvas.height);
+  }
+  // adaptive density: a slow device renders at a lower pixel ratio instead of dropping frames
+  render(sdf, o) {
+    const t0 = performance.now(); this.raster(sdf, o);
+    if (performance.now() - t0 > 12) { if (++this.slow > 3 && this.s > 1) { this.resize(Math.max(1, this.s - .5)); this.slow = 0; } }
+    else this.slow = 0;
+  }
+  /**
+   * sdf(x, y) in CSS px; o.fill(x, y) → 0..1 tint coverage; o.tint [r,g,b]; o.cy, o.h body centre/height
+   * (for the vertical body gradient); o.glow adds a coloured outer halo.
+   */
+  raster(sdf, o = {}) {
+    const { s } = this, px = this.img.data, Wd = W * s, Hd = H * s;
+    const tint = o.tint || [120, 120, 255], fillF = o.fill, cy = o.cy ?? 110, hh = (o.h ?? 60) / 2;
+    const glow = o.glow || 0;
+    px.fill(0);
+    const B = 4 * s, HALF = 2 * Math.SQRT2 + .5;            // 4 CSS-px blocks; one SDF sample decides "empty"
+    for (let bj = 0; bj < Hd; bj += B) for (let bi = 0; bi < Wd; bi += B) {
+      const dc = sdf((bi + B / 2) / s, (bj + B / 2) / s);
+      if (dc > 24 + HALF) continue;                           // nothing here, not even shadow
+      const deep = dc < -11 - HALF;                           // no edge, rim or shadow inside this block
+      for (let j = bj; j < Math.min(bj + B, Hd); j++) {
+      const y = (j + .5) / s;
+      for (let i = bi; i < Math.min(bi + B, Wd); i++) {
+        const x = (i + .5) / s, d = deep ? -20 : sdf(x, y);
+        if (d > 24) continue;
+        const k = (j * Wd + i) * 4;
+        // soft shadow: the shape pushed down 8px, blurred by distance
+        let sa = 0, sr = 0, sg = 0, sb = 0;
+        if (d > -1) {
+          const dsh = sdf(x, y - 8);
+          sa = .62 * (1 - sm(-6, 18, dsh));
+          if (glow) {                                 // tinted halo close to the edge
+            const ga = glow * (1 - sm(0, 16, d));
+            sr = tint[0] * ga; sg = tint[1] * ga; sb = tint[2] * ga; sa = Math.max(sa, ga);
+          }
+        }
+        const cov = clamp(.5 - d * s);
+        if (cov <= 0) {
+          if (sa > 0) { px[k] = sa ? sr / sa : 0; px[k + 1] = sa ? sg / sa : 0; px[k + 2] = sa ? sb / sa : 0; px[k + 3] = sa * 255; }
+          continue;
+        }
+        let nx = 0, ny = 0;
+        if (d > -10) {
+          nx = sdf(x + .5, y) - d; ny = sdf(x, y + .5) - d;     // forward differences: 2 calls, not 4
+          const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+        }
+        const g = clamp((y - (cy - hh)) / (2 * hh));
+        let r = lerp(25, 8, g), gg = lerp(26, 8, g), b = lerp(31, 10, g);   // smoked body
+        const f = fillF ? fillF(x, y) : 0;
+        if (f > 0) {
+          const lit = 1.08 - .42 * g;
+          r = lerp(r, tint[0] * lit, f * .92); gg = lerp(gg, tint[1] * lit, f * .92); b = lerp(b, tint[2] * lit, f * .92);
+        }
+        // inner highlight just inside the edge: brighter on top (light from above)
+        const e = sm(-11, -1.5, d), up = Math.max(0, -ny), down = Math.max(0, ny);
+        const hl = e * (.10 * up + .04 * down) * 255;
+        r += hl; gg += hl; b += hl;
+        // hairline rim, tinted where the fill reaches the edge
+        const rim = sm(-2.6, -1.1, d) * (.14 + .46 * up + .10 * down);
+        const rc = f > 0 ? [lerp(235, tint[0] * 1.3, f * .5), lerp(238, tint[1] * 1.3, f * .5), lerp(245, tint[2] * 1.3, f * .5)] : [235, 238, 245];
+        r = lerp(r, rc[0], rim); gg = lerp(gg, rc[1], rim); b = lerp(b, rc[2], rim);
+        const a = cov + sa * (1 - cov);
+        px[k] = (r * cov + sr * (1 - cov)) / a; px[k + 1] = (gg * cov + sg * (1 - cov)) / a; px[k + 2] = (b * cov + sb * (1 - cov)) / a;
+        px[k + 3] = a * 255;
+      }
+    }
+    }
+    this.ctx.putImageData(this.img, 0, 0);
+  }
+}
+
+// ---------- UI helpers ----------
+const SVG = {
+  copy: '<svg class="ico" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>',
+  check: '<svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:6px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  trash: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  arrow: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  vol: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+  mute: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>',
+  x: '<svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px;vertical-align:-3px;margin-right:8px"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  search: '<svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>',
+  share: ['<svg class="ico" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.3-2.3A5.5 5.5 0 0 0 6.5 12M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.3 2.3a5.5 5.5 0 0 0 9.8-3.3"/></svg>',
+          '<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="2"/><path d="M4 7l8 6 8-6"/></svg>',
+          '<svg class="ico" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg>',
+          '<svg class="ico" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>'],
+  minus: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',
+  plus: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" width="30" height="30"><path d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6A7 7 0 0 1 15.5 3.5z" fill="#eef2ff"/></svg>',
+  sun: '<svg viewBox="0 0 24 24" width="30" height="30"><circle cx="12" cy="12" r="4.6" fill="#ffd54a"/><g stroke="#ffc53a" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g></svg>',
+};
+// all markup above is constant; user-visible values are set with textContent
+function el(parent, html, cls = '') {
+  const t = document.createElement('div'); t.className = cls;
+  if (html) t.innerHTML = html;
+  parent.appendChild(t); return t;
+}
+function place(e, x, y, ax = .5, ay = .5, extra = '') {     // anchor-based absolute placement
+  e.style.transform = `translate(${x}px,${y}px) translate(${-ax * 100}%,${-ay * 100}%) ${extra}`;
+}
+const show = (e, on) => { e.style.opacity = on ? 1 : 0; };
+function label(parent, text, cls = 'lbl') { const e = el(parent, '', cls); e.textContent = text; return e; }
+function checkLabel(parent) { const e = el(parent, SVG.check, 'lbl'); e.style.fontWeight = 600; e.append(document.createTextNode('')); return e; }
+const setCheck = (e, text) => { e.lastChild.textContent = text; };
+
+const widgets = [];
+function card(title, statusColor) {
+  const node = document.getElementById('tpl-card').content.firstElementChild.cloneNode(true);
+  node.querySelector('h2').textContent = title;
+  const status = node.querySelector('.status'); status.style.color = statusColor;
+  document.getElementById('grid').appendChild(node);
+  const stage = node.querySelector('.stage');
+  return { node, status, stage, ui: node.querySelector('.ui'), glass: new Glass(node.querySelector('canvas')) };
+}
+function setStatus(c, text) { c.status.textContent = text; }
+// pointer position in stage coordinates
+const local = (stage, e) => { const r = stage.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+const CX = W / 2;
+</script>
+
+<script>
+// ===== 1. Liquid Copy: a chip of glass splits off the pill (mitosis), then violet fills =====
+widgets.push((() => {
+  const c = card('Liquid Copy', '#8f9bff'), PILL_Y = 128, w = 300, h = 62, cw = 170, ch = 36;
+  const TEXT = 'kovara.app/v2';
+  const icon = el(c.ui, SVG.copy, 'lbl'), txt = label(c.ui, TEXT), chipT = el(c.ui, '<span class="dot" style="background:#8f9bff;box-shadow:0 0 8px #8f9bff"></span>', 'lbl');
+  chipT.style.fontSize = '13px'; chipT.append(document.createTextNode(TEXT));
+  const done = checkLabel(c.ui); setCheck(done, 'Copied');
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', 'Copy link');
+  Object.assign(hit.style, { width: w + 'px', height: h + 'px' }); place(hit, CX, PILL_Y);
+  let t = 0, running = false, copied = false;
+  const go = () => {
+    if (copied) { copied = false; t = 0; running = false; setStatus(c, ''); return; }
+    running = true; t = 0; setStatus(c, 'Clipboard ready');
+    navigator.clipboard?.writeText(TEXT).catch(() => {});      // best effort; no permission prompt needed for a click
+  };
+  hit.addEventListener('click', go); hit.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go()));
+  return {
+    awake: () => running,
+    update(dt) { if (running) { t += dt; if (t > 1.6) { running = false; copied = true; } } },
+    draw() {
+      const tt = copied ? 1.6 : t;
+      const pull = ease.inOutCubic(seg(tt, .05, .70)), snap = ease.outBack(seg(tt, .52, 1.16));
+      const chipY = lerp(PILL_Y, PILL_Y - 54, pull) - 34 * snap;
+      const k = lerp(40, 9, smoothstep(seg(tt, .42, .78)));
+      const sweep = ease.inOutCubic(seg(tt, .75, 1.25));
+      const left = CX - w / 2, fx = lerp(left - 40, left + w + 40, sweep);
+      const emerged = tt > 0.02;
+      c.glass.render((px, py) => {
+        const base = sdCapsuleH(px, py, CX, PILL_Y, w, h);
+        if (!emerged) return base;
+        return smin(base, sdRoundBox(px, py, CX, chipY, cw, ch, ch), k);
+      }, { cy: PILL_Y, h, tint: [74, 70, 214], fill: (x, y) => y > PILL_Y - h / 2 - 4 ? clamp((fx - x) / 70) : 0, glow: sweep * .25 });
+      place(icon, left + 34, PILL_Y); show(icon, sweep < .3);
+      place(txt, CX + 16, PILL_Y); show(txt, sweep < .3);
+      place(chipT, CX, chipY); show(chipT, pull > .5);
+      place(done, CX, PILL_Y); show(done, sweep > .7);
+    },
+  };
+})());
+
+// ===== 2. Hold to Delete: a molten ruby front with a meniscus bump, and a tremor near the end =====
+widgets.push((() => {
+  const c = card('Hold to Delete', '#9aa0aa'), CY = 110, w = 300, h = 62, r = h / 2;
+  const spr = new Spring(0, 140, 16); let holding = false;
+  const HOLD_S = 1.1;                                     // seconds of holding to delete
+  const icon = el(c.ui, SVG.trash, 'knob'); Object.assign(icon.style, { width: '44px', height: '44px', color: '#fff', background: 'transparent', boxShadow: 'none', borderColor: 'rgba(255,255,255,.35)' });
+  const front = el(c.ui, '', ''); Object.assign(front.style, { width: '1.5px', background: 'linear-gradient(#ffd0d6, #ff6a7d 60%, transparent)', boxShadow: '0 0 10px #ff3355', borderRadius: '1px' });
+  const txt = label(c.ui, 'Hold to delete'), done = checkLabel(c.ui); setCheck(done, 'Deleted');
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', 'Hold to delete');
+  Object.assign(hit.style, { width: w + 'px', height: h + 'px' }); place(hit, CX, CY);
+  let deleted = false, time = 0, doneT = 0;
+  const press = () => { if (deleted) { deleted = false; spr.x = spr.target = 0; setStatus(c, ''); return; } holding = true; };
+  const release = () => { holding = false; if (!deleted) spr.target = 0; };
+  hit.addEventListener('pointerdown', e => { hit.setPointerCapture(e.pointerId); press(); });
+  hit.addEventListener('pointerup', release); hit.addEventListener('pointercancel', release);
+  hit.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); press(); } });
+  hit.addEventListener('keyup', e => (e.key === 'Enter' || e.key === ' ') && release());
+  return {
+    awake: () => holding || !spr.rest || (deleted && doneT < 1),
+    update(dt) {
+      time += dt;
+      if (holding && !deleted) { spr.x = Math.min(1, spr.x + dt / HOLD_S); spr.v = 0; spr.target = spr.x; }
+      else spr.step(dt);
+      if (!deleted && spr.x >= 1) { deleted = true; holding = false; setStatus(c, ""); doneT = 0; navigator.vibrate?.(20); }
+      if (deleted) doneT += dt;
+      if (!deleted && spr.x > .01) setStatus(c, Math.round(spr.x * 100) + '%'); else if (!deleted) setStatus(c, '');
+    },
+    draw() {
+      const p = deleted ? 1 : clamp(spr.x);
+      const amp = deleted ? 0 : ease.inCubic((p - .52) / .48) * 2.1;
+      const shake = amp * Math.sin(time * 75);
+      const ww = deleted ? lerp(w, 200, ease.outBack(clamp(doneT * 2.2))) : w;
+      const cx = CX + shake, frontX = cx - ww * .5 + ww * p, bump = Math.sin(p * Math.PI) * 5.8;
+      c.glass.render((px, py) => {
+        const pill = sdCapsuleH(px, py, cx, CY, ww, h);
+        if (deleted || p < .01) return pill;
+        return smin(pill, sdCircle(px, py, frontX, CY, r + bump), 22);
+      }, { cy: CY, h, tint: [150, 20, 34], fill: x => deleted ? 1 : clamp((frontX - x) / 3 + .5), glow: deleted ? .22 : p * .18 });
+      place(front, frontX, CY); front.style.height = (h + bump * 2 - 6) + 'px'; show(front, !deleted && p > .02);
+      place(icon, cx - ww / 2 + 40, CY); show(icon, !deleted);
+      place(txt, cx + 18, CY); show(txt, !deleted);
+      place(done, cx, CY); show(done, deleted);
+    },
+  };
+})());
+
+// ===== 3. Slide to Pay: a crystal puck swells mid-track and leaves an emerald wake =====
+widgets.push((() => {
+  const c = card('Slide to Pay', '#43d39e'), CY = 110, w = 300, BASE_H = 62;
+  const TRACK_MIN = CX - w / 2 + 31, TRACK_MAX = CX + w / 2 - 31, TRACK_SPAN = TRACK_MAX - TRACK_MIN;
+  const puckX = new Spring(TRACK_MIN, 260, 26), width = new Spring(w, 200, 20);
+  const knob = el(c.ui, SVG.arrow, 'knob hit'); Object.assign(knob.style, { width: '52px', height: '52px', color: '#fff' });
+  knob.tabIndex = 0; knob.setAttribute('role', 'slider'); knob.setAttribute('aria-label', 'Slide to pay $48'); knob.setAttribute('aria-valuemin', 0); knob.setAttribute('aria-valuemax', 100);
+  const txt = label(c.ui, 'Slide to pay $48'); txt.style.color = '#9aa0aa';
+  const done = checkLabel(c.ui); setCheck(done, 'Paid · $48');
+  let drag = false, paid = false;
+  const settle = () => {
+    drag = false;
+    if ((puckX.target - TRACK_MIN) / TRACK_SPAN > .85) { paid = true; puckX.target = TRACK_MAX; width.target = 190; setStatus(c, ''); navigator.vibrate?.(15); }
+    else puckX.target = TRACK_MIN;
+  };
+  knob.addEventListener('pointerdown', e => {
+    if (paid) { paid = false; width.target = w; puckX.target = TRACK_MIN; puckX.x = TRACK_MIN; return; }
+    drag = true; knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', e => { if (drag) puckX.target = clamp(local(c.stage, e)[0], TRACK_MIN, TRACK_MAX); });
+  knob.addEventListener('pointerup', settle); knob.addEventListener('pointercancel', settle);
+  knob.addEventListener('keydown', e => {
+    if (paid) return;
+    if (e.key === 'ArrowRight') { puckX.target = clamp(puckX.target + TRACK_SPAN / 5, TRACK_MIN, TRACK_MAX); }
+    if (e.key === 'ArrowLeft') { puckX.target = clamp(puckX.target - TRACK_SPAN / 5, TRACK_MIN, TRACK_MAX); }
+    if (e.key === 'Enter') settle();
+  });
+  return {
+    awake: () => drag || !puckX.rest || !width.rest,
+    update(dt) {
+      puckX.step(dt); width.step(dt);
+      const frac = clamp((puckX.x - TRACK_MIN) / TRACK_SPAN);
+      knob.setAttribute('aria-valuenow', Math.round(frac * 100));
+      if (!paid) { txt.textContent = frac > .85 ? 'Release to confirm' : 'Slide to pay $48'; setStatus(c, frac > .85 ? 'Release to confirm' : ''); }
+    },
+    draw() {
+      const px0 = puckX.x, frac = clamp((px0 - TRACK_MIN) / TRACK_SPAN), swell = Math.sin(frac * Math.PI) * 5.8, ww = width.x;
+      const collapsing = ww < w - 2;
+      c.glass.render((x, y) => {
+        const track = sdCapsuleH(x, y, CX, CY, ww, BASE_H);
+        if (paid || collapsing) return track;
+        return smin(track, sdCircle(x, y, px0, CY, 25 + swell), 24);
+      }, { cy: CY, h: BASE_H, tint: [16, 150, 104], fill: x => paid || collapsing ? 1 : clamp((px0 + 10 - x) / 2) * sm(0, .04, frac), glow: paid ? .22 : frac * .15 });
+      place(knob, px0, CY); show(knob, !paid && !collapsing);
+      place(txt, CX - 10, CY); txt.style.clipPath = `inset(0 0 0 ${clamp(px0 - (CX - 10 - txt.offsetWidth / 2) + 26, 0, 400)}px)`;
+      show(txt, !paid && !collapsing);
+      place(done, CX, CY); show(done, paid && ww < 230);
+    },
+  };
+})());
+
+// ===== 4. Voice Note: a breathing acoustic chamber that bulges where the loudest bar is =====
+widgets.push((() => {
+  const c = card('Voice Note', '#ff5b73'), CY = 110, h = 62, N = 15;
+  const width = new Spring(200, 160, 18);
+  const dot = el(c.ui, '', 'lbl'); Object.assign(dot.style, { width: '12px', height: '12px', borderRadius: '50%', background: '#d8dbe3' });
+  const bars = el(c.ui, '', 'bars'); const bar = [...Array(N)].map(() => { const i = document.createElement('i'); bars.appendChild(i); return i; });
+  const timer = label(c.ui, '0:00'); timer.style.fontVariantNumeric = 'tabular-nums';
+  const done = checkLabel(c.ui);
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', 'Record voice note');
+  let state = 'idle', t = 0, rec = 0;
+  const go = () => {
+    if (state === 'idle') { state = 'rec'; rec = 0; width.target = 300; setStatus(c, 'Listening'); hit.setAttribute('aria-label', 'Stop and send'); }
+    else if (state === 'rec') { state = 'sent'; width.target = 180; setStatus(c, ''); setCheck(done, 'Sent · ' + fmt(rec)); hit.setAttribute('aria-label', 'Record voice note'); }
+    else { state = 'idle'; width.target = 200; }
+  };
+  const fmt = s => `0:${String(Math.floor(s)).padStart(2, '0')}`;
+  hit.addEventListener('click', go); hit.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go()));
+  return {
+    awake: () => state === 'rec' || !width.rest,
+    update(dt) { t += dt; width.step(dt); if (state === 'rec') { rec += dt; timer.textContent = fmt(rec); } },
+    draw() {
+      const ww = width.x, left = CX - ww / 2, recOn = state === 'rec' && ww > 260;
+      // simulated voice: no microphone permission needed for a demo
+      const env = .55 + .45 * Math.sin(t * 2.8);
+      let peakEnergy = 0, peakI = 7;
+      const bx0 = CX - (N * 9) / 2 + 2;
+      bar.forEach((b, i) => {
+        const bell = Math.exp(-((i - 7) ** 2) / 18), wave = .5 + .32 * Math.sin(t * 9.5 + i * .85);
+        const bh = clamp(6 + wave * bell * 26 * env, 5, 32);
+        b.style.height = bh + 'px';
+        if (bh > peakEnergy) { peakEnergy = bh; peakI = i; }
+      });
+      const breathe = recOn ? clamp((peakEnergy - 10) * .38, 0, 8.5) : 0, peakX = bx0 + peakI * 9;
+      c.glass.render((px, py) => {
+        const body = sdCapsuleH(px, py, CX, CY, ww, h);
+        return recOn ? smin(body, sdCircle(px, py, peakX, CY, 25 + breathe), 28) : body;
+      }, { cy: CY, h, tint: [190, 22, 66], fill: () => state === 'sent' ? 1 : 0, glow: state === 'sent' ? .22 : 0 });
+      Object.assign(hit.style, { width: ww + 'px', height: h + 'px' }); place(hit, CX, CY);
+      place(dot, state === 'idle' ? CX : left + 34, CY);
+      dot.style.background = state === 'rec' ? '#ff5b73' : '#d8dbe3'; dot.style.boxShadow = state === 'rec' ? '0 0 10px #ff5b73' : 'none';
+      show(dot, state !== 'sent');
+      place(bars, CX, CY); show(bars, recOn);
+      place(timer, left + ww - 36, CY); show(timer, recOn);
+      place(done, CX, CY); show(done, state === 'sent' && ww < 220);
+    },
+  };
+})());
+
+// ===== 5. Elastic Volume: drag past either end and the pill stretches like a rubber band =====
+widgets.push((() => {
+  const c = card('Elastic Volume', '#5b8cff'), CY = 110, BASE_W = 300, BASE_H = 62;
+  const over = new Spring(0, 220, 16);
+  let v = .55, drag = false;
+  const icon = el(c.ui, SVG.vol, 'lbl'), name = label(c.ui, 'Volume'), pct = label(c.ui, '55%');
+  pct.style.fontVariantNumeric = 'tabular-nums';
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'slider'); hit.setAttribute('aria-label', 'Volume');
+  hit.setAttribute('aria-valuemin', 0); hit.setAttribute('aria-valuemax', 100);
+  Object.assign(hit.style, { width: BASE_W + 'px', height: BASE_H + 'px' }); place(hit, CX, CY);
+  const left = CX - BASE_W / 2;
+  const setFrom = x => {
+    const raw = (x - left) / BASE_W;
+    v = clamp(raw);
+    const out = raw < 0 ? raw * BASE_W : raw > 1 ? (raw - 1) * BASE_W : 0;   // px dragged past the end
+    over.target = Math.tanh(out / 70);                                    // resistance: diminishing returns
+  };
+  hit.addEventListener('pointerdown', e => { drag = true; hit.setPointerCapture(e.pointerId); setFrom(local(c.stage, e)[0]); });
+  hit.addEventListener('pointermove', e => drag && setFrom(local(c.stage, e)[0]));
+  const end = () => { drag = false; over.target = 0; };
+  hit.addEventListener('pointerup', end); hit.addEventListener('pointercancel', end);
+  hit.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { v = clamp(v + .05); if (v === 1) { over.v += 6; } }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { v = clamp(v - .05); if (v === 0) { over.v -= 6; } }
+  });
+  return {
+    awake: () => drag || !over.rest,
+    update(dt) {
+      over.step(dt);
+      const pv = Math.round(v * 100);
+      pct.textContent = pv + '%'; hit.setAttribute('aria-valuenow', pv);
+      setStatus(c, over.x > .15 && v === 1 ? 'Max boost' : v === 0 ? 'Muted' : '');
+      icon.innerHTML = v === 0 ? SVG.mute : SVG.vol;   // constant markup
+    },
+    draw() {
+      const o = over.x, abs = Math.abs(o), w = BASE_W + abs * 30, h = BASE_H - abs * 9.5, cx = CX + o * 18;
+      const l = cx - w / 2, fx = l + (w + 8) * v;
+      c.glass.render((px, py) => sdCapsuleH(px, py, cx, CY, w, h),
+        { cy: CY, h, tint: [40, 96, 235], fill: x => clamp((fx - x) / 1.5 + .5), glow: v * .12 + abs * .15 });
+      place(icon, l + 34, CY); icon.style.color = v > .12 ? '#fff' : '#9aa0aa';
+      place(name, l + 58, CY, 0); name.style.color = v > .3 ? '#fff' : '#9aa0aa';
+      place(pct, l + w - 28, CY, 1);
+    },
+  };
+})());
+
+// ===== 6. Share Bloom: four satellite lenses bud out of the pill and pinch off =====
+widgets.push((() => {
+  const c = card('Share Bloom', '#4fb3ff'), PILL_Y = 140, BASE_H = 52;
+  const width = new Spring(140, 170, 18), p = new Spring(0, 120, 14);
+  const orbs = [[-128, -40], [-46, -86], [46, -86], [128, -40]].map(([ax, ay], i) => {
+    const e = el(c.ui, SVG.share[i], 'hit lbl'); e.tabIndex = 0; e.setAttribute('role', 'button');
+    e.setAttribute('aria-label', ['Repost', 'Email', 'AirSend', 'Message'][i]);
+    Object.assign(e.style, { width: '44px', height: '44px', display: 'grid', placeItems: 'center', borderRadius: '50%' });
+    return { ax: CX + ax, ay: PILL_Y + ay, r: 22, e, ox: CX, oy: PILL_Y, k: 34, p: 0 };
+  });
+  const shareT = label(c.ui, 'Share'), closeT = el(c.ui, SVG.x, 'lbl'); closeT.append('Close');
+  const done = checkLabel(c.ui); setCheck(done, 'Air sent');
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', 'Share');
+  let state = 'idle';
+  const toggle = () => {
+    if (state === 'idle') { state = 'open'; p.target = 1; width.target = 150; setStatus(c, ''); }
+    else if (state === 'open') { state = 'idle'; p.target = 0; width.target = 140; }
+    else { state = 'idle'; width.target = 140; }
+  };
+  hit.addEventListener('click', toggle); hit.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), toggle()));
+  orbs.forEach(o => {
+    const pick = () => { if (state !== 'open') return; state = 'sent'; p.target = 0; width.target = 160; setStatus(c, 'Sent to ' + o.e.getAttribute('aria-label')); };
+    o.e.addEventListener('click', pick); o.e.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), pick()));
+  });
+  return {
+    awake: () => !p.rest || !width.rest,
+    update(dt) { p.step(dt); width.step(dt); },
+    draw() {
+      const P = p.x, w = width.x;
+      orbs.forEach((o, i) => {
+        o.p = clamp(P * 1.45 - i * .12);                     // staggered budding
+        o.ox = lerp(CX, o.ax, o.p); o.oy = lerp(PILL_Y, o.ay, o.p);
+        o.k = lerp(34, 10, smoothstep(seg(o.p, .45, .85)));
+        o.rr = o.r * clamp(o.p * 1.8);
+      });
+      c.glass.render((px, py) => {
+        let d = sdCapsuleH(px, py, CX, PILL_Y, w, BASE_H);
+        for (const o of orbs) if (o.p > .03) d = smin(d, sdCircle(px, py, o.ox, o.oy, o.rr), o.k);
+        return d;
+      }, { cy: PILL_Y, h: BASE_H, tint: [16, 110, 200], fill: () => state === 'sent' ? 1 : 0, glow: state === 'sent' ? .22 : 0 });
+      orbs.forEach(o => { place(o.e, o.ox, o.oy); show(o.e, o.p > .75); const on = state === 'open'; o.e.style.pointerEvents = on ? 'auto' : 'none'; o.e.tabIndex = on ? 0 : -1; o.e.setAttribute('aria-hidden', String(!on)); });
+      Object.assign(hit.style, { width: w + 'px', height: BASE_H + 'px' }); place(hit, CX, PILL_Y);
+      place(shareT, CX, PILL_Y); show(shareT, state === 'idle' && P < .5);
+      place(closeT, CX, PILL_Y); show(closeT, state === 'open' && P > .5);
+      place(done, CX, PILL_Y); show(done, state === 'sent');
+    },
+  };
+})());
+
+// ===== 7. Live Search: the orb opens into a bar, types, and a result bud rises out of it =====
+widgets.push((() => {
+  const c = card('Live Search', '#38d6c4'), PILL_Y = 130, h = 56, QUERY = 'Liquid glass';
+  const width = new Spring(h, 170, 19), bud = new Spring(0, 140, 12);
+  const icon = el(c.ui, SVG.search, 'lbl'), q = label(c.ui, ''), caret = el(c.ui, '', 'lbl');
+  Object.assign(caret.style, { width: '2px', height: '22px', background: '#38d6c4' });
+  const chip = el(c.ui, '<span class="dot" style="background:#38d6c4;box-shadow:0 0 8px #38d6c4"></span>', 'lbl'); chip.style.fontSize = '13px'; chip.append('3 matches');
+  const done = checkLabel(c.ui); setCheck(done, '3 found');
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'button'); hit.setAttribute('aria-label', 'Search');
+  let state = 'idle', chars = 0, t = 0;
+  const go = () => {
+    if (state === 'idle') { state = 'typing'; width.target = 300; chars = 0; t = 0; setStatus(c, ''); }
+    else if (state === 'found') { state = 'idle'; width.target = h; bud.target = 0; q.textContent = ''; setStatus(c, ''); }
+  };
+  hit.addEventListener('click', go); hit.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), go()));
+  return {
+    awake: () => state === 'typing' || state === 'result' || !width.rest || !bud.rest,
+    update(dt) {
+      width.step(dt); bud.step(dt); t += dt;
+      if (state === 'typing' && width.x > 260) {
+        chars = Math.min(QUERY.length, chars + dt * 13);
+        q.textContent = QUERY.slice(0, Math.floor(chars));
+        if (chars >= QUERY.length) { state = 'result'; bud.target = 1; t = 0; setStatus(c, '3 matches'); }
+      }
+      if (state === 'result' && t > 1.4) { state = 'found'; width.target = 170; bud.target = 0; setStatus(c, ''); }
+    },
+    draw() {
+      const w = width.x, left = CX - w / 2, b = clamp(bud.x, 0, 1.15);
+      const budY = lerp(PILL_Y - 12, PILL_Y - 66, b), budK = lerp(34, 24, smoothstep(clamp(b))), bx = CX + 50;
+      c.glass.render((px, py) => {
+        const bar = sdCapsuleH(px, py, CX, PILL_Y, w, h);
+        return b > .02 ? smin(bar, sdRoundBox(px, py, bx, budY, 124, 34, 34), budK) : bar;
+      }, { cy: PILL_Y, h, tint: [14, 150, 136], fill: () => state === 'found' ? 1 : 0, glow: state === 'found' ? .22 : b * .12 });
+      Object.assign(hit.style, { width: w + 'px', height: h + 'px' }); place(hit, CX, PILL_Y);
+      const open = w > 120 && state !== 'found';
+      place(icon, open ? left + 32 : CX, PILL_Y); show(icon, state !== 'found' || w > 200);
+      place(q, left + 56, PILL_Y, 0); show(q, open);
+      place(caret, left + 58 + q.offsetWidth, PILL_Y); show(caret, open && state === 'typing' && (t * 2 % 1) < .6);
+      place(chip, bx, budY); show(chip, b > .6);
+      place(done, CX, PILL_Y); show(done, state === 'found' && w < 200);
+    },
+  };
+})());
+
+// ===== 8. Cart Stepper: the end you tap kicks out a cap; the number rolls in that direction =====
+widgets.push((() => {
+  const c = card('Cart Stepper', '#ffb340'), CY = 110, h = 62, PRICE = 24;
+  const nudge = new Spring(0, 260, 14), width = new Spring(260, 180, 18), roll = new Spring(1, 200, 22);
+  let n = 1, side = 1, dir = 1, bag = false, bagT = 0;
+  const minus = el(c.ui, SVG.minus, 'lbl hit'), plus = el(c.ui, SVG.plus, 'lbl hit');
+  [minus, plus].forEach((b, i) => { b.tabIndex = 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', i ? 'Add one' : 'Remove one'); Object.assign(b.style, { width: '48px', height: '48px', display: 'grid', placeItems: 'center' }); });
+  const numPrev = label(c.ui, ''), numCurr = label(c.ui, '1 · $24'); [numPrev, numCurr].forEach(e => e.style.fontVariantNumeric = 'tabular-nums');
+  const plusOne = label(c.ui, '+1'); plusOne.style.color = '#ffb340'; plusOne.style.fontSize = '13px';
+  const done = checkLabel(c.ui); done.classList.add('hit'); done.tabIndex = 0; done.setAttribute('role', 'button');
+  let floatT = 1;
+  const step = s => {
+    if (bag) return;
+    const next = clamp(n + s, 1, 9); if (next === n) { nudge.v += s * 4; return; }
+    numPrev.textContent = numCurr.textContent; n = next; numCurr.textContent = `${n} · $${n * PRICE}`;
+    side = s; dir = s; roll.x = 0; roll.target = 1; nudge.v += s * 7; floatT = s > 0 ? 0 : 1;
+    plusOne.textContent = s > 0 ? '+1' : '−1';
+    if (n === 3) { setTimeout(() => { bag = true; bagT = 0; width.target = 170; setCheck(done, `${n} in bag`); setStatus(c, `$${n * PRICE} total`); }, 650); }
+  };
+  minus.addEventListener('click', () => step(-1)); plus.addEventListener('click', () => step(1));
+  [minus, plus].forEach((b, i) => b.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), step(i ? 1 : -1))));
+  const reset = () => { if (!bag) return; bag = false; n = 1; numCurr.textContent = '1 · $24'; numPrev.textContent = ''; width.target = 260; setStatus(c, ''); };
+  done.addEventListener('click', reset);
+  return {
+    awake: () => !nudge.rest || !width.rest || !roll.rest || floatT < 1 || (bag && bagT < 1),
+    update(dt) { nudge.step(dt); width.step(dt); roll.step(dt); floatT = Math.min(1, floatT + dt * 1.4); if (bag) bagT += dt; },
+    draw() {
+      const w = width.x, abs = Math.min(1, Math.abs(nudge.x)), shiftX = nudge.x * 6.5;
+      const capX = CX + shiftX + side * (w * .5 - 22 + abs * 14);
+      c.glass.render((px, py) => {
+        const body = sdCapsuleH(px, py, CX + shiftX, CY, w, h);
+        return bag || abs < .02 ? body : smin(body, sdCircle(px, py, capX, CY, (24 + abs * 5.5) * clamp(abs * 6)), 24);
+      }, { cy: CY, h, tint: [190, 110, 14], fill: () => bag ? 1 : 0, glow: bag ? .24 : 0 });
+      const l = CX + shiftX - w / 2, r = CX + shiftX + w / 2, rp = roll.x;
+      place(minus, l + 36, CY); place(plus, r - 36, CY); show(minus, !bag); show(plus, !bag);
+      plus.style.color = '#ffc85a';
+      place(numCurr, CX + shiftX, CY + (1 - rp) * 18 * dir); numCurr.style.opacity = bag ? 0 : rp;
+      place(numPrev, CX + shiftX, CY - rp * 18 * dir); numPrev.style.opacity = bag ? 0 : 1 - rp;
+      place(plusOne, r - 20, CY - 40 - floatT * 18); plusOne.style.opacity = floatT < 1 ? 1 - floatT : 0;
+      place(done, CX, CY); show(done, bag && w < 200);
+    },
+  };
+})());
+
+// ===== 9. Theme Switch: velocity stretches the capsule and the mercury knob mid-flight =====
+widgets.push((() => {
+  const c = card('Theme Switch', '#a9b4d6'), CY = 110, Wd = 290, Hd = 80;
+  const pos = new Spring(1, 150, 15);   // 1 = Lunar (knob right), 0 = Solar (knob left)
+  const knob = el(c.ui, '', 'knob'); const celestial = el(knob, SVG.moon, ''); celestial.style.display = 'grid';
+  const lunar = label(c.ui, 'Lunar'), solar = label(c.ui, 'Solar');
+  lunar.style.cssText += ';font-size:19px;font-weight:600;color:#cfe0ff'; solar.style.cssText += ';font-size:19px;font-weight:600;color:#ffd36b';
+  const stars = el(c.ui, '<svg width="80" height="60" viewBox="0 0 80 60"><circle cx="6" cy="8" r="2" fill="#fff"/><circle cx="58" cy="4" r="1.6" fill="#fff"/><circle cx="2" cy="44" r="1.4" fill="#9cc0ff"/><path d="M66 46l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/></svg>', '');
+  const hit = el(c.ui, '', 'hit'); hit.tabIndex = 0; hit.setAttribute('role', 'switch'); hit.setAttribute('aria-label', 'Dark theme'); hit.setAttribute('aria-checked', 'true');
+  Object.assign(hit.style, { width: Wd + 'px', height: Hd + 'px' }); place(hit, CX, CY);
+  const flip = () => { pos.target = pos.target ? 0 : 1; hit.setAttribute('aria-checked', String(!!pos.target)); };
+  hit.addEventListener('click', flip); hit.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), flip()));
+  setStatus(c, 'Lunar Eclipse');
+  let icon = 'moon';
+  return {
+    awake: () => !pos.rest,
+    update(dt) {
+      pos.step(dt);
+      const p = pos.x;
+      setStatus(c, p > .5 ? 'Lunar Eclipse' : 'Solar Quartz'); c.status.style.color = p > .5 ? '#a9b4d6' : '#ffc85a';
+      const want = p > .5 ? 'moon' : 'sun'; if (want !== icon) { icon = want; celestial.innerHTML = SVG[want]; }   // constant markup
+    },
+    draw() {
+      const p = clamp(pos.x), vel = Math.abs(pos.v), stretch = clamp(vel * .65, 0, 5.5);
+      const w = Wd + stretch, h = Hd - stretch * .2;
+      const kx = lerp(CX - w / 2 + 44, CX + w / 2 - 44, p);
+      c.glass.render((px, py) => sdCapsuleH(px, py, CX, CY, w, h), {
+        cy: CY, h, tint: p > .5 ? [36, 44, 86] : [120, 84, 22],
+        fill: x => .55 * (p > .5 ? clamp((x - (CX - w / 2)) / w) * p : clamp(1 - (x - (CX - w / 2)) / w) * (1 - p)),
+        glow: .1,
+      });
+      const mercuryW = 58 + clamp(vel * 3.4, 0, 22), mercuryH = 58 - clamp(vel * .65, 0, 4.5);
+      Object.assign(knob.style, { width: mercuryW + 'px', height: mercuryH + 'px', borderRadius: mercuryH / 2 + 'px' });
+      place(knob, kx, CY);
+      celestial.style.transform = `rotate(${lerp(0, -135, 1 - p)}deg)`;
+      knob.style.background = p > .5 ? 'radial-gradient(circle at 50% 30%, #2a2c38, #0b0c12 70%)' : 'radial-gradient(circle at 50% 30%, #5a4318, #1c1406 75%)';
+      place(lunar, CX - 40, CY); lunar.style.opacity = sm(.55, .9, p);
+      place(stars, CX - 46, CY + 2); stars.style.opacity = sm(.55, .9, p);
+      place(solar, CX + 40, CY); solar.style.opacity = sm(.45, .1, p);
+    },
+  };
+})());
+
+// ---------- one loop; only awake widgets re-rasterise ----------
+let last = performance.now();
+widgets.forEach(w => { w.update(0); w.draw(); w.dirty = 0; });
+// any input on a stage keeps it drawing for a few frames (covers resets that move no spring)
+document.querySelectorAll('.stage').forEach((st, i) =>
+  ['pointerdown', 'pointermove', 'pointerup', 'click', 'keydown', 'keyup'].forEach(ev => st.addEventListener(ev, () => { widgets[i].dirty = 4; })));
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  for (const w of widgets) if (w.awake() || w.dirty > 0) { w.dirty--; w.update(dt); w.draw(); w.wasAwake = true; }
+    else if (w.wasAwake) { w.update(0); w.draw(); w.wasAwake = false; }   // settle frame
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__widgets = widgets;
+</script>
+</body>
+</html>
