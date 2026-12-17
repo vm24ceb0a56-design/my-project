@@ -31,3 +31,11 @@ Rules from this reel:
 ## Hiring reel
 
 See `../reel-transitions/assets/hiring.html`: one arrow carries six scenes, a basket object cut, a difference-blend timeline.
+
+## Illustrated loop: skater on a spinning record (`templates/record-loop.html`, 4:5, seamless 18 s)
+
+Read at 1 fps (18 frames) and 4 fps around a lap start. A flat, isometric illustration: pink record on deep green, a tiny skater that never moves on screen while the record turns under them.
+- **Iso without 3D**: draw everything in a unit-circle "record frame" and map it to the screen with `translate · rotate(tilt) · scale(rx, ry)`. Grooves, label and text all squash correctly for free. Thickness = the same ellipse in a darker green, offset down-right.
+- **Fixed actor, moving world**: the skater sits at a fixed record angle in *screen* terms. Their track is an arc fixed to the record from `head − len` to `head`, so older parts are carried away behind them by the spin. Get the sign wrong and the trail leads the skater.
+- **One lap = one loop unit**: the trail grows for ~2 s, holds, the tail breaks into dashes, and it fades just before the next lap. A burst of speed lines marks each lap start. The total length is a whole number of turns (3 × 6 s), so it loops seamlessly.
+- **Flat palette + grain**: 4 colours (pink, deep green, label green, coral) and a one-time paper-grain layer on top of every frame. Small set dressing (cones with long shadows, a capsule, star specks) frames the hero without moving.

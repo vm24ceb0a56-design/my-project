@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roller: skater on a spinning record (4:5 loop)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&display=swap" rel="stylesheet">
+<style>
+/* Seamless 18 s loop (3 turns of the record). Deterministic render(t); ?t=3 freezes a frame. */
+* { margin: 0; box-sizing: border-box; }
+html, body { height: 100%; background: #1f6b4f; overflow: hidden; }
+#view { position: fixed; inset: 0; display: grid; place-items: center; }
+canvas { width: min(100vw, 80vh); height: auto; aspect-ratio: 4 / 5; display: block; }
+</style>
+</head>
+<body>
+<div id="view"><canvas id="c" width="1080" height="1350"></canvas></div>
+<script>
+"use strict";
+const DURATION = 18, TURN = 6, SIZE = { w: 1080, h: 1350 };
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const PINK = "#f7dfe4", GREEN = "#1f6b4f", DEEP = "#134a36", RED = "#f2643c", LABEL = "#26775a";
+const REC = { x: 470, y: 860, rx: 560, ry: 470, tilt: -.42 };   // the record as an ellipse (iso view of a circle)
+const SK = { r: .74, a: .62 };                                  // skater's fixed spot, in record-local polar coords
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+
+// paper grain, made once
+const grain = document.createElement("canvas"); grain.width = 1080; grain.height = 1350;
+(() => { const q = grain.getContext("2d"); for (let i = 0; i < 26000; i++) { q.fillStyle = `rgba(${hash(i) > .5 ? "255,255,255" : "0,0,0"},${.035 + hash(i * 3) * .04})`;
+  q.fillRect(hash(i * 7) * 1080, hash(i * 11) * 1350, 1.6, 1.6); } })();
+
+// local record frame: unit circle -> screen ellipse
+function toScreen(lx, ly) {
+  const x = lx * REC.rx, y = ly * REC.ry, c = Math.cos(REC.tilt), s = Math.sin(REC.tilt);
+  return [REC.x + x * c - y * s, REC.y + x * s + y * c];
+}
+function recordFrame(fn) { g.save(); g.translate(REC.x, REC.y); g.rotate(REC.tilt); g.scale(REC.rx, REC.ry); fn(); g.restore(); }
+
+function backdrop() {
+  g.fillStyle = GREEN; g.fillRect(0, 0, 1080, 1350);
+  g.fillStyle = PINK; g.beginPath(); g.moveTo(0, 0); g.lineTo(980, 0); g.lineTo(0, 450); g.closePath(); g.fill();
+  [[40, 330, 34], [120, 280, 46], [260, 190, 40]].forEach(([x, y, s]) => {      // cones with long shadows
+    g.fillStyle = "rgba(200,120,140,.35)"; g.beginPath(); g.moveTo(x - s * .5, y); g.lineTo(x + s * 2.2, y + s * .45); g.lineTo(x + s * .5, y); g.fill();
+    g.fillStyle = "#e88aa0"; g.beginPath(); g.moveTo(x, y - s * 1.3); g.lineTo(x + s * .55, y); g.lineTo(x - s * .55, y); g.closePath(); g.fill();
+    g.fillStyle = "#d46a86"; g.beginPath(); g.moveTo(x, y - s * 1.3); g.lineTo(x + s * .55, y); g.lineTo(x + s * .1, y + 4); g.closePath(); g.fill();
+  });
+  g.save(); g.translate(905, 205); g.rotate(-.42);                                // the capsule
+  g.fillStyle = DEEP; roundRect(-86, -22, 172, 64, 32); g.fill();
+  g.fillStyle = "#cfeee0"; roundRect(-90, -34, 180, 66, 33); g.fill();
+  g.fillStyle = "#e9557a"; [-36, 36].forEach((x) => { g.beginPath(); g.ellipse(x, -1, 22, 20, 0, 0, 7); g.fill(); });
+  g.restore();
+  g.fillStyle = "rgba(255,255,255,.8)"; for (let i = 0; i < 18; i++) { const x = 650 + hash(i) * 430, y = 160 + hash(i + 9) * 900; if (y < 1350 - x * .2) g.fillRect(x, y, 3, 3); }
+}
+function roundRect(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+
+function record(spin) {
+  // thickness / shadow first, offset down-right
+  g.save(); g.translate(26, 30); recordFrame(() => { g.fillStyle = DEEP; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); }); g.restore();
+  recordFrame(() => {
+    g.fillStyle = PINK; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill();
+    g.lineWidth = .0022; g.strokeStyle = "rgba(214,140,160,.55)";                 // grooves
+    for (let r = .4; r < .985; r += .0115) { g.beginPath(); g.arc(0, 0, r, 0, 7); g.stroke(); }
+    g.save(); g.rotate(spin);
+    g.fillStyle = LABEL; g.beginPath(); g.arc(0, 0, .36, 0, 7); g.fill();
+    g.strokeStyle = "rgba(255,255,255,.5)"; g.lineWidth = .003; g.beginPath(); g.arc(0, 0, .32, 0, 7); g.stroke();
+    g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "800 .12px Archivo, Arial, sans-serif"; g.fillText("ROLLER", 0, .12);
+    g.font = "500 .034px Archivo, Arial, sans-serif"; g.fillText("Motion study · No. 26", 0, -.15);
+    g.restore();
+  });
+  // spindle (stays upright: it is a cylinder seen from the side)
+  const [sx, sy] = toScreen(0, 0);
+  g.fillStyle = "#c9c4c0"; roundRect(sx - 9, sy - 24, 22, 50, 11); g.fill();
+  g.fillStyle = "#fff"; roundRect(sx - 12, sy - 30, 22, 50, 11); g.fill();
+}
+
+// trail: the skater stays put on screen, the record turns under them, so their track is an arc fixed to the record.
+// Older points sit at smaller record angles (head - u*len); the turning record carries them away behind the skater.
+function trail(t, spin) {
+  const age = t % TURN, len = Math.min(2.3, age * 1.25), fade = 1 - clamp((age - 5.25) / .55);
+  if (len <= 0 || fade <= 0) return;
+  const head = SK.a - spin;           // skater's angle in record space right now
+  recordFrame(() => {
+    g.save(); g.rotate(spin); g.lineCap = "round";
+    [-.016, 0, .014].forEach((dr, k) => {
+      const steps = 90;
+      for (let i = 0; i < steps; i++) {
+        const u0 = i / steps, u1 = (i + 1) / steps; if (u0 * len > len) break;
+        const tail = u0 > .62 ? hash(i * 3 + k * 50 + Math.floor(age * 2)) > .55 : false;   // tail breaks into dashes
+        if (tail) continue;
+        g.strokeStyle = RED; g.globalAlpha = fade * (1 - u0 * .55);
+        g.lineWidth = (k === 1 ? .016 : .009) * (1 - u0 * .6);
+        g.beginPath(); g.arc(0, 0, SK.r + dr - u0 * .02, head - u1 * len, head - u0 * len); g.stroke();
+      }
+    });
+    g.restore();
+  });
+  g.globalAlpha = 1;
+}
+function burst(t) {   // speed lines at the start of each lap
+  const age = t % TURN; if (age > .45) return;
+  const [x, y] = toScreen(Math.cos(SK.a) * SK.r, Math.sin(SK.a) * SK.r), k = age / .45;
+  g.strokeStyle = RED; g.lineCap = "round"; g.globalAlpha = 1 - k; g.lineWidth = 5;
+  for (let i = 0; i < 7; i++) { const a = -2.2 + i * .16, r0 = 30 + k * 30, r1 = r0 + 40 + hash(i) * 30;
+    g.beginPath(); g.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); g.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); g.stroke(); }
+  g.globalAlpha = 1;
+}
+function skater(t) {
+  const [x, y] = toScreen(Math.cos(SK.a) * SK.r, Math.sin(SK.a) * SK.r), st = Math.sin(t * 7), bob = Math.abs(Math.cos(t * 7)) * 3;
+  g.fillStyle = "rgba(190,110,130,.35)"; g.beginPath(); g.ellipse(x + 46, y + 22, 46, 12, .35, 0, 7); g.fill();   // long shadow
+  g.save(); g.translate(x, y - bob); g.rotate(-.35);
+  g.strokeStyle = "#1f7a55"; g.lineWidth = 9; g.lineCap = "round";
+  g.beginPath(); g.moveTo(0, -6); g.lineTo(-10 + st * 12, 26); g.stroke();
+  g.beginPath(); g.moveTo(4, -6); g.lineTo(12 - st * 12, 24); g.stroke();
+  g.fillStyle = "#fff"; g.fillRect(-18 + st * 12, 25, 18, 7); g.fillRect(5 - st * 12, 23, 18, 7);
+  g.fillStyle = RED; roundRect(-12, -40, 26, 38, 10); g.fill();
+  g.strokeStyle = RED; g.lineWidth = 7; g.beginPath(); g.moveTo(-8, -32); g.lineTo(-26, -18 - st * 6); g.moveTo(10, -32); g.lineTo(26, -42 + st * 6); g.stroke();
+  g.fillStyle = "#2a1f1c"; g.beginPath(); g.arc(1, -50, 12, 0, 7); g.fill();
+  g.restore();
+}
+
+function render(t) {
+  t = ((t % DURATION) + DURATION) % DURATION;
+  const spin = -(t / TURN) * Math.PI * 2;
+  backdrop(); record(spin); trail(t, spin); burst(t); skater(t);
+  g.drawImage(grain, 0, 0);
+}
+window.render = render; window.DURATION = DURATION; window.SIZE = SIZE;
+const q = new URLSearchParams(location.search);
+document.fonts.ready.then(() => {
+  if (q.has("t")) return render(parseFloat(q.get("t")) || 0);
+  if (q.has("render")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return render(3);
+  let t0 = null; const loop = (now) => { t0 ??= now; render((now - t0) / 1000); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>
