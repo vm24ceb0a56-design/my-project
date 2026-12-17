@@ -152,3 +152,13 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 - Don't ship without the fallbacks: no `backdrop-filter` support or reduced transparency gets
   solid panels in the same colours.
 | `assets/age-wheel.html` | Ruler-wheel picker ("How old are you?") from the *Removing AI slop* reel: drag, momentum, snap to the nearest value, blur-swap on the big tabular number, a click/haptic per value, ticks bent on a cylinder with faded edges. Keyboard and screen-reader slider. Use it for any numeric choice instead of a plain slider. |
+| `assets/glass-orb.html` | Thick glass AI button: clear glass rim, smoky face, 4-point sparkle (yellow↔red → white → blue), slow 3D wobble, 8 s seamless loop. Deterministic `render(t)`, so it exports to MP4 with `brand-reveal/scripts/render.cjs`. |
+
+## Thick glass objects (the glass orb)
+
+From a reel of a floating glass AI button. Things that make glass read as *thick* rather than as a frosted sheet:
+- **Depth layers with real parallax**: put the face deep (`translateZ(-40px)`), the rim near (`+18px`), and wobble the parent with `rotateX/rotateY` under `perspective`. The face then slides against the rim.
+- **Extruded wall**: stack 15–20 identical ring layers from the face's Z to the rim's Z (`transform-style: preserve-3d` on every wrapper). When tilted they form a solid edge that shows as a crescent on one side.
+- **Dispersion**: every refraction band is a dark core with a red copy offset one way and a blue copy the other, through `feTurbulence` + `feDisplacementMap` for the liquid wobble. The rim's rainbow appears only at two narrow conic arcs that follow the light direction.
+- **Ring gradients**: use `radial-gradient(circle closest-side, …)`. Plain `circle` measures to the farthest corner, so ring stops land outside the disc and the rim disappears.
+- Loop seamlessly by driving every cycle from one phase `ph = t / DURATION · 2π` with integer harmonics.
