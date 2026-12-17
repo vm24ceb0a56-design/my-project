@@ -72,6 +72,7 @@ It downloads with yt-dlp (installed via `uv tool` on first use), extracts audio 
 
 - Works for public posts only; a private or login-only post fails, and that is where you stop: no cookies, no login.
 - Whisper mishears jargon (e.g. "nplusmon" for N+1, "connection polling" for pooling). Correct the obvious ones and mark corrections as guesses.
+- A transcript of one stray line ("Thank you for watching!", "Subtitles by ...") on a music-only reel is Whisper inventing words over silence: the content is on screen, so read the frames instead.
 - On-screen text is not in the transcript. If it matters, pull frames (`ffmpeg -i video.mp4 -vf fps=1/3 f_%02d.jpg`) and read them, or say you did not check.
 - When the user asks to "remember" the points, save them to a notes file in the repo and commit; the session itself does not persist.
 

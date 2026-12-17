@@ -75,6 +75,13 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   primary button (the only filled accent), the focus ring, links, state in visuals, small marks and
   the one brand band; under 3% of a screen elsewhere; its label 4.5:1 on it and it 3:1 on the
   ground. `--action` drives buttons, links and focus.
+- **60 / 30 / 10 in the hero and the brand band.** Check the hero by area: about 60% one ground,
+  30% one secondary (the near-black ink, a dark panel or the type mass), 10% the accent. With
+  only two colours a hero reads flat and unfinished; a third, small and loud, gives the eye its
+  stop. Put the 10 where the page wants the look: the product itself (its body, a disc behind it),
+  the primary button and one mark in the nav, all the same accent. Bigger than about 10% and it
+  stops being an accent; two accents and neither is. Past the hero the page goes back to the
+  neutral rule above (accent under 3%). Violet stays banned: a violet 10 is turned to blue or rose.
 - **Grounds:** three tokens (`--g-main`, `--g-alt`, `--g-dark`), a brand band on product and place,
   and the tech CSS grounds: `backgrounds.md`. Dark pages and dark heroes are for tech only.
 - **The grade** (light or evening) is chosen once on load or by a click, never by scrolling; the dark
