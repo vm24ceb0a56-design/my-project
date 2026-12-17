@@ -33,6 +33,7 @@ Start from the assets; don't rebuild them:
 | `assets/demo.html` | Full reference dashboard using both; open it to see every state |
 | `references/react.md` | The same system in React + Tailwind + Framer Motion |
 | `references/palettes.md` | 60/30/10 palettes for new themes |
+| `references/micro-interactions.md` | Specs for 30 control and feedback interactions (toggle, checkbox, like, toast, modal, error, ...) |
 
 Serve the demo over HTTP to view it (`python3 -m http.server` in `assets/`): ES modules don't load
 from `file://`.
