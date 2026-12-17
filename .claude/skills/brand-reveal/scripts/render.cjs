@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Render a deterministic HTML timeline (window.render(t), window.DURATION) to MP4.
+// Page may set window.SIZE = [w, h] (default 1920x1080).
 // usage: node render.cjs <page.html> <out.mp4> [fps=30] [from=0] [to=DURATION]
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -16,6 +17,8 @@ async function main() {
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
     await page.goto(`file://${path.resolve(html)}?render=1`);
+    const [w, h] = await page.evaluate(() => window.SIZE || [1920, 1080]);
+    await page.setViewportSize({ width: w, height: h });
     await page.evaluate(() => document.fonts.ready);
     const duration = await page.evaluate(() => window.DURATION);
     const from = Number(fromArg) || 0;

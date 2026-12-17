@@ -8,6 +8,7 @@ At the start of every task, pick the skill that best fits the request and invoke
 | Any other video, film, animation, explainer or promo in a visual style | `lemo-opuscar:lemo-opuscar` |
 | "Glassy UI", glass / glassmorphism / frosted UI; a premium, animated dashboard, admin or app screen | `glassy-ui` |
 | Logo reveal / logo animation, brand launch or rebrand video, branding reel, animated brand guidelines or palette reveal | `brand-reveal` |
+| Reel / video transitions, reel intro or showreel opener, After Effects-style text animation, scenes flowing into each other | `reel-transitions` |
 | Writing, fixing or refactoring code; "keep it simple" | `ponytail:ponytail` |
 | Review a change, commit or PR | `ponytail:ponytail-review` |
 | Audit the whole repo, find bloat or dead code | `ponytail:ponytail-audit` |

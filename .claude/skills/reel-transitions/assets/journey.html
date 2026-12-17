@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Journey: dot-driven transitions (9:16)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Six+Caps&family=Allura&family=Nunito+Sans:ital,wght@0,400;0,600;1,600&display=swap" rel="stylesheet">
+<style>
+/* Deterministic: render(t) sets every style from t. ?t=3.4 freezes a frame;
+   ../../brand-reveal/scripts/render.cjs exports it to MP4 (reads window.SIZE). */
+:root { --sun: #ffc21a; --amber: #e0900a; --ink: #1c1206; --body: "Nunito Sans", Avenir, system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; width: 1080px; height: 1920px; transform-origin: 0 0; overflow: hidden;
+  background: #000; font-family: var(--body); }
+.layer { position: absolute; inset: 0; }
+#night { background: radial-gradient(70% 45% at 12% 6%, rgba(255,186,30,.22), transparent 70%), #020201; }
+#cam { position: absolute; inset: 0; will-change: transform; }
+.line { position: absolute; top: 930px; font-size: 42px; color: #f2f2f2; white-space: nowrap; letter-spacing: .005em; }
+.line span { display: inline-block; white-space: pre; }
+.idea { color: var(--sun); font-style: italic; font-weight: 600; }
+#dot { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 38%, #fff6c8, var(--sun) 45%, #f0a400);
+  box-shadow: 0 0 18px 6px rgba(255,190,20,.85), 0 0 90px 36px rgba(255,170,0,.35); }
+#tail { position: absolute; height: 22px; margin-top: -11px; border-radius: 11px; filter: blur(4px); }
+/* pillars */
+.pillar { position: absolute; top: 0; bottom: 0; display: grid; place-items: center; will-change: transform; }
+.pillar b { writing-mode: vertical-rl; font-size: 62px; font-weight: 400; letter-spacing: .01em; position: relative; top: 30px; }
+.pillar.sun { background: linear-gradient(90deg, #ffd04a 0%, var(--sun) 30%, #f4ae10 70%, var(--amber) 100%); color: var(--ink);
+  box-shadow: inset 6px 0 10px rgba(255,255,255,.25), 14px 0 40px rgba(0,0,0,.55); }
+.pillar.ink { background: linear-gradient(90deg, #2c2c2c 0%, #151515 45%, #000 100%); color: #ececec; }
+/* title scene */
+#day { background: radial-gradient(90% 60% at 50% 38%, #ffc928 0%, #f6b112 55%, #e39806 100%); }
+#title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; font-family: "Six Caps", "Oswald", Impact, sans-serif;
+  font-size: 780px; line-height: .8; color: var(--ink); letter-spacing: .01em; }
+#script { position: absolute; left: 560px; top: 200px; font-family: Allura, "Brush Script MT", cursive; font-size: 170px;
+  color: var(--ink); line-height: 1; }
+#tracks { position: absolute; inset: 0; }
+#tracks path { fill: none; stroke: rgba(120,70,0,.22); stroke-width: 34; stroke-linecap: round; }
+#hero { position: absolute; left: 540px; top: 1020px; width: 470px; height: 470px; margin: -235px 0 0 -235px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff 0 3%, #5a5a5a 12%, #1a1a1a 45%, #050505 72%);
+  box-shadow: 40px 70px 80px rgba(80,40,0,.45), inset -20px -30px 60px rgba(255,190,40,.25); }
+#roles { position: absolute; left: 0; right: 0; top: 1300px; text-align: center; font-size: 40px; line-height: 1.3; color: #3a2606; }
+#roles div { will-change: transform; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute">
+    <!-- horizontal-only motion blur, one filter per pillar -->
+    <defs>
+      <filter id="mb0" x="-50%" width="200%"><feGaussianBlur stdDeviation="0 0"/></filter>
+      <filter id="mb1" x="-50%" width="200%"><feGaussianBlur stdDeviation="0 0"/></filter>
+      <filter id="mb2" x="-50%" width="200%"><feGaussianBlur stdDeviation="0 0"/></filter>
+      <filter id="mb3" x="-50%" width="200%"><feGaussianBlur stdDeviation="0 0"/></filter>
+    </defs>
+  </svg>
+
+  <div id="night" class="layer">
+    <div id="cam">
+      <div id="l1" class="line"></div>
+      <div id="l2" class="line"></div>
+    </div>
+    <div id="pillars" class="layer"></div>
+    <div id="tail"></div>
+    <div id="dot"></div>
+  </div>
+
+  <div id="day" class="layer">
+    <div id="title"></div>
+    <div id="script"></div>
+    <svg id="tracks" viewBox="0 0 1080 1920">
+      <path d="M560 1100 C 420 1330, 180 1450, -80 1560"/>
+      <path d="M640 1160 C 520 1440, 300 1640, 40 1960"/>
+    </svg>
+    <div id="hero" role="img" aria-label="hero object"></div>
+    <div id="roles"></div>
+  </div>
+</div>
+
+<script>
+/* ---- copy: swap freely ---- */
+const COPY = {
+  line1: 'Every journey starts somewhere.',
+  line2: [['Mine starts with an '], ['idea', 'idea'], ['.']],
+  pillars: [['Yours', 'sun', 0, 250], ['ends', 'ink', 250, 245], ['with a', 'sun', 495, 215], ['story', 'ink', 710, 370]],
+  title: 'Rivera', script: 'Studio',
+  roles: ['Motion Designer', 'Video Editor', 'Visual Storyteller'],
+};
+const SIZE = [1080, 1920];
+const DURATION = 10.5;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3);
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const expo = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(11 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = s => document.querySelector(s);
+
+/* ---- build (textContent only) ---- */
+const l1 = $('#l1'), l2 = $('#l2');
+const chars1 = [...COPY.line1].map(ch => { const s = document.createElement('span'); s.textContent = ch; l1.appendChild(s); return s; });
+COPY.line2.forEach(([txt, cls]) => { const s = document.createElement('span'); s.textContent = txt; if (cls) s.className = cls; l2.appendChild(s); });
+const pillars = COPY.pillars.map(([word, tone, left, width], i) => {
+  const d = document.createElement('div');
+  d.className = `pillar ${tone}`; d.style.left = `${left}px`; d.style.width = `${width}px`;
+  d.style.filter = `url(#mb${i})`;
+  const b = document.createElement('b'); b.textContent = word; d.appendChild(b);
+  $('#pillars').appendChild(d);
+  return { el: d, word: b, left, width, blur: document.querySelector(`#mb${i} feGaussianBlur`) };
+});
+$('#title').textContent = COPY.title;
+$('#script').textContent = COPY.script;
+COPY.roles.forEach(r => { const d = document.createElement('div'); d.textContent = r; $('#roles').appendChild(d); });
+const tracks = [...document.querySelectorAll('#tracks path')].map(el => ({ el, L: el.getTotalLength() }));
+
+// line geometry: centre line 1; line 2 is right-aligned to the same end so the swap lands in place
+let L1X, L1W, L2X, BASE_Y;
+function layout() {
+  L1W = l1.offsetWidth; L1X = (1080 - L1W) / 2;
+  l1.style.left = `${L1X}px`;
+  L2X = L1X + L1W - l2.offsetWidth; l2.style.left = `${L2X}px`;
+  BASE_Y = l1.offsetTop + l1.offsetHeight * 0.55;
+}
+
+const show = (el, o) => { el.style.opacity = o; el.style.visibility = o > 0 ? 'visible' : 'hidden'; };
+const SUN = [255, 196, 20], WHITE = [242, 242, 242];
+const mix = (a, b, k) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`;
+
+/* dot position in screen space for t (null = hidden); camera offset is added by the caller */
+function dotX(t) {
+  const end = L1X + L1W + 26, start = L2X - 40;
+  if (t < 1.0) return null;
+  if (t < 1.75) return end;
+  if (t < 2.6) return lerp(end, start, eio(p(t, 1.75, 2.6)));
+  if (t < 2.95) return lerp(start, -300, Math.pow(p(t, 2.6, 2.95), 2));
+  if (t < 4.3) return null;
+  if (t < 4.78) return lerp(-60, 905, eio(p(t, 4.3, 4.78)));
+  return null;
+}
+function camX(t) {
+  // camera trails whatever is "leading": the write-on head, then the rewinding dot
+  return lerp(70, 0, eo(p(t, 0, 1.3))) + 60 * eio(p(t, 1.75, 2.6)) - 60 * eo(p(t, 2.6, 3.0));
+}
+
+/* ---- scenes ---- */
+function writeOn(t) {
+  const n = chars1.length;
+  chars1.forEach((el, i) => {
+    const a = 0.12 + (i / n) * 0.9;              // head crosses the line in 0.9 s
+    const k = p(t, a, a + 0.32);                 // each glyph: hot, blurred → cool, sharp
+    el.style.opacity = eo(clamp(k * 1.6));
+    el.style.filter = k < 1 ? `blur(${(1 - k) * 9}px)` : 'none';
+    el.style.color = mix(SUN, WHITE, eo(k));
+    el.style.textShadow = k < 1 ? `0 0 ${14 * (1 - k)}px rgba(255,180,0,${1 - k})` : 'none';
+  });
+}
+
+function rewind(t, x) {
+  // the dot is the seam: old line visible left of it, new line right of it
+  if (x === null || t < 1.75) {
+    l1.style.clipPath = t < 2.6 ? 'none' : 'inset(0 100% 0 0)';
+    l2.style.clipPath = t < 1.75 ? 'inset(0 0 0 100%)' : 'none';
+    return;
+  }
+  const local = x - camX(t);
+  l1.style.clipPath = `inset(-20px ${Math.max(0, L1X + L1W - local)}px -20px 0)`;
+  l2.style.clipPath = `inset(-20px 0 -20px ${Math.max(0, local - L2X)}px)`;
+}
+
+function dot(t) {
+  const x = dotX(t), d = $('#dot'), tail = $('#tail');
+  if (x === null) { show(d, 0); show(tail, 0); return x; }
+  const birth = spring(p(t, 1.0, 1.4));
+  d.style.left = `${x}px`; d.style.top = `${BASE_Y}px`;
+  d.style.transform = `scale(${t < 1.75 ? birth : 1})`;
+  show(d, 1);
+  const prev = dotX(Math.max(0, t - 1 / 30));
+  const v = prev === null ? 0 : (x - prev) * 30;   // px per second
+  const len = Math.min(560, Math.abs(v) * 0.22);
+  if (len < 8) { show(tail, 0); return x; }
+  const dir = Math.sign(v);                    // tail trails behind the motion
+  tail.style.width = `${len}px`; tail.style.top = `${BASE_Y}px`;
+  tail.style.left = `${dir < 0 ? x : x - len}px`;
+  tail.style.background = `linear-gradient(${dir < 0 ? 90 : 270}deg, rgba(255,196,20,.95), rgba(255,170,0,0))`;
+  show(tail, 1);
+  return x;
+}
+
+function pillarScene(t, x) {
+  const sweeping = t >= 4.3 && x !== null;
+  pillars.forEach((pl, i) => {
+    // whip in from the right, first pillar first, horizontal blur peaks mid-flight
+    const a = 2.72 + i * 0.07;
+    const k = expo(p(t, a, a + 0.42));
+    const speed = Math.sin(Math.PI * p(t, a, a + 0.3));
+    const drift = -14 * p(t, 3.1, 4.3);
+    let sx = 1, wordBlur = 0;
+    if (sweeping || t >= 4.78) {
+      // collapse as the dot passes over (never the last, black, pillar)
+      const pass = i === pillars.length - 1 ? 0 : eo(p((x ?? 2000), pl.left - 40, pl.left + pl.width + 160));
+      sx = 1 - pass * 0.94; wordBlur = pass * 6;
+    }
+    pl.el.style.transform = `translateX(${(1 - k) * 1300 + drift}px) scaleX(${sx})`;
+    pl.blur.setAttribute('stdDeviation', `${(speed * 46 + wordBlur * 2).toFixed(1)} 0`);
+    pl.word.style.opacity = 1 - (1 - sx) * 0.8;
+    show(pl.el, t >= a ? 1 : 0);
+  });
+}
+
+function titleScene(t) {
+  const s = 4.8;
+  const drop = expo(p(t, s, s + 1.3));
+  $('#title').style.transform = `translateY(${lerp(-1100, 0, drop) + 36 * p(t, s + 1.3, DURATION)}px)`;
+  const w = eo(p(t, s + 0.9, s + 1.7));        // script writes on left → right
+  $('#script').style.clipPath = `inset(0 ${100 - w * 100}% 0 0)`;
+  const h = expo(p(t, s, s + 0.9));
+  $('#hero').style.transform = `translate(${lerp(260, 0, h) - 12 * p(t, s + 0.9, DURATION)}px, ${lerp(-180, 0, h)}px) rotate(${lerp(-40, 0, h)}deg)`;
+  tracks.forEach(({ el, L }) => {
+    el.style.strokeDasharray = L;
+    el.style.strokeDashoffset = L * (1 - eo(p(t, s, s + 1.1)));
+  });
+  [...$('#roles').children].forEach((el, i) => {
+    const k = eo(p(t, s + 1.2 + i * 0.12, s + 1.8 + i * 0.12));
+    el.style.opacity = k;
+    el.style.transform = `translateY(${(1 - k) * -40}px)`;   // slide out from under the hero
+  });
+}
+
+function render(t) {
+  const night = t < 4.8;
+  show($('#night'), night ? 1 : 0);
+  show($('#day'), night ? 0 : 1);
+  if (night) {
+    $('#cam').style.transform = `translateX(${camX(t)}px)`;
+    writeOn(t);
+    const x = dot(t);
+    rewind(t, x);
+    const outText = 1 - p(t, 2.75, 3.0);
+    l1.style.opacity = l2.style.opacity = outText;
+    pillarScene(t, x);
+  } else titleScene(t);
+}
+
+function fit() {
+  const s = Math.min(innerWidth / 1080, innerHeight / 1920);
+  const st = $('#stage');
+  st.style.transform = `scale(${s})`;
+  st.style.left = `${(innerWidth - 1080 * s) / 2}px`;
+  st.style.top = `${(innerHeight - 1920 * s) / 2}px`;
+}
+addEventListener('resize', fit); fit();
+window.render = render; window.DURATION = DURATION; window.SIZE = SIZE;
+
+document.fonts.ready.then(() => {
+  layout();
+  const q = new URLSearchParams(location.search);
+  if (q.has('t')) render(parseFloat(q.get('t')) || 0);
+  else if (!q.has('render')) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) render(DURATION);
+    else {
+      let t0 = null;
+      const loop = now => { t0 ??= now; render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    }
+  }
+});
+layout();
+</script>
+</body>
+</html>
