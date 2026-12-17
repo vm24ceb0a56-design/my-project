@@ -145,6 +145,8 @@ particles, the spinner and the check). That is what makes it feel crafted rather
 
 ## Don't
 
+- Don't use grey or black drop shadows on the tinted ground. Tint them with the ground's hue, big and soft (see `design-taste-frontend/references/shadows.md`).
+
 - Don't blur cards on the sheet, or put glass on glass on glass.
 - Don't use white text on the frosted sheet, or pure black `#000` anywhere.
 - Don't animate everything on scroll; motion happens on navigation, data change and hover.

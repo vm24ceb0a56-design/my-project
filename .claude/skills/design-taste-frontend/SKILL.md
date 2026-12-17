@@ -383,3 +383,5 @@ All in `references/`; section 3 names the one each asset needs.
 tells the brand's story; read it before signing off any hero.
 `design-resources.md`: outside sites for references and generated assets (backgrounds, ASCII/pixel
 imagery, app screens, CTAs, heroes); for study, never copying.
+`shadows.md`: bad vs good shadows. Tint the shadow with the ground's hue, use a big soft low-opacity blur
+plus a faint contact shadow, never grey or black on a tinted ground; tokens included.
