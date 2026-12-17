@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glassy UI: reference dashboard</title>
+<link rel="stylesheet" href="glass.css">
+<style>
+  /* layout only; every surface, colour and motion comes from glass.css */
+  .shell { display: grid; grid-template-columns: 236px 1fr; gap: 18px; padding: 18px; min-height: 100vh; }
+  .side { display: flex; flex-direction: column; gap: 4px; padding: 14px 12px; position: sticky; top: 18px; height: calc(100vh - 36px); }
+  .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px 14px; }
+  .logo { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); font-weight: 700; }
+  .brand b { display: block; font-size: 13.5px; } .brand small { color: var(--on-chrome-3); font-size: 11px; }
+  .side .t-section { display: block; margin: 14px 10px 6px; }
+  .nav-track { display: flex; flex-direction: column; gap: 4px; }
+  .plan { margin-top: auto; padding: 12px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); font-size: 12px; }
+  .plan div { display: flex; justify-content: space-between; color: var(--on-chrome-2); margin-bottom: 8px; }
+  .plan i { display: block; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); }
+  .plan i::after { content: ""; display: block; width: 65%; height: 100%; border-radius: inherit; background: #fff; }
+  .main { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 6px 6px; }
+  .top .search { width: min(420px, 50%); background: rgba(255,255,255,.06); }
+  .me { display: flex; align-items: center; gap: 10px; color: var(--on-chrome); font-size: 13px; }
+  .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 12px; line-height: 1; background: linear-gradient(135deg, #3cc8ef, #1b7fb8); color: #fff; border: 2px solid rgba(255,255,255,.5); }
+  .sheet { padding: 26px; flex: 1; }
+  .head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .head .actions { display: flex; gap: 8px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 14px; }
+  .stat { padding: 18px; }
+  .stat .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .ico { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.6); color: var(--ink-2); }
+  .stat .t-value { margin-bottom: 6px; }
+  .grid2 { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .panel { padding: 18px 20px; }
+  .bars { display: flex; align-items: flex-end; gap: 18px; height: 150px; margin-top: 18px; padding-bottom: 22px; position: relative; }
+  .bars span { flex: 1; position: relative; border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: .85; box-shadow: 0 8px 18px -10px var(--accent); }
+  .bars span.dim { background: rgba(35,181,223,.28); box-shadow: none; }
+  .bars span::after { content: attr(data-m); position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--ink-3); }
+  .donut { display: grid; place-items: center; margin: 14px 0; }
+  .donut svg { width: 136px; height: 136px; transform: rotate(-90deg); }
+  .donut .t-meta { font-size: 10.5px; }
+  .donut-label { position: absolute; text-align: center; }
+  .wells { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+  .wells .glass-well { padding: 10px 4px; } .wells b { display: block; font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th { text-align: left; font-weight: 500; font-size: 11.5px; line-height: 1; color: var(--ink-3); padding: 8px 0; }
+  td { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.45); }
+  td:last-child, th:last-child { text-align: right; }
+  .who { display: flex; align-items: center; gap: 10px; } .who .av { width: 30px; height: 30px; font-size: 11px; }
+  @media (max-width: 1000px) { .shell { grid-template-columns: 1fr; } .side { position: static; height: auto; } .stats { grid-template-columns: repeat(2, 1fr); } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="glass-ground">
+<div class="shell">
+  <nav class="glass-chrome side" aria-label="Main">
+    <div class="brand"><span class="logo">XR</span><span><b>Code XR Admin</b><small>Control center</small></span></div>
+    <div class="nav-track"><span class="pill" aria-hidden="true"></span>
+    <span class="t-section">Dashboard</span>
+    <a class="nav-item" href="#overview" data-view="overview">Overview</a>
+    <a class="nav-item" href="#reports" data-view="overview">Reports</a>
+    <span class="t-section">People</span>
+    <a class="nav-item" href="#team" data-view="overview">Team <span class="count">3</span></a>
+    <a class="nav-item" href="#clients" data-view="overview">Clients <span class="count">1</span></a>
+    <span class="t-section">Business</span>
+    <a class="nav-item" href="#finance" data-view="finance" aria-current="page">Finance <span class="count">2</span></a>
+    <a class="nav-item" href="#billing" data-view="overview">Billing</a>
+    </div>
+    <div class="plan"><div><b>Business plan</b><span>13 of 20 seats</span></div><i></i></div>
+  </nav>
+
+  <div class="main">
+    <header class="glass-chrome top">
+      <div class="search" role="search">⌕ Search people, clients, listings…</div>
+      <div class="me"><button class="btn btn-glass" id="theme" type="button" aria-label="Switch theme" style="background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.2)">◐ Theme</button><span>Andriy Melnyk</span><span class="av">AM</span></div>
+    </header>
+
+    <main class="glass-sheet sheet">
+      <section class="view is-entering" id="view">
+        <div class="head" style="--i:0">
+          <div><h1 class="t-title">Finance</h1><p class="t-sub">Agency commission and agent payouts · November 2026</p></div>
+          <div class="actions"><button class="btn btn-glass">Export CSV</button><button class="btn btn-solid">Pay all due</button></div>
+        </div>
+
+        <div class="stats" style="--i:1">
+          <article class="glass-card stat is-hero"><div class="row"><span class="ico">$</span><span class="chip chip-bad">−5%</span></div><div class="t-value" data-count="27225" data-prefix="$">$27,225</div><div class="t-label">Agency commission</div><div class="t-meta">this month vs last month</div></article>
+          <article class="glass-card stat"><div class="row"><span class="ico">◷</span></div><div class="t-value" data-count="4915" data-prefix="$">$4,915</div><div class="t-label">Owed to agents</div><div class="t-meta">2 overdue</div></article>
+          <article class="glass-card stat"><div class="row"><span class="ico">✓</span></div><div class="t-value" data-count="2838" data-prefix="$">$2,838</div><div class="t-label">Paid out</div><div class="t-meta">3 payouts this month</div></article>
+          <article class="glass-card stat"><div class="row"><span class="ico">↗</span><span class="chip chip-good">+22%</span></div><div class="t-value" data-count="1467" data-prefix="$">$1,467</div><div class="t-label">Average commission</div><div class="t-meta">across 6 closed deals</div></article>
+        </div>
+
+        <div class="grid2" style="--i:2">
+          <article class="glass-card panel">
+            <div class="t-label">Commission by month</div><div class="t-meta">Last 8 months</div>
+            <div class="bars"><span style="height:62%" data-m="Apr"></span><span style="height:48%" data-m="May"></span><span style="height:55%" data-m="Jun"></span><span style="height:30%" data-m="Jul"></span><span style="height:72%" data-m="Aug"></span><span style="height:84%" data-m="Sep"></span><span style="height:66%" data-m="Oct"></span><span class="dim" style="height:40%" data-m="Nov"></span></div>
+          </article>
+          <article class="glass-card panel">
+            <div class="t-label">Who keeps what</div><div class="t-meta">Commission from this month's deals</div>
+            <div class="donut" style="position:relative">
+              <svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="16" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="4"/><circle cx="21" cy="21" r="16" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="34 66" pathLength="100" class="donut-arc" data-value="34"/></svg>
+              <div class="donut-label"><div class="t-value" style="font-size:24px" data-count="34" data-suffix="%" data-from="0">34%</div><div class="t-meta">kept by agency</div></div>
+            </div>
+            <div class="wells"><div class="glass-well"><b>$9.8K</b><span class="t-meta">Agency</span></div><div class="glass-well"><b>$8.9K</b><span class="t-meta">Agents</span></div><div class="glass-well"><b>6</b><span class="t-meta">Deals</span></div></div>
+          </article>
+        </div>
+
+        <article class="glass-card panel" style="--i:3">
+          <div class="head" style="margin:0"><div><div class="t-label">Agent payouts</div><div class="t-meta">The agent's share of each closed deal</div></div>
+            <div class="seg" role="group" aria-label="Filter"><button aria-pressed="true">Due 6</button><button aria-pressed="false">Overdue 2</button><button aria-pressed="false">Paid 3</button><button aria-pressed="false">All</button></div></div>
+          <table>
+            <thead><tr><th>Agent</th><th>Property</th><th>Commission</th><th>To pay</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><span class="who"><span class="av">TL</span><span><b>Taras Lytvyn</b><br><span class="t-meta">SA-2026/139 · Oct 20</span></span></span></td><td><b>3-bed, Lypky</b><br><span class="t-meta">Hanna Stelmakh</span></td><td>$5,600</td><td><b>$2,520</b></td><td><span class="chip chip-bad">Overdue</span></td><td><button class="btn btn-solid">Pay</button></td></tr>
+              <tr><td><span class="who"><span class="av">OK</span><span><b>Olena Kravets</b><br><span class="t-meta">SA-2026/141 · Nov 02</span></span></span></td><td><b>Loft, Podil</b><br><span class="t-meta">Ivan Hnatiuk</span></td><td>$4,100</td><td><b>$1,845</b></td><td><span class="chip chip-good">Due</span></td><td><button class="btn btn-solid">Pay</button></td></tr>
+            </tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+</div>
+<script type="module">
+  import { slidePill, swapView, enterView, revealTheme, toast } from './motion.js';
+  const track = document.querySelector('.nav-track');
+  const view = document.getElementById('view');
+  const current = () => track.querySelector('[aria-current="page"]');
+  slidePill(track, current());
+  addEventListener('resize', () => slidePill(track, current()));
+  enterView(view);
+  track.querySelectorAll('.nav-item').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    if (link === current()) return;
+    current()?.removeAttribute('aria-current');
+    link.setAttribute('aria-current', 'page');
+    slidePill(track, link);
+    swapView(view, v => { v.querySelector('.t-title').textContent = link.firstChild.textContent.trim(); });
+  }));
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    enterView(view);
+  }));
+  const themes = ['ocean', 'mono', 'mono-dark'];
+  document.getElementById('theme').addEventListener('click', e => revealTheme(e.currentTarget, () => {
+    const next = themes[(themes.indexOf(document.documentElement.dataset.theme || 'ocean') + 1) % themes.length];
+    document.documentElement.dataset.theme = next;
+    slidePill(track, current());
+  }));
+  document.querySelectorAll('td .btn-solid').forEach(b => b.addEventListener('click', () => toast('Payout sent · Taras Lytvyn · $2,520', { undo: () => {} })));
+</script>
+</body>
+</html>

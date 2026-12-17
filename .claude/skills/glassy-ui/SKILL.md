@@ -1,0 +1,114 @@
+---
+name: glassy-ui
+description: >-
+  Build "glassy" app UI: frosted-glass dashboards, admin panels, SaaS apps and product sites with
+  layered translucent panels over a lit gradient, and the motion that sells it (blur-in page
+  changes, staggered card entrances, counting numbers, growing charts, a sliding nav pill, a
+  circular theme reveal). Use whenever the user says glassy UI, glass UI, glassmorphism, frosted,
+  "like that reel", or asks for a dashboard/admin/app screen that should feel premium and alive,
+  even if they don't say "glass". Ships a working token sheet, motion module and reference
+  dashboard to start from. Not for iOS SwiftUI Liquid Glass (liquid-glass-design) or a single
+  draggable glass tile on a hero (charles-liquid-glass).
+---
+
+# Glassy UI
+
+The look in the reference reels is **not** the blur. It is three things working together:
+
+1. **Tiers of glass over a lit ground.** A dark, saturated gradient ground with soft glows; dark
+   glass for chrome (sidebar, top bar); a big light frosted sheet for content; whiter cards on
+   the sheet. Each tier is lighter and more opaque than the one under it, so depth reads at once.
+2. **Motion that treats the glass as a real material.** Content blurs out and back in; cards land
+   one by one; numbers count; bars grow; the active pill slides. Read the reels at 1 fps and almost
+   every frame is mid-transition: the motion *is* the look.
+3. **Restraint.** One accent (cyan on ocean, black on mono), dark ink on frost, one solid pill for
+   the primary action, everything else translucent.
+
+Start from the assets; don't rebuild them:
+
+| File | What it is |
+|---|---|
+| `assets/glass.css` | Tokens and classes: `.glass-ground`, `.glass-chrome`, `.glass-sheet`, `.glass-card`, `.glass-well`, buttons, nav, pill, chips, segmented control, toast, view transitions, themes `ocean` (default), `mono`, `mono-dark`, fallbacks |
+| `assets/motion.js` | `slidePill`, `swapView`, `enterView`, `countUp`, `growData`, `revealTheme`, `toast` (ES module, no dependencies) |
+| `assets/demo.html` | Full reference dashboard using both; open it to see every state |
+| `references/react.md` | The same system in React + Tailwind + Framer Motion |
+| `references/palettes.md` | 60/30/10 palettes for new themes |
+
+Serve the demo over HTTP to view it (`python3 -m http.server` in `assets/`): ES modules don't load
+from `file://`.
+
+## The material: three tiers
+
+| Tier | Class | Fill | Blur | Text |
+|---|---|---|---|---|
+| Ground | `.glass-ground` | navy `#061a2c` → ocean `#0d426f`, glows of cyan `#0a86a8`, teal `#1d7a7e`, blue `#2a5fa0` | none | none |
+| Chrome | `.glass-chrome` | dark teal-navy at 55-62% | 22px, saturate 150% | light `#e8f4fa` |
+| Sheet | `.glass-sheet` | pale ice blue at 46-58% | 30px, saturate 140% | dark `#0f2433` |
+| Card | `.glass-card` | white 24-42% | **none** | dark |
+
+Rules that make or break it:
+
+- **Only chrome and the sheet blur.** Cards sit on an already-blurred sheet: give them a tint, a
+  1px white line and a top highlight, not another `backdrop-filter`. Stacked blurs look muddy and
+  are slow.
+- **The lit edge.** Every glass surface gets a 1px white border at 12-55% and
+  `inset 0 1px 0 rgba(255,255,255,.55)`: the top edge catching light is what makes it glass and not
+  a grey box.
+- **The ground must have something to blur.** A flat colour behind glass is just a tint. Keep at
+  least two glows, placed so they fall behind the sidebar and behind a corner of the sheet.
+- **Dark ink on frost, light ink on chrome.** Never white text on the light sheet (the reel's code
+  snippet says `text-white`; its screen shows dark text, and the screen is right). Check 4.5:1 on
+  the lightest spot behind each label.
+- **Radii step down with depth:** sheet 28, shell 22, card 20, wells 14, controls pill.
+- **One solid.** The primary action (`.btn-solid`, near-black pill) and the active segment are the
+  only opaque things on the sheet. A second solid kills the hierarchy.
+
+## The motion: five moves
+
+Measured from the reels at 6 fps. Use `motion.js`; the numbers are already in it.
+
+| Move | Function | Timing | What it looks like |
+|---|---|---|---|
+| Page change | `swapView(view, render)` | out 280 ms, in ~700 ms | content blurs (14px) and fades out, the empty sheet holds a beat, then the new header and cards rise from blur one by one, ~45-80 ms apart, left to right, row by row |
+| Nav | `slidePill(track, item)` | 450 ms | the active pill glides and stretches from the old item to the new one; it never jumps |
+| Numbers | `countUp(root)` (`data-count`) | 900 ms ease-out after the card lands | counts from ~82% of the value, so it reads as a live update, not a slot machine |
+| Charts | `growData(root)` | bars 700 ms, 45 ms wave; donut 900 ms | bars grow from zero left to right; a donut arc draws; on a tab switch inside a page they re-grow |
+| Theme | `revealTheme(button, apply)` | 700 ms | a circle grows out of the toggle and uncovers the new theme (View Transitions; instant where unsupported) |
+
+Plus: cards lift 4px on hover with a deeper shadow; buttons press to 0.97; toasts rise from blur.
+Animate only `transform`, `opacity` and `filter`. Everything stops under `prefers-reduced-motion`
+(values set at once) and the glass turns solid under `prefers-reduced-transparency`.
+
+## Themes
+
+- **`ocean`** (default, reel 1): the cyan frosted dashboard above.
+- **`mono`** (reel 2): pale cool grey ground `#eceeed`, near-white cards, black as the only
+  accent: the active pill, the hero KPI card (`.is-hero`), the last bar, the primary button.
+  Calmer, editorial; same motion. **`mono-dark`** is its night side, reached by the circle reveal.
+- **New themes:** pick a palette from `references/palettes.md` and map it onto the tokens: 60% to
+  the ground and sheet, 30% to chrome and ink, 10% to `--accent` (pill, data, focus). Keep the tier
+  rule (each layer lighter and more opaque than the one below).
+
+## Building a screen
+
+1. Copy `glass.css` and `motion.js` into the project (or follow `references/react.md`).
+2. Lay out: `.glass-ground` body → `.glass-chrome` sidebar with a `.nav-track` and `.pill` →
+   `.glass-chrome` top bar → `.glass-sheet` main holding one `.view`.
+3. Inside the view, put each row (header, stat row, chart row, table) as a direct child so the
+   stagger runs row by row. Mark numbers with `data-count`, bars in `.bars`, arcs with
+   `.donut-arc` and `pathLength="100"`.
+4. Call `enterView(view)` on load, `swapView` on navigation, `slidePill` on nav and on resize.
+5. Give it real content: names, amounts, dates, statuses. Glass over lorem ipsum looks like a
+   template.
+6. Check it: screenshot at 1440 and 390 wide, once mid-entrance (~250 ms) and once settled; the
+   mid-entrance shot should look like the reel's in-between frames, the settled one should pass
+   contrast. Check the mono and dark themes and reduced motion.
+
+## Don't
+
+- Don't blur cards on the sheet, or put glass on glass on glass.
+- Don't use white text on the frosted sheet, or pure black `#000` anywhere.
+- Don't animate everything on scroll; motion happens on navigation, data change and hover.
+- Don't use more than one accent, or a rainbow of chart colours: data is the accent and its tints.
+- Don't ship without the fallbacks: no `backdrop-filter` support or reduced transparency gets
+  solid panels in the same colours.

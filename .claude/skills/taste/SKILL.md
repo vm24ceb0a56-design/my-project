@@ -72,6 +72,9 @@ accent — i.e. holy light and crystalline bloom, punctuated by chrome and neon.
 Distilled directly from the strongest reference reels. This is the concrete grade.
 
 ### Palette
+
+> Outside this genre's palette, use the 60/30/10 split: 60% backdrop, 30% type and subject, 10% the one
+> thing the eye lands on, brought in a beat after the cut. Tested palettes: `../glassy-ui/references/palettes.md`.
 - **Base:** near-black void (#05060a) and bone white (#f4f1ea). Most frames are one or the other.
 - **Divine accent:** molten gold / ember orange (#ffb24d → #ff7a18) — the *one warm light* in the dark.
 - **Crystalline accent:** iridescent violet→cyan→magenta bokeh (#8a6bff, #4fc3ff, #ff6ad5) — the

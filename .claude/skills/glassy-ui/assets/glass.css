@@ -1,0 +1,252 @@
+/* glassy-ui: frosted ocean glass. Tokens sampled from the reference reel (admin dashboard V2).
+   Three tiers of glass: dark chrome (sidebar, top bar) -> light frost sheet (content) -> whiter cards.
+   Only the chrome and the sheet blur; cards sit on the already-blurred sheet and only tint. */
+
+:root {
+  /* ground: deep navy into ocean blue, lit by teal and cyan glows */
+  --ground-0: #061a2c;
+  --ground-1: #0a2f52;
+  --ground-2: #0d426f;
+  --glow-teal: #1d7a7e;
+  --glow-cyan: #0a86a8;
+  --glow-blue: #2a5fa0;
+
+  /* glass tiers */
+  --chrome-bg: linear-gradient(180deg, rgba(14, 70, 96, 0.55), rgba(8, 32, 52, 0.62));
+  --chrome-line: rgba(255, 255, 255, 0.12);
+  --sheet-bg: linear-gradient(135deg, rgba(196, 232, 244, 0.58), rgba(168, 200, 232, 0.46) 60%, rgba(176, 218, 232, 0.50));
+  --sheet-line: rgba(255, 255, 255, 0.38);
+  --card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.24));
+  --card-line: rgba(255, 255, 255, 0.55);
+  --well-bg: rgba(255, 255, 255, 0.30); /* small stat wells and segmented tracks inside a card */
+
+  --blur-chrome: 22px;
+  --blur-sheet: 30px;
+
+  /* ink */
+  --ink: #0f2433;           /* on frost */
+  --ink-2: rgba(15, 36, 51, 0.62);
+  --ink-3: rgba(15, 36, 51, 0.42);
+  --on-chrome: #e8f4fa;     /* on dark glass */
+  --on-chrome-2: rgba(232, 244, 250, 0.62);
+  --on-chrome-3: rgba(232, 244, 250, 0.40);
+
+  /* one accent: cyan. Data, active nav, focus. */
+  --accent: #23b5df;
+  --accent-2: #1489c2;
+  --accent-soft: rgba(35, 181, 223, 0.55);
+  --good: #16a37a;
+  --bad: #e0474c;
+
+  /* the one solid: near-black pill for the primary action */
+  --solid: #0f1e2a;
+  --on-solid: #f2f8fb;
+
+  --r-shell: 22px;
+  --r-sheet: 28px;
+  --r-card: 20px;
+  --r-pill: 999px;
+
+  --lift: 0 24px 60px -24px rgba(0, 18, 36, 0.55);
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, 0.55);   /* top highlight: the lit edge of the glass */
+  --edge-lo: inset 0 -1px 0 rgba(0, 30, 50, 0.08);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "tnum" 1, "cv11" 1;
+}
+
+/* ---------- ground ---------- */
+.glass-ground {
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(60% 55% at 8% 12%, rgba(10, 134, 168, 0.55), transparent 70%),
+    radial-gradient(55% 60% at 92% 95%, rgba(29, 122, 126, 0.70), transparent 70%),
+    radial-gradient(50% 50% at 95% 20%, rgba(42, 95, 160, 0.55), transparent 70%),
+    radial-gradient(70% 70% at 50% 55%, rgba(40, 140, 170, 0.35), transparent 75%),
+    linear-gradient(160deg, var(--ground-0), var(--ground-1) 55%, var(--ground-2));
+  background-attachment: fixed;
+}
+
+/* ---------- tier 1: dark chrome ---------- */
+.glass-chrome {
+  background: var(--chrome-bg);
+  backdrop-filter: blur(var(--blur-chrome)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--blur-chrome)) saturate(150%);
+  border: 1px solid var(--chrome-line);
+  border-radius: var(--r-shell);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), var(--lift);
+  color: var(--on-chrome);
+}
+
+/* ---------- tier 2: light frost sheet ---------- */
+.glass-sheet {
+  background: var(--sheet-bg);
+  backdrop-filter: blur(var(--blur-sheet)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--blur-sheet)) saturate(140%);
+  border: 1px solid var(--sheet-line);
+  border-radius: var(--r-sheet);
+  box-shadow: var(--edge-hi), var(--edge-lo), var(--lift);
+}
+
+/* ---------- tier 3: cards (no backdrop-filter: the sheet already blurred) ---------- */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-line);
+  border-radius: var(--r-card);
+  box-shadow: var(--edge-hi), 0 10px 30px -18px rgba(0, 30, 60, 0.45);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), background 0.35s var(--ease);
+}
+.glass-card:hover {
+  transform: translateY(-4px);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.30));
+  box-shadow: var(--edge-hi), 0 22px 40px -20px rgba(0, 30, 60, 0.55);
+}
+.glass-well { background: var(--well-bg); border: 1px solid rgba(255, 255, 255, 0.45); border-radius: 14px; }
+
+/* ---------- controls ---------- */
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border-radius: var(--r-pill);
+  font-weight: 600; font-size: 13px; line-height: 1; border: 1px solid transparent; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
+.btn:active { transform: scale(0.97); }
+.btn-solid { background: var(--solid); color: var(--on-solid); box-shadow: 0 8px 20px -10px rgba(0, 10, 20, 0.8); }
+.btn-solid:hover { background: #18303f; }
+.btn-glass { background: rgba(255, 255, 255, 0.42); color: var(--ink); border-color: rgba(255, 255, 255, 0.6); }
+.btn-glass:hover { background: rgba(255, 255, 255, 0.6); }
+
+.nav-item { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 12px;
+  color: var(--on-chrome-2); font-weight: 500; font-size: 13px; line-height: 1; border: 1px solid transparent; transition: background .2s, color .2s; }
+.nav-item:hover { background: rgba(255, 255, 255, 0.08); color: var(--on-chrome); }
+.nav-item[aria-current="page"] {
+  color: #fff;
+  background: linear-gradient(90deg, rgba(35, 181, 223, 0.55), rgba(20, 137, 194, 0.45));
+  border-color: rgba(140, 225, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(35, 181, 223, 0.15), 0 6px 18px -8px rgba(35, 181, 223, 0.8), inset 0 1px 0 rgba(255,255,255,.25);
+}
+.count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.14); font-weight: 600; font-size: 11px; line-height: 20px; text-align: center; }
+
+.seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--r-pill); background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.5); }
+.seg button { height: 28px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: transparent;
+  color: var(--ink-2); font-weight: 500; font-size: 12px; line-height: 1; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--solid); color: var(--on-solid); }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: var(--r-pill);
+  font-weight: 600; font-size: 11px; line-height: 1; }
+.chip-bad { color: var(--bad); background: rgba(224, 71, 76, 0.12); }
+.chip-good { color: var(--good); background: rgba(22, 163, 122, 0.14); }
+.chip-bad::before, .chip-good::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+.search { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: var(--r-pill);
+  color: var(--on-chrome-3); font-size: 13px; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- type ---------- */
+.t-title { font-weight: 650; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.t-sub { font-weight: 400; font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+.t-label { font-weight: 600; font-size: 13px; line-height: 1.3; color: var(--ink); }
+.t-meta { font-weight: 400; font-size: 11.5px; line-height: 1.35; color: var(--ink-3); }
+.t-value { font-weight: 700; font-size: 28px; line-height: 1; letter-spacing: -0.025em; color: var(--ink); }
+.t-section { font-weight: 600; font-size: 10.5px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-chrome-3); }
+
+/* ---------- motion: page change blurs out and back in ---------- */
+.view { transition: opacity .28s var(--ease), filter .28s var(--ease), transform .28s var(--ease); }
+.view.is-leaving { opacity: 0; filter: blur(14px); transform: translateY(6px); }
+.view.is-entering > * { animation: rise .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes rise { from { opacity: 0; filter: blur(10px); transform: translateY(10px); } }
+
+/* ---------- fallbacks ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-chrome { background: rgba(9, 38, 58, 0.94); }
+  .glass-sheet { background: rgba(178, 214, 232, 0.94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass-chrome { background: #0b2c44; backdrop-filter: none; }
+  .glass-sheet { background: #b7d4e4; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-card, .view, .view.is-entering > * { transition: none; animation: none; }
+  .glass-card:hover { transform: none; }
+}
+
+/* ---------- reset for nav links ---------- */
+a.nav-item, .nav a { text-decoration: none; }
+
+/* ---------- sliding active pill (reel 2: the pill glides and stretches to the new tab) ---------- */
+.nav-track { position: relative; isolation: isolate; }
+.nav-track .pill {
+  position: absolute; z-index: -1; left: 0; top: 0; height: 34px; border-radius: 12px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(35, 181, 223, 0.55), rgba(20, 137, 194, 0.45));
+  border: 1px solid rgba(140, 225, 255, 0.55);
+  box-shadow: 0 6px 18px -8px rgba(35, 181, 223, 0.8), inset 0 1px 0 rgba(255,255,255,.25);
+  transition: transform .45s var(--ease), width .45s var(--ease), height .45s var(--ease);
+}
+.nav-track .nav-item[aria-current="page"] { background: transparent; border-color: transparent; box-shadow: none; }
+
+/* ---------- data motion: bars grow in a wave, donut draws ---------- */
+.bars span { transform-origin: bottom; animation: grow .7s var(--ease) both; animation-delay: calc(var(--b, 0) * 45ms + 180ms); }
+@keyframes grow { from { transform: scaleY(0); } }
+.donut-arc { transition: stroke-dasharray .9s var(--ease) .25s; }
+
+/* ---------- toast (reel 2: black pill bottom centre with an Undo) ---------- */
+.toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 0); display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px 8px 16px; border-radius: var(--r-pill); background: rgba(15, 30, 42, 0.92); color: #eef6fa;
+  font-size: 13px; box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); backdrop-filter: blur(12px); animation: toast .45s var(--ease) both; }
+.toast button { height: 28px; padding: 0 12px; border-radius: var(--r-pill); border: 0; background: rgba(255,255,255,.14); color: inherit; font-weight: 600; cursor: pointer; }
+@keyframes toast { from { opacity: 0; transform: translate(-50%, 16px) scale(.96); filter: blur(6px); } }
+
+/* ---------- theme switch: circle grows from the toggle (View Transitions) ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: reveal .7s var(--ease); }
+@keyframes reveal { from { clip-path: circle(0 at var(--vx, 50%) var(--vy, 50%)); } to { clip-path: circle(var(--vr, 150vmax) at var(--vx, 50%) var(--vy, 50%)); } }
+
+/* =========================================================================
+   Theme 2: "frost mono" (reel 2, Talmo). Pale cool grey, soft white glass,
+   black as the only accent. Same tiers, same motion.
+   ========================================================================= */
+[data-theme="mono"] {
+  --ground-0: #e6e9e8; --ground-1: #eceeed; --ground-2: #e3e6e4;
+  --chrome-bg: rgba(250, 252, 252, 0.72); --chrome-line: rgba(10, 12, 12, 0.06);
+  --sheet-bg: rgba(255, 255, 255, 0.0); --sheet-line: transparent;
+  --card-bg: linear-gradient(180deg, rgba(250, 252, 252, 0.92), rgba(244, 246, 246, 0.86)); --card-line: rgba(10, 12, 12, 0.05);
+  --well-bg: rgba(10, 12, 12, 0.04);
+  --ink: #0a0c0c; --ink-2: rgba(10, 12, 12, 0.62); --ink-3: rgba(10, 12, 12, 0.42);
+  --on-chrome: #0a0c0c; --on-chrome-2: rgba(10, 12, 12, 0.62); --on-chrome-3: rgba(10, 12, 12, 0.40);
+  --accent: #0a0c0c; --accent-2: #3a3d3d; --accent-soft: rgba(10, 12, 12, 0.5);
+  --solid: #0a0c0c; --on-solid: #f6f8f8;
+  --lift: 0 18px 40px -26px rgba(10, 20, 20, 0.35);
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+[data-theme="mono"] .glass-ground { background: radial-gradient(80% 60% at 20% 0%, #f4f6f5, transparent 60%), linear-gradient(180deg, #eceeed, #e4e7e5); }
+[data-theme="mono"] .glass-sheet { backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
+[data-theme="mono"] .nav-track .pill { background: var(--solid); border-color: var(--solid); box-shadow: 0 8px 18px -10px rgba(0,0,0,.6); }
+[data-theme="mono"] .nav-item[aria-current="page"] { color: var(--on-solid); }
+[data-theme="mono"] .bars span { background: #5d6060; box-shadow: none; }
+[data-theme="mono"] .bars span:last-child { background: var(--solid); }
+[data-theme="mono"] .glass-card.is-hero { background: var(--solid); color: var(--on-solid); }
+[data-theme="mono"] .glass-card.is-hero * { color: inherit; }
+
+[data-theme="mono-dark"] {
+  --ground-0: #0b0d0d; --ground-1: #101212; --ground-2: #0d0f0f;
+  --chrome-bg: rgba(28, 31, 31, 0.72); --chrome-line: rgba(255, 255, 255, 0.07);
+  --sheet-bg: transparent; --sheet-line: transparent;
+  --card-bg: linear-gradient(180deg, rgba(34, 37, 37, 0.92), rgba(26, 29, 29, 0.9)); --card-line: rgba(255, 255, 255, 0.06);
+  --well-bg: rgba(255, 255, 255, 0.05);
+  --ink: #f1f3f3; --ink-2: rgba(241, 243, 243, 0.62); --ink-3: rgba(241, 243, 243, 0.40);
+  --on-chrome: #f1f3f3; --on-chrome-2: rgba(241, 243, 243, 0.62); --on-chrome-3: rgba(241, 243, 243, 0.40);
+  --accent: #f1f3f3; --accent-2: #c8cbcb; --solid: #f1f3f3; --on-solid: #0b0d0d;
+  --edge-hi: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[data-theme="mono-dark"] .glass-ground { background: #0d0f0f; }
+[data-theme="mono-dark"] .glass-sheet { backdrop-filter: none; box-shadow: none; }
+[data-theme="mono-dark"] .nav-track .pill { background: var(--solid); }
+[data-theme="mono-dark"] .nav-item[aria-current="page"] { color: var(--on-solid); }
+[data-theme="mono-dark"] .bars span { background: #6b6f6f; box-shadow: none; }
+[data-theme="mono-dark"] .bars span:last-child { background: var(--solid); }
+
+@media (prefers-reduced-motion: reduce) {
+  .bars span, .toast, .nav-track .pill, .donut-arc { animation: none; transition: none; }
+  ::view-transition-new(root) { animation: none; }
+}

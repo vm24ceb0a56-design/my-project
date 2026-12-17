@@ -82,6 +82,8 @@ under the h2). A place sets `--t-h2: clamp(24px, .762vw + 21px, 32px)`.
   the primary button and one mark in the nav, all the same accent. Bigger than about 10% and it
   stops being an accent; two accents and neither is. Past the hero the page goes back to the
   neutral rule above (accent under 3%). Violet stays banned: a violet 10 is turned to blue or rose.
+  Tested 60/30/10 palettes (oat/forest/tomato, navy/powder/sunflower, blush/ink/mint):
+  `../glassy-ui/references/palettes.md`.
 - **Grounds:** three tokens (`--g-main`, `--g-alt`, `--g-dark`), a brand band on product and place,
   and the tech CSS grounds: `backgrounds.md`. Dark pages and dark heroes are for tech only.
 - **The grade** (light or evening) is chosen once on load or by a click, never by scrolling; the dark
