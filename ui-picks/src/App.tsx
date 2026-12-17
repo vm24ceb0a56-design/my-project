@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { TextFlippingBoard } from "@/components/ui/text-flipping-board" // Aceternity UI
 import { Marquee } from "@/components/ui/marquee" // Magic UI
 import { TextureButton } from "@/components/ui/texture-button" // Cult UI
@@ -9,6 +9,13 @@ const LightRays = lazy(() => import("@/components/light-rays"))
 
 const prefersReducedMotion =
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+// When the page is hosted on claude.ai, a new version reloads it. These hooks keep
+// the visitor's cabin and traveller choices across that reload.
+type SavedBooking = { cabinId?: string; travellers?: number }
+type HotApi = { data?: SavedBooking; snapshot?: (get: () => SavedBooking) => void }
+const hot = (window as unknown as { claude?: { hot?: HotApi } }).claude?.hot
+const saved: SavedBooking = hot?.data ?? {}
 
 const BOARD_COLS = 22
 
@@ -105,8 +112,9 @@ function Route() {
 }
 
 function Booking() {
-  const [cabinId, setCabinId] = useState("couchette")
-  const [travellers, setTravellers] = useState(2)
+  const [cabinId, setCabinId] = useState(saved.cabinId ?? "couchette")
+  const [travellers, setTravellers] = useState(saved.travellers ?? 2)
+  useEffect(() => { hot?.snapshot?.(() => ({ cabinId, travellers })) }, [cabinId, travellers])
   const [booked, setBooked] = useState(false)
   const cabin = CABINS.find((c) => c.id === cabinId) ?? CABINS[0]
   const total = cabin.pricePerBerth * travellers
