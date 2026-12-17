@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Storyboard</title>
+<style>
+  @font-face { font-family: Brand; src: url("Inter.ttf"); font-weight: 100 900; }
+  * { box-sizing: border-box; } html, body { margin: 0; background: #0B0B10; color: #f2f2f4; font-family: Brand, system-ui, sans-serif; }
+  .board { width: 1920px; padding: 40px 30px; } h1 { margin: 0 0 6px; font-size: 42px; font-weight: 600; letter-spacing: -1.2px; } h1 span { color: #8a8a94; font-weight: 400; }
+  .sub { font-size: 18px; color: #b9b9c1; margin-bottom: 26px; max-width: 1760px; line-height: 1.45; }
+  .grid { display: grid; grid-template-columns: repeat(4, 450px); gap: 34px 26px; }
+  .frame { position: relative; width: 450px; height: 253px; border-radius: 10px; overflow: hidden; background: #070B1A; }
+  .frame svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .num { position: absolute; left: 12px; top: 10px; width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #000; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  .t { font-size: 13px; color: #7d7d87; margin-top: 10px; } .b { font-size: 19px; font-weight: 600; margin: 2px 0 4px; }
+  .vo { margin-top: 6px; font-size: 14.5px; color: #8BA5FD; } .d { font-size: 14.5px; color: #b9b9c1; line-height: 1.45; }
+  .mv { margin-top: 7px; font-size: 13.5px; color: #F5D04E; line-height: 1.4; } .tr { margin-top: 7px; font-size: 13.5px; color: #1FE39A; line-height: 1.4; }
+</style></head><body>
+<div class="board"><h1>AI in Electronics <span>· welcome slide · 28.2 s · storyboard</span></h1>
+  <div class="sub">Dark navy stage, a faint circuit grid, cyan = electronics, violet = AI. One continuous camera, no cuts or dissolves: a single spark becomes the chip, the chip's ring becomes the loop, the loop becomes the title emblem. Timing is estimated from the script and gets re-synced when Slide01.mp3 arrives. Blue = voiceover, yellow = what moves, green = how this shot becomes the next.</div>
+  <div class="grid" id="g"></div></div>
+<script>
+const C='#22D3EE', V='#A78BFA', W='#F2F4FF', G='#1B2540';
+const grid = `<g stroke="${G}" stroke-width="1">${[...Array(19)].map((_,i)=>`<line x1="${i*25}" y1="0" x2="${i*25}" y2="253"/>`).join('')}${[...Array(11)].map((_,i)=>`<line x1="0" y1="${i*25}" x2="450" y2="${i*25}"/>`).join('')}</g>`;
+const chip=(x,y,s,glow)=>{const h=s/2;let p='';for(let i=-2;i<=2;i++){const o=i*s/6;p+=`<line x1="${x+o}" y1="${y-h}" x2="${x+o}" y2="${y-h-s*.18}"/><line x1="${x+o}" y1="${y+h}" x2="${x+o}" y2="${y+h+s*.18}"/><line x1="${x-h}" y1="${y+o}" x2="${x-h-s*.18}" y2="${y+o}"/><line x1="${x+h}" y1="${y+o}" x2="${x+h+s*.18}" y2="${y+o}"/>`}
+ return `<g stroke="${C}" stroke-width="2" fill="none">${p}<rect x="${x-h}" y="${y-h}" width="${s}" height="${s}" rx="${s*.12}" fill="${glow?'#0E3A4A':'#0B1428'}"/><rect x="${x-h*.45}" y="${y-h*.45}" width="${s*.45}" height="${s*.45}" rx="3" fill="${glow?C:'none'}" opacity="${glow?.8:1}"/></g>`};
+const net=(x,y,s,glow)=>{const L=[[-1,[-.5,.5]],[0,[-.75,0,.75]],[1,[-.5,.5]]];let e='',n='';
+ L.forEach(([lx,ys],li)=>ys.forEach(yy=>{const px=x+lx*s*.45,py=y+yy*s*.55;if(li<2)L[li+1][1].forEach(y2=>e+=`<line x1="${px}" y1="${py}" x2="${x+(lx+1)*s*.45}" y2="${y+y2*s*.55}"/>`);n+=`<circle cx="${px}" cy="${py}" r="${s*.09}" fill="${glow?V:'#170F33'}"/>`}));
+ return `<g stroke="${V}" stroke-width="2">${e}${n}</g>`};
+const loop=(hiTop,hiBot)=>`<path d="M140 104 C190 50 260 50 310 104" stroke="${V}" stroke-width="${hiTop?4:2}" fill="none" opacity="${hiTop?1:.5}"/><path d="M310 150 C260 204 190 204 140 150" stroke="${C}" stroke-width="${hiBot?4:2}" fill="none" opacity="${hiBot?1:.5}"/>`;
+const txt=(s,y,sz,c=W,w=600)=>`<text x="225" y="${y}" fill="${c}" font-size="${sz}" font-weight="${w}" text-anchor="middle" letter-spacing="-.5">${s}</text>`;
+const svg=b=>`<svg viewBox="0 0 450 253">${grid}${b}</svg>`;
+const dot=(x,y,c)=>`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/><circle cx="${x}" cy="${y}" r="12" fill="${c}" opacity=".25"/>`;
+
+const S = [
+ ['0.0–2.0 s', svg(`<g stroke="${C}" stroke-width="2" fill="none" opacity=".7"><path d="M225 127 H150 V80 H90"/><path d="M225 127 H300 V170 H370"/><path d="M225 127 V60"/></g>`+chip(225,127,56,0)+dot(150,80,C)+txt('Welcome.',225,24)),
+  'Spark → chip','“Hello and welcome.”','A single cyan spark at dead centre. It shoots out circuit traces, and they snap back in to draw a microchip.','Spark flares, traces draw outward and fold into pins; the chip body fills in. “Welcome.” fades up word by word underneath.','A thin ring starts drawing around the chip.'],
+ ['2.0–4.2 s', svg(chip(225,120,56,0)+`<circle cx="225" cy="120" r="62" stroke="${C}" stroke-width="3" fill="none" stroke-dasharray="300 90" transform="rotate(-90 225 120)"/>`+`<text x="225" y="126" fill="${W}" font-size="17" font-weight="700" text-anchor="middle">7</text>`+txt('7 minutes.',222,22)),
+  'The 7-minute ring','“In the next seven minutes,”','The ring sweeps round the chip like a timer, with seven tick marks. A “7” glows on the chip\'s core.','Ring sweeps clockwise and ticks light one by one; the camera pushes in slowly.','The ring stretches sideways into a loop.'],
+ ['4.2–8.0 s', svg(chip(140,127,48,0)+net(310,127,64,0)+loop(0,0)+dot(225,64,V)+txt('A two-way relationship.',232,20)),
+  'The loop forms','“…we will explore a powerful two-way relationship:”','The ring stretches into a loop. The chip slides left and a neural network grows out of the right end. Two arcs join them: violet on top, cyan underneath.','Ring stretches like a rubber band; network nodes bloom left to right; arrowheads draw onto both arcs.','A violet pulse leaves the network along the top arc.'],
+ ['8.0–12.3 s', svg(chip(140,127,48,1)+net(310,127,64,0)+loop(1,0)+dot(190,62,V)+txt('AI in electronics',30,18,V)),
+  'AI → electronics','“how Artificial Intelligence is changing the world of electronics,”','Violet pulses ride the top arc into the chip, which lights up from the core outward, and its traces glow. The label sits above the loop.','Pulses travel at one even speed; each one makes the chip light up; the camera drifts slightly up.','The chip sends the energy back the other way.'],
+ ['12.3–16.5 s', svg(chip(140,127,48,1)+net(310,127,64,1)+loop(1,1)+dot(260,192,C)+txt('AI in electronics',30,18,V)+txt('Electronics in AI',240,18,C)),
+  'Electronics → AI','“and how electronics makes Artificial Intelligence possible.”','Cyan pulses ride the bottom arc from the chip into the network, and its nodes light layer by layer. The second label appears below.','The loop now runs continuously both ways, chip ⇄ AI; the camera keeps drifting.','The loop starts turning slowly; four role tags appear around it.'],
+ ['16.5–21.0 s', svg(`<g transform="translate(0,-14)">`+chip(160,127,40,1)+net(290,127,52,1)+`<path d="M160 100 C200 62 250 62 290 100" stroke="${V}" stroke-width="2" fill="none"/><path d="M290 154 C250 192 200 192 160 154" stroke="${C}" stroke-width="2" fill="none"/></g>`+
+  ['Design','Manufacturing','Testing','Repair'].map((w,i)=>`<rect x="${22+i*104}" y="200" width="96" height="28" rx="14" fill="#101A33" stroke="${i%2?V:C}"/><text x="${70+i*104}" y="219" fill="${W}" font-size="12.5" font-weight="600" text-anchor="middle">${w}</text>`).join('')),
+  'Your work','“Whether you work in design, manufacturing, testing or repair,”','Four rounded tags drop in a row below the loop, each landing on its spoken word. Each tag has a tiny line icon: schematic, PCB, probe wave, wrench.','Each tag fades up from blurred to sharp with a small rise. A pulse runs from the loop to each tag as it lands.','The tags slide back into the loop, and the loop shrinks into an emblem that rises.'],
+ ['21.0–25.0 s', svg(`<g transform="translate(225,62) scale(.42) translate(-225,-127)">`+chip(140,127,48,1)+net(310,127,64,1)+loop(1,1)+`</g>`+txt('AI in Electronics',130,28)+txt('and Electronics in AI',162,28)+`<rect x="150" y="178" width="150" height="2" fill="${V}" opacity=".7"/>`),
+  'Title lands','“this module will show you how AI can become”','The loop becomes a small emblem above the title. The title fades up word by word in two lines, with a short violet-to-cyan rule underneath.','The camera settles exactly centre-frame; pulses keep circling the emblem.','The two subtitle lines rise in beneath the title.'],
+ ['25.0–28.2 s', svg(`<g transform="translate(225,52) scale(.36) translate(-225,-127)">`+chip(140,127,48,1)+net(310,127,64,1)+loop(1,1)+`</g>`+txt('AI in Electronics',112,26)+txt('and Electronics in AI',142,26)+`<rect x="150" y="156" width="150" height="2" fill="${V}" opacity=".7"/>`+txt('A 7-minute learning module for ESDM trainees',186,13,'#C9CEE6',500)+txt('Proof of Concept e-content',208,12,'#8A93B8',500)),
+  'Welcome card','“…your everyday learning and work partner.”','The finished title slide: emblem, title, rule, and the two lines “A 7-minute learning module for ESDM trainees” and “Proof of Concept e-content”.','Locked-off centred frame. The emblem\'s pulses and a faint grid shimmer keep it alive.','Holds as a clean frame, ready to cut to slide 2.'],
+];
+document.getElementById('g').innerHTML = S.map(([t, s, b, vo, d, mv, tr], i) => `<div><div class="frame"><div class="num">${i + 1}</div>${s}</div>
+  <div class="t">${t}</div><div class="b">${b}</div><div class="vo">${vo}</div><div class="d">${d}</div><div class="mv">${mv}</div><div class="tr">→ ${tr}</div></div>`).join('');
+</script></body></html>
