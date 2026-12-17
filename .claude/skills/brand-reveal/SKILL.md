@@ -22,10 +22,16 @@ handing off to the next through a shared shape or colour**, and a palette that i
 | 12 s | 13.9–15 s | An accent **dot pops onto a letter** of *structure*, then **floods the frame** | the flood IS colour card 1 |
 | 12–15 s | 15–19.6 s | **Colour cards**: full-bleed, name huge bottom-left (Manrope 500, tight tracking), HEX/RGB small above. Each new card arrives a different way: smear in from the right → drop from the top → smear from the left | last card = page colour of the strip |
 | 15 s | 19.6–21 s | **Palette strip**: inset rounded card, bars rise from the bottom one by one (100 ms stagger), tiny labels top-left | fade to ground |
-| 15–17 s | (extend) | Type specimen "Manrope", alphabet scrolling sideways, logo-pattern grid | — |
-| 18–31 s | (extend) | Mockup montage, ~1 s each: billboard, site, stage screen, phone, monitor, kiosk, card in pocket, tee, merch, social | — |
-| 32–34 s | (extend) | **Zoom-out mosaic** of every application (the "system" proof) | — |
-| 35–38 s | 21–24 s | Final lockup back on the warm ground, traces still, blur-in | end |
+| 15 s | (extend) | **Type specimen**: white card, "Manrope" huge left, weights list right (Bold/Medium/Regular/Light) | cut |
+| 16 s | (extend) | **Alphabet ticker**: two rows of A–Z / a–z sliding sideways in opposite directions, cropped by the frame edges | cut |
+| 17 s | (extend) | **Logo pattern**: the mark tiled as a low-contrast texture on near-black | cut |
+| 18 s | (extend) | Website hero mockup reusing the kinetic line ("Your business is not messy…") + portrait: copy recurs across applications | cut |
+| 19–20 s | (extend) | Section label ("Brand Billboard") top-left, then the slide **pushes left** to the billboard image | push |
+| 21–27 s | (extend) | **Mockup montage, one per second, hard cuts on the beat**: interior wall, stage screen ("Connect the dots"), phone on dark, monitor, scooter dashboard, business card into a pocket, card front/back split | cut on beat |
+| 28–29 s | (extend) | Branded tee: changes through a **blur** (out of focus → sharp), the only soft transition in the montage, used to reset the pace | blur |
+| 30–32 s | (extend) | Merch (cup + glove), "Creatives" social-post grid, split (portrait + cap) | cut |
+| 33–34 s | (extend) | **Zoom-out mosaic** of every application (the "system" proof) | push into lockup |
+| 35–38 s | 21–24 s | Final lockup back on the warm ground, traces still, blur-in, then a slow **push-in** (lockup grows ~1.4× over 2 s) | end |
 
 Rules that carry the look:
 - **Continuity over cuts.** Trace → mark, dot → card, last card colour → strip background. Use hard cuts only where the scene changes completely (logo → black → type).
@@ -33,6 +39,7 @@ Rules that carry the look:
 - **Springs only on "arrival" moments** (icon, snap-to-place, dot pop). Everything else is ease-out expo / cubic.
 - **Warm ground**: near-black chestnut with a lamp glow from the top-left; on-ground lines at ~16 % white. The orange glow lives only on the moving head.
 - **Palette = 4 tones** (accent, secondary warm, near-black, off-white). Endosia-style example: `#FF5024 #CC7240 #262422 #F4F3EF` — more four-tone sets in `glassy-ui/references/palettes.md`.
+- **Pace**: 1 idea per second through the montage, with exactly one soft (blur) transition to break the rhythm, then the slowest shot (the lockup) last.
 - Type: one geometric grotesk (Manrope/Inter) at 500–600, letter-spacing −0.02 to −0.035em.
 
 ## Files
