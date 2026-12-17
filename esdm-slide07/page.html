@@ -58,9 +58,6 @@ function mac(x, y, s, lit = 0, detail = 0, a = 1) {   // one MAC unit: a rounded
 // ── Shot 1: the question and the chip (0 – 3.35) ──
 const CHIP = { x: 960, y: 720, s: 150 };
 function shot1(t) {
-  const kr = outExpo(prog(t, ...B.labelRule)), x1 = lerp(760, 1160, kr);
-  if (kr > 0) { poly([[760, 322], [x1, 322]], 2, C.line, 2); laser(x1, 322, 1 - prog(t, 1.4, 2.0)); }
-  label(t, '07 · ELECTRONICS IN AI', 960, 302, B.label);
   words(t, L.q1, { y: 450, size: 76, t0: B.question, st: 0.09 });
   words(t, L.q2, { y: 540, size: 76, t0: B.question + 0.55, st: 0.12 });
   const kc = outCubic(prog(t, B.chip, B.chip + 0.5)); if (kc <= 0) return;
@@ -193,7 +190,7 @@ function memoryScene(t) {
   ctx.save(); ctx.translate(lerp(0, -340, km), lerp(0, -70, km)); ctx.translate(970, 600); ctx.scale(lerp(1, 0.86, km), lerp(1, 0.86, km)); ctx.translate(-970, -600);
   diagram(t);
   ctx.restore();
-  label(t, '07 · INSIDE AN AI CHIP', 960, 200, B.top8);
+  label(t, 'INSIDE AN AI CHIP', 960, 200, B.top8);
   L.rows8.forEach(([a, b], i) => {
     const y = 400 + i * 140, t0 = B.rows8[i], k = outCubic(prog(t, t0, t0 + 0.4));
     if (k > 0) { ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = C.violet; ctx.shadowColor = 'rgba(150,110,255,0.8)'; ctx.shadowBlur = 10 * PX; ctx.beginPath(); ctx.arc(1130, y - 13, 7, 0, 7); ctx.fill(); ctx.restore(); }
