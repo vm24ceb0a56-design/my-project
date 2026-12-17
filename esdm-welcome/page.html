@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>AI in Electronics · Welcome</title>
+<style>
+  @font-face { font-family: UI; src: url("assets/fonts/Inter.ttf"); font-weight: 100 900; }
+  @font-face { font-family: Heavy; src: url("assets/fonts/ArchivoBlack.ttf"); }
+  @font-face { font-family: Mono; src: url("assets/fonts/JetBrainsMono.ttf"); font-weight: 100 900; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// Welcome slide, 28.2 s. 2D canvas, one continuous camera. Page contract: renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+// ── Beat times (seconds). Estimated from the script; re-sync to Slide01.mp3 by editing this block only. ──
+const B = {
+  spark: 0.10, lineOut: [0.30, 1.20], lineUp: [1.20, 1.90],
+  label: 1.55, title: 1.75, bullets: 3.00, titleOut: 4.45,
+  fold: [4.70, 6.00], dots: 5.70, pins: 6.05, headline: 6.20, core: 6.75, nodeLabels: 7.30,
+  arcB: [8.60, 10.0], capB: 9.20, arcT: [12.6, 14.0], capT: 13.1, pulses: 14.0,
+  zoom: [15.9, 16.6],
+  lead6: 16.95, roles: [17.70, 18.40, 19.40, 20.10], squeeze: [20.85, 21.45],
+  lead7: 21.75, learning: 23.55, partner: 25.60, underline: [26.30, 27.10],
+  END: 28.2,
+};
+const W = 1920, H = 1080, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const ctx = cv.getContext('2d');
+const C = { bg: '#0B0912', line: '#D4CFEA', white: '#F5F3FF', violet: '#A78BFA', deep: '#7C5CE0', muted: '#8F88B0', soft: '#D9D5EC' };
+const clamp01 = v => Math.max(0, Math.min(1, v)), lerp = (a, b, k) => a + (b - a) * k, prog = (t, a, b) => clamp01((t - a) / (b - a));
+const outCubic = k => 1 - Math.pow(1 - clamp01(k), 3), inOutCubic = k => { k = clamp01(k); return k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; };
+const outExpo = k => (k = clamp01(k)) >= 1 ? 1 : 1 - Math.pow(2, -10 * k), sine = k => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(k));
+let PX = SCALE;   // device pixels per world unit, for blur and glow sizes
+
+// ── Geometry ──
+const CH = { x: 700, y: 560, s: 150 }, NET = { x: 1220, y: 560 };
+const COLS = [[-80, [-60, 0, 60]], [0, [-90, -30, 30, 90]], [80, [-60, 0, 60]]];
+const DOTS = []; COLS.forEach(([dx, ys], c) => ys.forEach(dy => DOTS.push({ x: NET.x + dx, y: NET.y + dy, c })));
+const bez = (P, k) => { const u = 1 - k; return [0, 1].map(i => u * u * u * P[0][i] + 3 * u * u * k * P[1][i] + 3 * u * k * k * P[2][i] + k * k * k * P[3][i]); };
+const sample = (P, n = 160) => Array.from({ length: n + 1 }, (_, i) => bez(P, i / n));
+const ARC_T = sample([[700, 455], [770, 290], [1150, 290], [1220, 455]]);   // electronics → AI (top)
+const ARC_B = sample([[1220, 665], [1150, 830], [770, 830], [700, 665]]);   // AI → electronics (bottom)
+const LOOP = [...ARC_T, ...ARC_B, ARC_T[0]], CUM = [0];
+for (let i = 1; i < LOOP.length; i++) CUM.push(CUM[i - 1] + Math.hypot(LOOP[i][0] - LOOP[i - 1][0], LOOP[i][1] - LOOP[i - 1][1]));
+const LOOP_LEN = CUM[CUM.length - 1], PERIOD = 3.6, PEAK_U = CUM[80] / LOOP_LEN, PHASE = PEAK_U - (16.25 - B.pulses) / PERIOD;
+function loopAt(u) {   // point on the closed loop at fraction u
+  const d = (((u % 1) + 1) % 1) * LOOP_LEN; let i = 1; while (i < CUM.length - 1 && CUM[i] < d) i++;
+  const k = (d - CUM[i - 1]) / (CUM[i] - CUM[i - 1] || 1); return [lerp(LOOP[i - 1][0], LOOP[i][0], k), lerp(LOOP[i - 1][1], LOOP[i][1], k)];
+}
+const pulseU = (t, i) => (t - B.pulses) / PERIOD + PHASE + i * 0.5;
+
+// ── Camera: one continuous push that never reverses; a zoom-through into a pulse at 15.9–16.6 ──
+function camera(t) {
+  let s, fx = 960, fy = 540;
+  if (t < B.zoom[0]) s = 1 + 0.06 * (t / B.zoom[0]);
+  else if (t < B.zoom[1]) {
+    const k = prog(t, ...B.zoom), p = loopAt(pulseU(t, 0)), m = sine(Math.min(1, k * 1.5));
+    s = 1.06 * Math.exp(Math.log(16) * Math.pow(k, 2.2)); fx = lerp(960, p[0], m); fy = lerp(540, p[1], m);
+  } else s = 0.93 + 0.07 * outCubic(prog(t, B.zoom[1], B.zoom[1] + 1.2)) + 0.045 * prog(t, B.zoom[1], B.END);
+  return { s, fx, fy };
+}
+
+// ── Drawing helpers ──
+function laser(x, y, a = 1, r = 1) {
+  if (a <= 0.003) return; ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = clamp01(a);
+  let g = ctx.createRadialGradient(x, y, 0, x, y, 70 * r); g.addColorStop(0, 'rgba(167,139,250,0.55)'); g.addColorStop(0.25, 'rgba(124,92,224,0.22)'); g.addColorStop(1, 'rgba(124,92,224,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - 70 * r, y - 70 * r, 140 * r, 140 * r);
+  g = ctx.createLinearGradient(x - 90 * r, 0, x + 90 * r, 0); g.addColorStop(0, 'rgba(167,139,250,0)'); g.addColorStop(0.5, 'rgba(205,190,255,0.75)'); g.addColorStop(1, 'rgba(167,139,250,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - 90 * r, y - 0.8, 180 * r, 1.6);
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x, y, 3.2 * r, 0, 7); ctx.fill(); ctx.restore();
+}
+function poly(pts, n, color, width, glow = 0) {
+  if (n < 2) return; ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (glow) { ctx.shadowColor = 'rgba(150,110,255,0.7)'; ctx.shadowBlur = glow * PX; }
+  ctx.beginPath(); ctx.moveTo(...pts[0]); for (let i = 1; i < n; i++) ctx.lineTo(...pts[i]); ctx.stroke(); ctx.restore();
+}
+function partial(pts, k) {   // the first fraction k of a sampled path, ending exactly at the interpolated tip
+  const f = clamp01(k) * (pts.length - 1), i = Math.floor(f), out = pts.slice(0, i + 1);
+  if (i < pts.length - 1) { const e = f - i; out.push([lerp(pts[i][0], pts[i + 1][0], e), lerp(pts[i][1], pts[i + 1][1], e)]); }
+  return out;
+}
+function arrow(pts, a, color) {
+  if (a <= 0) return; const p = pts[pts.length - 1], b = pts[pts.length - 6], ang = Math.atan2(p[1] - b[1], p[0] - b[0]);
+  ctx.save(); ctx.globalAlpha = a; ctx.strokeStyle = color; ctx.lineWidth = 2.2; ctx.lineCap = 'round'; ctx.beginPath();
+  for (const s of [-1, 1]) { ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] - 14 * Math.cos(ang + s * 0.5), p[1] - 14 * Math.sin(ang + s * 0.5)); }
+  ctx.stroke(); ctx.restore();
+}
+function layout(parts, font) {   // parts: 'plain text' or ['violet text']
+  ctx.font = font; const sp = ctx.measureText(' ').width, ws = [];
+  parts.forEach(p => { const v = Array.isArray(p); (v ? p[0] : p).split(' ').filter(Boolean).forEach(tx => ws.push({ tx, v })); });
+  let x = 0; ws.forEach(w => { w.w = ctx.measureText(w.tx).width; w.x = x; x += w.w + sp; }); return { ws, tw: x - sp, font };
+}
+// Word by word: each fades up from blurred to sharp with a small rise, and leaves the same way.
+function words(t, L, o) {
+  const { y, size, t0, st = 0.07, dur = 0.6, rise = 14, blur = 10, tOut = 1e9, stOut = 0.04, durOut = 0.45 } = o;
+  const x0 = o.align === 'left' ? o.x : (o.x ?? 960) - L.tw / 2;
+  ctx.save(); ctx.font = L.font; ctx.textBaseline = 'alphabetic';
+  L.ws.forEach((w, i) => {
+    const ti = o.times ? o.times[i] : t0 + i * st, kin = outCubic(prog(t, ti, ti + dur)); if (kin <= 0) return;
+    const kout = sine(prog(t, tOut + i * stOut, tOut + i * stOut + durOut)), a = kin * (1 - kout); if (a <= 0.003) return;
+    const gx = x0 + w.x, gy = y + (1 - kin) * rise - kout * rise, bl = (1 - kin) * blur + kout * blur;
+    ctx.save(); ctx.globalAlpha = a * (o.alpha ?? 1); ctx.filter = bl > 0.05 ? `blur(${(bl * PX).toFixed(2)}px)` : 'none'; ctx.translate(gx, gy);
+    if (o.skew) ctx.transform(1, 0, Math.tan((o.skew + (1 - kin) * (o.skewIn ?? 0)) * Math.PI / 180), 1, 0, 0);
+    const g = ctx.createLinearGradient(0, -size * 0.75, 0, 0), [c0, c1] = w.v ? ['#C6B3FF', '#8E6CF2'] : (o.colors || ['#FFFFFF', '#BDB8D2']);
+    g.addColorStop(0, c0); g.addColorStop(0.5, c0); g.addColorStop(1, c1); ctx.fillStyle = g;
+    if (w.v) { ctx.shadowColor = 'rgba(150,110,255,0.55)'; ctx.shadowBlur = 18 * PX * (o.glow ? o.glow(i, ti) : 1); }
+    ctx.fillText(w.tx, 0, 0);
+    if (o.sweep) {   // a light band that crosses the word once it has landed
+      const k = prog(t, ti + 0.3, ti + 1.0); if (k > 0 && k < 1) {
+        ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'lighter'; const p = lerp(-0.2, 1.2, k), sg = ctx.createLinearGradient(0, 0, w.w, 0);
+        sg.addColorStop(clamp01(p - 0.15), 'rgba(180,150,255,0)'); sg.addColorStop(clamp01(p), 'rgba(200,180,255,0.55)'); sg.addColorStop(clamp01(p + 0.15), 'rgba(180,150,255,0)');
+        ctx.fillStyle = sg; ctx.fillText(w.tx, 0, 0);
+      }
+    }
+    ctx.restore();
+  });
+  ctx.restore();
+}
+function label(t, text, x, y, t0, align = 'center', a = 1) {
+  const k = outCubic(prog(t, t0, t0 + 0.6)) * a; if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha = k; ctx.font = '500 18px Mono'; ctx.letterSpacing = '5px'; ctx.fillStyle = '#B4ADD3'; ctx.textAlign = align; ctx.fillText(text, x, y + (1 - k) * 6); ctx.restore();
+}
+
+// ── Text layouts (built once fonts are loaded) ──
+const L = {};
+function build() {
+  L.t1 = layout([['AI'], ' in Electronics'], '600 78px UI');
+  L.t2 = layout(['and Electronics in ', ['AI']], '600 78px UI');
+  L.b1 = layout(['A learning module for ', ['ESDM'], ' trainees'], '500 28px UI');
+  L.b2 = layout(['Proof of Concept e-content'], '500 28px UI');
+  L.head = layout(['a ', ['two-way'], ' relationship'], '600 46px UI');
+  L.capT = layout(['electronics makes ', ['AI'], ' possible'], '600 28px UI');
+  L.capB = layout([['AI'], ' is changing electronics'], '600 30px UI');
+  L.lead6 = layout(['whether you work in'], '600 30px UI');
+  L.roles = ['DESIGN', 'MANUFACTURING', 'TESTING', 'REPAIR'].map(r => layout([r], '400 104px Heavy'));
+  L.lead7 = layout(['this module shows how ', ['AI'], ' can become your'], '600 34px UI');
+  L.l1 = layout(['everyday ', ['learning']], '650 104px UI');
+  L.l2 = layout(['& work ', ['partner']], '650 104px UI');
+  L.roleW = Math.max(...L.roles.map(r => r.tw));
+}
+
+// ── Shots ──
+function shotTitle(t) {   // 1–2: spark → rule → title (0 – 6.0)
+  const kOut = outExpo(prog(t, ...B.lineOut)), kUp = inOutCubic(prog(t, ...B.lineUp)), y = lerp(540, 380, kUp);
+  const spark = outCubic(prog(t, B.spark, B.spark + 0.25));
+  if (t < B.fold[0]) {
+    const half = 340 * kOut; if (half > 1) poly([[960 - half, y], [960 + half, y]], 2, C.line, 2);
+    laser(960 - half, y, spark * (1 - prog(t, 1.3, 1.9)), 1 + 0.6 * (1 - kOut)); laser(960 + half, y, spark, 1 + 0.6 * (1 - kOut));
+  } else {   // the rule folds into the chip body: middle = bottom edge, both sides fold up, then both top halves fold in and meet
+    const k = inOutCubic(prog(t, ...B.fold)), f = lerp(680 / 600, 1, k), cx = lerp(960, CH.x, k), cy = lerp(380, CH.y + CH.s / 2, k), l = CH.s * f;
+    const a1 = Math.PI / 2 * inOutCubic(prog(t, B.fold[0] + 0.15, B.fold[0] + 0.9)), a2 = Math.PI / 2 * inOutCubic(prog(t, B.fold[0] + 0.55, B.fold[1]));
+    const go = (p, ang, len) => [p[0] + len * Math.cos(ang), p[1] + len * Math.sin(ang)];
+    const bl = [cx - l / 2, cy], br = [cx + l / 2, cy], sl = go(bl, Math.PI + a1, l), sr = go(br, -a1, l), tl = go(sl, Math.PI + a1 + a2, l / 2), tr = go(sr, -a1 - a2, l / 2);
+    const pts = [tl, sl, bl, br, sr, tr]; poly(pts, 6, C.line, 2);
+    const meet = t > B.fold[1] ? Math.exp(-(t - B.fold[1]) * 4) : 0, la = 1 - prog(t, B.fold[1], B.fold[1] + 0.35);
+    laser(...tl, la * prog(t, B.fold[0], B.fold[0] + 0.3)); laser(...tr, la); laser(CH.x, CH.y - CH.s / 2, meet * 1.2, 1.3);
+  }
+  if (t < 5.4) {
+    label(t, 'WELCOME', 960, 352, B.label, 'center', 1 - prog(t, B.titleOut, B.titleOut + 0.4));
+    const out = { tOut: B.titleOut, stOut: 0.03 };
+    words(t, L.t1, { y: 500, size: 78, t0: B.title, st: 0.09, ...out });
+    words(t, L.t2, { y: 592, size: 78, t0: B.title + 0.3, st: 0.09, ...out });
+    const bx = 960 - Math.max(L.b1.tw, L.b2.tw) / 2 + 14;
+    for (const [Lb, yy, d] of [[L.b1, 668, 0], [L.b2, 712, 0.25]]) {
+      words(t, Lb, { y: yy, size: 28, t0: B.bullets + d, st: 0.05, rise: 10, blur: 6, align: 'left', x: bx, colors: [C.soft, '#A9A3C4'], ...out });
+      const k = outCubic(prog(t, B.bullets + d, B.bullets + d + 0.5)) * (1 - prog(t, B.titleOut, B.titleOut + 0.4));
+      if (k > 0) { ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = C.violet; ctx.beginPath(); ctx.arc(bx - 22, yy - 9, 4, 0, 7); ctx.fill(); ctx.restore(); }
+    }
+  }
+}
+function chip(t) {
+  if (t < B.fold[1]) return;
+  const { x, y, s } = CH, h = s / 2; ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  ctx.strokeRect(x - h, y - h, s, s);
+  for (let i = 0; i < 20; i++) {   // pins tick on one by one, clockwise from the top
+    const k = outCubic(prog(t, B.pins + i * 0.03, B.pins + i * 0.03 + 0.25)); if (k <= 0) continue;
+    const side = Math.floor(i / 5), o = (i % 5 - 2) * s / 6, L0 = h, L1 = h + 16 * k; ctx.beginPath();
+    if (side === 0) { ctx.moveTo(x + o, y - L0); ctx.lineTo(x + o, y - L1); } else if (side === 1) { ctx.moveTo(x + L0, y + o); ctx.lineTo(x + L1, y + o); }
+    else if (side === 2) { ctx.moveTo(x - o, y + L0); ctx.lineTo(x - o, y + L1); } else { ctx.moveTo(x - L0, y - o); ctx.lineTo(x - L1, y - o); }
+    ctx.stroke();
+  }
+  const kc = prog(t, B.core, B.core + 0.5), c = s * 0.42, lit = prog(t, B.arcB[1] - 0.05, B.arcB[1] + 0.15);
+  if (lit > 0) {   // lights violet when the first arc arrives: one flash, then a soft steady glow
+    const flash = t > B.arcB[1] ? Math.exp(-(t - B.arcB[1]) * 3) : 0;
+    ctx.save(); ctx.globalAlpha = lit * (0.55 + 0.45 * flash); ctx.fillStyle = '#5B3FC4'; ctx.shadowColor = 'rgba(150,110,255,0.9)'; ctx.shadowBlur = (24 + 50 * flash) * PX;
+    ctx.fillRect(x - c / 2, y - c / 2, c, c); ctx.restore();
+  }
+  if (kc > 0) { ctx.strokeStyle = C.violet; ctx.setLineDash([4 * c * outCubic(kc), 4 * c]); ctx.strokeRect(x - c / 2, y - c / 2, c, c); ctx.setLineDash([]); }
+  ctx.restore();
+  const kl = prog(t, B.core + 0.3, B.core + 0.7); if (kl > 0) { ctx.save(); ctx.globalAlpha = kl; ctx.font = '600 15px Mono'; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.fillText('NPU', x, y + 5); ctx.restore(); }
+}
+function network(t) {
+  const lit = sine(prog(t, B.arcT[1] - 0.05, B.arcT[1] + 0.5)), ke = prog(t, 7.0, 7.6);
+  if (ke > 0) {   // faint connections between layers
+    ctx.save(); ctx.globalAlpha = 0.16 * ke + 0.14 * lit; ctx.strokeStyle = C.violet; ctx.lineWidth = 1.2; ctx.beginPath();
+    DOTS.forEach(a => DOTS.forEach(b => { if (b.c === a.c + 1) { ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); } })); ctx.stroke(); ctx.restore();
+  }
+  DOTS.forEach((d, i) => {
+    const k = outCubic(prog(t, B.dots + i * 0.09, B.dots + i * 0.09 + 0.35)); if (k <= 0) return;
+    const white = d.c === 1 || lit > 0.5, col = d.c === 1 ? C.white : (lit > 0 ? `rgb(${lerp(167, 245, lit)},${lerp(139, 243, lit)},${lerp(250, 255, lit)})` : C.violet);
+    ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = col; ctx.shadowColor = white ? 'rgba(220,210,255,0.6)' : 'rgba(150,110,255,0.6)'; ctx.shadowBlur = (10 + 14 * (1 - k)) * PX;
+    ctx.beginPath(); ctx.arc(d.x, d.y, 9 * (0.6 + 0.4 * k), 0, 7); ctx.fill(); ctx.restore();
+  });
+}
+function loopShot(t) {   // 3–5: chip + network, two arcs, pulses (4.7 – 16.6)
+  if (t < B.fold[0]) return;
+  chip(t); network(t);
+  label(t, 'ELECTRONICS', CH.x - CH.s / 2 - 40, CH.y + 5, B.nodeLabels, 'right');
+  label(t, 'AI', NET.x + 120, NET.y + 5, B.nodeLabels + 0.15, 'left');
+  words(t, L.head, { y: 215, size: 46, t0: B.headline, st: 0.1 });
+  const kb = inOutCubic(prog(t, ...B.arcB)); if (kb > 0) {
+    const p = partial(ARC_B, kb); poly(p, p.length, C.violet, 2.6, 6); arrow(ARC_B, prog(t, B.arcB[1] - 0.1, B.arcB[1] + 0.2), C.violet);
+    laser(...p[p.length - 1], 1 - prog(t, B.arcB[1], B.arcB[1] + 0.5));
+  }
+  words(t, L.capB, { y: 905, size: 30, t0: B.capB, st: 0.07 });
+  for (let n = 0; n < 4; n++) {   // AI → chip: a pulse rides the bottom arc every 0.9 s until the loop pulses take over
+    const s0 = B.arcB[1] + 0.3 + n * 0.9, k = prog(t, s0, s0 + 1.1); if (k <= 0 || k >= 1) continue;
+    laser(...partial(ARC_B, inOutCubic(k)).pop(), 0.75 * Math.sin(Math.PI * k), 0.65);
+  }
+  const kt = inOutCubic(prog(t, ...B.arcT)); if (kt > 0) {
+    const p = partial(ARC_T, kt); poly(p, p.length, C.line, 2.2); arrow(ARC_T, prog(t, B.arcT[1] - 0.1, B.arcT[1] + 0.2), C.line);
+    laser(...p[p.length - 1], 1 - prog(t, B.arcT[1], B.arcT[1] + 0.5));
+  }
+  words(t, L.capT, { y: 272, size: 28, t0: B.capT, st: 0.07, colors: [C.soft, '#A9A3C4'] });
+  const kp = prog(t, B.pulses, B.pulses + 0.5); if (kp > 0) for (let i = 0; i < 2; i++) {   // two pulses, one shared speed, half a loop apart
+    const u = pulseU(t, i); for (let j = 14; j >= 1; j--) { const pt = loopAt(u - j * 0.0035); ctx.save(); ctx.globalAlpha = kp * 0.5 * (1 - j / 15); ctx.fillStyle = C.violet; ctx.beginPath(); ctx.arc(pt[0], pt[1], 3.2 * (1 - j / 18), 0, 7); ctx.fill(); ctx.restore(); }
+    laser(...loopAt(u), kp, 0.8);
+  }
+}
+function shotRoles(t) {   // 6: the four roles (16.6 – 21.9)
+  if (t < B.zoom[1] || t > 22.2) return;
+  const x = 960 - L.roleW / 2 + 20, sq = inOutCubic(prog(t, ...B.squeeze));
+  ctx.save(); ctx.translate(0, 540); ctx.scale(1, lerp(1, 0.02, sq)); ctx.translate(0, -540); ctx.globalAlpha = 1 - sq * sq;
+  words(t, L.lead6, { y: 300, size: 30, t0: B.lead6, st: 0.06, align: 'left', x: x + 6, colors: [C.soft, '#A9A3C4'] });
+  L.roles.forEach((r, i) => words(t, r, { y: 425 + i * 120, size: 104, t0: B.roles[i], dur: 0.55, rise: 26, blur: 14, align: 'left', x, skew: -7, skewIn: -12, sweep: true }));
+  ctx.restore();
+  const kl = prog(t, B.squeeze[0] + 0.1, B.squeeze[1]) * (1 - prog(t, 21.75, 22.0)), w = L.roleW * (1 - outCubic(prog(t, 21.2, 21.8)));
+  if (kl > 0) {   // the squeezed words leave one glowing line that collapses to a point
+    ctx.save(); ctx.globalAlpha = kl; ctx.globalCompositeOperation = 'lighter'; const g = ctx.createLinearGradient(960 - w / 2, 0, 960 + w / 2, 0);
+    g.addColorStop(0, 'rgba(167,139,250,0)'); g.addColorStop(0.5, 'rgba(215,200,255,0.9)'); g.addColorStop(1, 'rgba(167,139,250,0)'); ctx.fillStyle = g; ctx.fillRect(960 - w / 2, 538.5, w, 3); ctx.restore();
+    laser(960, 540, kl * prog(t, 21.2, 21.5));
+  }
+}
+function shotPartner(t) {   // 7–8: closing line + underline (21.7 – end)
+  if (t < B.lead7) return;
+  words(t, L.lead7, { y: 432, size: 34, t0: B.lead7, st: 0.08, colors: [C.soft, '#A9A3C4'] });
+  const glow = (i, ti) => 1 + 1.8 * Math.exp(-Math.max(0, t - ti - 0.3) * 2.5) * (t > ti ? 1 : 0);
+  words(t, L.l1, { y: 562, size: 104, t0: B.learning, st: 0.28, dur: 0.7, rise: 18, blur: 12, glow });
+  words(t, L.l2, { y: 690, size: 104, t0: B.partner, st: 0.22, dur: 0.7, rise: 18, blur: 12, glow });
+  const ku = inOutCubic(prog(t, ...B.underline)); if (ku > 0) {
+    const x0 = 960 - L.l2.tw / 2 - 12, x1 = 960 + L.l2.tw / 2 + 16, P = sample([[x0, 724], [x0 + 200, 740], [x1 - 220, 734], [x1, 714]], 120);
+    const p = partial(P, ku); poly(p, p.length, C.violet, 4, 10);
+    laser(...p[p.length - 1], ku < 1 ? 1 : 0.6 + 0.25 * Math.sin((t - B.underline[1]) * 2.4), 0.9);
+  }
+}
+
+// ── Frame ──
+const GRAIN = Array.from({ length: 4 }, () => {   // a little film grain hides banding in the dark gradients
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), im = g.createImageData(256, 256);
+  for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); return c;
+});
+let built = false;
+function render(t) {
+  if (!built) { build(); built = true; }
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+  let g = ctx.createRadialGradient(960, -160, 0, 960, -160, 1150); g.addColorStop(0, 'rgba(78,62,130,0.42)'); g.addColorStop(1, 'rgba(78,62,130,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const cam = camera(t); PX = SCALE * cam.s;
+  ctx.setTransform(PX, 0, 0, PX, SCALE * (960 - cam.fx * cam.s), SCALE * (540 - cam.fy * cam.s));
+  if (t < B.zoom[1]) { shotTitle(t); loopShot(t); } else { shotRoles(t); shotPartner(t); }
+  ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+  const fl = t < B.zoom[1] ? sine(prog(t, B.zoom[1] - 0.3, B.zoom[1])) : 1 - sine(prog(t, B.zoom[1], B.zoom[1] + 0.6));   // the pulse's light fills the frame, hiding the change of shot
+  if (fl > 0) { ctx.save(); ctx.globalAlpha = fl; g = ctx.createRadialGradient(960, 540, 0, 960, 540, 1300); g.addColorStop(0, '#3B2A78'); g.addColorStop(0.6, '#1E1640'); g.addColorStop(1, '#120E22'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+  g = ctx.createRadialGradient(960, 540, 500, 960, 540, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = 0.035; ctx.globalCompositeOperation = 'overlay'; ctx.fillStyle = ctx.createPattern(GRAIN[Math.floor(t * 25) % 4], 'repeat'); ctx.fillRect(0, 0, W, H); ctx.restore();
+}
+window.EVENTS = [['spark', B.spark], ['line', B.lineOut[0]], ['title', B.title], ['title2', B.title + 0.3], ['bullets', B.bullets], ['titleOut', B.titleOut], ['fold', B.fold[0]], ['foldClose', B.fold[1]],
+  ['dots', B.dots], ['pins', B.pins], ['headline', B.headline], ['arcB', B.arcB[0]], ['arcBhit', B.arcB[1]], ['capB', B.capB], ['arcT', B.arcT[0]], ['arcThit', B.arcT[1]], ['capT', B.capT],
+  ['zoom', B.zoom[0]], ['flash', B.zoom[1]], ['lead6', B.lead6], ...B.roles.map((r, i) => ['role' + (i + 1), r]), ['squeeze', B.squeeze[0]], ['lead7', B.lead7], ['learning', B.learning + 0.28],
+  ['partner', B.partner + 0.44], ['underline', B.underline[0]], ['end', B.END]].map(([name, t]) => ({ name, t }));
+window.TOTAL = B.END; window.renderAt = t => render(t);
+window.ready = Promise.all(['600 78px UI', '400 104px Heavy', '500 15px Mono'].map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+  if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % B.END); requestAnimationFrame(tick); })(0); return true;
+});
+</script></body></html>
