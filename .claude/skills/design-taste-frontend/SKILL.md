@@ -379,3 +379,5 @@ Each line names its checks: `consistency.mjs` ids in brackets, `check.mjs` findi
 ## References
 
 All in `references/`; section 3 names the one each asset needs.
+`hero-layers.md`: how to see what a hero lacks (flat, empty, dark) and finish it with one layer that
+tells the brand's story; read it before signing off any hero.
