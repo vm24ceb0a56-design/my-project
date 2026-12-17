@@ -33,3 +33,23 @@ one chip. Never a whole panel.
 The same split works for a frame: 60% the backdrop and surface, 30% the type and product, 10% the
 one thing the eye should land on. Bring the 10 in last (a beat after the cut) so it lands as the
 payoff, the way the reel adds the loud colour after "nice but sleepy".
+
+## Luxury palettes (four-tone)
+
+From a reel, "Colour palettes that scream luxury" (brand boards, Dec 2026). The pattern behind all
+five: **two deep tones of one hue family, a near-black, and a warm off-white.** No saturated
+accent; luxury comes from depth, restraint and a lot of off-white space. Hard cuts between boards,
+no motion: the stillness is part of it.
+
+| Brand | Deep 1 | Deep 2 | Dark | Light | Feel |
+|---|---|---|---|---|---|
+| Sprezza | `#0C2B22` | `#3C554E` | `#000000` | `#F9F7F2` | bottle green, tailoring, quiet money |
+| Ontology | `#643100` | `#974900` | `#CA6302` | `#EFE8D6` | amber, perfume, warm skin |
+| Fathum | `#162323` | `#376769` | `#E0EAE9` (pale) | `#FFFFFF` | deep teal, calm, clinical-premium |
+| Hallway | `#0F0F0F` | `#6D6D6D` | `#FCFCF5` | `#F2F2F2` | monochrome, architecture, editorial |
+| Endosia | `#FF5024` | `#CC7240` | `#262422` | `#F4F3EF` | burnt orange on charcoal, bold-luxe |
+
+As a glassy theme: the off-white is the ground and card (the `mono` theme's structure), the darkest
+deep tone is chrome, ink and the solid pill, the second deep tone is the data colour. Fathum maps
+straight onto `ocean`'s structure in a quieter key. For the 60/30/10 split, use off-white 60, deep 1
+30, and the brightest of the set (Ontology's `#CA6302`, Endosia's `#FF5024`) as the 10.
