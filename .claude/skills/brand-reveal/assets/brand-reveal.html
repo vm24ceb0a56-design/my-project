@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brand reveal: kovara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* One deterministic timeline: render(t) sets every style from t alone, so any
+   frame can be seeked (?t=5.4) or captured (scripts/render.cjs). */
+:root {
+  --red: #FF5024; --orange: #CC7240; --chestnut: #262422; --chalk: #F4F3EF;
+  --night: #13161c; --cream: #f4ede6;
+  --font: Manrope, "Inter", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  transform-origin: 0 0; overflow: hidden; font-family: var(--font); background: #000; }
+.layer { position: absolute; inset: 0; }
+/* warm ground: dark chestnut with a lamp-glow from the top */
+#ground { background:
+  radial-gradient(120% 70% at 30% -10%, #6b4636 0%, #3a2820 38%, transparent 70%),
+  linear-gradient(#2a201c, #0f0d0c); }
+#traces path.base { fill: none; stroke: rgba(255,226,206,.16); stroke-width: 2; }
+#traces path.glow { fill: none; stroke: #fff3ea; stroke-width: 3; stroke-linecap: round;
+  filter: drop-shadow(0 0 6px #ff7a3c) drop-shadow(0 0 16px #ff5a1f); }
+#traces circle { fill: #ff8a4c; filter: drop-shadow(0 0 10px #ff5a1f) drop-shadow(0 0 24px #ff5a1f); }
+#mark { position: absolute; left: 780px; top: 360px; width: 360px; height: 360px; }
+#word { position: absolute; left: 780px; top: 478px; font-size: 120px; font-weight: 600;
+  letter-spacing: -0.03em; color: var(--cream); line-height: 1; white-space: nowrap; }
+#word span, .k span { display: inline-block; will-change: transform, filter, opacity; }
+/* app icon + dock */
+#appicon { position: absolute; left: 850px; top: 330px; width: 220px; height: 220px; border-radius: 52px;
+  background: linear-gradient(160deg, #ff8a52, #e2582a 55%, #a8401f);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.35), 0 30px 60px rgba(255,90,30,.25);
+  display: grid; place-items: center; color: #fff; }
+#appicon svg { width: 62%; height: 62%; }
+#dock { position: absolute; left: 50%; top: 760px; width: 520px; height: 120px; margin-left: -260px;
+  border-radius: 32px; background: rgba(255,255,255,.12); backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.18); display: flex; gap: 22px; padding: 16px 26px; }
+#dock i { flex: 1; border-radius: 22px; background: rgba(255,255,255,.14); }
+#dock i.me { background: linear-gradient(160deg, #ff8a52, #c4471f); }
+/* kinetic type */
+#kinetic { background: var(--night); }
+.k { position: absolute; left: 260px; font-size: 92px; font-weight: 500; letter-spacing: -0.02em;
+  color: #e9edf3; white-space: nowrap; line-height: 1; }
+#k1 { top: 410px; } #k2 { top: 540px; }
+.hot { color: var(--red); }
+#dot { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--red); }
+/* colour cards */
+.card { position: absolute; inset: 0; }
+.card .meta { position: absolute; left: 96px; bottom: 210px; font-size: 26px; font-weight: 500;
+  letter-spacing: .04em; opacity: .75; }
+.card h2 { position: absolute; left: 90px; bottom: 80px; font-size: 136px; font-weight: 500;
+  letter-spacing: -0.035em; line-height: 1; }
+/* palette strip */
+#strip { position: absolute; inset: 90px; border-radius: 28px; overflow: hidden; display: flex; }
+#strip div { flex: 1; position: relative; }
+#strip div:first-child { flex: 1.3; }
+#strip b { position: absolute; left: 24px; top: 22px; font-size: 22px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="mk" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 62 V36 Q22 22 36 22 H66"/>
+          <path d="M78 38 V64 Q78 78 64 78 H34"/>
+          <path d="M42 58 L58 42"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- scene 1 + final: warm ground, light traces, logo build, lockup -->
+  <div id="ground" class="layer">
+    <svg id="traces" class="layer" viewBox="0 0 1920 1080">
+      <path class="base" d="M-20 300 H700 Q730 300 730 330 V520 Q730 550 760 550 H1960"/>
+      <path class="base" d="M560 1100 V790 Q560 760 590 760 H1100 Q1130 760 1130 730 V640"/>
+      <path class="base" d="M1960 180 H1420 Q1380 180 1360 214 L1250 404 Q1230 440 1190 440 H-20"/>
+      <path class="glow" d="M-20 300 H700 Q730 300 730 330 V520 Q730 550 760 550 H1960"/>
+      <path class="glow" d="M560 1100 V790 Q560 760 590 760 H1100 Q1130 760 1130 730 V640"/>
+      <path class="glow" d="M1960 180 H1420 Q1380 180 1360 214 L1250 404 Q1230 440 1190 440 H-20"/>
+      <circle r="7"/><circle r="7"/><circle r="7"/>
+    </svg>
+    <svg id="mark" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="copper" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f2b393"/><stop offset="1" stop-color="#c8714a"/>
+        </linearGradient>
+        <clipPath id="fillClip"><rect id="fillRect" x="-10" y="110" width="120" height="120"/></clipPath>
+        <!-- outline = thick white stroke minus a slightly thinner black one -->
+        <mask id="ring" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" class="ringdraw">
+            <g stroke="#fff" stroke-width="15.6">
+              <path d="M22 62 V36 Q22 22 36 22 H66"/><path d="M78 38 V64 Q78 78 64 78 H34"/><path d="M42 58 L58 42"/>
+            </g>
+            <g stroke="#000" stroke-width="13.6">
+              <path d="M22 62 V36 Q22 22 36 22 H66"/><path d="M78 38 V64 Q78 78 64 78 H34"/><path d="M42 58 L58 42"/>
+            </g>
+          </g>
+        </mask>
+      </defs>
+      <rect id="outline" x="-10" y="-10" width="120" height="120" fill="#d9e6ff" mask="url(#ring)"/>
+      <g clip-path="url(#fillClip)" style="color:url(#copper)">
+        <use href="#mk" style="color:#e09574"/>
+      </g>
+    </svg>
+    <div id="word"></div>
+  </div>
+
+  <div id="appscene" class="layer" style="background:#050506">
+    <div id="appicon"><svg><use href="#mk"/></svg></div>
+    <div id="dock"><i></i><i></i><i class="me"></i><i></i></div>
+  </div>
+
+  <div id="kinetic" class="layer">
+    <div id="k1" class="k"></div>
+    <div id="k2" class="k"></div>
+    <div id="dot"></div>
+  </div>
+
+  <div id="cards" class="layer"></div>
+
+  <div id="palette" class="layer" style="background:var(--chalk)">
+    <div id="strip"></div>
+  </div>
+</div>
+
+<script>
+const BRAND = 'kovara';
+const COLOURS = [
+  { name: 'Ōtan Red',       hex: '#FF5024', rgb: '255 80 36',  ink: '#fff' },
+  { name: 'Rhumba Orange',  hex: '#CC7240', rgb: '204 114 64', ink: '#fff' },
+  { name: 'Black Chestnut', hex: '#262422', rgb: '38 36 34',   ink: '#f4f3ef' },
+  { name: 'Classic Chalk',  hex: '#F4F3EF', rgb: '244 243 239', ink: '#262422' },
+];
+const DURATION = 24;
+
+/* ---- timing helpers ---- */
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));           // 0→1 progress of window [a,b]
+const eo = x => 1 - Math.pow(1 - x, 3);                    // ease-out cubic
+const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const expo = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);  // ease-out expo
+const spring = x => x >= 1 ? 1 : 1 - Math.exp(-6 * x) * Math.cos(11 * x);
+const lerp = (a, b, k) => a + (b - a) * k;
+const $ = s => document.querySelector(s);
+
+/* ---- build DOM from data (textContent only) ---- */
+function letters(host, text, cls) {
+  return [...text].map(ch => {
+    const s = document.createElement('span');
+    s.textContent = ch === ' ' ? '\u00a0' : ch;
+    if (cls) s.className = cls;
+    host.appendChild(s);
+    return s;
+  });
+}
+const wordEls = letters($('#word'), BRAND);
+
+function words(host, parts) {   // parts: [text, className?]
+  return parts.map(([text, cls]) => {
+    const s = document.createElement('span');
+    s.textContent = text;
+    if (cls) s.className = cls;
+    host.appendChild(s);
+    return s;
+  });
+}
+const k1 = words($('#k1'), [['Your\u00a0'], ['business\u00a0'], ['is\u00a0'], ['not\u00a0']]);
+const messy = letters($('#k1'), 'messy.');
+const k2 = words($('#k2'), [['It\u00a0'], ['is\u00a0'], ['missing\u00a0']]);
+const structure = letters($('#k2'), 'structure.', 'hot');
+// where each "messy" letter lies when it has fallen apart: [dx, dy, rotation]
+const SCATTER = [[-14, 38, -78], [30, -46, 160], [64, 20, 88], [96, -30, -120], [120, 34, 64], [150, 6, 0]];
+
+const cardEls = COLOURS.map(c => {
+  const d = document.createElement('div');
+  d.className = 'card';
+  d.style.background = c.hex; d.style.color = c.ink;
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.textContent = `HEX ${c.hex}   ·   RGB ${c.rgb}`;
+  const h = document.createElement('h2'); h.textContent = c.name;
+  d.append(meta, h); $('#cards').appendChild(d);
+  return d;
+});
+const stripEls = COLOURS.map(c => {
+  const d = document.createElement('div');
+  d.style.background = c.hex; d.style.color = c.ink;
+  if (c.hex === '#F4F3EF') d.style.boxShadow = 'inset 1px 0 0 rgba(0,0,0,.08)';
+  const b = document.createElement('b'); b.textContent = c.name; d.appendChild(b);
+  $('#strip').appendChild(d);
+  return d;
+});
+
+const tracePaths = [...document.querySelectorAll('#traces path.base')];
+const glowPaths = [...document.querySelectorAll('#traces path.glow')];
+const heads = [...document.querySelectorAll('#traces circle')];
+const lens = tracePaths.map(el => el.getTotalLength());
+const TRACE_WINDOWS = [[0, 1.7], [0.7, 2.1], [1.2, 2.9]];
+const ringPaths = [...document.querySelectorAll('.ringdraw path')];
+ringPaths.forEach(el => { const L = el.getTotalLength(); el.style.strokeDasharray = L; el.dataset.len = L; });
+
+const show = (el, o) => { el.style.opacity = o; el.style.visibility = o > 0 ? 'visible' : 'hidden'; };
+
+/* ---- scenes ---- */
+function traces(t, final) {
+  tracePaths.forEach((el, i) => {
+    const [a, b] = TRACE_WINDOWS[i];
+    const k = final ? 1 : eio(p(t, a, b));
+    const L = lens[i];
+    el.style.strokeDasharray = L;
+    el.style.strokeDashoffset = L * (1 - k);
+    const g = glowPaths[i];                       // bright 160px comet riding the tip
+    g.style.strokeDasharray = `160 ${L + 160}`;
+    g.style.strokeDashoffset = 160 - L * k;
+    const live = !final && k > 0 && k < 1;
+    g.style.opacity = live ? 1 : 0;
+    const pt = el.getPointAtLength(L * k);
+    heads[i].setAttribute('cx', pt.x); heads[i].setAttribute('cy', pt.y);
+    heads[i].style.opacity = live ? 1 : 0;
+  });
+}
+
+function logo(t) {
+  // outline draws 3.0–4.9, copper fill rises 4.8–5.7, outline fades out
+  const d = eio(p(t, 3.0, 4.9));
+  ringPaths.forEach(el => { el.style.strokeDashoffset = el.dataset.len * (1 - d); });
+  $('#outline').style.opacity = 1 - p(t, 5.4, 5.9);
+  $('#fillRect').setAttribute('y', lerp(110, -10, eo(p(t, 4.8, 5.7))));
+  // 6.0–7.0 the mark shrinks and slides left to make room for the word
+  const m = expo(p(t, 6.0, 7.0));
+  const s = lerp(1, 0.32, m);
+  $('#mark').style.transform = `translate(${lerp(0, -300, m)}px,0) scale(${s})`;
+  wordEls.forEach((el, i) => {
+    const k = eo(p(t, 6.5 + i * 0.07, 7.1 + i * 0.07));
+    el.style.opacity = k;
+    el.style.filter = `blur(${(1 - k) * 14}px)`;
+    el.style.transform = `translateY(${(1 - k) * 24}px)`;
+  });
+}
+
+function lockupFinal(t) {
+  const k = eo(p(t, 21.0, 21.9));
+  $('#mark').style.transform = `translate(-300px,0) scale(${0.32 * lerp(1.06, 1, k)})`;
+  $('#fillRect').setAttribute('y', -10);
+  $('#outline').style.opacity = 0;
+  wordEls.forEach(el => { el.style.opacity = k; el.style.filter = `blur(${(1 - k) * 12}px)`; el.style.transform = 'none'; });
+  $('#mark').style.opacity = k;
+  $('#mark').style.filter = `blur(${(1 - k) * 12}px)`;
+}
+
+function appIcon(t) {
+  const k = spring(p(t, 9.1, 10.1));
+  $('#appicon').style.transform = `scale(${lerp(0.15, 1, k)})`;
+  $('#appicon').style.opacity = p(t, 9.1, 9.3);
+  const d = eo(p(t, 9.9, 10.5));
+  $('#dock').style.transform = `translateY(${(1 - d) * 240}px)`;
+  // icon falls into the dock slot
+  const f = eio(p(t, 10.3, 10.8));
+  if (f > 0) $('#appicon').style.transform = `translate(${f * 40}px,${f * 470}px) scale(${lerp(1, 0.4, f)})`;
+}
+
+function kinetic(t) {
+  const rise = (el, a) => {
+    const k = eo(p(t, a, a + 0.45));
+    el.style.opacity = k;
+    el.style.filter = `blur(${(1 - k) * 10}px)`;
+    el.style.transform = `translateY(${(1 - k) * 30}px)`;
+  };
+  k1.forEach((el, i) => rise(el, 10.9 + i * 0.16));
+  const snap = spring(p(t, 13.0, 13.7));
+  messy.forEach((el, i) => {
+    const [dx, dy, r] = SCATTER[i];
+    const k = 1 - snap;
+    el.style.opacity = p(t, 11.5 + i * 0.05, 11.7 + i * 0.05);
+    el.style.transform = `translate(${dx * k}px,${dy * k}px) rotate(${r * k}deg)`;
+  });
+  k2.forEach((el, i) => rise(el, 12.0 + i * 0.12));
+  structure.forEach((el, i) => rise(el, 12.36 + i * 0.03));
+  // the orange dot lands on the "c" and floods the frame (becomes card 1)
+  const c = structure[5];
+  const line = $('#k2');
+  const cx = line.offsetLeft + c.offsetLeft + c.offsetWidth / 2;
+  const cy = line.offsetTop + c.offsetTop + c.offsetHeight * 0.55;
+  const pop = spring(p(t, 13.9, 14.25));
+  const flood = eio(p(t, 14.3, 15.0));
+  const r = pop * 22 + flood * 2300;
+  const dot = $('#dot');
+  dot.style.left = `${cx - 1}px`; dot.style.top = `${cy - 1}px`;
+  dot.style.transform = `scale(${r})`;
+  dot.style.opacity = t > 13.9 ? 1 : 0;
+}
+
+function cards(t) {
+  // card 0 sits under the flood; others arrive with alternating moves
+  const enter = [
+    null,
+    { a: 16.0, from: 'right' },   // horizontal smear
+    { a: 17.2, from: 'top' },     // vertical drop
+    { a: 18.4, from: 'left' },    // smear back
+  ];
+  cardEls.forEach((el, i) => {
+    const h = el.querySelector('h2'), meta = el.querySelector('.meta');
+    const born = i === 0 ? 15.0 : enter[i].a;
+    const lab = eo(p(t, born + 0.15, born + 0.7));
+    h.style.transform = `translateY(${(1 - lab) * 60}px)`; h.style.opacity = lab;
+    meta.style.opacity = 0.75 * eo(p(t, born + 0.35, born + 0.9));
+    if (i === 0) { el.style.transform = 'none'; el.style.filter = 'none'; return; }
+    const { a, from } = enter[i];
+    const k = expo(p(t, a, a + 0.55));
+    const speed = Math.sin(Math.PI * p(t, a, a + 0.45));   // blur peaks mid-move
+    const off = (1 - k) * (from === 'top' ? 1080 : 1920);
+    el.style.transform = from === 'right' ? `translateX(${off}px)` :
+                         from === 'left' ? `translateX(${-off}px)` : `translateY(${-off}px)`;
+    el.style.filter = speed > 0.02 ? `blur(${speed * 18}px)` : 'none';
+    show(el, t >= a ? 1 : 0);
+  });
+}
+
+function palette(t) {
+  stripEls.forEach((el, i) => {
+    const k = expo(p(t, 19.7 + i * 0.1, 20.5 + i * 0.1));
+    el.style.transform = `translateY(${(1 - k) * 110}%)`;
+  });
+  const s = eo(p(t, 19.6, 20.2));
+  $('#strip').style.transform = `scale(${lerp(0.94, 1, s)})`;
+}
+
+function render(t) {
+  const final = t >= 21.0;
+  show($('#ground'), t < 8.9 ? 1 - p(t, 8.6, 8.9) : p(t, 21.0, 21.4));
+  show($('#appscene'), t >= 8.9 && t < 10.9 ? 1 : 0);
+  show($('#kinetic'), t >= 10.9 && t < 15.0 ? 1 : 0);
+  show($('#cards'), t >= 15.0 && t < 19.6 ? 1 : 0);
+  show($('#palette'), t >= 19.6 && t < 21.4 ? 1 - p(t, 21.0, 21.4) : 0);
+  if (t < 8.9 || final) traces(t, final);
+  if (final) lockupFinal(t); else if (t < 8.9) logo(t);
+  if (t >= 8.9 && t < 10.9) appIcon(t);
+  if (t >= 10.9 && t < 15.0) kinetic(t);
+  if (t >= 15.0 && t < 19.6) cards(t);
+  if (t >= 19.6) palette(t);
+}
+
+/* ---- fit, seek, play ---- */
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const st = $('#stage');
+  st.style.transform = `scale(${s})`;
+  st.style.left = `${(innerWidth - 1920 * s) / 2}px`;
+  st.style.top = `${(innerHeight - 1080 * s) / 2}px`;
+}
+addEventListener('resize', fit); fit();
+window.render = render; window.DURATION = DURATION;
+
+const q = new URLSearchParams(location.search);
+if (q.has('t')) render(parseFloat(q.get('t')) || 0);
+else if (!q.has('render')) {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) render(23);
+  else {
+    let t0 = null;
+    const loop = now => { t0 ??= now; render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+    document.fonts.ready.then(() => requestAnimationFrame(loop));
+  }
+}
+</script>
+</body>
+</html>
