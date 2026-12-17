@@ -339,3 +339,13 @@
 
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@keyframes lights-pass {
+  from { transform: translateX(0); }
+  to { transform: translateX(-60px); }
+}
+
+@keyframes lamp-glow {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.22; }
+}

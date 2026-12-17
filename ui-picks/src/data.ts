@@ -4,12 +4,25 @@ export interface Stop {
   moment: string
 }
 
+export type AmenityIcon = "bed" | "coffee" | "croissant" | "plug" | "lock" | "key" | "droplets" | "lamp" | "luggage" | "wine" | "shower" | "bell"
+
+export interface Amenity {
+  icon: AmenityIcon
+  label: string
+}
+
 export interface Cabin {
   id: number
   name: string
-  detail: string
+  tagline: string
+  badge?: string
   pricePerBerth: number
-  perks: string[]
+  /** Compartment floor area in square metres */
+  area: number
+  bedSize: string
+  occupancy: string
+  breakfast: string
+  amenities: Amenity[]
   /** Berths drawn in the cabin plan: rows of [count] berth blocks */
   plan: number[]
   maxTravellers: number
@@ -30,27 +43,55 @@ export const CABINS: Cabin[] = [
   {
     id: 0,
     name: "Reclining seat",
-    detail: "A deep seat in a six-person compartment.",
+    tagline: "The cheapest way to cross Europe overnight.",
     pricePerBerth: 49,
-    perks: ["Blanket and eye mask", "Shared compartment of six", "Breakfast to buy on board"],
+    area: 4.5,
+    bedSize: "Seat reclines to 125°",
+    occupancy: "Shared, 6 per compartment",
+    breakfast: "Coffee and pastries from the trolley, to buy",
+    amenities: [
+      { icon: "bed", label: "Blanket, neck pillow and eye mask" },
+      { icon: "plug", label: "Shared power socket by the window" },
+      { icon: "lamp", label: "Personal reading light" },
+      { icon: "luggage", label: "Rack space for one large case" },
+    ],
     plan: [3, 3],
     maxTravellers: 6,
   },
   {
     id: 1,
     name: "Couchette",
-    detail: "A proper bunk to lie flat, with fresh bedding.",
+    tagline: "Lie flat on a proper bunk with fresh bedding.",
+    badge: "Most booked",
     pricePerBerth: 89,
-    perks: ["Pillow, duvet and sheets", "Four bunks per cabin", "Breakfast included"],
+    area: 4.5,
+    bedSize: "Bunks 70 × 190 cm",
+    occupancy: "Shared, 4 per compartment",
+    breakfast: "Coffee or tea, rolls, butter and apricot jam",
+    amenities: [
+      { icon: "bed", label: "Pillow, duvet and clean sheets" },
+      { icon: "lock", label: "Door locks from the inside at night" },
+      { icon: "plug", label: "Power and USB socket at every bunk" },
+      { icon: "droplets", label: "Bottle of water on each pillow" },
+    ],
     plan: [2, 2],
     maxTravellers: 4,
   },
   {
     id: 2,
     name: "Private sleeper",
-    detail: "A lockable cabin of your own with a washbasin.",
+    tagline: "A cabin of your own, made up before you board.",
     pricePerBerth: 169,
-    perks: ["Real beds, made up for you", "Washbasin and towels", "Breakfast brought to your door"],
+    area: 6.2,
+    bedSize: "Beds 80 × 195 cm",
+    occupancy: "Private, for 1 or 2",
+    breakfast: "Hot breakfast brought to your door at 07:30",
+    amenities: [
+      { icon: "key", label: "Keycard lock, the cabin is only yours" },
+      { icon: "shower", label: "Washbasin, towels and toiletries" },
+      { icon: "wine", label: "Welcome drink and evening snack" },
+      { icon: "bell", label: "Attendant call button by the bed" },
+    ],
     plan: [1, 1],
     maxTravellers: 2,
   },

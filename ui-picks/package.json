@@ -23,7 +23,6 @@
     "radix-ui": "^1.9.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-use-measure": "^2.1.7",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0",

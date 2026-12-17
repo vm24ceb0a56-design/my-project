@@ -39,7 +39,7 @@ Lantern Line, a fictional night train from Amsterdam to Vienna. Each section liv
 | Hero | Aceternity `text-flipping-board`, `stars-background`, `shooting-stars`; Magic UI `text-animate`; Spell UI `light-rays` | Board flips into the timetable, headline blurs in word by word, stars twinkle and shoot, nav shrinks to a pill on scroll |
 | Route strip | Magic UI `scroll-based-velocity` | Station names drift and speed up with your scroll |
 | Journey | Aceternity `timeline`, `stars-background` | Amber line fills as you scroll; the sky turns from dusk to dawn and a sun rises at Vienna |
-| Cabins | Cult UI `direction-aware-tabs`, Smooth UI `number-flow`, Magic UI `number-ticker` | Tabs slide by direction, berths in the cabin plan light up per traveller, total rolls to the new price |
+| Cabins | Aceternity `3d-card`, Smooth UI `number-flow`, Magic UI `number-ticker` | Cards tilt under the finger or cursor with layers at different depths and a moving glare; each has an illustrated cabin interior with passing lights in the window; the chosen card stays lifted; berths light up per traveller; total rolls to the new price |
 | Booking | Cult UI `texture-button`, Magic UI `confetti` (canvas-confetti) | Confetti from the button and a ticket printing out of a slot |
 | Footer | Aceternity `text-hover-effect` | Outlined LANTERN draws itself in and glows under the cursor or finger |
 
@@ -54,5 +54,5 @@ Local changes to library code (it's copied in, so it's ours to fix):
 - `aceternity/timeline`: removed the demo heading text and white background, re-measures on resize, amber colors.
 - `aceternity/text-hover-effect`: amber gradient, thicker strokes, touch support.
 - `magicui/text-animate`: spaces between words were inline blocks, which indented wrapped lines.
-- `cult/direction-aware-tabs`: reports the active tab, takes a `defaultTab`, amber active pill.
-- Strict TypeScript fixes in `stars-background`, `timeline`, `text-hover-effect`, `direction-aware-tabs`.
+- `aceternity/3d-card`: pointer events so touch tilts it, an `isLifted` prop for the selected card, a `CardGlare` layer, reduced-motion guard.
+- Strict TypeScript fixes in `stars-background`, `timeline`, `text-hover-effect`, `3d-card`.
