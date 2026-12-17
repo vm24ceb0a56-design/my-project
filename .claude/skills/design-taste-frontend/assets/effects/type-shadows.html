@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type shadows: 16 treatments with CSS recipes</title>
+<style>
+/* 16 typographic shadow treatments, each a stack of copies of the same glyph (layers) or a text-shadow list.
+   Tap a card to see its CSS. Change the letter and the two colours at the top. One rule: one shadow style per design. */
+:root { --face: #16202e; --sh: #d81f26; --bg: #ffffff; --f: "Inter", "Helvetica Neue", Arial, system-ui, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--face); font-family: var(--f); padding: clamp(20px, 4vw, 56px); }
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: clamp(24px, 4vw, 48px); }
+h1 { font: 900 clamp(44px, 9vw, 120px)/.9 var(--f); letter-spacing: -.035em; }
+.kick { font: 400 13px var(--f); letter-spacing: .4em; text-transform: uppercase; color: #5b6574; margin-top: 14px; }
+.ctl { display: flex; gap: 14px; align-items: center; font: 600 12px var(--f); letter-spacing: .12em; text-transform: uppercase; color: #5b6574; }
+.ctl input[type=text] { width: 76px; font: 800 22px var(--f); text-align: center; padding: 6px; border: 1.5px solid #d6dbe2; border-radius: 10px; color: var(--face); }
+.ctl input[type=color] { width: 40px; height: 40px; border: 0; padding: 0; background: none; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: clamp(14px, 2vw, 26px); }
+figure { cursor: pointer; border-radius: 18px; padding: 22px 10px 18px; transition: background .2s, transform .2s; outline: none; }
+figure:hover, figure:focus-visible { background: #f5f7fa; transform: translateY(-2px); }
+figure[aria-pressed="true"] { background: #f0f3f7; box-shadow: inset 0 0 0 1.5px #d6dbe2; }
+.spec { position: relative; height: 230px; display: grid; place-items: center; }
+.glyph { position: relative; font: 900 200px/1 var(--f); }
+.glyph > span { position: absolute; left: 0; top: 0; white-space: nowrap; }
+.glyph > span.face { position: relative; color: var(--face); }
+.ell { position: absolute; left: 50%; border-radius: 50%; transform: translateX(-50%); }
+figcaption { text-align: center; font: 800 15px var(--f); letter-spacing: .02em; text-transform: uppercase; margin-top: 8px; }
+figcaption small { display: block; font: 400 12px/1.35 var(--f); letter-spacing: 0; text-transform: none; color: #6b7482; margin-top: 4px; }
+#code { position: sticky; bottom: 12px; margin-top: 28px; background: #101722; color: #e6edf6; border-radius: 16px; padding: 16px 18px; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; box-shadow: 0 20px 50px -20px rgba(16,23,34,.5); }
+#code b { color: #ff8a8f; font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { figure { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="grain" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/>
+    <feComponentTransfer in="n" result="m"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer>
+    <feComposite in="b" in2="m" operator="in"/>
+  </filter>
+</svg>
+<header>
+  <div><h1>Shadow types</h1><p class="kick">16 ways to give type depth, emphasis and mood</p></div>
+  <div class="ctl">
+    <label>Letter <input id="letter" type="text" maxlength="3" value="T" autocomplete="off"></label>
+    <label>Face <input id="cFace" type="color" value="#16202e"></label>
+    <label>Shadow <input id="cSh" type="color" value="#d81f26"></label>
+  </div>
+</header>
+<main id="grid" aria-label="Shadow treatments"></main>
+<pre id="code" aria-live="polite">Tap a card to see its CSS.</pre>
+<script>
+const SH = "var(--sh)", mix = (p) => `color-mix(in srgb, var(--sh) ${p}%, transparent)`;
+const steps = (n, f) => Array.from({ length: n }, (_, i) => f(i + 1)).join(", ");
+/* Each recipe: layers (back to front, the last one is the face) plus optional ellipse, and the CSS shown to the user. */
+const R = [
+  { n: "Close shadow", d: "Solid copy, small offset. Poster-crisp.", L: [{ color: SH, transform: "translate(-.06em,.06em)" }],
+    css: ".close { text-shadow: -.06em .06em 0 var(--sh); }" },
+  { n: "Cast shadow", d: "Copy skewed from the baseline, as if lit from one side.", L: [{ color: SH, transform: "skewX(28deg)", transformOrigin: "50% 86%" }],
+    css: ".cast::before { content: attr(data-text); position: absolute; inset: 0; color: var(--sh);\n  transform: skewX(28deg); transform-origin: 50% 86%; z-index: -1; }" },
+  { n: "Relief shadow", d: "Outline-only copy, offset. Light and technical.", L: [{ color: "transparent", WebkitTextStroke: `.018em ${SH}`, transform: "translate(-.07em,.07em)" }],
+    css: ".relief::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1;\n  color: transparent; -webkit-text-stroke: .018em var(--sh); transform: translate(-.07em,.07em); }" },
+  { n: "Split shadow", d: "Hatched copy. Print / risograph feel.", L: [{ color: "transparent", backgroundImage: `repeating-linear-gradient(135deg, ${SH} 0 .016em, transparent .016em .042em)`, WebkitBackgroundClip: "text", backgroundClip: "text", transform: "translate(-.08em,.08em)" }],
+    css: ".split::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1; color: transparent;\n  background: repeating-linear-gradient(135deg, var(--sh) 0 .016em, transparent .016em .042em);\n  -webkit-background-clip: text; background-clip: text; transform: translate(-.08em,.08em); }" },
+  { n: "Multi shadow", d: "Stepped copies that fade. Motion, echo.", F: { textShadow: `.05em .05em 0 ${mix(85)}, .1em .1em 0 ${mix(50)}, .15em .15em 0 ${mix(25)}` },
+    css: ".multi { text-shadow: .05em .05em 0 color-mix(in srgb, var(--sh) 85%, transparent),\n  .1em .1em 0 color-mix(in srgb, var(--sh) 50%, transparent), .15em .15em 0 color-mix(in srgb, var(--sh) 25%, transparent); }" },
+  { n: "Extruded shadow", d: "1-step copies stacked into a solid block. 3D.", F: { textShadow: steps(14, (i) => `${(i * 0.006).toFixed(3)}em ${(i * 0.006).toFixed(3)}em 0 color-mix(in srgb, var(--sh) ${100 - i * 2}%, #000)`) },
+    css: "/* 14 one-step layers, darkening with depth */\n.extruded { text-shadow: .006em .006em 0 var(--sh), .012em .012em 0 var(--sh), … .084em .084em 0 color-mix(in srgb, var(--sh) 72%, #000); }" },
+  { n: "Soft shadow", d: "Coloured blur under the letter. Warm, friendly.", F: { textShadow: `0 .03em .08em ${mix(90)}, 0 .07em .22em ${mix(50)}` },
+    css: ".soft { text-shadow: 0 .03em .08em color-mix(in srgb, var(--sh) 90%, transparent),\n  0 .07em .22em color-mix(in srgb, var(--sh) 50%, transparent); }" },
+  { n: "Long shadow", d: "45° trail that fades out. Flat-design classic.", L: [{ color: SH, padding: "0 .5em .5em 0", textShadow: steps(60, (i) => `${(i * 0.007).toFixed(3)}em ${(i * 0.007).toFixed(3)}em 0 ${SH}`), WebkitMaskImage: "linear-gradient(135deg, #000 30%, transparent 72%)", maskImage: "linear-gradient(135deg, #000 30%, transparent 72%)" }],
+    css: "/* one SOLID trail (60 steps of i*.007em), faded by a mask: translucent steps would stack into a solid block */\n.long::before { content: attr(data-text); position: absolute; left: 0; top: 0; padding: 0 .5em .5em 0; z-index: -1;\n  color: var(--sh); text-shadow: .007em .007em 0 var(--sh), .014em .014em 0 var(--sh), … .42em .42em 0 var(--sh);\n  mask-image: linear-gradient(135deg, #000 30%, transparent 72%); }" },
+  { n: "Outline shadow", d: "Paper-white gap between face and shadow. Sticker.", L: [{ color: SH, WebkitTextStroke: `.05em ${SH}`, transform: "translate(.045em,.045em)" }], F: { WebkitTextStroke: ".03em #fff", paintOrder: "stroke fill" },
+    css: ".outline { -webkit-text-stroke: .03em #fff; paint-order: stroke fill; }\n.outline::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1; color: var(--sh);\n  -webkit-text-stroke: .05em var(--sh); transform: translate(.045em,.045em); }" },
+  { n: "Inner shadow", d: "Darkness inside the edges, light in the middle.", F: { color: "transparent", backgroundImage: `radial-gradient(closest-side, ${SH} 25%, var(--face) 100%)`, WebkitBackgroundClip: "text", backgroundClip: "text" },
+    css: ".inner { color: transparent; background: radial-gradient(closest-side, var(--sh) 25%, var(--face));\n  -webkit-background-clip: text; background-clip: text; }" },
+  { n: "Glow shadow", d: "Thin light rim plus a coloured bloom. Neon, night.", F: { textShadow: `0 0 .008em #fff, 0 0 .015em #fff, 0 0 .05em ${SH}, 0 0 .13em ${SH}`, WebkitTextStroke: ".01em #ffd9db" },
+    css: ".glow { -webkit-text-stroke: .01em #ffd9db;\n  text-shadow: 0 0 .008em #fff, 0 0 .015em #fff, 0 0 .05em var(--sh), 0 0 .13em var(--sh); }" },
+  { n: "Stacked shadow", d: "Repeated outline copies. Retro, kinetic.", L: [3, 2, 1].map((k) => ({ color: "transparent", WebkitTextStroke: `.012em ${SH}`, transform: `translate(${k * 0.035}em,${k * 0.035}em)` })),
+    css: "/* three outline copies at .035em steps (extra spans or ::before/::after + one span) */\n.stack span { position: absolute; inset: 0; color: transparent; -webkit-text-stroke: .012em var(--sh); }\n.stack span:nth-child(1) { transform: translate(.035em,.035em); } /* … .07em, .105em */" },
+  { n: "Reflection shadow", d: "Mirrored copy fading into the floor. Glossy.", L: [{ color: SH, opacity: 0.55, transform: "scaleY(-1)", transformOrigin: "50% 86%", WebkitMaskImage: "linear-gradient(transparent 62%, #000)", maskImage: "linear-gradient(transparent 62%, #000)" }],
+    css: ".reflect::after { content: attr(data-text); position: absolute; inset: 0; color: var(--sh); opacity: .55;\n  transform: scaleY(-1); transform-origin: 50% 86%; mask-image: linear-gradient(transparent 62%, #000); }" },
+  { n: "Base shadow", d: "A solid ellipse the letter stands on.", E: { width: ".86em", height: ".1em", top: ".815em", background: SH },
+    css: ".base::after { content: \"\"; position: absolute; left: 50%; top: .815em; width: .86em; height: .1em;\n  border-radius: 50%; background: var(--sh); transform: translateX(-50%); z-index: -1; }" },
+  { n: "Floating shadow", d: "Blurred ellipse with a gap. The letter hovers.", E: { width: ".95em", height: ".09em", top: ".9em", background: SH, filter: "blur(.04em)", opacity: 0.8 },
+    css: ".float::after { content: \"\"; position: absolute; left: 50%; top: .9em; width: .95em; height: .09em; border-radius: 50%;\n  background: var(--sh); filter: blur(.04em); opacity: .8; transform: translateX(-50%); }" },
+  { n: "Texture shadow", d: "Sprayed, grainy shadow. Hand-made, street.", L: [{ color: SH, transform: "translate(.07em,.05em)", filter: "url(#grain)" }],
+    css: "/* SVG filter: blurred copy masked by thresholded noise */\n<filter id=\"grain\"><feTurbulence type=\"fractalNoise\" baseFrequency=\".9\" result=\"n\"/>\n  <feGaussianBlur in=\"SourceGraphic\" stdDeviation=\"9\" result=\"b\"/>\n  <feComponentTransfer in=\"n\" result=\"m\"><feFuncA type=\"discrete\" tableValues=\"0 0 1 1\"/></feComponentTransfer>\n  <feComposite in=\"b\" in2=\"m\" operator=\"in\"/></filter>\n.texture::before { … color: var(--sh); transform: translate(.07em,.05em); filter: url(#grain); }" },
+];
+
+const grid = document.getElementById("grid"), code = document.getElementById("code"), letter = document.getElementById("letter");
+const glyphs = [];
+function span(text, style, cls) { const s = document.createElement("span"); s.textContent = text; if (cls) s.className = cls; Object.assign(s.style, style || {}); return s; }
+function fill(g, r, txt) {
+  g.replaceChildren();
+  (r.L || []).forEach((st) => g.appendChild(span(txt, st)));
+  if (r.E) { const e = document.createElement("i"); e.className = "ell"; Object.assign(e.style, r.E); g.appendChild(e); }
+  g.appendChild(span(txt, r.F, "face"));
+}
+R.forEach((r, i) => {
+  const fig = document.createElement("figure"); fig.tabIndex = 0; fig.setAttribute("role", "button"); fig.setAttribute("aria-pressed", "false");
+  const spec = document.createElement("div"); spec.className = "spec"; const g = document.createElement("div"); g.className = "glyph"; spec.appendChild(g);
+  const cap = document.createElement("figcaption"); cap.textContent = r.n; const sm = document.createElement("small"); sm.textContent = r.d; cap.appendChild(sm);
+  fig.append(spec, cap); grid.appendChild(fig); glyphs.push([g, r]);
+  const show = () => { grid.querySelectorAll("figure").forEach((f) => f.setAttribute("aria-pressed", "false")); fig.setAttribute("aria-pressed", "true");
+    code.replaceChildren(); const b = document.createElement("b"); b.textContent = `/* ${r.n} */\n`; code.append(b, document.createTextNode(r.css)); };
+  fig.addEventListener("click", show); fig.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); show(); } });
+});
+function redraw() { const txt = (letter.value.replace(/[^\p{L}\p{N}&?!]/gu, "").slice(0, 3)) || "T"; glyphs.forEach(([g, r]) => fill(g, r, txt));
+  const sz = txt.length > 1 ? 200 / (0.55 + txt.length * 0.55) : 200; glyphs.forEach(([g]) => { g.style.fontSize = `${Math.round(sz)}px`; }); }
+letter.addEventListener("input", redraw);
+document.getElementById("cFace").addEventListener("input", (e) => document.documentElement.style.setProperty("--face", e.target.value));
+document.getElementById("cSh").addEventListener("input", (e) => document.documentElement.style.setProperty("--sh", e.target.value));
+redraw();
+</script>
+</body>
+</html>
