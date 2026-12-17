@@ -35,6 +35,7 @@ Start from the assets; don't rebuild them:
 | `references/palettes.md` | 60/30/10 palettes for new themes |
 | `references/micro-interactions.md` | Specs for 30 control and feedback interactions (toggle, checkbox, like, toast, modal, error, ...) |
 | `assets/transitions.js` + `transitions.html` | Ten high-craft transitions: ink-blot dark-mode wipe, number odometer, text decode, drag lift, avatar fan-out, toast stack, swipe actions, checkmark draw, carousel depth, delete collapse |
+| `assets/password-sling.js` + `password-sling.html` | Signup password field that slings weak passwords away and turns a strong one into spinner, check and portal |
 
 Serve the demo over HTTP to view it (`python3 -m http.server` in `assets/`): ES modules don't load
 from `file://`.
@@ -98,6 +99,24 @@ From a reel titled "AI won't do these unless you ask", rebuilt in `assets/transi
 | Checkmark draw | `drawCheck(svg)` | ring draws 600 ms, then tick 380 ms, then a 6% pop |
 | Carousel depth | `depthCarousel(track)` | centre sharp; sides scale .86/.72, blur 2.5/5px, fade |
 | Delete collapse | `deleteCollapse(li)` | red flush, slide and blur out, then height folds and the list closes the gap |
+
+## Signature moment: the password sling
+
+From a reel, "This password field throws out weak passwords" (`assets/password-sling.js`, demo
+`password-sling.html`, "court" look: deep court blue, lime `#C8F000` action, blurred court photo).
+Use it as the one memorable moment of a signup flow:
+
+- **While typing:** live hint ("Weak. Add 2 more words." → "Strong. Long beats clever."); the field
+  border turns red or green.
+- **Weak submit** `throwOut(input)`: the underline bends into a slingshot (420 ms), the bullets
+  slide into the sag, a beat, then it snaps back (damped spring) and flings them off-screen with
+  gravity (1.4 s). The field empties: "Thrown out: too common. Try 3 or 4 words."
+- **Strong submit** `launch(input, card, next)`: the button spins ("Creating account"), the card
+  blurs away, the bullets gather on a green smile curve, wrap into a spinning ring, the ring closes
+  and a tick draws, then the circle grows into a portal that reveals the next screen.
+
+The idea to reuse: **let the data itself become the animation** (the password's own dots are the
+particles, the spinner and the check). That is what makes it feel crafted rather than decorated.
 
 ## Themes
 
