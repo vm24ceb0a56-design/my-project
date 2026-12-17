@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Slide 7 · Inside an AI chip</title>
+<style>
+  @font-face { font-family: UI; src: url("../esdm-common/fonts/Inter.ttf"); font-weight: 100 900; }
+  @font-face { font-family: Heavy; src: url("../esdm-common/fonts/ArchivoBlack.ttf"); }
+  @font-face { font-family: Mono; src: url("../esdm-common/fonts/JetBrainsMono.ttf"); font-weight: 100 900; }
+  html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{width:min(100vw,calc(100vh*16/9));aspect-ratio:16/9;display:block}
+</style></head><body><canvas id="c"></canvas>
+<script>
+// Render with --root at the project folder (the page loads ../esdm-common). Page contract: renderAt(t), TOTAL, ready, EVENTS, ?t=, ?scale=.
+const W = 1920, H = 1080, q = new URLSearchParams(location.search), SCALE = parseFloat(q.get('scale') || '1');
+const cv = document.getElementById('c'); cv.width = W * SCALE; cv.height = H * SCALE; const ctx = cv.getContext('2d'); let PX = SCALE;
+</script>
+<script src="../esdm-common/kit.js"></script>
+<script>
+// ── Beat times (seconds). Estimated from the script; re-sync to Slide07.mp3 by editing this block only. ──
+const B = {
+  label: 0.15, labelRule: [0.10, 0.90], question: 0.40, chip: 1.00, chipLit: 2.10, dive1: [2.55, 3.35],
+  lead2: 3.40, title2: 3.95, brackets: [3.55, 4.25], wDigits: 4.00, xDigits: 4.75, yDigits: 5.25, out2: 5.95,
+  row: 6.05, heavy: [6.35, 6.95, 7.55], sum: [6.30, 6.50, 6.55, 6.75, 6.80, 7.00, 7.05, 7.30, 7.40], millions: 8.25, scan: [8.0, 9.35],
+  collapse: [9.30, 10.10], mac: 9.85, tile: [11.0, 12.5], waves: 12.4, top4: 11.6, cap4: 12.1, macDef: 13.6, dive2: [16.9, 17.7],
+  head5: 17.85, rows: [18.0, 18.9, 19.6], dim32: 20.2, power: 21.0, area: 21.6, out5: 22.85, toProc: [22.9, 23.8],
+  mem: [24.0, 24.7], path: [24.6, 25.2], head6: 24.6, wall: [25.4, 26.0], packets: 24.9, bars: 27.0, moving: [27.2, 30.2], compute: [27.2, 27.9], out6: 30.45,
+  move7: [30.7, 31.7], base: [30.9, 31.5], head7: 31.0, sub7: 31.85, towers: [31.3, 32.0], lanes: [33.0, 33.4], hbmLabel: 33.2, fast: 33.4,
+  out7: 35.6, shrink: [35.8, 36.6], top8: 36.1, rows8: [36.3, 36.9, 37.5],
+  END: 39.1,
+};
+const DIVE_ZOOM = 18, CENTER = [960, 540];
+
+// ── Camera: forward only. Two dives (into the chip core, into one MAC), each hidden by its own light, then a gentle push. ──
+function camera(t) {
+  const [a0, a1] = B.dive1, [b0, b1] = B.dive2;
+  if (t < a0) return { s: 1 + 0.03 * t / a0, f: CENTER };
+  if (t < a1) { const k = prog(t, a0, a1), m = sine(Math.min(1, k * 1.6)); return { s: 1.03 * Math.exp(Math.log(DIVE_ZOOM) * Math.pow(k, 2.2)), f: [960, lerp(540, CHIP.y, m)] }; }
+  const ease = (from, to) => 0.93 + 0.07 * outCubic(prog(t, from, from + 1.2)) + 0.03 * prog(t, from, to);
+  if (t < b0) return { s: ease(a1, b0), f: CENTER };
+  if (t < b1) { const k = prog(t, b0, b1); return { s: ease(a1, b0) * Math.exp(Math.log(DIVE_ZOOM) * Math.pow(k, 2.2)), f: CENTER }; }
+  return { s: ease(b1, B.END) + 0.01 * prog(t, b1, B.END), f: CENTER };
+}
+const floodAt = (t, end) => t < end ? sine(prog(t, end - 0.3, end)) : 1 - sine(prog(t, end, end + 0.6));
+
+// ── Small helpers ──
+const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const digit = (id, t, settle, v) => t >= settle ? String(v) : String(Math.floor(hash(id * 31 + Math.floor(t * 18)) * 9) + 1);
+const mixHex = (a, b, k) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), A = p(a), Bc = p(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, Bc[i], clamp01(k)))).join(',')})`; };
+function group(cx, cy, s, a, fn) { if (a <= 0.003 || s <= 0.001) return; ctx.save(); ctx.globalAlpha *= a; ctx.translate(cx, cy); ctx.scale(s, s); ctx.translate(-cx, -cy); fn(); ctx.restore(); }
+function mono(t, text, x, y, size, t0, { color = C.soft, align = 'center', a = 1, weight = 500 } = {}) {
+  const k = outCubic(prog(t, t0, t0 + 0.35)) * a; if (k <= 0) return;
+  ctx.save(); ctx.globalAlpha *= k; ctx.font = `${weight} ${size}px Mono`; ctx.fillStyle = color; ctx.textAlign = align; ctx.fillText(text, x, y); ctx.restore();
+}
+function mac(x, y, s, lit = 0, detail = 0, a = 1) {   // one MAC unit: a rounded square; up close it shows × and +
+  if (a <= 0.003 || s <= 0.5) return; ctx.save(); ctx.globalAlpha *= a; ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, s * 0.2);
+  ctx.fillStyle = mixHex('#151126', '#5B3FC4', lit); ctx.fill(); ctx.strokeStyle = mixHex('#4A4268', '#B9A2FF', lit); ctx.lineWidth = Math.max(1.2, s * 0.025); ctx.stroke();
+  if (detail > 0) { ctx.globalAlpha *= detail; ctx.font = `500 ${s * 0.3}px Mono`; ctx.fillStyle = C.white; ctx.textAlign = 'center'; ctx.fillText('×', x - s * 0.18, y + s * 0.1); ctx.fillStyle = C.violet; ctx.fillText('+', x + s * 0.18, y + s * 0.1); }
+  ctx.restore();
+}
+
+// ── Shot 1: the question and the chip (0 – 3.35) ──
+const CHIP = { x: 960, y: 720, s: 150 };
+function shot1(t) {
+  const kr = outExpo(prog(t, ...B.labelRule)), x1 = lerp(760, 1160, kr);
+  if (kr > 0) { poly([[760, 322], [x1, 322]], 2, C.line, 2); laser(x1, 322, 1 - prog(t, 1.4, 2.0)); }
+  label(t, '07 · ELECTRONICS IN AI', 960, 302, B.label);
+  words(t, L.q1, { y: 450, size: 76, t0: B.question, st: 0.09 });
+  words(t, L.q2, { y: 540, size: 76, t0: B.question + 0.55, st: 0.12 });
+  const kc = outCubic(prog(t, B.chip, B.chip + 0.5)); if (kc <= 0) return;
+  group(CHIP.x, CHIP.y, lerp(0.9, 1, kc), kc, () => chipIcon(t, CHIP.x, CHIP.y, CHIP.s, { pins: B.chip + 0.1, lit: sine(prog(t, B.chipLit, B.dive1[0] + 0.2)) }));
+}
+
+// ── Shots 2–3: matrix multiplication, then one row as a written sum (3.35 – 10.1) ──
+const WM = [[1, 4, 7, 1], [8, 2, 5, 8], [6, 9, 3, 6], [4, 7, 1, 4]], XV = [1, 8, 6, 4], YV = WM.map(r => r.reduce((s, v, i) => s + v * XV[i], 0));
+const CELL = 68, MT = 412, MXW = 650, MXX = 1012, MXY = 1166, YW = 104;
+function bracket(x, w, k, color = C.line) {   // both brackets of a matrix, drawn top to bottom
+  const h = CELL * 4, y0 = MT - 6, y1 = MT + h + 6, L = densify([[x + 14, y0], [x, y0], [x, y1], [x + 14, y1]], 30), R = densify([[x + w - 14, y0], [x + w, y0], [x + w, y1], [x + w - 14, y1]], 30);
+  for (const P of [L, R]) { const p = partial(P, k); poly(p, p.length, color, 2.4); }
+  return partial(R, k).pop();
+}
+function rowAt(t) {
+  if (t < B.row) return -1; if (t < B.scan[0]) return 1;
+  return Math.floor(1 + 14 * Math.pow(prog(t, ...B.scan), 2)) % 4;   // the highlight steps down the matrix faster and faster
+}
+function matrixScene(t) {
+  const out = { tOut: B.out2, stOut: 0.03 };
+  words(t, L.lead2, { y: 214, size: 34, t0: B.lead2, st: 0.06, colors: [C.soft, C.dim], ...out });
+  words(t, L.title2, { y: 300, size: 76, t0: B.title2, st: 0.12, ...out });
+  const kb = inOutCubic(prog(t, ...B.brackets)); if (kb <= 0) return;
+  const tips = [bracket(MXW, CELL * 4, kb), bracket(MXX, CELL, prog(t, B.brackets[0] + 0.2, B.brackets[1] + 0.2)), bracket(MXY, YW, prog(t, B.brackets[0] + 0.4, B.brackets[1] + 0.4))];
+  tips.forEach((p, i) => laser(...p, (1 - prog(t, B.brackets[1] + 0.2 * i, B.brackets[1] + 0.2 * i + 0.4)) * (kb > 0 ? 1 : 0), 0.7));
+  const r = rowAt(t), hl = r >= 0 ? 1 - prog(t, B.collapse[0], B.collapse[0] + 0.2) : 0;
+  if (r >= 0) {   // the active row and the input column
+    ctx.save(); ctx.globalAlpha *= 0.9 * hl; ctx.fillStyle = 'rgba(124,92,224,0.18)'; ctx.strokeStyle = C.violet; ctx.lineWidth = 1.6;
+    for (const [x, w, y, h] of [[MXW + 4, CELL * 4 - 8, MT + r * CELL + 4, CELL - 8], [MXX + 4, CELL - 8, MT + 4, CELL * 4 - 8], [MXY + 4, YW - 8, MT + r * CELL + 4, CELL - 8]]) { ctx.beginPath(); ctx.roundRect(x, y, w, h, 10); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.save(); ctx.textAlign = 'center'; ctx.font = '500 40px Mono';
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const t0 = B.wDigits + j * 0.12; if (t < t0) continue; ctx.globalAlpha = outCubic(prog(t, t0, t0 + 0.25));
+    ctx.fillStyle = i === r ? '#CDB9FF' : '#C9C4E0'; ctx.fillText(digit(i * 4 + j, t, t0 + 0.35, WM[i][j]), MXW + j * CELL + CELL / 2, MT + i * CELL + CELL * 0.66);
+  }
+  for (let i = 0; i < 4; i++) {
+    const tx = B.xDigits + i * 0.06, ty = B.yDigits + i * 0.08;
+    if (t >= tx) { ctx.globalAlpha = outCubic(prog(t, tx, tx + 0.25)); ctx.fillStyle = r >= 0 ? '#CDB9FF' : '#C9C4E0'; ctx.fillText(digit(40 + i, t, tx + 0.3, XV[i]), MXX + CELL / 2, MT + i * CELL + CELL * 0.66); }
+    if (t >= ty) {
+      const hit = i === 1 && t > B.sum[8] ? Math.exp(-(t - B.sum[8]) * 3) : 0; ctx.globalAlpha = outCubic(prog(t, ty, ty + 0.25));
+      ctx.fillStyle = i === r ? '#E4DAFF' : '#C9C4E0'; ctx.shadowColor = 'rgba(150,110,255,0.9)'; ctx.shadowBlur = 24 * PX * hit;
+      ctx.fillText(t < ty + 0.4 ? digit(50 + i, t, 1e9, 0) + digit(60 + i, t, 1e9, 0) : String(YV[i]), MXY + YW / 2, MT + i * CELL + CELL * 0.66); ctx.shadowBlur = 0;
+    }
+  }
+  ctx.restore();
+  const ko = outCubic(prog(t, B.brackets[1], B.brackets[1] + 0.4));
+  if (ko > 0) { ctx.save(); ctx.globalAlpha *= ko; ctx.font = '400 46px UI'; ctx.fillStyle = C.soft; ctx.textAlign = 'center'; ctx.fillText('×', (MXW + CELL * 4 + MXX) / 2, MT + CELL * 2 + 15); ctx.fillText('=', (MXX + CELL + MXY) / 2, MT + CELL * 2 + 15); ctx.restore(); }
+  label(t, 'WEIGHTS', MXW + CELL * 2, MT + CELL * 4 + 58, B.wDigits + 0.3, 'center', 1 - prog(t, B.row, B.row + 0.4));
+  label(t, 'INPUT', MXX + CELL / 2, MT + CELL * 4 + 58, B.xDigits, 'center', 1 - prog(t, B.row, B.row + 0.4));
+  label(t, 'OUTPUT', MXY + YW / 2, MT + CELL * 4 + 58, B.yDigits, 'center', 1 - prog(t, B.row, B.row + 0.4));
+  // shot 3: multiply → add → repeat, the written sum, "× millions of times"
+  let x = 960 - L.heavyW / 2;
+  L.heavy.forEach((Lh, i) => {
+    words(t, Lh, { y: 260, size: 72, t0: B.heavy[i], dur: 0.5, rise: 22, blur: 12, align: 'left', x, skew: -7, skewIn: -12 });
+    x += Lh.tw;
+    if (i < 2) { const k = outCubic(prog(t, B.heavy[i + 1] - 0.15, B.heavy[i + 1] + 0.2)); if (k > 0) { const ax = x + 30, ay = 236; poly([[ax, ay], [ax + 50 * k, ay]], 2, C.violet, 4); arrowHead(ax + 50 * k, ay, k); } x += 110; }
+  });
+  words(t, L.millions, { y: 336, size: 38, t0: B.millions, st: 0.08 });
+  words(t, L.sum, { y: 840, size: 44, times: B.sum, dur: 0.35, rise: 10, blur: 6, colors: ['#E8E4F7', '#B9B3D0'] });
+}
+function arrowHead(x, y, a) { ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = C.violet; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 14, y - 12); ctx.lineTo(x, y); ctx.lineTo(x - 14, y + 12); ctx.stroke(); ctx.restore(); }
+
+// ── Shot 4: one MAC becomes the MAC array (9.85 – 17.7) ──
+const STEP = 54, CS = 40, GI = 14, GJ = 6;
+function arrayScene(t) {
+  const kg = outCubic(prog(t, B.mac, B.mac + 0.6)), kt = inOutCubic(prog(t, ...B.tile)), s = lerp(130, CS, kt) * kg;
+  const center = Math.max(0.35 * (1 - kt), sine(prog(t, 16.2, B.dive2[0] + 0.1)));   // the first MAC glows, then glows again just before the dive into it
+  for (let j = -GJ; j <= GJ; j++) for (let i = -GI; i <= GI; i++) {
+    if (!i && !j) continue; const d = Math.max(Math.abs(i), Math.abs(j) * 1.6), ta = B.tile[0] + 0.15 + d * 0.085, k = outCubic(prog(t, ta, ta + 0.35)); if (k <= 0) continue;
+    const px = 960 + i * STEP, py = 540 + j * STEP, edge = clamp01(1.25 - Math.hypot((px - 960) / 860, (py - 540) / 380));
+    const ph = (i + j) * 0.42 - (t - B.waves) * 5.2, wave = t > B.waves ? Math.pow(Math.max(0, Math.cos(ph)), 10) * prog(t, B.waves, B.waves + 0.6) : 0;
+    mac(px, py, CS * lerp(0.6, 1, k), wave, 0, k * edge);
+  }
+  mac(960, 540, s, center, 1 - kt, kg);
+  mono(t, 'MAC', 960, 540 + 110, 26, B.mac + 0.4, { color: C.soft, a: 1 - prog(t, B.tile[0], B.tile[0] + 0.3), weight: 600 });
+  label(t, 'AI ACCELERATOR · MAC ARRAY', 960, 190, B.top4);
+  words(t, L.cap4, { y: 952, size: 40, t0: B.cap4, st: 0.07 });
+  label(t, 'MAC = MULTIPLY-ACCUMULATE', 960, 1004, B.macDef);
+}
+
+// ── Shot 5: lower precision (17.7 – 23.8) ──
+const BIT_W = 30, BIT_S = 38, ROW_X = 470, ROW_Y = [330, 440, 550], ROW_H = 54;
+function bitsScene(t) {
+  const out = { tOut: B.out5, stOut: 0.03 }, fade = 1 - prog(t, B.out5, B.out5 + 0.45);
+  words(t, L.head5, { y: 210, size: 64, t0: B.head5, st: 0.12, ...out });
+  ['32-bit', '16-bit', '8-bit'].forEach((txt, r) => {
+    const k = outCubic(prog(t, B.rows[r], B.rows[r] + 0.4)) * fade * (r === 0 ? lerp(1, 0.55, prog(t, B.dim32, B.dim32 + 0.5)) : 1); if (k <= 0) return;
+    ctx.save(); ctx.globalAlpha *= k; ctx.font = `600 34px UI`; ctx.textAlign = 'right'; ctx.fillStyle = r === 2 ? C.violet : r === 1 ? C.white : C.muted; ctx.fillText(txt, ROW_X - 30, ROW_Y[r] + 39); ctx.restore();
+  });
+  for (let i = 0; i < 32; i++) {   // 32 cells; the first 16 drop to the 16-bit row, then the first 8 drop to the 8-bit row
+    const x = ROW_X + i * BIT_S, k0 = outCubic(prog(t, B.rows[0] + i * 0.02, B.rows[0] + i * 0.02 + 0.25)); if (k0 <= 0) continue;
+    const dim = lerp(1, 0.55, prog(t, B.dim32, B.dim32 + 0.5));
+    bit(x, ROW_Y[0], '#2C2546', '#4A4268', k0 * fade * dim);
+    if (i < 16) { const k = inOutCubic(prog(t, B.rows[1] + i * 0.025, B.rows[1] + i * 0.025 + 0.35)); if (k > 0) bit(x, lerp(ROW_Y[0], ROW_Y[1], k), '#4E3B9A', '#7C5CE0', fade * clamp01(k * 3)); }
+    if (i < 8) { const k = inOutCubic(prog(t, B.rows[2] + i * 0.035, B.rows[2] + i * 0.035 + 0.35)); if (k > 0) bit(x, lerp(ROW_Y[1], ROW_Y[2], k), '#7C5CE0', '#C6B3FF', fade * clamp01(k * 3)); }
+  }
+  // less power: a bar that shrinks; less area: a MAC that shrinks
+  words(t, L.power, { y: 720, size: 38, t0: B.power, st: 0.1, x: 700, ...out });
+  const kp = outCubic(prog(t, B.power + 0.1, B.power + 0.5)) * fade;
+  if (kp > 0) {
+    ctx.save(); ctx.globalAlpha *= kp; ctx.fillStyle = '#2C2546'; ctx.beginPath(); ctx.roundRect(520, 760, 360, 18, 9); ctx.fill();
+    ctx.fillStyle = C.violet; ctx.shadowColor = 'rgba(150,110,255,0.7)'; ctx.shadowBlur = 12 * PX; ctx.beginPath(); ctx.roundRect(520, 760, lerp(360, 150, inOutCubic(prog(t, B.power + 0.4, B.power + 1.2))), 18, 9); ctx.fill(); ctx.restore();
+  }
+  words(t, L.area, { y: 720, size: 38, t0: B.area, st: 0.1, x: 1240, ...out });
+  const ka = outCubic(prog(t, B.area + 0.1, B.area + 0.5)), sa = lerp(120, 56, inOutCubic(prog(t, B.area + 0.4, B.area + 1.2)));
+  if (ka > 0) { ctx.save(); ctx.globalAlpha *= ka * fade; ctx.strokeStyle = '#4A4268'; ctx.setLineDash([6, 6]); ctx.lineWidth = 2; ctx.strokeRect(1240 - 60, 820 - 60, 120, 120); ctx.restore(); }
+  const kv = inOutCubic(prog(t, ...B.toProc)), px = lerp(1240, PROC.x, kv), py = lerp(820, PROC.y, kv), ps = lerp(sa, PROC.s, kv);
+  if (ka > 0 && t < B.toProc[1]) mac(px, py, ps, 1 - kv * 0.85, 0, ka);   // the small MAC flies left and grows into the processor
+}
+function bit(x, y, fill, stroke, a) { if (a <= 0.003) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = fill; ctx.strokeStyle = stroke; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.roundRect(x, y, BIT_W, ROW_H, 6); ctx.fill(); ctx.stroke(); ctx.restore(); }
+
+// ── Shots 6–8: the memory wall, HBM beside the processor, summary (23.8 – end) ──
+const PROC = { x: 520, y: 540, s: 260 }, MEM = { x: 1400, y: 540, s: 200 }, BASE_Y = 690, TOWER_X = [980, 1170], DIE_W = 150, DIE_H = 12, DIE_STEP = 16, DIES = 8;
+function procBlock(t, x, y, s, a = 1, flow = 0) {
+  if (a <= 0.003) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = '#15112A'; ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, 12); ctx.fill(); ctx.stroke(); ctx.restore();
+  const st = s / 4.6, cs = st * 0.72;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) mac(x + (i - 1.5) * st, y + (j - 1.5) * st, cs, flow * Math.pow(Math.max(0, Math.cos((i + j) * 0.8 - t * 5)), 8), 0, a);
+}
+function die(x, y, w, a, top) {   // one memory die, seen slightly from above
+  if (a <= 0.003) return; ctx.save(); ctx.globalAlpha *= a; const dx = 26, dy = 12;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + dx, y - dy); ctx.lineTo(x + dx + w, y - dy); ctx.lineTo(x + w, y); ctx.closePath(); ctx.fillStyle = top ? '#2A2050' : '#1A1430'; ctx.fill(); ctx.strokeStyle = top ? C.violet : '#6C63A0'; ctx.lineWidth = 1.4; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + w, y); ctx.lineTo(x + w + dx, y - dy); ctx.lineTo(x + w + dx, y - dy + DIE_H); ctx.lineTo(x + w, y + DIE_H); ctx.closePath(); ctx.fillStyle = '#0F0C1C'; ctx.fill(); ctx.strokeStyle = '#4A4268'; ctx.stroke();
+  ctx.beginPath(); ctx.rect(x, y, w, DIE_H); ctx.fillStyle = '#120E22'; ctx.fill(); ctx.stroke(); ctx.restore();
+}
+function packet(x, y, a, s = 14) { if (a <= 0.003) return; ctx.save(); ctx.globalAlpha *= a; ctx.fillStyle = C.violet; ctx.shadowColor = 'rgba(150,110,255,0.9)'; ctx.shadowBlur = 14 * PX; ctx.beginPath(); ctx.roundRect(x - s / 2, y - s / 2, s, s, 4); ctx.fill(); ctx.restore(); }
+function memoryScene(t) {
+  // summary move: the whole diagram shrinks and slides left; three rows land on the right
+  const km = inOutCubic(prog(t, ...B.shrink));
+  ctx.save(); ctx.translate(lerp(0, -340, km), lerp(0, -70, km)); ctx.translate(970, 600); ctx.scale(lerp(1, 0.86, km), lerp(1, 0.86, km)); ctx.translate(-970, -600);
+  diagram(t);
+  ctx.restore();
+  label(t, '07 · INSIDE AN AI CHIP', 960, 200, B.top8);
+  L.rows8.forEach(([a, b], i) => {
+    const y = 400 + i * 140, t0 = B.rows8[i], k = outCubic(prog(t, t0, t0 + 0.4));
+    if (k > 0) { ctx.save(); ctx.globalAlpha *= k; ctx.fillStyle = C.violet; ctx.shadowColor = 'rgba(150,110,255,0.8)'; ctx.shadowBlur = 10 * PX; ctx.beginPath(); ctx.arc(1130, y - 13, 7, 0, 7); ctx.fill(); ctx.restore(); }
+    words(t, a, { y, size: 46, t0, st: 0.08, align: 'left', x: 1160 });
+    words(t, b, { y: y + 52, size: 30, t0: t0 + 0.2, st: 0.04, align: 'left', x: 1160, colors: [C.soft, C.dim] });
+  });
+}
+function diagram(t) {
+  const o6 = 1 - prog(t, B.out6, B.out6 + 0.45), out6 = { tOut: B.out6, stOut: 0.03 }, out7 = { tOut: B.out7, stOut: 0.03 };
+  words(t, L.head6, { y: 210, size: 64, t0: B.head6, st: 0.12, ...out6 });
+  const kmv = inOutCubic(prog(t, ...B.move7));
+  // the processor (arrives from shot 5 as the flying MAC), later moves onto the base
+  const px = lerp(PROC.x, 780, kmv), py = lerp(PROC.y, 570, kmv), ps = lerp(PROC.s, 230, kmv);
+  procBlock(t, px, py, ps, prog(t, B.toProc[1] - 0.15, B.toProc[1] + 0.1), t > B.fast ? 1 : 0.35);
+  label(t, 'PROCESSOR', px, py + ps / 2 + 48, B.toProc[1], 'center', 1 - prog(t, B.move7[0], B.move7[0] + 0.3));
+  // memory far away, drawn by a laser, then it moves in and turns into the first HBM tower
+  const memA = 1 - prog(t, B.towers[0], B.towers[0] + 0.4), mx = lerp(MEM.x, TOWER_X[0] + DIE_W / 2 + 13, kmv), my = lerp(MEM.y, BASE_Y - 60, kmv);
+  if (t > B.mem[0] && memA > 0) {
+    const k = inOutCubic(prog(t, ...B.mem)), tip = drawRect(mx - MEM.s / 2, my - MEM.s / 2, MEM.s, MEM.s, k, C.line, 2);
+    if (tip && k < 1) laser(...tip, 1, 0.8);
+    ctx.save(); ctx.globalAlpha *= prog(t, B.mem[1] - 0.2, B.mem[1] + 0.2) * memA; ctx.strokeStyle = '#6C63A0'; ctx.lineWidth = 1.5;
+    for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.moveTo(mx - MEM.s / 2 + 22, my - MEM.s / 2 + i * MEM.s / 6); ctx.lineTo(mx + MEM.s / 2 - 22, my - MEM.s / 2 + i * MEM.s / 6); ctx.stroke(); } ctx.restore();
+    label(t, 'MEMORY', mx, my + MEM.s / 2 + 48, B.mem[1], 'center', 1 - prog(t, B.move7[0], B.move7[0] + 0.3));
+  }
+  // the long path, the wall, and packets that crawl and stall
+  const kp = inOutCubic(prog(t, ...B.path)); if (kp > 0 && o6 > 0) {
+    ctx.save(); ctx.globalAlpha *= o6; ctx.setLineDash([6, 10]); poly([[650, 540], [lerp(650, 1300, kp), 540]], 2, '#8F88B0', 2); ctx.restore();
+    const kw = outCubic(prog(t, ...B.wall)); if (kw > 0) {
+      ctx.save(); ctx.globalAlpha *= o6 * 0.9; const h = 300 * kw, g = ctx.createLinearGradient(0, 540 - h / 2, 0, 540 + h / 2);
+      g.addColorStop(0, 'rgba(167,139,250,0)'); g.addColorStop(0.5, 'rgba(167,139,250,0.55)'); g.addColorStop(1, 'rgba(167,139,250,0)'); ctx.fillStyle = g; ctx.shadowColor = 'rgba(150,110,255,0.8)'; ctx.shadowBlur = 24 * PX; ctx.fillRect(968, 540 - h / 2, 14, h); ctx.restore();
+    }
+    for (let n = 0; n < 9; n++) {
+      const s0 = B.packets + n * 0.7, u = prog(t, s0, s0 + 3.6); if (u <= 0 || u >= 1) continue;
+      const f = u < 0.4 ? sine(u / 0.4) * 0.5 : u < 0.62 ? 0.5 : 0.5 + sine((u - 0.62) / 0.38) * 0.5;   // stalls at the wall
+      packet(lerp(1300, 650, f), 540, o6 * Math.sin(Math.PI * u) * 1.2);
+    }
+  }
+  // energy bars: moving data keeps growing after computing has stopped
+  if (t > B.bars && o6 > 0) {
+    words(t, L.moving, { y: 872, size: 30, t0: B.bars, st: 0.06, align: 'right', x: 760, colors: [C.soft, C.dim], ...out6 });
+    words(t, L.computing, { y: 938, size: 30, t0: B.bars + 0.15, st: 0.06, align: 'right', x: 760, colors: [C.soft, C.dim], ...out6 });
+    ctx.save(); ctx.globalAlpha *= o6; ctx.fillStyle = C.violet; ctx.shadowColor = 'rgba(150,110,255,0.7)'; ctx.shadowBlur = 12 * PX;
+    ctx.beginPath(); ctx.roundRect(790, 852, Math.max(1, 700 * sine(prog(t, ...B.moving))), 20, 10); ctx.fill(); ctx.shadowBlur = 0; ctx.fillStyle = '#6C63A0';
+    ctx.beginPath(); ctx.roundRect(790, 918, Math.max(1, 120 * outCubic(prog(t, ...B.compute))), 20, 10); ctx.fill(); ctx.restore();
+  }
+  // shot 7: base, HBM towers, short wide lanes, fast packets
+  words(t, L.head7, { y: 210, size: 64, t0: B.head7, st: 0.12, ...out7 });
+  words(t, L.sub7, { y: 276, size: 34, t0: B.sub7, st: 0.06, colors: [C.soft, C.dim], ...out7 });
+  const kbase = inOutCubic(prog(t, ...B.base)); if (kbase > 0) {
+    const tip = drawRect(520, BASE_Y, 880, 24, kbase, '#6C63A0', 1.6); if (tip && kbase < 1) laser(...tip, 1, 0.7);
+    label(t, 'PROCESSOR', 780, 770, B.base[1], 'center');
+  }
+  TOWER_X.forEach((tx, ti) => {
+    for (let d = 0; d < DIES; d++) {
+      const t0 = B.towers[ti] + d * 0.13, k = outCubic(prog(t, t0, t0 + 0.35)); if (k <= 0) continue;
+      die(tx, BASE_Y - DIE_H - d * DIE_STEP - (1 - k) * 40, DIE_W, k, d === DIES - 1);
+    }
+    label(t, 'HBM', tx + DIE_W / 2 + 13, BASE_Y - DIE_H - DIES * DIE_STEP - 40, B.hbmLabel + ti * 0.15, 'center', 1, C.violet);
+  });
+  const kl = prog(t, ...B.lanes); if (kl > 0) for (let i = 0; i < 8; i++) {
+    const y = 600 + i * 11, x0 = 895, x1 = TOWER_X[0] - 4; poly([[x0, y], [lerp(x0, x1, outCubic(kl)), y]], 2, C.violet, 1.6);
+    if (t > B.fast) { const u = ((t - B.fast) * 2.2 + hash(i) ) % 1; packet(lerp(x1, x0, u), y, prog(t, B.fast, B.fast + 0.3) * Math.sin(Math.PI * u), 7); }
+  }
+}
+
+// ── Text layouts (built once fonts are loaded) ──
+const L = {};
+function build() {
+  L.q1 = layout(['Why do ', ['AI'], ' models need'], '600 76px UI');
+  L.q2 = layout([['special chips?']], '600 76px UI');
+  L.lead2 = layout(['a neural network is mostly'], '600 34px UI');
+  L.title2 = layout([['matrix multiplication']], '600 76px UI');
+  L.heavy = ['MULTIPLY', 'ADD', 'REPEAT'].map(w => layout([w], '400 72px Heavy')); L.heavyW = L.heavy.reduce((s, l) => s + l.tw, 0) + 220;
+  L.millions = layout([['× millions of times']], '600 38px UI');
+  L.sum = layout(['8×1 + 2×8 + 5×6 + 8×4 = ', ['86']], '500 44px Mono');
+  L.cap4 = layout(['thousands of ', ['MAC'], ' units, working in ', ['parallel']], '600 40px UI');
+  L.head5 = layout(['lower ', ['precision']], '600 64px UI');
+  L.power = layout(['less ', ['power']], '600 38px UI');
+  L.area = layout(['less chip ', ['area']], '600 38px UI');
+  L.head6 = layout(['the ', ['memory wall']], '600 64px UI');
+  L.moving = layout(['moving data'], '600 30px UI'); L.computing = layout(['computing'], '600 30px UI');
+  L.head7 = layout([['high-bandwidth memory']], '600 64px UI');
+  L.sub7 = layout(['stacked right beside the processor'], '600 34px UI');
+  L.rows8 = [['MAC array', 'thousands of multiply-adds at once'], ['8- or 16-bit numbers', 'less power, less chip area'], ['HBM', 'memory stacked beside the processor']]
+    .map(([a, b]) => [layout([[a]], '600 46px UI'), layout([b], '500 30px UI')]);
+}
+
+// ── Frame ──
+let built = false;
+function render(t) {
+  if (!built) { build(); built = true; }
+  stage(SCALE);
+  const cam = camera(t); PX = SCALE * cam.s;
+  ctx.setTransform(PX, 0, 0, PX, SCALE * (960 - cam.f[0] * cam.s), SCALE * (540 - cam.f[1] * cam.s));
+  if (t < B.dive1[1]) shot1(t);
+  else if (t < B.dive2[1]) { const kc = inOutCubic(prog(t, ...B.collapse)); group(960, 540, lerp(1, 0.04, kc), 1 - prog(t, B.collapse[1] - 0.3, B.collapse[1]), () => matrixScene(t)); if (t > B.mac - 0.1) arrayScene(t); }
+  else { if (t < B.toProc[1] + 0.1) bitsScene(t); if (t > B.toProc[1] - 0.2) memoryScene(t); }
+  flood(SCALE, Math.max(floodAt(t, B.dive1[1]), floodAt(t, B.dive2[1])));
+  finish(SCALE, t);
+}
+window.EVENTS = [['labelRule', B.labelRule[0]], ['question', B.question], ['chip', B.chip], ['dive1', B.dive1[0]], ['flash1', B.dive1[1]], ['title2', B.title2], ['brackets', B.brackets[0]],
+  ['digits', B.wDigits], ['output', B.yDigits], ['row', B.row], ...B.heavy.map((h, i) => ['heavy' + (i + 1), h]), ['sum86', B.sum[8]], ['millions', B.millions], ['scan', B.scan[0]],
+  ['collapse', B.collapse[0]], ['mac', B.mac], ['tile', B.tile[0]], ['waves', B.waves], ['cap4', B.cap4], ['dive2', B.dive2[0]], ['flash2', B.dive2[1]], ['head5', B.head5],
+  ...B.rows.map((r, i) => ['bits' + (i + 1), r]), ['power', B.power], ['area', B.area], ['toProc', B.toProc[0]], ['mem', B.mem[0]], ['head6', B.head6], ['wall', B.wall[0]], ['bars', B.bars],
+  ['move7', B.move7[0]], ['head7', B.head7], ['towers', B.towers[0]], ['towers2', B.towers[1]], ['lanes', B.lanes[0]], ['shrink', B.shrink[0]], ...B.rows8.map((r, i) => ['row8_' + (i + 1), r]), ['end', B.END]]
+  .map(([name, t]) => ({ name, t }));
+window.TOTAL = B.END; window.renderAt = t => render(t);
+window.ready = Promise.all(['600 76px UI', '400 72px Heavy', '500 44px Mono'].map(f => document.fonts.load(f))).catch(() => {}).then(() => {
+  if (q.has('t')) render(parseFloat(q.get('t'))); else (function tick(n) { render((n / 1000) % B.END); requestAnimationFrame(tick); })(0); return true;
+});
+</script></body></html>
