@@ -34,6 +34,7 @@ Start from the assets; don't rebuild them:
 | `references/react.md` | The same system in React + Tailwind + Framer Motion |
 | `references/palettes.md` | 60/30/10 palettes for new themes |
 | `references/micro-interactions.md` | Specs for 30 control and feedback interactions (toggle, checkbox, like, toast, modal, error, ...) |
+| `assets/transitions.js` + `transitions.html` | Ten high-craft transitions: ink-blot dark-mode wipe, number odometer, text decode, drag lift, avatar fan-out, toast stack, swipe actions, checkmark draw, carousel depth, delete collapse |
 
 Serve the demo over HTTP to view it (`python3 -m http.server` in `assets/`): ES modules don't load
 from `file://`.
@@ -79,6 +80,24 @@ Measured from the reels at 6 fps. Use `motion.js`; the numbers are already in it
 Plus: cards lift 4px on hover with a deeper shadow; buttons press to 0.97; toasts rise from blur.
 Animate only `transform`, `opacity` and `filter`. Everything stops under `prefers-reduced-motion`
 (values set at once) and the glass turns solid under `prefers-reduced-transparency`.
+
+## Ten transitions worth asking for
+
+From a reel titled "AI won't do these unless you ask", rebuilt in `assets/transitions.js` (demo:
+`transitions.html`). Use them where they fit; each one is a finished function.
+
+| Transition | Function | What sells it |
+|---|---|---|
+| Dark-mode wipe | `inkWipe(toggle, apply)` | an ink blot with splatter dots grows from the toggle (View Transitions mask), not a clean circle |
+| Number odometer | `odometer(el, n)` | each digit is a 0-9 strip that rolls, later digits a little slower, slight overshoot |
+| Text decode | `decode(el, text)` | monospace; unsettled glyphs scramble in the accent, the line resolves left to right |
+| Drag lift | `dragList(ul)` | the card scales 1.03, tilts −1.2°, its shadow deepens, siblings slide aside (FLIP), drop springs back |
+| Avatar fan-out | CSS `.avatars:hover` | overlap −16px → +8px with a 25 ms stagger and spring; hovered face rises |
+| Toast stack | `pushToast(stack, …)` + CSS | newest in front, older ones 9px up, 5% smaller, fainter; hover expands to a list |
+| Swipe actions | `swipeRow(row)` | the row follows the finger with rubber-banding; Archive and Delete widen in behind it |
+| Checkmark draw | `drawCheck(svg)` | ring draws 600 ms, then tick 380 ms, then a 6% pop |
+| Carousel depth | `depthCarousel(track)` | centre sharp; sides scale .86/.72, blur 2.5/5px, fade |
+| Delete collapse | `deleteCollapse(li)` | red flush, slide and blur out, then height folds and the list closes the gap |
 
 ## Themes
 
