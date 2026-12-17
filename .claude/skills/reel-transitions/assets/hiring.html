@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaldo is hiring: one arrow, six scenes (4:5)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=Unbounded:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Deterministic: render(t) sets every style from t (0..DURATION). ?t=4.2 freezes a frame.
+   ../../brand-reveal/scripts/render.cjs exports it to MP4 (reads window.SIZE / render / DURATION). */
+:root { --or: #ff5a1f; --ink: #0b0b0b; --f: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+#view { position: fixed; inset: 0; overflow: hidden; background: #000; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; transform-origin: 0 0; overflow: hidden; font-family: var(--f); }
+.scene { position: absolute; inset: 0; display: none; }
+.abs { position: absolute; }
+svg.full { position: absolute; inset: 0; width: 1080px; height: 1350px; overflow: visible; }
+/* scene 1 */
+#s1 { background: #000; }
+#cam1 { position: absolute; inset: 0; transform-origin: 600px 948px; }
+#title1 { left: 560px; top: 290px; color: #fff; font: 500 66px/1.05 var(--f); white-space: nowrap; }
+#title1 .l2 { padding-left: 110px; }
+.role { position: absolute; font: 400 23px var(--f); color: #bdbdbd; white-space: nowrap; }
+.role i { font-style: normal; color: #8a8a8a; margin-right: 12px; }
+.tick { position: absolute; top: 320px; font: 400 28px var(--f); color: #ddd; }
+#url1 { left: 828px; top: 1270px; color: var(--or); font: 500 24px var(--f); }
+/* scene 2 */
+#s2 { background: #000; }
+#hiring { left: 0; right: 0; top: 560px; text-align: center; font: 800 172px/1 var(--f); letter-spacing: -.035em;
+  background: linear-gradient(#fff 42%, #ffd1bd 62%, #ff5a1f 108%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#sel { position: absolute; border: 2px solid var(--or); }
+#sel b { position: absolute; width: 14px; height: 14px; background: var(--or); }
+.chip { position: absolute; padding: 10px 26px; border-radius: 999px; font: 500 32px var(--f); color: #fff; white-space: nowrap;
+  background: linear-gradient(#2a2a2c, #161617); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 14px 30px rgba(0,0,0,.6); transform-origin: 50% 50%; }
+.hand { position: absolute; width: 74px; height: 86px; }
+canvas.rib { position: absolute; inset: 0; }
+/* scene 3 */
+#s3 { background: #000; }
+#basket { position: absolute; inset: 0; transform-origin: 540px 675px; }
+#kaldo { left: 272px; top: 330px; font: 400 128px/1 Unbounded, var(--f); color: transparent; -webkit-text-stroke: 3px rgba(255,242,232,.95); letter-spacing: -.01em; }
+#ishiring { left: 272px; top: 470px; font: 600 92px/1 var(--f); color: #fff; letter-spacing: -.02em; }
+.fchip { position: absolute; padding: 8px 20px; border-radius: 999px; font: 500 24px var(--f); white-space: nowrap;
+  color: rgba(255,255,255,.5); background: rgba(255,255,255,.1); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); }
+#bloom { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; }
+/* scene 4 */
+#s4 { background-color: #fbfbfb; background-image: linear-gradient(rgba(0,0,0,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.045) 1px, transparent 1px); background-size: 60px 60px; }
+#mark { left: 50px; top: 40px; width: 78px; height: 78px; }
+#title4 { left: 50px; top: 590px; font: 500 96px/1.02 var(--f); color: var(--ink); letter-spacing: -.025em; white-space: pre; }
+#roles { position: absolute; left: 700px; top: 0; width: 470px; }
+#roles div { position: absolute; left: 0; font: 500 78px/.96 var(--f); letter-spacing: -.025em; white-space: pre; }
+#apply { left: 50px; top: 1180px; color: #a3a3a3; font: 400 23px var(--f); }
+#pill { left: 50px; top: 1218px; padding: 10px 22px; border-radius: 999px; background: var(--or); color: #fff; font: 500 25px var(--f); }
+/* scene 5/6: one svg path that morphs + a band background */
+#s56 { background: #fbfbfb; }
+#band { position: absolute; left: 0; right: 0; top: -400px; bottom: -400px; }
+#tl { position: absolute; inset: 0; mix-blend-mode: difference; }  /* white on black, black on white, BLUE on orange */
+.node { position: absolute; font: 500 21px var(--f); color: #fff; white-space: nowrap; }
+#fade { position: absolute; inset: 0; background: #000; pointer-events: none; }
+#replay { position: fixed; right: 12px; bottom: 12px; z-index: 3; font: 600 13px var(--f); color: #fff; background: rgba(40,40,40,.7);
+  border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 8px 14px; }
+</style>
+</head>
+<body>
+<div id="view"><div id="stage">
+
+  <!-- 1. construction lines + fat arrow + typed title + decoding role labels -->
+  <section id="s1" class="scene"><div id="cam1">
+    <svg class="full" viewBox="0 0 1080 1350">
+      <defs><linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="-80" y1="1330" x2="600" y2="948">
+        <stop offset="0" stop-color="#1a0500"/><stop offset=".45" stop-color="#a8320c"/><stop offset=".8" stop-color="#ff5a1f"/></linearGradient></defs>
+      <g fill="none" stroke="#6d6d6d" stroke-width="2">
+        <path id="arcA" d="M -40 470 A 1180 1180 0 0 1 780 1360"/>
+        <path id="arcB" d="M -20 1235 A 1250 1250 0 0 1 1100 842"/>
+        <path id="hline" d="M 0 948 H 600"/><path id="vline" d="M 600 948 V 1360"/>
+      </g>
+      <g id="arrow1">
+        <path id="shaft1" d="M -90 1340 Q 300 1080 560 985" fill="none" stroke="url(#shaft)" stroke-width="64"/>
+        <path id="head1" d="M 420 972 L 600 948 L 586 1130" fill="none" stroke="#ff5a1f" stroke-width="58" stroke-linejoin="miter"/>
+      </g>
+      <rect id="sq" x="590" y="938" width="20" height="20" fill="#ff5a1f"/>
+    </svg>
+    <div id="title1" class="abs"><div class="l1"></div><div class="l2"></div></div>
+    <div id="ticks"></div><div id="roles1"></div>
+    <div id="url1" class="abs">kaldo.studio/careers</div>
+  </div></section>
+
+  <!-- 2. giant word, 3D ribbon swooping around it (behind + in front), chips, hand drag -->
+  <section id="s2" class="scene">
+    <canvas id="ribBack" class="rib" width="1080" height="1350"></canvas>
+    <div id="hiring" class="abs">Hiring</div>
+    <div id="sel"><b style="right:-8px;top:-8px"></b><b style="left:-8px;bottom:-8px"></b><b style="right:-8px;bottom:-8px"></b></div>
+    <div id="chips2"></div>
+    <canvas id="ribFront" class="rib" width="1080" height="1350"></canvas>
+    <svg id="hand2" class="hand" viewBox="0 0 74 86"><use href="#handShape"/></svg>
+  </section>
+
+  <!-- 3. basket from above, the dragged chip drops in, white bloom from the floor -->
+  <section id="s3" class="scene">
+    <div id="basket"><svg class="full" viewBox="0 0 1080 1350" id="basketSvg"></svg>
+      <div id="kaldo" class="abs">KALDO</div><div id="ishiring" class="abs">is Hiring!</div>
+      <div id="chips3"></div></div>
+    <canvas id="bloom" width="540" height="675"></canvas>
+    <svg id="hand3" class="hand" viewBox="0 0 74 86"><use href="#handShape"/></svg>
+  </section>
+
+  <!-- 4. white grid: statement -> arrow -> stepping role carousel -->
+  <section id="s4" class="scene">
+    <svg id="mark" class="abs" viewBox="0 0 80 80"><path d="M14 70 V34 a22 22 0 0 1 44 0 V46 a12 12 0 0 0 24 0" fill="none" stroke="#ff5a1f" stroke-width="13" stroke-linecap="round" transform="translate(-6 0)"/></svg>
+    <div id="title4" class="abs">Kaldo is
+hiring!</div>
+    <div id="roles"></div>
+    <div id="apply" class="abs">Apply in</div><div id="pill" class="abs">kaldo.studio/careers</div>
+  </section>
+
+  <!-- 5+6. the arrow stretches, bends up into a timeline; black/orange/white band wipes down; hook curl -->
+  <section id="s56" class="scene">
+    <div id="band"></div>
+    <div id="tl"><svg class="full" viewBox="0 0 1080 1350"><g id="tlg">
+      <path id="line" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path id="tip" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="dots"></g></g></svg><div id="labels"></div></div>
+  </section>
+  <div id="fade"></div>
+
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <g id="handShape"><path d="M27 6c4 0 7 3 7 7v24l3-1c3-1 6 0 7 3l1 1c3-1 6 0 7 3 3-1 6 1 7 4v18c0 13-9 21-21 21h-3c-8 0-13-4-17-10L6 55c-2-3-1-7 2-9 3-2 6-1 8 1l4 5V13c0-4 3-7 7-7z"
+      fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M34 40v14M45 42v12M56 46v9" stroke="#111" stroke-width="3" stroke-linecap="round"/></g></defs></svg>
+</div></div>
+<button id="replay" type="button">Replay</button>
+
+<script>
+"use strict";
+const DURATION = 13.8, SIZE = { w: 1080, h: 1350 };
+const $ = (s) => document.querySelector(s);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const p = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const eo = (k) => 1 - Math.pow(1 - k, 3);
+const eio = (k) => (k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const expo = (k) => (k >= 1 ? 1 : 1 - Math.pow(2, -10 * k));
+const back = (k) => { const c = 1.7; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const hash = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const show = (el, on) => { el.style.display = on ? "block" : "none"; };
+function mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; parent.append(e); return e; }
+
+/* ---------------- scene 1 ---------------- */
+const ROLES1 = [
+  ["Product Designer", 40, 180, .2, "·"], ["Project Manager", 400, 64, 1.0, "+"], ["Creative Director", 150, 505, 1.6, ":"],
+  ["Sound Designer", 76, 780, .8, "·"], ["Motion Designer", 690, 600, 2.0, "·"], ["Brand Designer", 760, 860, 2.8, ":"]];
+const roles1 = ROLES1.map(([txt, x, y, at, b]) => { const d = mk("div", "role", $("#roles1")); d.style.left = x + "px"; d.style.top = y + "px";
+  const i = mk("i", "", d, b); const s = mk("span", "", d); return { d, s, txt, at }; });
+const ticks = [[120, .05, true], [470, .12], [1050, .2]].map(([x, at, hot]) => { const e = mk("div", "tick", $("#ticks"), "→"); e.style.left = x + "px"; if (hot) e.style.color = "#ff5a1f"; return { e, at }; });
+const T1 = ["Kaldo is", "Hiring"];
+const lines1 = [$("#title1 .l1"), $("#title1 .l2")].map((el, li) => [...T1[li]].map((ch) => mk("span", "", el, ch)));
+const dot1 = mk("span", "", $("#title1 .l2"), " ."); dot1.style.color = "#ff5a1f";
+const lenOf = (id) => $(id).getTotalLength();
+const L = { arcA: lenOf("#arcA"), arcB: lenOf("#arcB"), hline: 600, vline: 412, shaft: lenOf("#shaft1"), head: lenOf("#head1") };
+const ABC = "abcdefghijklmnopqrstuvwxyz";
+function scramble(txt, k, t, seed) {
+  const n = Math.floor(k * txt.length); let s = txt.slice(0, n);
+  for (let i = n; i < Math.min(txt.length, n + 6); i++) s += txt[i] === " " ? " " : ABC[Math.floor(hash(i * 7.3 + seed + Math.floor(t * 24)) * 26)];
+  return s;
+}
+function draw(id, len, k) { const e = $(id); e.style.strokeDasharray = len; e.style.strokeDashoffset = len * (1 - k); }
+function scene1(t) {
+  // title: letters arrive hot (orange, wide tracking) and cool to white while the tracking closes
+  let n = 0;
+  lines1.forEach((spans, li) => spans.forEach((sp) => {
+    const at = n++ * .028 + li * .06, k = p(t, at, at + .35);
+    sp.style.opacity = k > 0 ? 1 : 0;
+    sp.style.color = k < .55 ? "#ff5a1f" : "#fff";
+    sp.style.marginRight = (1 - expo(p(t, at, at + .5))) * 22 + "px";
+  }));
+  dot1.style.opacity = t > .5 ? 1 : 0;
+  ticks.forEach(({ e, at }) => { e.style.opacity = p(t, at, at + .15); });
+  draw("#arcA", L.arcA, eo(p(t, 0, .9))); draw("#arcB", L.arcB, eo(p(t, .05, 1)));
+  draw("#hline", L.hline, eo(p(t, .3, .8))); draw("#vline", L.vline, eo(p(t, .35, .85)));
+  draw("#shaft1", L.shaft, eo(p(t, 0, .75)));
+  draw("#head1", L.head, eo(p(t, .45, .85)));
+  $("#sq").style.opacity = p(t, .55, .6);
+  roles1.forEach(({ d, s, txt, at }) => { const k = p(t, at, at + .55); d.style.opacity = k > 0 ? 1 : 0; s.textContent = scramble(txt, k, t, at * 10); });
+  $("#url1").style.opacity = p(t, .4, .7);
+  // slow push, then the whip: everything swings up around the square and the camera punches in
+  const whip = eio(p(t, 3.2, 3.58));
+  $("#cam1").style.transform = `scale(${lerp(1, 1.035, p(t, 0, 3.2)) + whip * .9}) rotate(${-whip * 34}deg)`;
+  $("#cam1").style.filter = whip > .02 ? `blur(${Math.sin(whip * Math.PI) * 6}px)` : "none";
+}
+
+/* ---------------- scene 2 ---------------- */
+const CH2 = [["Brand Designer", 210, 515, -4, 3.66], ["Creative Director", 450, 718, 5, 3.76], ["Project Manager", 790, 470, -21, 3.95]];
+const chips2 = CH2.map(([txt, x, y, r, at]) => { const c = mk("div", "chip", $("#chips2"), txt); c.style.left = x + "px"; c.style.top = y + "px"; return { c, r, at }; });
+const drag = mk("div", "chip", $("#chips2"), "Motion Designer");
+const bctx = $("#ribBack").getContext("2d"), fctx = $("#ribFront").getContext("2d");
+function ribbon(u) {
+  // a band of a 3D ring, seen orthographically; the plane turns around the vertical axis while a comet segment travels along it
+  bctx.clearRect(0, 0, 1080, 1350); fctx.clearRect(0, 0, 1080, 1350);
+  if (u <= 0 || u >= 1) return;
+  const a = lerp(Math.PI / 2 - .12, .55, eo(u)), R = 340, W = 78, cx = 470, cy = 690, tilt = -.38;
+  const head = lerp(-.6 * Math.PI, 2.15 * Math.PI, eio(u)), len = 2.1;
+  const ex = [Math.cos(a), 0, Math.sin(a)], nrm = [-Math.sin(a), 0, Math.cos(a)];
+  const ct = Math.cos(tilt), st = Math.sin(tilt);
+  const proj = (x, y) => [cx + x * ct - y * st, cy + x * st + y * ct];
+  const N = 60;
+  for (let i = 0; i < N; i++) {
+    const t0 = head - len + (i / N) * len, t1 = head - len + ((i + 1) / N) * len;
+    const P = (th, s) => { const x = R * Math.cos(th) * ex[0] + s * nrm[0] * W, y = R * Math.sin(th), z = R * Math.cos(th) * ex[2] + s * nrm[2] * W; return [proj(x, y), z]; };
+    const [a0, z0] = P(t0, -.5), [a1] = P(t0, .5), [b1] = P(t1, .5), [b0] = P(t1, -.5);
+    const facing = Math.abs(Math.cos(t0) * Math.sin(a) * 0 + nrm[2] * .4 + Math.sin(t0) * .6);
+    const k = i / N, lum = 48 + 14 * facing;
+    const ctx = z0 > 0 ? fctx : bctx;
+    ctx.fillStyle = `hsla(${16 + 4 * facing},100%,${lum * (0.55 + 0.45 * k)}%,${Math.min(1, k * 1.6)})`;
+    ctx.beginPath(); ctx.moveTo(...a0); ctx.lineTo(...a1); ctx.lineTo(...b1); ctx.lineTo(...b0); ctx.closePath(); ctx.fill();
+  }
+}
+function scene2(t) {
+  const u = p(t, 3.55, 4.7);
+  ribbon(u);
+  $("#hiring").style.transform = `scale(${lerp(1.5, 1, eo(p(t, 3.55, 3.8)))})`;
+  $("#hiring").style.opacity = p(t, 3.55, 3.62);
+  const sel = $("#sel"); Object.assign(sel.style, { left: "296px", top: "582px", width: "500px", height: "156px", opacity: p(t, 3.7, 3.75) });
+  chips2.forEach(({ c, r, at }) => { const k = back(p(t, at, at + .28)); c.style.opacity = p(t, at, at + .08); c.style.transform = `rotate(${r}deg) scale(${k})`; });
+  // the hand drags "Motion Designer" in from the corner
+  const d = eo(p(t, 4.05, 4.6));
+  const dx = lerp(1120, 840, d), dy = lerp(1200, 980, d);
+  drag.style.left = dx - 120 + "px"; drag.style.top = dy - 30 + "px"; drag.style.transform = `rotate(-34deg)`; drag.style.opacity = p(t, 4.05, 4.1);
+  const h = $("#hand2"); h.style.left = dx + 20 + "px"; h.style.top = dy - 6 + "px"; h.style.opacity = p(t, 4.05, 4.1);
+}
+
+/* ---------------- scene 3 (basket drawn in SVG) ---------------- */
+(function buildBasket() {
+  const S = $("#basketSvg"), NS = S.namespaceURI;
+  const add = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); S.append(e); return e; };
+  add("rect", { x: 52, y: 26, width: 976, height: 1298, rx: 74, fill: "#ff5d18" });
+  add("rect", { x: 70, y: 44, width: 940, height: 1262, rx: 60, fill: "none", stroke: "#ff7a3a", "stroke-width": 6 });
+  const O = [[112, 84], [968, 84], [968, 1266], [112, 1266]], I = [[250, 300], [830, 300], [830, 1062], [250, 1062]];
+  const walls = [[0, 1, "#e24c0e"], [1, 2, "#f05612"], [2, 3, "#ff6a24"], [3, 0, "#d8450b"]];
+  walls.forEach(([a, b, fill]) => add("polygon", { points: [O[a], O[b], I[b], I[a]].map((q) => q.join(",")).join(" "), fill }));
+  const fl = add("rect", { x: 250, y: 300, width: 580, height: 762, fill: "#ff6420" });
+  add("rect", { x: 250, y: 300, width: 580, height: 762, fill: "none", stroke: "rgba(80,20,0,.35)", "stroke-width": 10 });
+  void fl;
+  const L2 = (A, B, k) => [lerp(A[0], B[0], k), lerp(A[1], B[1], k)];
+  // perspective slits: along each wall, quads from the outer edge toward the inner edge
+  walls.forEach(([a, b], wi) => {
+    const n = wi % 2 ? 22 : 17;
+    for (let i = 0; i < n; i++) {
+      const s = (i + .5) / n; if (s < .06 || s > .94) continue;
+      const hw = .32 / n;
+      const rows = wi === 2 ? [[.12, .4], [.55, .85]] : [[.18, .72]];
+      rows.forEach(([d0, d1]) => {
+        const q = [L2(L2(O[a], O[b], s - hw), L2(I[a], I[b], s - hw), d0), L2(L2(O[a], O[b], s + hw), L2(I[a], I[b], s + hw), d0),
+          L2(L2(O[a], O[b], s + hw), L2(I[a], I[b], s + hw), d1), L2(L2(O[a], O[b], s - hw), L2(I[a], I[b], s - hw), d1)];
+        add("polygon", { points: q.map((v) => v.join(",")).join(" "), fill: "#1e0c05" });
+      });
+    }
+  });
+  add("rect", { x: 380, y: 40, width: 320, height: 24, rx: 12, fill: "#2a1006" });
+  add("rect", { x: 380, y: 1286, width: 320, height: 24, rx: 12, fill: "#2a1006" });
+})();
+const CH3 = [["Project Manager", 300, 760, -8], ["Sound Designer", 560, 730, -14], ["Product Designer", 440, 815, 9], ["Creative Director", 345, 880, 24], ["Brand Designer", 590, 905, -10]];
+const chips3 = CH3.map(([txt, x, y, r]) => { const c = mk("div", "fchip", $("#chips3"), txt); Object.assign(c.style, { left: x + "px", top: y + "px", transform: `rotate(${r}deg)` }); return c; });
+const held = mk("div", "fchip", $("#chips3"), "Motion Designer");
+const blm = $("#bloom").getContext("2d");
+function scene3(t) {
+  const s = 4.7;
+  $("#basket").style.transform = `scale(${lerp(1.07, 1, expo(p(t, s, s + .5))) - .012 * p(t, s + .5, 6.6)})`;
+  // the held chip is let go: it shrinks onto the floor and loses its highlight
+  const drop = eo(p(t, 5.75, 6.05));
+  Object.assign(held.style, { left: lerp(690, 610, drop) + "px", top: lerp(985, 960, drop) + "px", transform: `rotate(${lerp(-24, -6, drop)}deg) scale(${lerp(1.3, 1, drop)})`,
+    color: `rgba(255,255,255,${lerp(.98, .5, drop)})`, background: `rgba(255,255,255,${lerp(.2, .1, drop)})` });
+  const h = $("#hand3"); h.style.left = lerp(860, 900, drop) + "px"; h.style.top = lerp(1010, 1070, drop) + "px"; h.style.opacity = 1 - p(t, 6.0, 6.25);
+  chips3.forEach((c, i) => { c.style.marginTop = Math.sin(t * 2 + i) * 2 + "px"; });
+  // white bloom from the floor: soft radial light that grows until the frame is white
+  const b = eio(p(t, 6.15, 6.62));
+  blm.clearRect(0, 0, 540, 675);
+  if (b > 0) {
+    const r = lerp(40, 640, b), g = blm.createRadialGradient(270, 340, r * .25, 270, 340, r);
+    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.6, `rgba(255,252,250,${.6 + .4 * b})`); g.addColorStop(1, `rgba(255,250,248,${b * b})`);
+    blm.fillStyle = g; blm.fillRect(0, 0, 540, 675);
+  }
+  chips3.concat(held).forEach((c) => { if (b > .35) { c.style.color = "rgba(255,255,255,.85)"; c.style.background = "#ff8a5c"; } else if (c !== held) { c.style.color = ""; c.style.background = ""; } });
+}
+
+/* ---------------- scene 4 ---------------- */
+const ROLES4 = ["Project\nManager", "Brand\nDesigner", "Sound\nDesigner", "Product\nDesigner", "Motion\nDesigner", "Creative\nDirector"];
+const LIST = [...ROLES4, ...ROLES4, ...ROLES4];
+const rolesEls = LIST.map((txt) => mk("div", "", $("#roles"), txt));
+const STEP = 200, CUE = 6.62, EACH = .58;
+function scene4(t) {
+  // step through the list: each step is a 0.32 s ease with a small overshoot, then holds
+  const steps = (t - CUE) / EACH, n = Math.floor(steps), f = back(clamp((steps - n) / .55));
+  const pos = Math.max(0, n + (steps < 0 ? 0 : f)) + 6;
+  rolesEls.forEach((el, i) => {
+    const y = 640 + (i - pos) * STEP - 70, d = Math.abs(i - pos);
+    el.style.top = y + "px";
+    el.style.color = d < .5 ? "#ff5a1f" : "#d8d8d8";
+    el.style.opacity = clamp(1.25 - d * .2);
+  });
+  const enter = eo(p(t, 6.6, 7.0));
+  $("#s4").style.filter = enter < 1 ? `blur(${(1 - enter) * 14}px)` : "none";
+  // exit: everything but the arrow leaves
+  const out = eio(p(t, 9.55, 10.0));
+  $("#title4").style.transform = `translateX(${-out * 420}px)`; $("#title4").style.opacity = 1 - out;
+  $("#roles").style.opacity = 1 - out; $("#apply").style.opacity = $("#pill").style.opacity = $("#mark").style.opacity = 1 - out;
+}
+
+/* ---------------- scenes 5+6: the arrow becomes a timeline ---------------- */
+const NODES = [["Project Manager", 1], ["Creative Director", -1], ["Senior Brand Designer", 1], ["Senior Motion Designer", -1], ["Product Designer", 1], ["Sound Designer", -1]];
+const dots = $("#dots"), NSs = "http://www.w3.org/2000/svg";
+const nodes = NODES.map(([txt, side]) => { const c = document.createElementNS(NSs, "circle"); c.setAttribute("r", 11); c.setAttribute("fill", "none"); c.setAttribute("stroke-width", 4); dots.append(c);
+  const l = mk("div", "node", $("#labels"), txt); return { c, l, side }; });
+function chevron(x, y, ang, s = 24) {
+  const a1 = ang + Math.PI * .8, a2 = ang - Math.PI * .8;
+  return `M ${x + Math.cos(a1) * s} ${y + Math.sin(a1) * s} L ${x} ${y} L ${x + Math.cos(a2) * s} ${y + Math.sin(a2) * s}`;
+}
+function arrowPath(t) {
+  // phase A (10.0-10.7): straight arrow slides left and stretches. phase B (10.75-11.25): the head bends up into a vertical line.
+  const a = eio(p(t, 9.95, 10.7)), b = eio(p(t, 10.72, 11.25)), c = eio(p(t, 13.05, 13.55));
+  let Lx = lerp(460, -20, a), E = lerp(640, 780, a), Y = lerp(690, 700, a), H = 0;
+  Lx = lerp(Lx, 540, b * b); E = lerp(E, 540, b); Y = lerp(Y, 1400, b); H = lerp(0, 1270, b);
+  const top = Y - H;
+  if (b <= 0) return { d: `M ${Lx} ${Y} L ${E} ${Y}`, tip: chevron(E, Y, 0), col: 0 };
+  let d = `M ${Lx} ${Y} Q ${E} ${Y} ${E} ${top}`, tx = E, ty = top, ang = -Math.PI / 2;
+  if (c > 0) {                              // hook: the top curls over to the left
+    const R = 64, cy = top + R + 30, sweep = c * Math.PI;
+    d = `M ${E} ${Y} L ${E} ${cy}`;
+    for (let i = 1; i <= 16; i++) { const th = (i / 16) * sweep; d += ` L ${E - R + R * Math.cos(th)} ${cy - R * Math.sin(th)}`; }
+    tx = E - R + R * Math.cos(sweep); ty = cy - R * Math.sin(sweep); ang = -Math.PI / 2 - sweep;
+  }
+  return { d, tip: chevron(tx, ty, ang), col: b };
+}
+function scene56(t) {
+  const { d, tip, col } = arrowPath(t);
+  const line = $("#line"), tp = $("#tip");
+  line.setAttribute("d", d); tp.setAttribute("d", tip);
+  // orange -> near black while bending; once the band exists everything is white in difference mode
+  const band = t > 11.25;
+  const colr = band ? "#fff" : `rgb(${Math.round(lerp(255, 30, col))},${Math.round(lerp(90, 30, col))},${Math.round(lerp(31, 30, col))})`;
+  line.setAttribute("stroke", colr); tp.setAttribute("stroke", colr);
+  $("#tl").style.mixBlendMode = band ? "difference" : "normal";
+  // band: black above, orange edge, peach, white below. B slides down from above the frame, then breathes.
+  const B = band ? lerp(-260, 640, expo(p(t, 11.35, 12.3))) + Math.sin((t - 12.3) * 2) * 6 * p(t, 12.3, 12.6) + p(t, 13.1, 13.6) * 40 : -400;
+  const Bo = B + 400; // #band starts 400px above the frame
+  $("#band").style.background = `linear-gradient(180deg,#000 0,#000 ${Bo - 110}px,#c8350a ${Bo - 40}px,#ff5a1f ${Bo}px,#ffb593 ${Bo + 90}px,#fbfbfb ${Bo + 170}px,#fbfbfb 100%)`;
+  // nodes: arrive spread out and compress onto the line
+  const spread = lerp(1.9, 1, expo(p(t, 11.7, 12.7)));
+  nodes.forEach(({ c, l, side }, i) => {
+    const k = p(t, 11.65 + i * .07, 11.85 + i * .07), y = 530 + (i - 2.5) * 0 + i * 73 * spread - (spread - 1) * 150;
+    c.setAttribute("cx", 540); c.setAttribute("cy", y); c.setAttribute("stroke", "#fff"); c.style.opacity = k;
+    l.style.opacity = k; l.style.top = y - 13 + "px";
+    if (side > 0) { l.style.left = "570px"; l.style.right = ""; } else { l.style.right = 1080 - 510 + "px"; l.style.left = ""; }
+  });
+  // camera punch on the hook, then a quick fade that loops back to scene 1
+  const z = eio(p(t, 13.1, 13.65));
+  $("#tlg").style.transformOrigin = "480px 360px"; $("#tlg").style.transform = `scale(${1 + z * .9})`;
+  $("#labels").style.transformOrigin = "480px 360px"; $("#labels").style.transform = `scale(${1 + z * .9})`;
+  $("#band").style.transform = `translateY(${z * 160}px)`;
+}
+
+/* scene 4 also needs the arrow (it is the same object that becomes the timeline) */
+(function addS4Arrow() {
+  const svg = document.createElementNS(NSs, "svg"); svg.setAttribute("viewBox", "0 0 1080 1350"); svg.setAttribute("class", "full");
+  svg.innerHTML = '<defs><linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="460" y1="0" x2="636" y2="0"><stop offset="0" stop-color="#111"/><stop offset=".55" stop-color="#ff5a1f"/></linearGradient></defs>' +
+    '<path d="M 460 690 H 636" stroke="url(#g4)" stroke-width="5" fill="none"/><path d="M 612 668 L 638 690 L 612 712" stroke="#ff5a1f" stroke-width="5" fill="none" stroke-linejoin="round"/>';
+  $("#s4").append(svg);
+})();
+
+function render(t) {
+  t = clamp(t, 0, DURATION);
+  const S1 = t < 3.58, S2 = t >= 3.58 && t < 4.7, S3 = t >= 4.7 && t < 6.62, S4 = t >= 6.62 && t < 9.95, S56 = t >= 9.95;
+  show($("#s1"), S1); show($("#s2"), S2); show($("#s3"), S3); show($("#s4"), S4); show($("#s56"), S56);
+  if (S1) scene1(t); if (S2) scene2(t); if (S3) scene3(t); if (S4) scene4(t); if (S56) scene56(t);
+  $("#fade").style.opacity = p(t, 13.55, 13.8);
+}
+
+function fit() {
+  const v = $("#view"), s = Math.min(v.clientWidth / 1080, v.clientHeight / 1350), st = $("#stage");
+  st.style.transform = `scale(${s})`; st.style.left = `${(v.clientWidth - 1080 * s) / 2}px`; st.style.top = `${(v.clientHeight - 1350 * s) / 2}px`;
+}
+addEventListener("resize", fit); fit();
+window.render = render; window.DURATION = DURATION; window.SIZE = SIZE;
+
+let t0 = null;
+const q = new URLSearchParams(location.search);
+function start() {
+  if (q.has("t")) { render(parseFloat(q.get("t")) || 0); return; }
+  if (q.has("render")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { render(8); return; }
+  const loop = (now) => { t0 ??= now; render(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+$("#replay").addEventListener("click", () => { t0 = null; });
+document.fonts.ready.then(start);
+</script>
+</body>
+</html>

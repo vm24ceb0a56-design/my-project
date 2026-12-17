@@ -39,11 +39,36 @@ Fonts: Six Caps (title), Allura (script), Nunito Sans/Avenir (body).
 6. **Depth sandwich** for the payoff: background → title → hero object → small text.
 7. **Hold after every move** (≥1 s); the reel is 11 s with only ~6 moves.
 
+## One arrow through six scenes (`assets/hiring.html`, 4:5, 13.8 s loop)
+
+Learned frame by frame (10 fps sheets over the whole length) from a studio's "we're hiring" reel. **The arrow is the protagonist**: it points at the title, becomes a ribbon, points at the roles, then stretches and bends into the timeline axis, and its tip curls back into a hook that loops to the start.
+
+| t | Move | Recipe |
+|---|---|---|
+| 0–0.9 | **Hot type + construction lines** | Letters of "Kaldo is / Hiring ." appear 28 ms apart in the accent colour with ~22 px extra tracking, and cool to white as the tracking closes (expo). Two huge thin grey arcs, a crosshair and a fat gradient arrow (shaft dark red → accent) draw on with `stroke-dashoffset`; its chevron tip lands on a small accent square where the lines cross. |
+| 0.2–3 | **Decoding labels** | Role labels with tiny bullets (`·`, `+`, `:`) resolve from random letters left to right, 0.55 s each, at scattered times. Small grey type, lots of black. |
+| 3.2–3.58 | **Whip** | The whole frame rotates −34° around the square and scales ×1.9, with blur only mid-whip (`sin(πk)`). Cut on the blur peak. |
+| 3.58–4.7 | **Ribbon around the word** | Giant bold word, white → accent gradient fill, with a selection box and square handles. An accent **3D ribbon** (a band of a ring, drawn as quads on two canvases, *behind* and *in front* of the word by depth) swoops around it. Dark glass chips pop in with back-out overshoot; a hand drags one in from the corner. |
+| 4.7–6.6 | **Hard cut to an object scene** | Top-down basket (SVG: rim, four perspective walls with slits, floor). Outline wordmark + solid line on the floor, faded chips lying in it, the held chip drops (shrinks, loses highlight). Scale settles 1.07 → 1. |
+| 6.15–6.62 | **Light bloom** | A white radial light grows from the floor until the frame is white; the next scene enters from that white with blur 14 → 0. |
+| 6.6–10 | **Stepping carousel** | White grid page: statement → short gradient arrow → a role column that steps every 0.58 s (back-out ease, accent colour on the current item, light grey on the others). |
+| 9.55–10.7 | **Exit to the arrow** | Everything but the arrow slides or fades out; the arrow slides left and stretches. |
+| 10.72–11.25 | **Bend** | One quadratic path `M L,Y Q E,Y E,Y−H`: as H grows the head bends up, the tail swings under, colour goes accent → near black; it ends as a vertical axis with the chevron at the top. |
+| 11.35–12.7 | **Band wipe + nodes** | Background = black / dark accent / accent / peach / white stops around one value B that slides down from above. The axis, nodes and labels use `mix-blend-mode: difference` in white, so they read white on black, black on white and **blue inside the orange band**: one element, three colours for free. Nodes arrive spread out (×1.9) and compress onto the axis. |
+| 13.05–13.8 | **Hook loop** | The axis top curls 180° to the left (arc points + a chevron along the tangent), the camera punches in ×1.9, fade 0.25 s to black and loop. |
+
+Rules from this reel:
+- Give the piece one object that never disappears between scenes; each scene is a new job for it.
+- A hard cut is fine when the next frame is a strong object (the basket). Soft transitions (bloom, band wipe) are for colour changes.
+- Use `difference` blending when one line has to cross black, colour and white.
+- In SVG, a horizontal line with a default `objectBoundingBox` gradient has a zero-height box and renders **nothing**. Use `gradientUnits="userSpaceOnUse"`.
+
 ## Files
 
 | File | What |
 |---|---|
 | `assets/journey.html` | Full 9:16 replica (placeholder name "Rivera"). Edit `COPY` (lines, pillar words/positions, title, script, roles). Swap `#hero` for an `<img>` cutout (PNG with alpha) to put a car or product in the sandwich. `?t=2.2` freezes a frame. |
+| `assets/hiring.html` | 4:5 replica of the hiring reel (placeholder studio "Kaldo"): `scene1`…`scene56(t)`, `?t=11.8` freezes a frame. Swap the basket for any top-down object. |
 | `references/editorial-effects.md` | 11 editorial effects (guidelines and crosshairs, macro push, pixel-block dissolve, crops on a curved path, glyph mosaic, image-in-a-letter…) and the light countdown-explainer style (kinetic captions with highlight boxes, italic serif numerals, pager, circle wipes, node graphs). |
 | `../brand-reveal/scripts/render.cjs` | Renders it to MP4: `node render.cjs journey.html out.mp4 30` (reads `window.SIZE` = 1080×1920). |
 
