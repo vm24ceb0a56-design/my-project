@@ -1,0 +1,101 @@
+/* Glow palettes: CSS tokens. Same values as palettes.json; change both together.
+   Use: <html data-palette="amethyst" data-mode="dark">. Shades: --p-1 darkest ... --p-6 lightest. */
+
+[data-palette="midnight-emerald"], :root {
+  --p-1: #071D16;
+  --p-2: #0E3B2E;
+  --p-3: #174D38;
+  --p-4: #2E7D5B;
+  --p-5: #5EBE97;
+  --p-6: #D6F7E8;
+}
+[data-palette="sunset-coral"] {
+  --p-1: #351016;
+  --p-2: #A52E36;
+  --p-3: #E25454;
+  --p-4: #FF806A;
+  --p-5: #FFB29D;
+  --p-6: #FFE5DE;
+}
+[data-palette="arctic-ice"] {
+  --p-1: #0B2A3D;
+  --p-2: #104E6F;
+  --p-3: #1E7EA0;
+  --p-4: #4DB6D6;
+  --p-5: #A9E4F7;
+  --p-6: #E6F8FF;
+}
+[data-palette="royal-sapphire"] {
+  --p-1: #091747;
+  --p-2: #0D2C8E;
+  --p-3: #1746A2;
+  --p-4: #3B82F6;
+  --p-5: #7DB2FF;
+  --p-6: #E6F0FF;
+}
+[data-palette="champagne-gold"] {
+  --p-1: #2E1A05;
+  --p-2: #5C3311;
+  --p-3: #A66B2E;
+  --p-4: #D1A450;
+  --p-5: #F2D7A4;
+  --p-6: #FFF5E1;
+}
+[data-palette="dusty-rose"] {
+  --p-1: #381A27;
+  --p-2: #6E2D40;
+  --p-3: #98546D;
+  --p-4: #C27C92;
+  --p-5: #E7A9BA;
+  --p-6: #F7E4E9;
+}
+[data-palette="cyber-lime"] {
+  --p-1: #0B1405;
+  --p-2: #1F3D0D;
+  --p-3: #4A7C0E;
+  --p-4: #8FD728;
+  --p-5: #C7F45B;
+  --p-6: #EAFED6;
+}
+[data-palette="teal-ocean"] {
+  --p-1: #062C30;
+  --p-2: #0B6B6E;
+  --p-3: #0FA3A8;
+  --p-4: #2ED4C7;
+  --p-5: #82ECE4;
+  --p-6: #D9FAF6;
+}
+[data-palette="amethyst"] {
+  --p-1: #24103D;
+  --p-2: #4B1E7A;
+  --p-3: #7038A5;
+  --p-4: #A56DE2;
+  --p-5: #D6B6F5;
+  --p-6: #F3E8FF;
+}
+[data-palette="burnt-copper"] {
+  --p-1: #3B1F0E;
+  --p-2: #6A2E14;
+  --p-3: #A14E22;
+  --p-4: #D2693C;
+  --p-5: #E8A067;
+  --p-6: #FCE9D8;
+}
+
+/* Semantic roles. Dark is the palettes' native look. */
+:root, [data-mode="dark"] {
+  --bg: var(--p-1); --surface: var(--p-2); --border: var(--p-3);
+  --text: var(--p-6); --text-muted: var(--p-5);
+  --accent: var(--p-4); --accent-strong: var(--p-5); --on-accent: var(--p-1);
+  --glow: var(--p-4);
+}
+[data-mode="light"] {
+  --bg: var(--p-6); --surface: #ffffff; --border: var(--p-5);
+  --text: var(--p-1); --text-muted: var(--p-2);
+  --accent: var(--p-2); --accent-strong: var(--p-1); --on-accent: var(--p-6);
+  --glow: var(--p-5);
+}
+/* Emerald and Copper shade 4 is too dark for shade-1 text (3.5:1, 4.2:1): buttons use shade 5 there. */
+:root:not([data-palette]):not([data-mode="light"]),
+[data-palette="midnight-emerald"]:not([data-mode="light"]),
+[data-palette="burnt-copper"]:not([data-mode="light"]) { --accent: var(--p-5); }
