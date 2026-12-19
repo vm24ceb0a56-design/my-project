@@ -6,6 +6,7 @@ At the start of every task, pick the skill that best fits the request and invoke
 |---|---|
 | "start motion design"; a short (8–20s) SaaS, app, product or logo animation, motion ad or launch video built as code | `motion-design` |
 | Any other video, film, animation, explainer or promo in a visual style | `lemo-opuscar:lemo-opuscar` |
+| Choosing colours for any page, screen, chart, slide, poster, thumbnail or video; "colour palette", "theme", "dark mode" | `glow-palettes` (house colours: use by default unless the project names its own brand colours) |
 | Writing, fixing or refactoring code; "keep it simple" | `ponytail:ponytail` |
 | Review a change, commit or PR | `ponytail:ponytail-review` |
 | Audit the whole repo, find bloat or dead code | `ponytail:ponytail-audit` |
