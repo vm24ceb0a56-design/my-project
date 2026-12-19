@@ -1,0 +1,48 @@
+# Create Website Plan
+
+## Context
+Started 2026-12-19, via the ToggleOps `create-website` op (job_9963e7237dcd).
+
+- Product: Reelglass, a **concept / portfolio** SaaS that turns product screenshots into 12-second, beat-synced launch reels with glass motion design. Fictional: no real customers, results or testimonials exist, so none may appear on the page (Rule 8).
+- Primary conversion goal: **start a free trial** (Starter tier, 3 reels).
+- Scope: **single landing page**, `saas-site/` (static HTML/CSS/JS, no build step). Colours from the house `glow-palettes` skill (Royal Sapphire + Cyber Lime 4).
+- Existing proof assets: none, apart from the example reel itself (`ai-replace-reel/`), which is real work.
+- Craft: high (the page is a portfolio piece; design phases run fully).
+- Mode: all phases, the user decides at each checkpoint.
+
+## Phase Status
+| Phase | Skill | Status | Artifact | Date |
+|---|---|---|---|---|
+| 1 | one-page-marketing | done | MARKETING.md, CUSTOMER.md | 2026-12-19 |
+| 2 | storybrand-messaging | done | POSITIONING.md, WEBSITE.md | 2026-12-19 |
+| 3 | made-to-stick | done | POSITIONING.md, WEBSITE.md | 2026-12-19 |
+| 4 | top-design | pending | DESIGN.md | |
+| 5 | web-typography | pending | DESIGN.md | |
+| 6 | refactoring-ui | pending | DESIGN.md | |
+| 7 | ux-heuristics | pending | DESIGN.md | |
+| 8 | cro-methodology | pending | WEBSITE.md, EXPERIMENTS.md | |
+| 9 | scorecard-marketing | skipped: one direct CTA (free trial) is enough for a single landing page | WEBSITE.md, MARKETING.md | 2026-12-19 |
+| 10 | steve-jobs-design-review | pending (GATE) | WEBSITE.md | |
+Statuses: pending · in-progress · awaiting-evidence · done · deferred: <reason> · skipped: <reason>
+
+Skill mode: phases 1-3 use the installed skills (`one-page-marketing`, `storybrand-messaging`, `made-to-stick`). `top-design`, `web-typography`, `refactoring-ui`, `ux-heuristics`, `cro-methodology` and `steve-jobs-design-review` are not installed: those phases run from the playbook's Brief (fallback), unless the user installs them.
+
+## Key Decisions
+| Date | Phase | Decision | Rationale |
+|---|---|---|---|
+| 2026-12-19 | Intake | Concept piece; no invented proof | User choice; Rule 8 |
+| 2026-12-19 | Intake | Primary goal: start free trial | User choice; matches the free Starter tier |
+| 2026-12-19 | Intake | Single landing page; Phase 9 skipped | User choice |
+| 2026-12-19 | Intake | User signs off at every checkpoint | User choice |
+| 2026-12-19 | 1 | Niche: solo SaaS founders who ship weekly | Highest PVP (24/30) |
+| 2026-12-19 | 2 | One-liner: "Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen." | Most repeatable with problem + result |
+| 2026-12-19 | 2 | H1: "Your launch, cut to the beat."; one direct CTA "Start free" | Clear beats clever; one primary action |
+| 2026-12-19 | 3 | Hook: "713 frames, rendered in under 2 minutes."; honest making-of story; all numbers from the example reel | User choice; Rule 8 |
+| 2026-12-19 | 1 | USP: screenshots to a 12 s reel where every cut lands on the beat; watermark on free reels | User approved as written |
+
+## Next Actions
+- [x] Phase 1: niche and USP approved
+- [x] Phase 2: one-liner and H1 locked
+- [x] Phase 3: hook, rewrites and story approved
+- [x] Apply Phases 1-3 copy to index.html
+- [ ] Phase 4: user approves the signature moment and colour system (user, next)

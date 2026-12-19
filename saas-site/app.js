@@ -31,25 +31,32 @@ const seen = new IntersectionObserver((entries) => {
 document.querySelectorAll('.reveal').forEach((el) => seen.observe(el));
 document.querySelectorAll('.hero [data-count]').forEach((el) => countUp(el, 2000));
 
-// Kinetic words: one step per beat through the glass lens; the last word
-// repeats the first so the loop can jump back without a visible jump.
-const track = document.getElementById('lensTrack');
-if (track && !reduceMotion) {
-  const steps = track.children.length - 1;
-  let i = 0;
-  setInterval(() => {
-    i += 1;
-    track.style.transition = '';
-    track.style.transform = `translateY(${-i * 1.12}em)`;
-    if (i === steps) {
-      setTimeout(() => {
-        track.style.transition = 'none';
-        track.style.transform = 'translateY(0)';
-        i = 0;
-      }, 750);
-    }
-  }, 1600);
-}
+// Transitional CTA: replay the example from the start and bring it into view.
+document.getElementById('watch')?.addEventListener('click', () => {
+  const v = document.querySelector('.phone video');
+  if (!v) return;
+  v.currentTime = 0;
+  v.play().catch(() => {});
+  document.getElementById('example')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+});
+
+// Free-trial signup. Reelglass is a concept, so nothing is sent anywhere:
+// validate inline, then say so plainly.
+const form = document.getElementById('signup');
+const msg = document.getElementById('formMsg');
+form?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = form.elements.email;
+  const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+  input.setAttribute('aria-invalid', String(!ok));
+  if (!ok) {
+    msg.textContent = 'Enter an email like you@yourapp.com.';
+    input.focus();
+    return;
+  }
+  msg.textContent = 'Reelglass is a concept, so there is no account to create yet. Nothing was sent. Thanks for trying it.';
+  form.reset();
+});
 
 // Phone tilts toward the pointer.
 const wrap = document.querySelector('[data-tilt]');
