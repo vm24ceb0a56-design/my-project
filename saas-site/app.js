@@ -120,6 +120,7 @@ toggle?.addEventListener('click', (e) => {
   const TRACE = 2.2; // seconds for the dot to close the ring
   const CUT = 4.0; // the example reel's first cut: the shockwave lands on it
   const WAVE = 1.2; // shockwave life
+  let fired = false;
   const TILT = 0.36; // ellipse height / width: the ring lies back in 3D
   const ROT = -0.32; // ring rotation
   const ENTRY = -0.6 * Math.PI; // start on the upper left, nearest the light
@@ -179,6 +180,7 @@ toggle?.addEventListener('click', (e) => {
       ctx.fillStyle = P6; ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
     } else {
       const k = Math.min(1, (t - TRACE) / WAVE);
+      if (!fired) { fired = true; document.dispatchEvent(new CustomEvent('reel:cut')); } // interference ripples land on the same cut
       if (k < 1) {
         // shockwave in the ring's own plane: bright 5 px lead + soft trailing band, and a fainter lagging ring
         for (const [lag, amp] of [[0, 1], [0.12, 0.45]]) {
@@ -224,3 +226,10 @@ toggle?.addEventListener('click', (e) => {
   setTimeout(() => { if (!clock && reel.currentTime === 0) { clock = true; t0 = performance.now() + (CUT - TRACE - 1.5) * 1000; } }, 1500);
   requestAnimationFrame(frame);
 })();
+
+// The prism lens redraws the headline as a still. Redraw it once the words have risen into place.
+window.addEventListener('load', () => {
+  const lens = window.LiquidGlass;
+  if (!lens) return;
+  setTimeout(() => lens.instances.forEach((g) => g.refresh().catch(() => {})), 1500);
+});
