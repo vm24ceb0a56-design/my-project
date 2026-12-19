@@ -118,6 +118,7 @@ toggle?.addEventListener('click', (e) => {
   const P6 = css.getPropertyValue('--p-6').trim();
   const ctx = cv.getContext('2d');
   const TRACE = 2.2; // seconds for the dot to close the ring
+  const CUT = 4.0; // the example reel's first cut: the shockwave lands on it
   const WAVE = 1.2; // shockwave life
   const TILT = 0.36; // ellipse height / width: the ring lies back in 3D
   const ROT = -0.32; // ring rotation
@@ -132,6 +133,13 @@ toggle?.addEventListener('click', (e) => {
   const outCubic = (k) => 1 - (1 - k) ** 3;
   const wrap = cv.parentElement;
   let W = 0, H = 0, R = 0, t0 = 0;
+  const reel = document.querySelector('.phone video');
+  let clock = !reel; // fall back to a timer if the reel cannot drive the trace
+  const now2t = (now) => {
+    if (!clock && reel.currentTime > 0 && !reel.paused) return reel.currentTime - (CUT - TRACE);
+    if (!clock) return -1; // waiting for the reel to start
+    return (now - t0) / 1000;
+  };
 
   const resize = () => {
     const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -147,7 +155,7 @@ toggle?.addEventListener('click', (e) => {
   };
 
   const frame = (now) => {
-    const t = (now - t0) / 1000;
+    const t = now2t(now);
     ctx.clearRect(0, 0, W, H);
     ctx.save();
     ctx.translate(W / 2, H / 2);
@@ -210,8 +218,9 @@ toggle?.addEventListener('click', (e) => {
   };
 
   resize();
-  window.addEventListener('resize', () => { resize(); if (reduceMotion) { t0 = performance.now() - (TRACE + WAVE + 1) * 1000; frame(performance.now()); } });
-  if (reduceMotion) { t0 = performance.now() - (TRACE + WAVE + 1) * 1000; frame(performance.now()); return; }
-  t0 = performance.now() + 400; // let the page settle first
+  window.addEventListener('resize', () => { resize(); if (reduceMotion) { clock = true; t0 = performance.now() - (TRACE + WAVE + 1) * 1000; frame(performance.now()); } });
+  if (reduceMotion) { clock = true; t0 = performance.now() - (TRACE + WAVE + 1) * 1000; frame(performance.now()); return; }
+  // if autoplay is blocked, run on a timer instead (same timing as the reel)
+  setTimeout(() => { if (!clock && reel.currentTime === 0) { clock = true; t0 = performance.now() + (CUT - TRACE - 1.5) * 1000; } }, 1500);
   requestAnimationFrame(frame);
 })();
