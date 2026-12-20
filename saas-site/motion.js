@@ -10,6 +10,8 @@
 //   - each orbit's ball rides its curve as its section scrolls past, and the spheres drift at their own depth
 //     (data-depth: px of travel across the pass; more = nearer, negative = farther back). Both follow scroll on a
 //     spring, so when the page stops they run a little past and settle back, like physical balls.
+//   - reel ornaments (editorial.css): [data-in] gets .in on screen and loses it off screen, so sparkles, the
+//     ticker band and the drop band replay; the drop band knocks a paper-coloured copy of the stakes line out
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -83,7 +85,7 @@
   const REST = 0.01;
   const springs = [
     ...orbits.map((o) => ({ el: o.el, prop: '--orbit-a', unit: 'deg', target: (p) => o.from + p * o.sweep, host: o.host })),
-    ...drifters.map((d) => ({ el: d.el, prop: '--drift', unit: 'px', target: (p) => (0.5 - p) * d.depth, host: d.host })),
+    ...drifters.map((d) => ({ el: d.el, prop: '--drift', unit: 'px', target: (p) => (0.5 - p) * d.depth, host: d.host, plain: '--drift-n' })),
   ].map((s) => ({ ...s, x: null, v: 0, goal: null }));
   let springRaf = 0, lastT = 0;
 
@@ -99,6 +101,7 @@
       s.x += s.v * dt;
       if (Math.abs(s.x - s.goal) < REST && Math.abs(s.v) < REST) { s.x = s.goal; s.v = 0; } else moving = true;
       s.el.style.setProperty(s.prop, `${s.x.toFixed(2)}${s.unit}`);
+      if (s.plain) s.el.style.setProperty(s.plain, s.x.toFixed(2));
     });
     springRaf = moving ? requestAnimationFrame(stepSprings) : 0;
   }
@@ -140,6 +143,24 @@
     marker.style.opacity = '1';
     marker.style.transform = `translateX(${(r.left - box.left).toFixed(1)}px) scaleX(${r.width.toFixed(1)})`;
   }
+
+  // ---------- reel ornaments: on-screen state, and the knocked-out copy under the drop band ----------
+  $$('[data-drop]').forEach((sec) => {
+    const wrap = sec.querySelector('.wrap');
+    if (!wrap) return;
+    const knock = document.createElement('div');
+    knock.className = 'knock';
+    knock.setAttribute('aria-hidden', 'true');
+    const copy = wrap.cloneNode(true);
+    copy.querySelectorAll('.reveal').forEach((el) => el.classList.remove('reveal'));
+    copy.querySelectorAll('[style]').forEach((el) => el.removeAttribute('style')); // drop fx.js's per-word fade snapshot
+    knock.append(copy);
+    sec.append(knock);
+  });
+  const inView = new IntersectionObserver((entries) => {
+    entries.forEach((e) => e.target.classList.toggle('in', e.isIntersecting));
+  }, { rootMargin: '0px 0px -12% 0px' });
+  $$('[data-in]').forEach((el) => inView.observe(el));
 
   let ticking = false;
   const onScroll = () => {

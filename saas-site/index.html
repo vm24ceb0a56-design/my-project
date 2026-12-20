@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero sits on violet record grooves, a live shader that surges on every cut of the element reel. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in graphite and silver with an electric violet, with soft 3D spheres riding thin orbit lines. Headings rise word by word through masks, the dark story band and final call open out as you scroll, a bar under the nav follows the current section, prices roll digit by digit on the monthly/yearly switch, FAQ answers expand smoothly, and the signup button morphs into a check. Phones get a menu.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero sits on violet record grooves, a live shader that surges on every cut of the element reel. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in graphite and silver with an electric violet, with soft 3D spheres riding thin orbit lines. Type and ornaments come from the element reel: Playfair Display black italics, JetBrains Mono tags, sparkle stars, a ticker band and a black bar that knocks out the stakes line. Headings rise word by word through masks, the dark story band and final call open out as you scroll, a bar under the nav follows the current section, prices roll digit by digit on the monthly/yearly switch, FAQ answers expand smoothly, and the signup button morphs into a check. Phones get a menu.">
 <meta name="theme-color" content="#F0F0F5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B3FE6'/%3E%3Cpath d='M12 9.5v13l10.5-6.5z' fill='white'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -14,14 +14,16 @@
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap">
 <link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="fx.css">
 <link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="editorial.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="spark" viewBox="-1 -1 2 2"><path d="M1 0Q.1 .1 0 1Q-.1 .1 -1 0Q-.1 -.1 0 -1Q.1 -.1 1 0Z"/></symbol></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
@@ -132,15 +134,24 @@
   </section>
 
   <!-- STAKES -->
-  <section class="stakes" aria-label="Why it matters">
+  <section class="stakes" aria-label="Why it matters" data-in data-drop>
+    <i class="drop-band" aria-hidden="true"></i>
+    <i class="dot-grid" aria-hidden="true"></i>
+    <svg class="spark" data-in data-depth="140" style="--gx: .708; --gy: .382; --s: 34px;" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" data-in data-depth="220" style="--gx: .854; --gy: .618; --s: 21px;" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" data-in data-depth="90" style="--gx: .764; --gy: .764; --s: 13px;" aria-hidden="true"><use href="#spark"/></svg>
     <div class="wrap">
       <p class="stakes-line reveal">Another launch, another screenshot <s>nobody stops for.</s></p>
       <p class="stakes-sub reveal">You ship every week. Your launches should look like it.</p>
     </div>
   </section>
 
+  <div class="ticker" data-in aria-hidden="true"><div class="ticker-track"><span>Cut to the beat</span><svg class="tk-star"><use href="#spark"/></svg><span>No timeline</span><svg class="tk-star"><use href="#spark"/></svg><span>1080×1920 at 60 fps</span><svg class="tk-star"><use href="#spark"/></svg><span>Eight shot styles</span><svg class="tk-star"><use href="#spark"/></svg><span>Cut on the kick</span><svg class="tk-star"><use href="#spark"/></svg><span>3 reels free</span><svg class="tk-star"><use href="#spark"/></svg><span>Cut to the beat</span><svg class="tk-star"><use href="#spark"/></svg><span>No timeline</span><svg class="tk-star"><use href="#spark"/></svg><span>1080×1920 at 60 fps</span><svg class="tk-star"><use href="#spark"/></svg><span>Eight shot styles</span><svg class="tk-star"><use href="#spark"/></svg><span>Cut on the kick</span><svg class="tk-star"><use href="#spark"/></svg><span>3 reels free</span><svg class="tk-star"><use href="#spark"/></svg></div></div>
+
   <!-- VALUE -->
   <section class="section wrap" id="features" aria-labelledby="features-heading">
+    <svg class="spark spark-v" data-in data-depth="160" style="--gx: .854; --gy: .09; --s: 34px;" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" data-in data-depth="90" style="--gx: .764; --gy: .146; --s: 13px;" aria-hidden="true"><use href="#spark"/></svg>
     <header class="sec-head reveal">
       <p class="eyebrow">What you get</p>
       <h2 id="features-heading">Built from your screens. Cut on the kick. Ready to post.</h2>
@@ -190,6 +201,7 @@
     <div class="wrap">
       <div class="story-grid">
         <header class="reveal">
+          <svg class="barcode" viewBox="0 0 150 26" aria-hidden="true"><rect x="0" width="2" height="26"/><rect x="6" width="2" height="26"/><rect x="12" width="4" height="26"/><rect x="22" width="4" height="26"/><rect x="30" width="8" height="26"/><rect x="40" width="2" height="26"/><rect x="44" width="2" height="26"/><rect x="48" width="4" height="26"/><rect x="54" width="8" height="26"/><rect x="64" width="4" height="26"/><rect x="74" width="6" height="26"/><rect x="82" width="6" height="26"/><rect x="90" width="8" height="26"/><rect x="100" width="2" height="26"/><rect x="106" width="6" height="26"/><rect x="114" width="2" height="26"/><rect x="120" width="2" height="26"/><rect x="124" width="4" height="26"/><rect x="132" width="4" height="26"/><rect x="140" width="4" height="26"/><rect x="146" width="4" height="26"/></svg>
           <p class="eyebrow">Why it feels edited</p>
           <h2 id="story-heading">You built it in a week. You shouldn't spend another week <em>animating it.</em></h2>
         </header>
@@ -217,6 +229,7 @@
 
   <!-- PRICING -->
   <section class="section wrap" id="pricing" aria-labelledby="pricing-heading">
+    <svg class="spark spark-v" data-in data-depth="150" style="--gx: .618; --gy: .09; --s: 21px;" aria-hidden="true"><use href="#spark"/></svg>
     <header class="sec-head sec-head-row reveal">
       <div>
         <p class="eyebrow">Pricing</p>
@@ -255,6 +268,8 @@
 
   <!-- FAQ -->
   <section class="section wrap faq" id="faq" aria-labelledby="faq-heading">
+    <svg class="spark spark-v" data-in data-depth="140" style="--gx: .382; --gy: .236; --s: 21px;" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" data-in data-depth="80" style="--gx: .236; --gy: .618; --s: 13px;" aria-hidden="true"><use href="#spark"/></svg>
     <header class="sec-head reveal">
       <p class="eyebrow">FAQ</p>
       <h2 id="faq-heading">Questions, answered.</h2>
@@ -272,6 +287,8 @@
     <i class="sphere sphere-core" data-depth="-70" style="--d: clamp(280px, 40vw, 540px); --x: 50%; --y: 50%;" aria-hidden="true"></i>
     <div class="orbit" data-orbit data-from="195" data-sweep="140" data-depth="-70" style="--d: clamp(460px, 68vw, 920px); --x: 50%; --y: 50%;" aria-hidden="true"><span class="orbit-arm"><i class="ball"></i></span></div>
     <i class="sphere" data-depth="240" style="--d: clamp(26px, 3vw, 44px); --x: 13%; --y: 76%;" aria-hidden="true"></i>
+    <svg class="spark" data-in data-depth="180" style="--gx: .09; --gy: .236; --s: 34px;" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark spark-v" data-in data-depth="120" style="--gx: .764; --gy: .618; --s: 21px;" aria-hidden="true"><use href="#spark"/></svg>
     <i class="sphere" data-depth="150" style="--d: clamp(44px, 5vw, 80px); --x: 87%; --y: 24%;" aria-hidden="true"></i>
     <div class="wrap final-in reveal">
       <h2 id="start-heading">Ship the feature in the morning. <em>Post the reel by lunch.</em></h2>

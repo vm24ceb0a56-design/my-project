@@ -17,7 +17,7 @@
 .scroll-cue {
   position: absolute; right: max(clamp(1.25rem, 4vw, 3rem), calc((100% - 1200px) / 2)); bottom: calc(2.5rem + clamp(1rem, 2.4vw, 1.8rem));
   display: inline-flex; flex-direction: column; align-items: center; gap: .6rem;
-  font-size: .72rem; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; text-decoration: none; color: var(--ink-soft);
+  font: 500 .7rem/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: var(--ink-soft);
 }
 .cue-line { position: relative; width: 1.5px; height: 44px; overflow: hidden; background: color-mix(in srgb, var(--p-2) 25%, transparent); border-radius: 2px; }
 .cue-line::after { content: ""; position: absolute; inset: 0; background: var(--p-3); animation: cue 1.8s var(--ease) infinite; }
@@ -44,15 +44,15 @@
 .eyebrow-pill {
   display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .7rem;
   background: white; border-radius: 999px; box-shadow: var(--shadow);
-  font-size: .85rem; font-weight: 500; color: var(--ink-soft);
+  font: 500 .76rem/1.2 var(--mono); letter-spacing: .04em; color: var(--ink-soft);
 }
 .rec { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--p-3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--p-4) 30%, transparent); animation: blink 1.2s steps(2, jump-none) infinite; }
 @keyframes blink { 50% { opacity: .35; } }
 
 /* headline: words thump and the italic line glitches on every cut */
-.hero h1 { font-size: clamp(3.3rem, 1.2rem + 6.4vw, 7.6rem); margin-top: 1.6rem; }
+.hero h1 { font-size: var(--text-hero); margin-top: 1.6rem; }
 .hero h1 .w { display: inline-block; transform-origin: 50% 80%; }
-.hero h1 em { display: block; position: relative; width: fit-content; }
+.hero h1 em { display: block; position: relative; width: fit-content; text-wrap: balance; }
 .glitch::before, .glitch::after {
   content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none;
 }
@@ -152,7 +152,7 @@
 .tplay:hover { background: var(--p-5); }
 .tplay .i-play, .tplay.paused .i-pause { display: none; }
 .tplay.paused .i-play { display: block; }
-.tc-big { min-width: 7.2ch; margin-left: .4rem; font: 600 1.35rem/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.tc-big { min-width: 7.2ch; margin-left: .4rem; font: 600 1.3rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: .02em; }
 .readouts { display: flex; justify-content: flex-end; gap: 1.4rem; margin: 0; }
 .readouts dt { font-size: .68rem; color: var(--p-5); }
 .readouts dd { margin: 0; font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }

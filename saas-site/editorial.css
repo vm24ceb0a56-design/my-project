@@ -1,0 +1,108 @@
+/* Ornaments from the element reel's last act (ai-electronics/editorial.js, drawn here in CSS):
+   tagPop tags, four-point sparkles, the italic ticker band, the dark drop band that knocks type out
+   of the paper, a barcode that prints bar by bar, and a dot grid. motion.js toggles .in on [data-in]
+   as each comes on screen (and off again, so they replay), and drives --drift / --drift-n on [data-depth]. */
+
+.section, .stakes { position: relative; isolation: isolate; }
+
+/* ---------- the grid: golden sections of the text column, Fibonacci sizes ----------
+   φ⁻¹ .618 · φ⁻² .382 · φ⁻³ .236 · φ⁻⁴ .146 · φ⁻⁵ .090 of the column; 13 · 21 · 34 · 55 · 89 px.
+   Full-bleed sections name their column (--col-l, --col-w) so ornaments land on the same lines as the type;
+   inside a .wrap section the column is the section itself. The % resolve where they are used. */
+.stakes, .final {
+  --col-w: min(1200px, 100% - 2 * clamp(1.25rem, 4vw, 3rem));
+  --col-l: calc((100% - var(--col-w)) / 2);
+}
+:root { --k: 1; }                  /* Fibonacci step-down on phones: 34 → 21 → 13 */
+
+/* ---------- tagPop: the eyebrow pops in as a small block, then stretches sideways and the label slides out ---------- */
+.js .reveal .eyebrow { clip-path: inset(0 calc(100% - 1.3em) 0 0 round 3px); scale: .7; }
+.js .reveal.in .eyebrow { clip-path: inset(0 0 0 0 round 3px); scale: 1; }
+.js .reveal .eyebrow, .js .reveal.has-words > .eyebrow {
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--dur-reveal) var(--ease), translate var(--dur-reveal) var(--ease),
+    scale 260ms var(--ease-spring) 60ms, clip-path 560ms var(--ease-out) 260ms;
+}
+.reel-head .eyebrow { transform-origin: 50% 50%; }
+
+/* ---------- sparkles: grow in past full size and settle, then turn and drift as you scroll ---------- */
+.spark {
+  position: absolute; z-index: -1; left: calc(var(--col-l, 0px) + var(--col-w, 100%) * var(--gx));
+  top: calc(100% * var(--gy)); width: calc(var(--s) * var(--k)); aspect-ratio: 1;
+  translate: -50% -50%; fill: var(--p-1); pointer-events: none; overflow: visible;
+  transform: translate3d(0, var(--drift, 0px), 0) rotate(calc(var(--drift-n, 0) * 1.4deg));
+  scale: 0; transition: scale 620ms var(--ease-spring);
+}
+.spark.in { scale: 1; }
+.spark-v { fill: var(--p-2); }
+
+/* ---------- ticker band: wipes across, then italic caps run through it ---------- */
+.ticker {
+  display: flex; align-items: center; height: 89px; overflow: hidden; background: var(--p-1); color: var(--p-6);
+  clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--ease-out);
+}
+.ticker.in { clip-path: inset(0); }
+.ticker-track {
+  display: flex; align-items: center; width: max-content;
+  font: italic 800 34px/1 var(--display);   /* 89 / 34 = φ² */ letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap;
+  animation: ticker 46s linear infinite;   /* constant rate: the band is time passing */
+}
+.ticker-track > * { flex: none; margin-right: 34px; }
+.tk-star { width: 21px; aspect-ratio: 1; fill: var(--p-4); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+/* ---------- drop band: a dark bar falls through the stakes line; the type it covers turns to paper ---------- */
+.stakes {
+  padding-block: 89px; border-bottom: 0;   /* the band runs straight on into the ticker: one T */
+  --band-l: calc(var(--col-l) + var(--col-w) * .382);   /* golden line of the column */
+  --band-w: calc(var(--col-w) * .09);                   /* φ⁻⁵ of the column */
+  --band-cut: 100%;
+}
+.stakes.in { --band-cut: 0%; }
+.drop-band {
+  position: absolute; z-index: 0; inset: 0 auto 0 var(--band-l); width: var(--band-w); background: var(--p-1);
+  clip-path: inset(0 0 var(--band-cut) 0);
+}
+.knock {
+  position: absolute; inset: 0; z-index: 1; padding: inherit; pointer-events: none; color: var(--p-6);
+  clip-path: inset(0 calc(100% - var(--band-l) - var(--band-w)) var(--band-cut) var(--band-l));
+}
+.knock * { color: inherit !important; text-decoration-color: var(--p-4) !important; }
+.knock .sw { opacity: 1 !important; }
+.drop-band, .knock { transition: clip-path 760ms var(--ease-out) 420ms; }
+.stakes .wrap { position: relative; }
+
+/* ---------- dot grid behind the stakes ornaments ---------- */
+.dot-grid {
+  position: absolute; z-index: -2; pointer-events: none;
+  left: calc(var(--col-l) + var(--col-w) * .618); width: calc(var(--col-w) * .382);   /* φ⁻¹ line to the column edge */
+  top: 19.1%; height: 61.8%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--p-1) 22%, transparent) 1.2px, transparent 1.6px) 0 0 / 21px 21px;
+  -webkit-mask: linear-gradient(90deg, transparent, black 30%); mask: linear-gradient(90deg, transparent, black 30%);
+  opacity: 0; transition: opacity 900ms var(--ease) 200ms;
+}
+.stakes.in .dot-grid { opacity: 1; }
+
+/* ---------- barcode prints left to right ---------- */
+.barcode { display: block; width: 120px; height: auto; margin-bottom: 1.1rem; fill: var(--p-1); }
+.js .reveal .barcode { clip-path: inset(0 100% 0 0); transition: clip-path 600ms var(--ease-in-out) 200ms; }
+.js .reveal.in .barcode { clip-path: inset(0); }
+
+@media (max-width: 720px) {
+  :root { --k: .618; }
+  .stakes { padding-block: 55px; --band-w: calc(var(--col-w) * .146); }   /* φ⁻⁴ so it still reads */
+  .ticker { height: 55px; }
+  .ticker-track { font-size: 21px; }
+  .ticker-track > * { margin-right: 21px; }
+  .tk-star { width: 13px; }
+  .stakes .spark, .dot-grid { display: none; }   /* the line fills the column here: band and ticker carry it */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker, .stakes, .js .reveal .eyebrow, .js .reveal .barcode { clip-path: none; scale: none; }
+  .stakes { --band-cut: 0%; }
+  .spark { scale: 1; transition: none; }
+  .drop-band, .knock, .js .reveal .eyebrow { transition-property: opacity; }
+}
