@@ -1,4 +1,4 @@
-/* Hero: copy, 3D beat stage (canvas orbit + phone) and the editor timeline. Sunset Coral shades from palette.css. */
+/* Hero: copy, 3D stage (canvas orbit around the program monitor) and the editor timeline. Sunset Coral shades from palette.css. */
 
 .hero { position: relative; overflow-x: clip; padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(4rem, 7vw, 6rem); isolation: isolate; }
 .hero-glow {
@@ -8,7 +8,8 @@
     radial-gradient(circle at 100% 0, color-mix(in srgb, var(--p-5) 35%, transparent), transparent 40%);
   transition: background-position .2s;
 }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: clamp(1.5rem, 4vw, 4rem); }
+.hero-side { padding-bottom: .6rem; }
 
 .eyebrow-pill {
   display: inline-flex; align-items: center; gap: .6rem; padding: .45rem .9rem .45rem .7rem;
@@ -37,17 +38,16 @@
 @keyframes slice-a { 0% { opacity: 1; transform: translateX(-10px); } 50% { opacity: 1; transform: translateX(8px); clip-path: inset(40% 0 35% 0); } 100% { opacity: 0; } }
 @keyframes slice-b { 0% { opacity: 1; transform: translateX(12px); } 50% { opacity: 1; transform: translateX(-6px); clip-path: inset(8% 0 70% 0); } 100% { opacity: 0; } }
 
-.lead { margin-top: 1.6rem; max-width: 30ch; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.45; color: var(--ink-soft); }
-.hero-copy { padding-bottom: clamp(2rem, 5vw, 5rem); }
-.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; margin-top: 2.2rem; }
+.lead { max-width: 32ch; font-size: clamp(1.15rem, 1rem + .5vw, 1.4rem); line-height: 1.45; color: var(--ink-soft); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 1.8rem; margin-top: 1.8rem; }
 
 /* ---------- stage ---------- */
-.stage { position: relative; margin: 0; padding-block: 2.5rem 3.5rem; perspective: 1400px; }
-.stage-3d { position: relative; width: min(100%, 520px); margin-inline: auto; transform-style: preserve-3d; will-change: transform; }
-.fx { position: absolute; z-index: 0; inset: -14% -24%; width: 148%; height: 128%; pointer-events: none; }
+.stage { position: relative; margin-block: 0; padding-block: clamp(3rem, 6vw, 5rem) clamp(6.5rem, 13vw, 11.5rem); perspective: 1600px; }
+.stage-3d { position: relative; width: min(100%, 820px); margin-inline: auto; transform-style: preserve-3d; will-change: transform; }
+.fx { position: absolute; z-index: 0; top: -30%; left: -22%; width: 144%; height: 185%; pointer-events: none; }
 .fx-front { z-index: 3; }
 .floor {
-  position: absolute; z-index: 0; left: -40%; right: -40%; bottom: -12%; height: 46%;
+  position: absolute; z-index: 0; left: -40%; right: -40%; bottom: -30%; height: 70%;
   transform: perspective(520px) rotateX(64deg); transform-origin: 50% 100%;
   background-image:
     linear-gradient(color-mix(in srgb, var(--p-3) 35%, transparent) 1px, transparent 1px),
@@ -56,27 +56,27 @@
   -webkit-mask-image: radial-gradient(ellipse at 50% 100%, black 20%, transparent 70%);
   mask-image: radial-gradient(ellipse at 50% 100%, black 20%, transparent 70%);
 }
-.phone {
-  position: relative; z-index: 2; width: 56%; margin-inline: auto; aspect-ratio: 9 / 16; padding: 9px; border-radius: 42px;
-  background: var(--p-1);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-6) 18%, transparent),
-              0 50px 80px -30px color-mix(in srgb, var(--p-1) 60%, transparent),
-              0 0 0 9px color-mix(in srgb, white 65%, transparent);
-  rotate: 3deg;
+.screen {
+  position: relative; z-index: 2; padding: 0 10px 10px; border-radius: 20px;
+  background: var(--p-1); transform: rotateX(4deg);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-6) 16%, transparent),
+              0 60px 90px -40px color-mix(in srgb, var(--p-1) 70%, transparent),
+              0 0 0 10px color-mix(in srgb, white 60%, transparent);
 }
-.phone video { width: 100%; height: 100%; object-fit: cover; border-radius: 34px; background: var(--p-1); }
-.phone.punch { animation: punch .36s var(--ease); }
-@keyframes punch { 25% { scale: 1.025; } }
-.flash { position: absolute; inset: 9px; border-radius: 34px; background: white; opacity: 0; pointer-events: none; mix-blend-mode: overlay; }
+.screen.punch { animation: punch .36s var(--ease); }
+@keyframes punch { 25% { scale: 1.015; } }
+.screen-bar {
+  display: flex; align-items: center; gap: .7rem; height: 38px; padding-inline: .4rem;
+  color: var(--p-5); font-size: .74rem; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden;
+}
+.screen-bar b { color: var(--p-6); font-weight: 600; }
+.screen-bar .grow { flex: 1; }
+.screen-bar .rec { width: 7px; height: 7px; box-shadow: none; }
+.screen-view { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: black; }
+.screen-view video { width: 100%; height: 100%; object-fit: cover; }
+.flash { position: absolute; inset: 0; background: white; opacity: 0; pointer-events: none; mix-blend-mode: overlay; }
 .flash.on { animation: flash .34s ease-out; }
-@keyframes flash { 0% { opacity: .85; } 100% { opacity: 0; } }
-.phone-hud {
-  position: absolute; left: 50%; top: 22px; translate: -50% 0; display: flex; align-items: center; gap: .5rem;
-  padding: .3rem .65rem; border-radius: 999px; white-space: nowrap;
-  background: color-mix(in srgb, var(--p-1) 65%, transparent); backdrop-filter: blur(8px);
-  color: var(--p-6); font-size: .68rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: .03em;
-}
-.phone-hud .rec { width: 7px; height: 7px; box-shadow: none; }
+@keyframes flash { 0% { opacity: .8; } 100% { opacity: 0; } }
 
 .chip {
   position: absolute; z-index: 4; display: grid; gap: .1rem; padding: .6rem .85rem; border-radius: 14px;
@@ -85,12 +85,12 @@
 }
 .chip small { font-size: .7rem; color: var(--ink-soft); }
 .chip strong { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.chip-shot { left: 0; top: 14%; min-width: 128px; }
-.chip-cut { right: 2%; bottom: 20%; }
+.chip-shot { left: -13%; top: 16%; min-width: 150px; }
+.chip-cut { right: -12%; top: 46%; }
 .chip.bump { animation: bump .4s var(--ease); }
 @keyframes bump { 30% { transform: translateZ(60px) scale(1.08); } }
 .sticker {
-  position: absolute; z-index: 4; right: 6%; top: 3%; transform: translateZ(90px);
+  position: absolute; z-index: 4; left: -9%; top: -12%; transform: translateZ(90px);
   display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%;
   background: var(--p-4); color: var(--p-1); rotate: 12deg;
   font: 700 .8rem/1.1 var(--sans); text-align: center; text-transform: uppercase; letter-spacing: .06em;
@@ -99,7 +99,7 @@
 
 /* ---------- studio: the editor timeline ---------- */
 .studio {
-  position: relative; z-index: 5; margin-top: clamp(-4.5rem, -5vw, -2rem);
+  position: relative; z-index: 5; margin-top: 0;
   border-radius: 22px; background: var(--p-1); color: var(--p-6); overflow: hidden;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--p-5) 18%, transparent), 0 60px 90px -40px color-mix(in srgb, var(--p-1) 75%, transparent);
 }
@@ -128,12 +128,12 @@
 .readouts dd { margin: 0; font-size: .9rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .tracks { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr); }
-.heads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: 30px 72px 60px 30px; border-right: 1px solid color-mix(in srgb, var(--p-5) 14%, transparent); }
+.heads { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: 30px 72px 44px 30px; border-right: 1px solid color-mix(in srgb, var(--p-5) 14%, transparent); }
 .heads li { display: flex; align-items: center; gap: .45rem; padding-inline: 1rem; font-size: .78rem; color: var(--p-5); }
 .heads li + li { border-top: 1px solid color-mix(in srgb, var(--p-5) 10%, transparent); }
 .heads b { display: grid; place-items: center; min-width: 24px; height: 20px; border-radius: 5px; background: color-mix(in srgb, var(--p-6) 10%, transparent); color: var(--p-6); font-size: .68rem; }
 .lanes {
-  position: relative; display: grid; grid-template-rows: 30px 72px 60px 30px;
+  position: relative; display: grid; grid-template-rows: 30px 72px 44px 30px;
   margin-inline: .9rem; cursor: ew-resize; touch-action: pan-y; user-select: none;
 }
 .lanes:focus-visible { outline: 2px solid var(--p-4); outline-offset: 2px; }
@@ -157,8 +157,13 @@
 }
 .clip.live { filter: none; box-shadow: inset 0 0 0 2px var(--p-4), 0 0 18px color-mix(in srgb, var(--p-4) 60%, transparent); }
 
-.a1 canvas { position: absolute; left: 0; top: 0; height: 100%; }
-.played { position: absolute; inset: 0 auto 0 0; width: 0; overflow: hidden; }
+.tx i {
+  position: absolute; top: 50%; height: 8px; margin-top: -4px; border-radius: 999px; translate: -50% 0; min-width: 6px;
+  background: color-mix(in srgb, var(--p-4) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--p-4) 45%, transparent);
+}
+.tx i.hit { background: var(--p-4); }
+.tx b { position: absolute; top: 1px; line-height: 1; font-size: .58rem; font-weight: 600; color: var(--p-5); translate: -50% 0; white-space: nowrap; }
+.tx b.lo { top: auto; bottom: 1px; }
 
 .cuts i {
   position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; rotate: 45deg; border-radius: 2px;
@@ -182,15 +187,17 @@
 
 @media (max-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .stage-3d { width: min(100%, 440px); }
+  .stage-3d { width: min(100%, 640px); }
+  .hero-side { padding-bottom: 0; }
   .studio { margin-top: 0; }
-  .hero-copy { padding-bottom: 0; }
   .studio-bar { grid-template-columns: minmax(0, 1fr) auto; }
   .readouts { display: none; }
 }
 @media (max-width: 600px) {
-  .chip-shot { top: 6%; min-width: 0; }
-  .sticker { width: 74px; height: 74px; font-size: .66rem; right: 0; }
+  .chip { display: none; }
+  .screen-bar [data-frame], .screen-bar > span:nth-child(4) { display: none; }
+  .sticker { display: none; }
+  .tx b { display: none; }
   .file small { display: none; }
   .tracks { grid-template-columns: 52px minmax(0, 1fr); }
   .heads li { padding-inline: .5rem; font-size: 0; }

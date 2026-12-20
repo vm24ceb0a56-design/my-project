@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels cut on the beat. The hero is a mini video editor: the example reel plays in a phone orbited in 3D by its own shots, with shockwaves and a glitching headline on every cut, above a dark timeline with filmstrip, waveform and cut markers you can scrub. Below: shot styles, the making-of story, three steps, pricing that starts free, FAQ and signup, in warm coral.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels cut on the beat. The hero is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its own shots, with shockwaves and a glitching headline on every cut, above a dark timeline of named clips, transitions and cut markers you can scrub. Below: shot styles, the making-of story, three steps, pricing that starts free, FAQ and signup, in warm coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
@@ -30,69 +30,74 @@
 </header>
 
 <main id="main">
-  <!-- HERO: copy + 3D beat stage + working editor timeline -->
+  <!-- HERO: copy, 3D stage around the element reel, working editor timeline -->
   <section class="hero" id="top" aria-labelledby="hero-heading" data-hero>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow-pill"><span class="rec" aria-hidden="true"></span>713 frames, rendered in under 2 minutes</p>
+        <p class="eyebrow-pill"><span class="rec" aria-hidden="true"></span>24 motion elements · 3,978 frames at 60 fps</p>
         <h1 id="hero-heading" data-thump><span class="w">Your</span> <span class="w">launch,</span> <em class="glitch" data-text="cut to the beat.">cut to the beat.</em></h1>
+      </div>
+      <div class="hero-side">
         <p class="lead">Turn your app's screenshots into a 12-second launch reel. No timeline, no motion designer.</p>
         <div class="cta-row">
           <a class="btn btn-lg" href="#start">Start free: 3 reels, no card <span aria-hidden="true">→</span></a>
-          <button type="button" class="btn-link" id="watch"><span class="play" aria-hidden="true"></span>Watch the 12-second example</button>
+          <button type="button" class="btn-link" id="watch"><span class="play" aria-hidden="true"></span>Watch the element reel</button>
         </div>
       </div>
-
-      <figure class="stage" id="example">
-        <div class="stage-3d" data-tilt>
-          <canvas class="fx fx-back" data-fx="back" aria-hidden="true"></canvas>
-          <div class="floor" data-floor aria-hidden="true"></div>
-          <div class="phone" data-phone>
-            <video id="reel" src="assets/reel.mp4" poster="assets/poster.jpg" width="540" height="960" autoplay muted loop playsinline preload="auto" aria-label="Example 12-second launch reel: eight glass UI shots cut on the beat"></video>
-            <span class="flash" data-flash aria-hidden="true"></span>
-            <div class="phone-hud" aria-hidden="true"><span class="rec"></span><span data-tc>00:00.00</span><span data-frame>F 001/713</span></div>
-          </div>
-          <canvas class="fx fx-front" data-fx="front" aria-hidden="true"></canvas>
-          <p class="chip chip-shot" aria-hidden="true"><small>Now playing</small><strong data-shot>Intro</strong></p>
-          <p class="chip chip-cut" aria-hidden="true"><small>Cuts on beat</small><strong><span data-cutcount>0</span>/8</strong></p>
-          <p class="sticker" aria-hidden="true">8/8<br>on beat</p>
-        </div>
-        <figcaption class="sr-only">The example reel, orbited by its eight shots. Each cut fires on the beat.</figcaption>
-      </figure>
     </div>
 
+    <figure class="stage wrap" id="example">
+      <div class="stage-3d" data-tilt>
+        <canvas class="fx fx-back" data-fx="back" aria-hidden="true"></canvas>
+        <div class="floor" data-floor aria-hidden="true"></div>
+        <div class="screen" data-phone>
+          <div class="screen-bar" aria-hidden="true"><span class="rec"></span><b>Program</b><span>elements.mp4</span><span class="grow"></span><span data-tc>00:00.00</span><span data-frame>F 0001/3978</span></div>
+          <div class="screen-view">
+            <video id="reel" src="assets/elements.mp4" poster="assets/elements-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="The element reel: 24 motion design elements, from a keyhole intro and an orbit logo reveal to laser-written type, liquid metal and editorial layouts"></video>
+            <span class="flash" data-flash aria-hidden="true"></span>
+          </div>
+        </div>
+        <canvas class="fx fx-front" data-fx="front" aria-hidden="true"></canvas>
+        <p class="chip chip-shot" aria-hidden="true"><small>Now playing</small><strong data-shot>keyhole</strong></p>
+        <p class="chip chip-cut" aria-hidden="true"><small>Element</small><strong><span data-cutcount>01</span>/24</strong></p>
+        <p class="sticker" aria-hidden="true">24<br>elements</p>
+      </div>
+      <figcaption class="sr-only">The element reel, orbited by its 24 shots. Each cut fires a shockwave.</figcaption>
+    </figure>
+
     <div class="wrap">
-      <section class="studio" aria-label="Editor timeline of the example reel">
+      <section class="studio" aria-label="Editor timeline of the element reel">
         <header class="studio-bar">
-          <p class="file"><span class="mark" aria-hidden="true"></span><b>launch_reel.rg</b><small>Auto-cut · 8 cuts · 12 s · 60 fps</small></p>
+          <p class="file"><span class="mark" aria-hidden="true"></span><b>elements.rg</b><small>Element kit · 24 shots · 66 s · 60 fps</small></p>
           <div class="transport">
-            <button type="button" class="tbtn" data-restart aria-label="Back to start"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
+            <button type="button" class="tbtn" data-prev aria-label="Previous element"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button>
             <button type="button" class="tbtn tplay" data-play aria-label="Pause the reel"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11L13 8z"/></svg></button>
+            <button type="button" class="tbtn" data-next aria-label="Next element"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button>
             <output class="tc-big" data-tc>00:00.00</output>
           </div>
           <dl class="readouts">
-            <div><dt>Tempo</dt><dd><span data-bpm>61</span> bpm</dd></div>
-            <div><dt>Snap to</dt><dd>Kick</dd></div>
-            <div><dt>Export</dt><dd>1080×1920</dd></div>
+            <div><dt>Clock</dt><dd>1.7×</dd></div>
+            <div><dt>Transitions</dt><dd>11 kinds</dd></div>
+            <div><dt>Export</dt><dd>1920×1080</dd></div>
           </dl>
         </header>
         <div class="tracks">
           <ul class="heads" aria-hidden="true">
             <li></li>
-            <li><b>V1</b>Shots</li>
-            <li><b>A1</b>Track</li>
+            <li><b>V1</b>Elements</li>
+            <li><b>TX</b>Transitions</li>
             <li><b>◆</b>Cuts</li>
           </ul>
-          <div class="lanes" data-scrub tabindex="0" role="slider" aria-label="Scrub the example reel" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" aria-valuetext="0.00 seconds">
+          <div class="lanes" data-scrub tabindex="0" role="slider" aria-label="Scrub the element reel" aria-valuemin="0" aria-valuemax="66.3" aria-valuenow="0" aria-valuetext="0.00 seconds">
             <div class="ruler" data-ruler aria-hidden="true"></div>
             <div class="lane v1" data-clips aria-hidden="true"></div>
-            <div class="lane a1" aria-hidden="true"><canvas data-wave></canvas><div class="played" data-played><canvas data-wave-hot></canvas></div></div>
+            <div class="lane tx" data-trans aria-hidden="true"></div>
             <div class="lane cuts" data-cutmarks aria-hidden="true"></div>
             <div class="phead" data-playhead aria-hidden="true"><span></span></div>
           </div>
         </div>
-        <p class="studio-hint">Reelglass built this timeline from the track; you never touch it. Drag across it to scrub, or use the arrow keys.</p>
+        <p class="studio-hint">Every clip is one element from the kit, named by the function that draws it. Drag across the timeline to scrub; arrow keys step a second, Page Up and Page Down jump between elements.</p>
       </section>
     </div>
   </section>
@@ -157,7 +162,7 @@
           <p class="eyebrow">Why it feels edited</p>
           <h2 id="story-heading">You built it in a week. You shouldn't spend another week <em>animating it.</em></h2>
         </header>
-        <p class="story reveal">To make the example above, we watched a real launch reel one frame a second and measured every cut: 4.00, 5.04, 6.00, 7.00 seconds… Then we rebuilt all eight shots in glass, on the very same beats. Reelglass does that measuring for your track.</p>
+        <p class="story reveal">The reel above is our element kit: 24 shots, each drawn by one function you can read on the timeline, from riseType and laserWrite to liquidMetal and particleMorph. Every frame is rendered at 60 fps, never recorded, then played on a 1.7× clock so the motion stays smooth. Reelglass draws your reel with the same kit.</p>
       </div>
 
     </div>
@@ -223,7 +228,7 @@
     </header>
     <div class="faq-list">
       <details class="reveal"><summary>Do I need to know After Effects?</summary><p>No. You pick screens and a track; the cuts, easing and timing are done for you. There is no timeline to edit.</p></details>
-      <details class="reveal"><summary>How do cuts land on the beat?</summary><p>The kicks in your track are found and each cut is placed on one, the same way the example's eight cuts were measured to the hundredth of a second.</p></details>
+      <details class="reveal"><summary>How do cuts land on the beat?</summary><p>The kicks in your track are found and each cut is placed on one, measured to the hundredth of a second.</p></details>
       <details class="reveal"><summary>Can I use my own music?</summary><p>Yes, on Pro and Team. Use tracks you have the rights to.</p></details>
       <details class="reveal"><summary>What sizes do I get?</summary><p>Vertical 1080×1920 for Reels, Shorts and X on every plan, at 60 fps. Pro and Team also export in 4K.</p></details>
     </div>
