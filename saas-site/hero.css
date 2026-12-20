@@ -58,7 +58,7 @@
 }
 .screen {
   position: relative; z-index: 2; padding: 0 10px 10px; border-radius: 20px;
-  background: var(--p-1); transform: rotateX(4deg);
+  background: var(--p-1); transform: translateZ(40px) rotateX(4deg);
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--p-6) 16%, transparent),
               0 60px 90px -40px color-mix(in srgb, var(--p-1) 70%, transparent),
               0 0 0 10px color-mix(in srgb, white 60%, transparent);

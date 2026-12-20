@@ -348,10 +348,12 @@
 
   // ---------- transport + scrubbing ----------
   const playBtn = $('[data-play]');
+  const viewer = $('[data-toggle-play]');
   const syncPlayBtn = () => {
     if (!playBtn) return;
     playBtn.classList.toggle('paused', video.paused);
     playBtn.setAttribute('aria-label', video.paused ? 'Play the reel' : 'Pause the reel');
+    if (viewer) viewer.dataset.cursor = video.paused ? 'Play' : 'Pause';
   };
   const play = () => video.play().catch(() => { /* autoplay refused: stays paused, button shows Play */ });
   const togglePlay = () => (video.paused ? play() : video.pause());
@@ -365,6 +367,7 @@
   video.addEventListener('play', syncPlayBtn);
   video.addEventListener('pause', syncPlayBtn);
   if (playBtn) playBtn.addEventListener('click', togglePlay);
+  if (viewer) viewer.addEventListener('click', togglePlay);
   const prevBtn = $('[data-prev]');
   const nextBtn = $('[data-next]');
   if (prevBtn) prevBtn.addEventListener('click', () => jump(-1));

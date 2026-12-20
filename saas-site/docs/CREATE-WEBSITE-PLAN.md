@@ -40,6 +40,7 @@ Skill mode: phases 1-3 use the installed skills (`one-page-marketing`, `storybra
 | 2026-12-19 | 3 | Hook: "713 frames, rendered in under 2 minutes."; honest making-of story; all numbers from the example reel | User choice; Rule 8 |
 | 2026-12-19 | 1 | USP: screenshots to a 12 s reel where every cut lands on the beat; watermark on free reels | User approved as written |
 | 2026-12-20 | Redesign | Rebuilt the page: light editorial in Sunset Coral, WebGL lens and interference glow removed, beat map synced to the reel as the signature | User: previous version "not good"
+| 2026-12-20 | Hero | Hero plays the element reel (elements.mp4, newest build); interaction layer: custom cursor, metallic button glare, lifting cards, scroll progress + rail | User requests; rainbow glare tried and dropped at user request
 
 ## Next Actions
 - [x] Phase 1: niche and USP approved

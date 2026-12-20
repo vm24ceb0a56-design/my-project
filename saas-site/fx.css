@@ -1,0 +1,144 @@
+/* Interaction layer: cursor, ripples, magnets, lifting cards, scroll progress + rail, scrollbar. */
+
+/* ---------- native scrollbar ---------- */
+html { scrollbar-width: thin; scrollbar-color: var(--p-3) color-mix(in srgb, var(--p-6) 60%, white); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: color-mix(in srgb, var(--p-6) 60%, white); }
+::-webkit-scrollbar-thumb { border: 2px solid color-mix(in srgb, var(--p-6) 60%, white); border-radius: 999px; background: linear-gradient(var(--p-4), var(--p-2)); }
+::-webkit-scrollbar-thumb:hover { background: var(--p-2); }
+
+/* ---------- cursor ---------- */
+.cursor-on, .cursor-on body, .cursor-on a, .cursor-on button, .cursor-on summary, .cursor-on .lanes, .cursor-on label { cursor: none; }
+.cursor-on input, .cursor-on textarea { cursor: text; }
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.cursor-shown .cur-dot, .cursor-shown .cur-ring { opacity: 1; }
+.cur-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--p-2); }
+.cur-dot.light { background: var(--p-6); }
+.cur-dot.typing { opacity: 0; }
+.cur-ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.cur-ring::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--p-2) 70%, transparent);
+  transition: scale .35s var(--ease), background .25s, border-color .25s;
+}
+.cur-ring.light::before { border-color: color-mix(in srgb, var(--p-6) 75%, transparent); }
+.cur-ring.hot::before { scale: 1.6; background: color-mix(in srgb, var(--p-4) 22%, transparent); border-color: var(--p-3); }
+.cur-ring.labelled::before { scale: 2.1; background: var(--p-2); border-color: var(--p-2); }
+.cur-ring.light.labelled::before { background: var(--p-4); border-color: var(--p-4); }
+.cur-ring.down::before { scale: .8; }
+.cur-ring.hot.down::before { scale: 1.3; }
+.cur-ring.typing, .cur-ring.metal { opacity: 0; }
+.cur-ring span {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  color: var(--p-6); font: 600 .68rem/1 var(--sans); letter-spacing: .02em; white-space: nowrap;
+}
+.cur-ring.light span { color: var(--p-1); }
+
+/* ---------- click ripple ---------- */
+.ripple {
+  position: fixed; z-index: 9998; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; pointer-events: none;
+  border: 2px solid var(--p-3); animation: ripple .65s var(--ease) forwards;
+}
+.ripple.light { border-color: var(--p-5); }
+@keyframes ripple { to { scale: 6; opacity: 0; border-width: .5px; } }
+
+/* ---------- magnetic buttons ---------- */
+.magnet { transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .2s, translate .5s var(--ease); }
+.magnet:hover { transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .2s, translate .12s linear; }
+
+/* ---------- metallic buttons: a silver glare follows the pointer, a chrome sweep on entry ---------- */
+@property --ba { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes metal-turn { to { --ba: 360deg; } }
+.holo { position: relative; isolation: isolate; overflow: hidden; }
+.holo::after, .holo .shine { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
+/* silver glare: a hot spot plus chrome banding around the pointer */
+.holo::after {
+  background:
+    radial-gradient(64px circle at var(--bx, 50%) var(--by, 50%), rgb(255 255 255 / 1), rgb(255 255 255 / .35) 50%, transparent 75%),
+    conic-gradient(from var(--ba) at var(--bx, 50%) var(--by, 50%),
+      rgb(255 255 255 / .85), rgb(255 255 255 / .1) 12%, rgb(255 255 255 / .7) 25%, rgb(0 0 0 / .3) 37%,
+      rgb(255 255 255 / .8) 50%, rgb(255 255 255 / .1) 62%, rgb(255 255 255 / .65) 75%, rgb(0 0 0 / .3) 87%, rgb(255 255 255 / .85));
+  -webkit-mask: radial-gradient(190px circle at var(--bx, 50%) var(--by, 50%), #000 20%, transparent 80%);
+  mask: radial-gradient(190px circle at var(--bx, 50%) var(--by, 50%), #000 20%, transparent 80%);
+  mix-blend-mode: overlay; opacity: 0; transition: opacity .3s;
+  animation: metal-turn 6s linear infinite paused;
+}
+/* chrome sweep across the face on entry */
+.holo .shine {
+  background: linear-gradient(110deg, transparent 25%, rgb(255 255 255 / .2) 38%, rgb(255 255 255 / 1) 47%, rgb(200 200 200 / .5) 51%, rgb(255 255 255 / .85) 55%, transparent 68%);
+  background-size: 260% 100%; background-position: 130% 0; mix-blend-mode: overlay; opacity: 0;
+}
+.holo:hover::after { opacity: 1; animation-play-state: running; }
+/* chrome bevel while the pointer is on it */
+.holo:hover { box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .55), inset 0 -2px 5px rgb(0 0 0 / .22), 0 16px 30px -12px var(--p-2); }
+.btn-ghost.holo:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, white 70%, black), inset 0 1.5px 0 white, inset 0 -2px 5px rgb(0 0 0 / .12); }
+.holo.sweep .shine { animation: sweep .9s var(--ease) forwards; }
+@keyframes sweep { 0% { opacity: 1; background-position: 130% 0; } 100% { opacity: 1; background-position: -30% 0; } }
+.holo:active::after { filter: brightness(1.3); }
+/* ghost buttons turn brushed silver so the same glare has metal to play on */
+.btn-ghost.holo:hover {
+  background: linear-gradient(180deg, white, color-mix(in srgb, white 90%, black) 46%, color-mix(in srgb, white 82%, black) 54%, white);
+}
+
+/* ---------- lifting cards ---------- */
+.bento, .plans, .steps { perspective: 1200px; }
+.liftable {
+  position: relative; transform-style: preserve-3d;
+  transform: translateY(calc(var(--base-y, 0px) + var(--lift, 0px))) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--press, 1));
+}
+.liftable.lifted { --lift: -12px; box-shadow: var(--shadow), 0 0 0 1px var(--line), 0 50px 70px -36px color-mix(in srgb, var(--p-1) 55%, transparent); z-index: 2; }
+.liftable.lifting { transition: opacity .9s var(--ease), transform .18s ease-out, box-shadow .4s var(--ease); }
+.liftable.pressed { --press: .97; --lift: -4px; }
+.plan-pro.liftable.lifted, .tile-tall.liftable.lifted { box-shadow: 0 60px 80px -36px color-mix(in srgb, var(--p-1) 80%, transparent); }
+.glare {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 50%), rgb(255 255 255 / .55), transparent 45%);
+  mix-blend-mode: soft-light;
+}
+.lifted .glare { opacity: 1; }
+.liftable .demo, .liftable h3, .liftable .price, .liftable .num { transition: transform .4s var(--ease); }
+.lifted .demo { transform: translateZ(30px); }
+.lifted h3, .lifted .price, .lifted .num { transform: translateZ(22px); }
+.steps li.liftable { border-radius: 16px; background: transparent; }
+.steps li.liftable.lifted { background: white; }
+
+/* ---------- scroll progress bar ---------- */
+.progress { position: fixed; z-index: 60; left: 0; right: 0; top: 0; height: 3px; pointer-events: none; background: color-mix(in srgb, var(--p-5) 30%, transparent); }
+.progress-fill {
+  position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--p-2), var(--p-3), var(--p-4));
+  box-shadow: 0 0 12px var(--p-4);
+}
+.progress b { position: absolute; top: -2px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: white; box-shadow: 0 0 0 1.5px var(--p-5); transition: background .3s, box-shadow .3s, scale .4s var(--ease); }
+.progress b.on { background: var(--p-3); box-shadow: 0 0 0 1.5px var(--p-3), 0 0 10px var(--p-4); scale: 1.25; }
+
+/* ---------- section rail ---------- */
+.rail {
+  position: fixed; z-index: 55; right: 18px; top: 50%; translate: 24px -50%; opacity: 0; pointer-events: none;
+  display: grid; gap: 14px; padding: 14px 10px; border-radius: 999px;
+  background: color-mix(in srgb, white 70%, transparent); backdrop-filter: blur(10px);
+  box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  transition: opacity .4s, translate .6s var(--ease);
+}
+.rail.show { opacity: 1; translate: 0 -50%; pointer-events: auto; }
+.rail-line { position: absolute; left: 50%; top: 18px; bottom: 18px; width: 2px; margin-left: -1px; background: var(--line); border-radius: 2px; }
+.rail-line i { position: absolute; inset: 0; transform-origin: 50% 0; transform: scaleY(0); background: linear-gradient(var(--p-4), var(--p-2)); border-radius: 2px; }
+.rail a { position: relative; display: block; width: 12px; height: 12px; border-radius: 50%; background: white; box-shadow: 0 0 0 2px var(--p-5); transition: background .3s, box-shadow .3s, scale .4s var(--ease); }
+.rail a.on { background: var(--p-2); box-shadow: 0 0 0 2px var(--p-2), 0 0 0 6px color-mix(in srgb, var(--p-4) 30%, transparent); scale: 1.15; }
+.rail a span {
+  position: absolute; right: calc(100% + 14px); top: 50%; translate: 8px -50%; opacity: 0; pointer-events: none;
+  padding: .3rem .6rem; border-radius: 999px; background: var(--p-1); color: var(--p-6);
+  font-size: .75rem; font-weight: 600; white-space: nowrap; transition: opacity .25s, translate .35s var(--ease);
+}
+.rail a:hover span, .rail a:focus-visible span, .rail a.on span { opacity: 1; translate: 0 -50%; }
+.rail:hover a.on:not(:hover) span { opacity: 0; }
+
+/* ---------- scroll-linked words ---------- */
+.stakes-line .sw { transition: opacity .25s linear; }
+
+@media (max-width: 1100px) { .rail { display: none; } }
+@media (max-width: 960px) { .plan-pro { --base-y: 0px; } }
+@media (prefers-reduced-motion: reduce) {
+  .liftable, .magnet { transform: none !important; translate: none !important; }
+  .stakes-line .sw { opacity: 1 !important; }
+}

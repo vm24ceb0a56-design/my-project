@@ -5,13 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels cut on the beat. The hero is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its own shots, with shockwaves and a glitching headline on every cut, above a dark timeline of named clips, transitions and cut markers you can scrub. Below: shot styles, the making-of story, three steps, pricing that starts free, FAQ and signup, in warm coral.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The hero is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in warm coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
 <link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="fx.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +54,7 @@
         <div class="floor" data-floor aria-hidden="true"></div>
         <div class="screen" data-phone>
           <div class="screen-bar" aria-hidden="true"><span class="rec"></span><b>Program</b><span>elements.mp4</span><span class="grow"></span><span data-tc>00:00.00</span><span data-frame>F 0001/3978</span></div>
-          <div class="screen-view">
+          <div class="screen-view" data-cursor="Pause" data-toggle-play>
             <video id="reel" src="assets/elements.mp4" poster="assets/elements-poster.jpg" width="1280" height="720" autoplay muted loop playsinline preload="auto" aria-label="The element reel: 24 motion design elements, from a keyhole intro and an orbit logo reveal to laser-written type, liquid metal and editorial layouts"></video>
             <span class="flash" data-flash aria-hidden="true"></span>
           </div>
@@ -89,7 +90,7 @@
             <li><b>TX</b>Transitions</li>
             <li><b>◆</b>Cuts</li>
           </ul>
-          <div class="lanes" data-scrub tabindex="0" role="slider" aria-label="Scrub the element reel" aria-valuemin="0" aria-valuemax="66.3" aria-valuenow="0" aria-valuetext="0.00 seconds">
+          <div class="lanes" data-scrub data-cursor="Drag" tabindex="0" role="slider" aria-label="Scrub the element reel" aria-valuemin="0" aria-valuemax="66.3" aria-valuenow="0" aria-valuetext="0.00 seconds">
             <div class="ruler" data-ruler aria-hidden="true"></div>
             <div class="lane v1" data-clips aria-hidden="true"></div>
             <div class="lane tx" data-trans aria-hidden="true"></div>
@@ -256,5 +257,6 @@
 
 <script src="hero.js" defer></script>
 <script src="app.js" defer></script>
+<script src="fx.js" defer></script>
 </body>
 </html>
