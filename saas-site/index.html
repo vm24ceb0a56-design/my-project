@@ -1,165 +1,186 @@
 <!DOCTYPE html>
-<html lang="en" data-palette="amethyst" data-mode="dark">
+<html lang="en" data-palette="sunset-coral" data-mode="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels cut on the beat, aimed at solo founders who ship weekly. Visitors watch an example reel in a glass phone, read how its cuts were measured, see a three-step plan, compare three plans that all start free, and try a free-trial signup. Dark ink-and-amethyst "Prism Noir" look: clear glass with rainbow prism edges, a huge serif headline under a draggable WebGL prism lens, and a dot-traced orbit and shockwave in the hero, like a startup marketing site.">
+<meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels cut on the beat, aimed at solo founders who ship weekly. Light editorial design in warm coral: a huge serif headline, the example reel playing in a phone with a live beat ruler whose playhead follows the video, a bento of shot styles, a dark band with the reel's measured cut times, three steps, three plans that all start free, an FAQ and a free-trial signup.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
-<meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
 <link rel="stylesheet" href="palette.css">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="nav glass">
-  <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Reelglass</a>
-  <nav aria-label="Main">
-    <a href="#example">The example</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
-  </nav>
-  <a class="btn btn-sm" href="#start">Start free</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Reelglass home"><span class="mark" aria-hidden="true"></span>Reelglass</a>
+    <nav aria-label="Main">
+      <a href="#example">The example</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-sm" href="#start">Start free</a>
+  </div>
 </header>
 
-<main id="top">
-  <!-- HEADER: hook, H1 (customer as hero), subhead, one direct + one transitional CTA -->
-  <section class="hero" aria-labelledby="hero-heading" data-glass="prism">
+<main id="main">
+  <!-- HERO -->
+  <section class="hero wrap" id="top" aria-labelledby="hero-heading">
     <div class="hero-copy">
-      <p class="pill glass"><span class="dot"></span> 713 frames, rendered in under 2 minutes.</p>
-      <h1 id="hero-heading" class="split" data-glass-layer><span class="w" style="--i:0"><span>Your</span></span> <span class="w" style="--i:1"><span>launch,</span></span> <em><span class="w" style="--i:2"><span>cut</span></span> <span class="w" style="--i:3"><span>to</span></span> <span class="w" style="--i:4"><span>the</span></span> <span class="w" style="--i:5"><span>beat.</span></span></em></h1>
-      <span class="ornament" aria-hidden="true"></span>
+      <p class="eyebrow-pill"><span class="rec" aria-hidden="true"></span>713 frames, rendered in under 2 minutes</p>
+      <h1 id="hero-heading">Your launch, <em>cut to the beat.</em></h1>
       <p class="lead">Turn your app's screenshots into a 12-second launch reel. No timeline, no motion designer.</p>
       <div class="cta-row">
-        <a class="btn" href="#start">Start free: 3 reels, no card</a>
-        <button type="button" class="btn btn-ghost" id="watch">Watch the 12-second example</button>
+        <a class="btn btn-lg" href="#start">Start free: 3 reels, no card <span aria-hidden="true">→</span></a>
+        <button type="button" class="btn-link" id="watch"><span class="play" aria-hidden="true"></span>Watch the 12-second example</button>
       </div>
-      <dl class="mini-stats" aria-label="The example reel">
-        <div><dt data-count="8">0</dt><dd>cuts, each on the kick</dd></div>
-        <div><dt data-count="12" data-suffix="s">0</dt><dd>long</dd></div>
-        <div><dt data-count="60" data-suffix=" fps">0</dt><dd>every frame rendered</dd></div>
+      <dl class="facts">
+        <div><dt>8</dt><dd>cuts, each on the kick</dd></div>
+        <div><dt>12<small>s</small></dt><dd>from first frame to last</dd></div>
+        <div><dt>60<small>fps</small></dt><dd>every frame rendered</dd></div>
       </dl>
     </div>
-    <div class="phone-wrap" data-tilt id="example" data-interference="outer">
-      <canvas class="orbit" id="orbit" aria-hidden="true"></canvas>
-      <div class="phone glass" data-interference-target>
-        <video src="assets/reel.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline aria-label="Example 12-second launch reel: eight glass UI shots cut on the beat"></video>
+
+    <figure class="stage" id="example">
+      <span class="bignum" aria-hidden="true">12s</span>
+      <div class="phone">
+        <video id="reel" src="assets/reel.mp4" poster="assets/poster.jpg" width="540" height="960" autoplay muted loop playsinline preload="auto" aria-label="Example 12-second launch reel: eight glass UI shots cut on the beat"></video>
       </div>
-      <div class="float-card glass fc-1"><small>Cuts</small><strong>8 / 8 on beat</strong></div>
-      <div class="float-card glass fc-2"><span class="spark"></span><small>First cut</small><strong>4.00s</strong></div>
-    </div>
+      <div class="ruler" aria-hidden="true">
+        <div class="ruler-head"><span>Beat map</span><span class="tc" id="tc">00:00.00</span></div>
+        <div class="ruler-track" data-beats>
+          <i class="ruler-head-line" data-playhead></i>
+        </div>
+      </div>
+      <p class="sticker" aria-hidden="true">8/8<br>on beat</p>
+      <figcaption class="sr-only">The example reel, with a beat map whose playhead follows the video.</figcaption>
+    </figure>
   </section>
 
   <!-- STAKES -->
-  <section class="stakes reveal" aria-label="Why it matters">
-    <p class="stakes-line">Another launch, another screenshot nobody stops for.</p>
-    <p class="stakes-sub">You ship every week. Your launches should look like it.</p>
+  <section class="stakes" aria-label="Why it matters">
+    <div class="wrap">
+      <p class="stakes-line reveal">Another launch, another screenshot <s>nobody stops for.</s></p>
+      <p class="stakes-sub reveal">You ship every week. Your launches should look like it.</p>
+    </div>
   </section>
 
-  <!-- VALUE: three benefits, then the shot styles that deliver them -->
-  <section id="features" class="section">
+  <!-- VALUE -->
+  <section class="section wrap" id="features" aria-labelledby="features-heading">
     <header class="sec-head reveal">
       <p class="eyebrow">What you get</p>
-      <h2>Built from your screens. Cut on the kick. Ready to post.</h2>
+      <h2 id="features-heading">Built from your screens. Cut on the kick. Ready to post.</h2>
       <p class="sec-lead">Drop in your screenshots and each one becomes a shot in one of eight glass styles. The reel comes out at 1080×1920, 60 fps: the size Reels, Shorts and X play full-screen.</p>
     </header>
+
     <div class="bento">
-      <article class="card glass reveal span-2">
-        <div class="bars" aria-hidden="true">
-          <div class="bar b-dark">How can I help?<span>✦ Ask AI</span></div>
-          <div class="bar b-blue">Evidence-based reference</div>
-          <div class="bar b-frost">Documentation</div>
+      <article class="tile tile-tall reveal">
+        <div class="demo demo-panels" aria-hidden="true">
+          <div class="panel p1">How can I help? <b>✦ Ask AI</b></div>
+          <div class="panel p2">Evidence-based reference</div>
+          <div class="panel p3">Documentation</div>
         </div>
         <h3>Panels that slide out</h3>
         <p>Your AI sidebar or settings screen, its panels sliding out from under each other one by one.</p>
       </article>
-      <article class="card glass reveal">
-        <div class="counter"><small>Units sold</small><strong data-count="432468">0</strong><svg viewBox="0 0 200 50" aria-hidden="true"><path d="M0 42 C30 40 40 30 70 32 S120 14 150 18 S185 4 200 6"/></svg></div>
+      <article class="tile reveal">
+        <div class="demo demo-count" aria-hidden="true">
+          <small>Units sold</small><strong data-count="432468">432,468</strong>
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none"><path d="M0 40 C30 38 40 28 70 30 S120 12 150 16 S185 4 200 6"/></svg>
+        </div>
         <h3>Numbers that count up</h3>
         <p>Your dashboard's key figure counts up and settles on the exact number, without a jolt.</p>
       </article>
-      <article class="card glass reveal">
-        <div class="words" aria-hidden="true"><span>Taken</span><b>Open to chat</b><span>Complicated</span></div>
+      <article class="tile reveal">
+        <div class="demo demo-words" aria-hidden="true"><span>Taken</span><b>Open to chat</b><span>Complicated</span></div>
         <h3>Words on the beat</h3>
         <p>Your tagline steps one word per beat through a glass lens, then smears out on the cut.</p>
       </article>
-      <article class="card glass reveal">
-        <div class="fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <article class="tile reveal">
+        <div class="demo demo-fan" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <h3>Screens fanned out</h3>
         <p>Five screens fanned out like a hand of cards, so people see the whole app in one second.</p>
       </article>
-      <article class="card glass reveal">
-        <ul class="side" aria-hidden="true"><li>⌂ Home</li><li class="on">▥ Trade</li><li>Trade Futures</li></ul>
+      <article class="tile reveal">
+        <ul class="demo demo-menu" aria-hidden="true"><li>⌂ Home</li><li class="on">▥ Trade</li><li>Trade futures</li></ul>
         <h3>A guided tap-through</h3>
         <p>A highlight glides from one menu item to the next, the way a thumb would.</p>
       </article>
     </div>
   </section>
 
-  <!-- GUIDE + STORY: empathy, then proof you can check against the video -->
-  <section id="story" class="section">
-    <div class="guide reveal">
-      <header class="sec-head">
-        <p class="eyebrow">Why it feels edited</p>
-        <h2>You built it in a week. You shouldn't spend another week animating it.</h2>
-      </header>
-      <p class="story">To make the example above, we watched a real launch reel one frame a second and measured every cut: 4.00, 5.04, 6.00, 7.00 seconds… Then we rebuilt all eight shots in glass, on the very same beats. Reelglass does that measuring for your track.</p>
-    </div>
-    <div class="timeline glass reveal" aria-label="The example reel's timeline: a 4-second intro, then eight shots, each cut on the beat">
-      <div class="playhead" id="playhead"></div>
-      <div class="tl-row">
-        <span style="--w:33.7%">Intro</span>
-        <span style="--w:8.75%">4.00</span>
-        <span style="--w:8.1%">5.04</span>
-        <span style="--w:8.4%">6.00</span>
-        <span style="--w:8.1%">7.00</span>
-        <span style="--w:8.1%">7.96</span>
-        <span style="--w:8.1%">8.92</span>
-        <span style="--w:8.4%">9.88</span>
-        <span style="--w:8.4%">10.88</span>
+  <!-- GUIDE + STORY (dark band) -->
+  <section class="band" id="story" aria-labelledby="story-heading">
+    <div class="wrap">
+      <div class="story-grid">
+        <header class="reveal">
+          <p class="eyebrow">Why it feels edited</p>
+          <h2 id="story-heading">You built it in a week. You shouldn't spend another week <em>animating it.</em></h2>
+        </header>
+        <p class="story reveal">To make the example above, we watched a real launch reel one frame a second and measured every cut: 4.00, 5.04, 6.00, 7.00 seconds… Then we rebuilt all eight shots in glass, on the very same beats. Reelglass does that measuring for your track.</p>
       </div>
-      <div class="beats" aria-hidden="true"></div>
-      <p class="tl-note">Cut times in seconds. The playhead follows the reel above.</p>
+
+      <figure class="timeline reveal" aria-label="The example reel's timeline: a 4-second intro, then eight shots, each cut on the beat">
+        <div class="tl-track" data-cuts>
+          <i class="tl-playhead" data-playhead></i>
+        </div>
+        <div class="tl-axis" aria-hidden="true"><span>0s</span><span>4s</span><span>8s</span><span>12s</span></div>
+        <figcaption>Cut times in seconds. The playhead follows the reel above.</figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- PLAN -->
-  <section id="how" class="section">
+  <section class="section wrap" id="how" aria-labelledby="how-heading">
     <header class="sec-head reveal">
       <p class="eyebrow">How it works</p>
-      <h2>Three steps, no timeline.</h2>
+      <h2 id="how-heading">Three steps, no timeline.</h2>
     </header>
     <ol class="steps">
-      <li class="glass reveal"><span class="num">1</span><h3>Drop your screens</h3><p>Upload the screenshots you'd post anyway. Each one becomes a shot.</p></li>
-      <li class="glass reveal"><span class="num">2</span><h3>Pick a track</h3><p>Choose a song you have the rights to. Every cut snaps to a kick.</p></li>
-      <li class="glass reveal"><span class="num">3</span><h3>Post your reel</h3><p>Download it at 1080×1920, 60 fps, and post it with your launch.</p></li>
+      <li class="reveal"><span class="num">01</span><h3>Drop your screens</h3><p>Upload the screenshots you'd post anyway. Each one becomes a shot.</p></li>
+      <li class="reveal"><span class="num">02</span><h3>Pick a track</h3><p>Choose a song you have the rights to. Every cut snaps to a kick.</p></li>
+      <li class="reveal"><span class="num">03</span><h3>Post your reel</h3><p>Download it at 1080×1920, 60 fps, and post it with your launch.</p></li>
     </ol>
-    <p class="plan-cta reveal"><a class="btn" href="#start">Start free: 3 reels, no card</a></p>
+    <p class="center reveal"><a class="btn btn-lg" href="#start">Start free: 3 reels, no card <span aria-hidden="true">→</span></a></p>
   </section>
 
-  <!-- PRICING: every plan starts free -->
-  <section id="pricing" class="section">
-    <header class="sec-head reveal">
-      <p class="eyebrow">Pricing</p>
-      <h2>Start free. Upgrade when you ship every week.</h2>
-      <div class="toggle glass" role="group" aria-label="Billing period">
+  <!-- PRICING -->
+  <section class="section wrap" id="pricing" aria-labelledby="pricing-heading">
+    <header class="sec-head sec-head-row reveal">
+      <div>
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-heading">Start free. Upgrade when you ship every week.</h2>
+      </div>
+      <div class="toggle" role="group" aria-label="Billing period">
         <button type="button" class="on" data-period="month" aria-pressed="true">Monthly</button>
         <button type="button" data-period="year" aria-pressed="false">Yearly <em>−20%</em></button>
       </div>
     </header>
     <div class="plans">
-      <article class="plan glass reveal">
-        <h3>Starter</h3><p class="price"><span data-m="0" data-y="0">$0</span><small>/mo</small></p>
+      <article class="plan reveal">
+        <h3>Starter</h3>
+        <p class="price"><span data-m="0" data-y="0">$0</span><small>/mo</small></p>
+        <p class="plan-for">Try it on your next launch.</p>
         <ul><li>3 reels a month</li><li>1080×1920 at 60 fps</li><li>4 shot styles</li><li>Small "Made with Reelglass" mark</li></ul>
         <a class="btn btn-ghost" href="#start">Start free</a>
       </article>
-      <article class="plan glass reveal featured">
+      <article class="plan plan-pro reveal">
         <p class="badge">For weekly shippers</p>
-        <h3>Pro</h3><p class="price"><span data-m="29" data-y="23">$29</span><small>/mo</small></p>
+        <h3>Pro</h3>
+        <p class="price"><span data-m="29" data-y="23">$29</span><small>/mo</small></p>
+        <p class="plan-for">A reel for every feature you ship.</p>
         <ul><li>Unlimited reels</li><li>4K at 60 fps</li><li>All 8 shot styles</li><li>Your own tracks</li><li>No mark</li></ul>
         <a class="btn" href="#start">Start free, upgrade later</a>
       </article>
-      <article class="plan glass reveal">
-        <h3>Team</h3><p class="price"><span data-m="79" data-y="63">$79</span><small>/mo</small></p>
+      <article class="plan reveal">
+        <h3>Team</h3>
+        <p class="price"><span data-m="79" data-y="63">$79</span><small>/mo</small></p>
+        <p class="plan-for">One look across every launch.</p>
         <ul><li>Everything in Pro</li><li>5 seats</li><li>Brand kits</li><li>Shared templates</li></ul>
         <a class="btn btn-ghost" href="#start">Start free, upgrade later</a>
       </article>
@@ -167,34 +188,39 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section narrow">
-    <header class="sec-head reveal"><p class="eyebrow">FAQ</p><h2>Questions, answered.</h2></header>
-    <details class="glass reveal"><summary>Do I need to know After Effects?</summary><p>No. You pick screens and a track; the cuts, easing and timing are done for you. There is no timeline to edit.</p></details>
-    <details class="glass reveal"><summary>How do cuts land on the beat?</summary><p>The kicks in your track are found and each cut is placed on one, the same way the example's eight cuts were measured to the hundredth of a second.</p></details>
-    <details class="glass reveal"><summary>Can I use my own music?</summary><p>Yes, on Pro and Team. Use tracks you have the rights to.</p></details>
-    <details class="glass reveal"><summary>What does "glassy" mean, technically?</summary><p>Each panel blurs what is behind it, then lifts its colour and splits the light at its edge into coral, violet and blue, the way thick glass fringes, so it reads as real glass rather than a flat see-through box. The lens over the headline goes further: it is drawn with WebGL and bends the type like a prism. Drag it.</p></details>
+  <section class="section wrap faq" id="faq" aria-labelledby="faq-heading">
+    <header class="sec-head reveal">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-heading">Questions, answered.</h2>
+    </header>
+    <div class="faq-list">
+      <details class="reveal"><summary>Do I need to know After Effects?</summary><p>No. You pick screens and a track; the cuts, easing and timing are done for you. There is no timeline to edit.</p></details>
+      <details class="reveal"><summary>How do cuts land on the beat?</summary><p>The kicks in your track are found and each cut is placed on one, the same way the example's eight cuts were measured to the hundredth of a second.</p></details>
+      <details class="reveal"><summary>Can I use my own music?</summary><p>Yes, on Pro and Team. Use tracks you have the rights to.</p></details>
+      <details class="reveal"><summary>What sizes do I get?</summary><p>Vertical 1080×1920 for Reels, Shorts and X on every plan, at 60 fps. Pro and Team also export in 4K.</p></details>
+    </div>
   </section>
 
-  <!-- SUCCESS + FINAL CTA (the one direct action) -->
-  <section class="final glass reveal" id="start" data-interference="inner" aria-labelledby="start-heading">
-    <h2 id="start-heading">Ship the feature in the morning. Post the reel by lunch.</h2>
-    <p>3 reels free. No card.</p>
-    <form class="signup" id="signup" novalidate>
-      <label for="email" class="sr-only">Work email</label>
-      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourapp.com" required>
-      <button class="btn" type="submit">Start free</button>
-    </form>
-    <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+  <!-- FINAL CTA -->
+  <section class="final" id="start" aria-labelledby="start-heading">
+    <div class="wrap final-in reveal">
+      <h2 id="start-heading">Ship the feature in the morning. <em>Post the reel by lunch.</em></h2>
+      <p>3 reels free. No card.</p>
+      <form class="signup" id="signup" novalidate>
+        <label for="email" class="sr-only">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourapp.com" required>
+        <button class="btn btn-dark" type="submit">Start free</button>
+      </form>
+      <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    </div>
   </section>
 </main>
 
-<footer class="foot">
-  <span class="brand"><span class="logo" aria-hidden="true"></span>Reelglass</span>
+<footer class="foot wrap">
+  <span class="brand"><span class="mark" aria-hidden="true"></span>Reelglass</span>
   <span>Concept site. Reelglass is a fictional product; the example reel is real.</span>
 </footer>
 
 <script src="app.js" defer></script>
-<script src="liquid-glass.js" defer></script>
-<script src="interference.js" defer></script>
 </body>
 </html>
