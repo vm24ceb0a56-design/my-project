@@ -306,4 +306,20 @@
     });
     form.addEventListener('input', () => form.classList.remove('done'));
   }
+
+  /* Ticker: runs at its own pace, and scrolling down pushes it faster; it eases back once you stop. */
+  const tickerAnim = !reducedMotion && document.querySelector('.ticker-track')?.getAnimations()[0];
+  if (tickerAnim) {
+    const TICKER_BOOST = 0.12, TICKER_MAX = 8, TICKER_EASE = 0.08;
+    let lastY = scrollY, rate = 1, rafId = 0;
+    const settle = () => {
+      const push = Math.max(0, scrollY - lastY) * TICKER_BOOST;   // down only
+      lastY = scrollY;
+      rate += (Math.min(TICKER_MAX, 1 + push) - rate) * TICKER_EASE;
+      tickerAnim.playbackRate = rate;
+      rafId = Math.abs(rate - 1) > 0.01 ? requestAnimationFrame(settle) : 0;
+      if (!rafId) tickerAnim.playbackRate = rate = 1;
+    };
+    addEventListener('scroll', () => { if (!rafId) { rafId = requestAnimationFrame(settle); } }, { passive: true });
+  }
 })();
