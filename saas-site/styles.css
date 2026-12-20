@@ -28,6 +28,8 @@
   --dur-collapse: 190ms;
   --dur-reveal: 800ms;
   --stagger: 60ms;
+  --dur-spring: 520ms;                            /* spring: goes past the end, then settles */
+  --ease-spring: linear(0, 0.0136, 0.0502, 0.1044, 0.1711, 0.2463, 0.3261, 0.4077, 0.4885, 0.5666, 0.6404, 0.7089, 0.7714, 0.8274, 0.8768, 0.9195, 0.9558, 0.9861, 1.0107, 1.0301, 1.0448, 1.0555, 1.0625, 1.0666, 1.068, 1.0675, 1.0652, 1.0617, 1.0573, 1.0523, 1.0469, 1.0413, 1.0358, 1.0305, 1.0254, 1.0206, 1); /* damping 0.65, ~7% overshoot */
   --btn-fill: linear-gradient(180deg, color-mix(in srgb, var(--p-3) 55%, var(--p-2)), var(--p-2));
   --shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 24px 48px -24px color-mix(in srgb, var(--p-1) 30%, transparent);
 }

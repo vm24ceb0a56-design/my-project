@@ -8,7 +8,8 @@
 //   - FAQ answers open and close in place (no animation when opened from the keyboard)
 //   - the signup button turns into "You're in"; a bad email shakes the field once
 //   - each orbit's ball rides its curve as its section scrolls past, and the spheres drift at their own depth
-//     (data-depth: px of travel across the pass; more = nearer, negative = farther back). All 1:1 with scroll.
+//     (data-depth: px of travel across the pass; more = nearer, negative = farther back). Both follow scroll on a
+//     spring, so when the page stops they run a little past and settle back, like physical balls.
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -75,15 +76,40 @@
     if (r.bottom < 0 || r.top > innerHeight) return null;
     return clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
   };
+  // ---------- springs: each ball and sphere chases its scroll target, overshoots a little, settles ----------
+  const SPRING_K = 90;        // stiffness (mass 1): about a 0.65s swing
+  const SPRING_ZETA = 0.55;   // damping ratio: ~12% overshoot, settled in well under a second
+  const SPRING_C = 2 * SPRING_ZETA * Math.sqrt(SPRING_K);
+  const REST = 0.01;
+  const springs = [
+    ...orbits.map((o) => ({ el: o.el, prop: '--orbit-a', unit: 'deg', target: (p) => o.from + p * o.sweep, host: o.host })),
+    ...drifters.map((d) => ({ el: d.el, prop: '--drift', unit: 'px', target: (p) => (0.5 - p) * d.depth, host: d.host })),
+  ].map((s) => ({ ...s, x: null, v: 0, goal: null }));
+  let springRaf = 0, lastT = 0;
+
+  function stepSprings(now) {
+    const dt = Math.min(0.032, (now - lastT) / 1000 || 0.016);
+    lastT = now;
+    let moving = false;
+    springs.forEach((s) => {
+      if (s.goal === null) return;
+      if (s.x === null) { s.x = s.goal; s.v = 0; }
+      const a = -SPRING_K * (s.x - s.goal) - SPRING_C * s.v;
+      s.v += a * dt;
+      s.x += s.v * dt;
+      if (Math.abs(s.x - s.goal) < REST && Math.abs(s.v) < REST) { s.x = s.goal; s.v = 0; } else moving = true;
+      s.el.style.setProperty(s.prop, `${s.x.toFixed(2)}${s.unit}`);
+    });
+    springRaf = moving ? requestAnimationFrame(stepSprings) : 0;
+  }
+
   function updateOrbits() {
-    orbits.forEach(({ el, host, from, sweep }) => {
-      const p = passProgress(host);
-      if (p !== null) el.style.setProperty('--orbit-a', `${(from + p * sweep).toFixed(2)}deg`);
+    springs.forEach((s) => {
+      const p = passProgress(s.host);
+      if (p === null) { s.x = null; return; }   // off screen: snap on return, never swing in from afar
+      s.goal = s.target(p);
     });
-    drifters.forEach(({ el, host, depth }) => {
-      const p = passProgress(host);
-      if (p !== null) el.style.setProperty('--drift', `${((0.5 - p) * depth).toFixed(1)}px`);
-    });
+    if (!springRaf) { lastT = performance.now(); springRaf = requestAnimationFrame(stepSprings); }
   }
 
   function updateBands() {
