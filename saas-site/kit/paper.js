@@ -1,4 +1,4 @@
-// Copied from the charles-hero-effects kit, with swirl and dot-orbit added and reducedMotion read here.
+// Copied from the charles-hero-effects kit and trimmed to the four shaders the hero backdrops use (kit/shaders.js).
 // Paper Shaders (https://shaders.paper.design, Apache-2.0: vendor/paper-shaders keeps its LICENSE and NOTICE) mounted
 // from plain JS. Each shader starts from one of its own presets (vendor/paper-shaders/presets.json, from Paper's React
 // package) and takes overrides under the names the site's playground shows:
@@ -8,41 +8,20 @@
 //   rays.mount.setSpeed(0);         // the ShaderMount itself
 //
 // In a project with a bundler, `npm i @paper-design/shaders@0.0.82` and import from '@paper-design/shaders' instead.
-import * as PS from './vendor/paper-shaders/dist/index.js';
+import * as PS from './shaders.js';
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const PRESETS = await (await fetch(new URL('./vendor/paper-shaders/presets.json', import.meta.url))).json();
+const PRESETS = await (await fetch(new URL('./presets.json', import.meta.url))).json(); // Default presets of the four shaders in use
 
 const FRAG = {
-  'grain-gradient': PS.grainGradientFragmentShader,
-  'fluted-glass': PS.flutedGlassFragmentShader,
-  'god-rays': PS.godRaysFragmentShader,
-  water: PS.waterFragmentShader,
-  'halftone-dots': PS.halftoneDotsFragmentShader,
-  'halftone-cmyk': PS.halftoneCmykFragmentShader,
-  dithering: PS.ditheringFragmentShader,
-  'image-dithering': PS.imageDitheringFragmentShader,
   'mesh-gradient': PS.meshGradientFragmentShader,
-  'static-mesh-gradient': PS.staticMeshGradientFragmentShader,
-  'static-radial-gradient': PS.staticRadialGradientFragmentShader,
-  'paper-texture': PS.paperTextureFragmentShader,
-  'lens-distortion': PS.lensDistortionFragmentShader,
-  'perlin-noise': PS.perlinNoiseFragmentShader,
-  'simplex-noise': PS.simplexNoiseFragmentShader,
-  'smoke-ring': PS.smokeRingFragmentShader,
   warp: PS.warpFragmentShader,
-  waves: PS.wavesFragmentShader,
   swirl: PS.swirlFragmentShader,
-  'dot-orbit': PS.dotOrbitFragmentShader,
+  'grain-gradient': PS.grainGradientFragmentShader,
 };
 const ENUM = {
   'grain-gradient': { shape: PS.GrainGradientShapes },
-  'fluted-glass': { shape: PS.GlassGridShapes, distortionShape: PS.GlassDistortionShapes },
-  'halftone-dots': { type: PS.HalftoneDotsTypes, grid: PS.HalftoneDotsGrids },
-  'halftone-cmyk': { type: PS.HalftoneCmykTypes },
-  dithering: { type: PS.DitheringTypes, shape: PS.DitheringShapes },
-  'image-dithering': { type: PS.DitheringTypes },
-  warp: { pattern: PS.WarpPatterns },
+  warp: { shape: PS.WarpPatterns }, // the warp shader's uniform is u_shape
 };
 const RENAME = { dithering: { size: 'pxSize' }, 'image-dithering': { size: 'pxSize' } };
 const SKIP = new Set(['speed', 'frame']);

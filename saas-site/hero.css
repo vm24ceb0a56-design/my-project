@@ -32,7 +32,7 @@
 .hero[data-bg="word"] .hero-word { display: block; }
 .hero[data-bg="ink"] .hero-shader, .hero[data-bg="engine"] .hero-shader { display: none; }
 .hero-word {
-  position: absolute; z-index: -2; right: max(1rem, calc((100% - 1200px) / 2 - 2rem)); bottom: 13%; margin: 0; pointer-events: none;
+  position: absolute; z-index: -2; right: max(3rem, calc((100% - 1200px) / 2 + 6rem)); bottom: 1%; margin: 0; pointer-events: none;
   font: italic 400 clamp(11rem, 30vw, 30rem)/.8 var(--serif); letter-spacing: -.03em;
   color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--p-2) 45%, transparent);
   background: linear-gradient(175deg, color-mix(in srgb, var(--p-3) 55%, transparent), color-mix(in srgb, var(--p-5) 20%, transparent) 75%);
