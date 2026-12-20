@@ -82,14 +82,14 @@
   --p-6: #FCE9D8;
 }
 
-/* Reelglass brand: black and white with a powdered violet-blue (the user's own colours, over the house palettes). */
+/* Reelglass brand: graphite and silver-white with an electric-to-powder violet (the user's own colours and moodboard, over the house palettes). */
 [data-palette="event-horizon"] {
-  --p-1: #0B0B10;
-  --p-2: #4B48B5;
-  --p-3: #7476D6;
-  --p-4: #A0A5EE;
-  --p-5: #C7CAF6;
-  --p-6: #EDEEFD;
+  --p-1: #1D1C24;
+  --p-2: #5B3FE6;
+  --p-3: #7B5CFF;
+  --p-4: #A48DFF;
+  --p-5: #D4CCFA;
+  --p-6: #ECECF2;
 }
 
 /* Semantic roles. Dark is the palettes' native look. */

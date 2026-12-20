@@ -1,12 +1,13 @@
 // Reelglass transitions and state changes. Timings live in styles.css (--dur-*, --ease-*); motion.css has the poses.
 //   - headings rise word by word out of a mask when their block comes on screen (and again each time it returns)
-//   - the dark story band and the signup block open out to full bleed as they scroll in; the example sheet's
+//   - the story band and the signup block open out to full bleed as they scroll in; the example sheet's
 //     corners flatten as it reaches the top
 //   - a marker under the nav slides to the section you're reading
 //   - the phone menu grows out of its button; Esc, a link or a tap outside closes it
 //   - prices roll digit by digit when you switch Monthly / Yearly, and the toggle's thumb slides
 //   - FAQ answers open and close in place (no animation when opened from the keyboard)
 //   - the signup button turns into "You're in"; a bad email shakes the field once
+//   - each orbit's ball rides its curve as its section scrolls past (1:1 with scroll, so it never lags the page)
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -59,6 +60,21 @@
   const BAND_INSET = 64;   // px each side while a band is still below the fold
   const BAND_RADIUS = 40;  // px corner radius at the same moment
   const SHEET_RADIUS = 48;
+  const orbits = $$('[data-orbit]').map((el) => {
+    const from = Number(el.dataset.from) || 0;
+    el.style.setProperty('--from', String(from));
+    return { el, host: el.parentElement, from, sweep: Number(el.dataset.sweep) || 0 };
+  });
+
+  // p runs 0 → 1 from the section's top entering the viewport to its bottom leaving it
+  function updateOrbits() {
+    orbits.forEach(({ el, host, from, sweep }) => {
+      const r = host.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+      el.style.setProperty('--orbit-a', `${(from + p * sweep).toFixed(2)}deg`);
+    });
+  }
 
   function updateBands() {
     bands.forEach((band) => {
@@ -95,7 +111,7 @@
     ticking = true;
     requestAnimationFrame(() => {
       ticking = false;
-      if (!reducedMotion) updateBands();
+      if (!reducedMotion) { updateBands(); updateOrbits(); }
       updateMarker();
     });
   };

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero sits on powder-violet record grooves, a live shader that surges on every cut of the element reel. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in black and white with a powdered violet-blue. Headings rise word by word through masks, the dark story band and final call open out as you scroll, a bar under the nav follows the current section, prices roll digit by digit on the monthly/yearly switch, FAQ answers expand smoothly, and the signup button morphs into a check. Phones get a menu.">
-<meta name="theme-color" content="#F7F7FE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0B10'/%3E%3Cpath d='M12 9.5v13l10.5-6.5z' fill='%23EDEEFD'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero sits on violet record grooves, a live shader that surges on every cut of the element reel. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in graphite and silver with an electric violet, with soft 3D spheres riding thin orbit lines. Headings rise word by word through masks, the dark story band and final call open out as you scroll, a bar under the nav follows the current section, prices roll digit by digit on the monthly/yearly switch, FAQ answers expand smoothly, and the signup button morphs into a check. Phones get a menu.">
+<meta name="theme-color" content="#F0F0F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B3FE6'/%3E%3Cpath d='M12 9.5v13l10.5-6.5z' fill='white'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Reelglass: launch reels from your product UI">
 <meta property="og:description" content="Turn your app's screenshots into a 12-second launch reel that cuts on the beat. A concept product.">
@@ -183,8 +183,10 @@
     </div>
   </section>
 
-  <!-- GUIDE + STORY (dark band) -->
+  <!-- GUIDE + STORY (silver panel, crossed by an orbit) -->
   <section class="band" id="story" aria-labelledby="story-heading">
+    <i class="sphere" style="--d: clamp(90px, 11vw, 160px); --x: 96%; --y: 0%;" aria-hidden="true"></i>
+    <div class="orbit" data-orbit data-from="128" data-sweep="118" style="--d: clamp(200px, 22vw, 320px); --x: 96%; --y: 0%;" aria-hidden="true"><span class="orbit-arm"><i class="ball"></i></span></div>
     <div class="wrap">
       <div class="story-grid">
         <header class="reveal">
@@ -199,6 +201,8 @@
 
   <!-- PLAN -->
   <section class="section wrap" id="how" aria-labelledby="how-heading">
+    <div class="orbit" data-orbit data-from="212" data-sweep="-56" style="--d: clamp(900px, 110vw, 1500px); --x: 64%; --y: calc(clamp(110px, 12vw, 170px) - clamp(450px, 55vw, 750px));" aria-hidden="true"><span class="orbit-arm"><i class="ball"></i></span></div>
+    <i class="sphere" style="--d: clamp(90px, 11vw, 160px); --x: 100%; --y: 15%;" aria-hidden="true"></i>
     <header class="sec-head reveal">
       <p class="eyebrow">How it works</p>
       <h2 id="how-heading">Three steps, no timeline.</h2>
@@ -265,6 +269,10 @@
 
   <!-- FINAL CTA -->
   <section class="final" id="start" aria-labelledby="start-heading">
+    <i class="sphere sphere-core" style="--d: clamp(280px, 40vw, 540px); --x: 50%; --y: 50%;" aria-hidden="true"></i>
+    <div class="orbit" data-orbit data-from="212" data-sweep="118" style="--d: clamp(460px, 68vw, 920px); --x: 50%; --y: 50%;" aria-hidden="true"><span class="orbit-arm"><i class="ball"></i></span></div>
+    <i class="sphere" style="--d: clamp(26px, 3vw, 44px); --x: 13%; --y: 76%;" aria-hidden="true"></i>
+    <i class="sphere" style="--d: clamp(44px, 5vw, 80px); --x: 87%; --y: 24%;" aria-hidden="true"></i>
     <div class="wrap final-in reveal">
       <h2 id="start-heading">Ship the feature in the morning. <em>Post the reel by lunch.</em></h2>
       <p>3 reels free. No card.</p>

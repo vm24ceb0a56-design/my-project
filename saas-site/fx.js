@@ -13,7 +13,7 @@
     ['top', 'Intro'], ['example', 'Example'], ['features', 'Styles'], ['story', 'Story'], ['how', 'Steps'],
     ['pricing', 'Pricing'], ['faq', 'FAQ'], ['start', 'Start'],
   ].filter(([id]) => document.getElementById(id));
-  const DARK_ZONES = '.band, .studio, .final, .tile-tall, .plan-pro, .screen';
+  const DARK_ZONES = '.studio, .tile-tall, .plan-pro, .screen';
   const INTERACTIVE = 'a, button, summary, [data-cursor], .lanes';
   const MAGNET_PULL = 0.28;
   const TILT_MAX = 9; // deg

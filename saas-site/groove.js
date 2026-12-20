@@ -12,8 +12,8 @@ const host = hero && hero.querySelector('[data-shader]');
 if (host) {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Event Horizon (palette.css): mist, powder, page ground, powder violet; the ground behind them is --bg
-  const BG = '#F7F7FE';
-  const COLORS = ['#EDEEFD', '#C7CAF6', BG, '#A0A5EE'];
+  const BG = '#F0F0F5';
+  const COLORS = ['#ECECF2', '#D4CCFA', BG, '#A48DFF'];
   const BASE_SPEED = 0.18;   // the grooves' resting turn
   const SURGE = 1.6;         // extra speed at the instant of a cut
   const SURGE_DECAY = 3.2;   // per second: the surge is mostly gone in half a second

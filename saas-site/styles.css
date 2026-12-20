@@ -1,11 +1,11 @@
-/* Reelglass landing page. Palette: Event Horizon, the brand (black, white, powdered violet-blue), light mode with black bands.
-   Shades (Event Horizon, the brand): --p-1 #0B0B10 black · --p-2 #4B48B5 deep powder violet · --p-3 #7476D6 · --p-4 #A0A5EE powder violet · --p-5 #C7CAF6 · --p-6 #EDEEFD */
+/* Reelglass landing page. Palette: Event Horizon, the brand (graphite, silver-white, violet), light silver ground with soft 3D spheres on orbits.
+   Shades (Event Horizon, the brand): --p-1 #1D1C24 graphite · --p-2 #5B3FE6 electric violet · --p-3 #7B5CFF · --p-4 #A48DFF lilac · --p-5 #D4CCFA powder · --p-6 #ECECF2 silver */
 
 :root {
-  --bg: color-mix(in srgb, var(--p-6) 45%, white);
+  --bg: color-mix(in srgb, var(--p-6) 80%, white);
   --surface: white;
   --ink: var(--p-1);
-  --ink-soft: color-mix(in srgb, var(--p-1) 70%, white);
+  --ink-soft: color-mix(in srgb, var(--p-1) 72%, white);
   --line: color-mix(in srgb, var(--p-5) 70%, white);
   --accent: var(--p-3);
 
@@ -28,6 +28,7 @@
   --dur-collapse: 190ms;
   --dur-reveal: 800ms;
   --stagger: 60ms;
+  --btn-fill: linear-gradient(180deg, color-mix(in srgb, var(--p-3) 55%, var(--p-2)), var(--p-2));
   --shadow: 0 1px 0 rgb(255 255 255 / .8) inset, 0 24px 48px -24px color-mix(in srgb, var(--p-1) 30%, transparent);
 }
 
@@ -65,9 +66,9 @@ p { margin: 0; }
 .btn {
   display: inline-flex; align-items: center; gap: .55rem;
   padding: .8rem 1.3rem; border: 0; border-radius: 999px; cursor: pointer;
-  background: var(--p-1); color: white;
+  background: var(--btn-fill); color: white;
   font: 600 .98rem/1 var(--sans); text-decoration: none;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .25), 0 10px 24px -10px var(--p-2);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 10px 24px -10px var(--p-2);
   transition: transform var(--dur-move) var(--ease), box-shadow var(--dur-move) var(--ease), background var(--dur-press) ease;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -80,7 +81,7 @@ p { margin: 0; }
 .btn-lg { padding: 1.05rem 1.6rem; font-size: 1.05rem; }
 .btn-ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
 .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--p-2); }
-.btn-dark { background: var(--p-1); color: var(--p-6); box-shadow: inset 0 1px 0 rgb(255 255 255 / .15); }
+.btn-dark { background: var(--btn-fill); color: white; }
 .btn-link {
   display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 0;
   border: 0; background: none; color: var(--ink); cursor: pointer;
@@ -102,10 +103,10 @@ p { margin: 0; }
 .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: .55rem; font: 1.6rem/1 var(--serif); text-decoration: none; }
 .mark {
-  width: 22px; height: 22px; border-radius: 7px; background: var(--p-1); position: relative;
+  width: 22px; height: 22px; border-radius: 7px; background: var(--btn-fill); position: relative;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .3);
 }
-.mark::after { content: ""; position: absolute; left: 8px; top: 6px; border: 5px solid transparent; border-left: 7px solid var(--p-6); border-right: 0; }
+.mark::after { content: ""; position: absolute; left: 8px; top: 6px; border: 5px solid transparent; border-left: 7px solid white; border-right: 0; }
 .nav nav { display: flex; gap: 2rem; }
 .nav nav a { text-decoration: none; font-size: .95rem; color: var(--ink-soft); transition: color .2s; }
 .nav nav a:hover { color: var(--ink); }
@@ -179,16 +180,16 @@ p { margin: 0; }
 .demo-menu li { padding: .6rem .9rem; border-radius: 10px; font-size: .95rem; color: var(--ink-soft); }
 .demo-menu li.on { background: white; color: var(--ink); font-weight: 600; box-shadow: var(--shadow); }
 
-/* ---------- dark band: story + timeline ---------- */
-.band { padding-block: var(--space-section); background: var(--p-1); color: var(--p-6); position: relative; overflow: hidden; }
+/* ---------- story band: a raised silver panel crossed by an orbit ---------- */
+.band { padding-block: var(--space-section); background: radial-gradient(ellipse 70% 90% at 30% 20%, white, transparent 70%), linear-gradient(180deg, color-mix(in srgb, var(--p-6) 70%, white), var(--p-6)); color: var(--ink); position: relative; overflow: hidden; box-shadow: inset 0 1px 0 white; }
 .band::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--p-4) 22%, transparent), transparent 45%);
+  background: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--p-5) 40%, transparent), transparent 40%);
 }
 .band .wrap { position: relative; }
-.band .eyebrow, .band em { color: var(--p-5); }
+.band em { color: var(--p-2); }
 .story-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: end; }
-.story { font-size: 1.2rem; line-height: 1.6; color: var(--p-5); }
+.story { font-size: 1.2rem; line-height: 1.6; color: var(--ink-soft); }
 
 /* ---------- steps ---------- */
 .steps { list-style: none; margin: 0 0 3.5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: s; }
@@ -199,7 +200,7 @@ p { margin: 0; }
 /* ---------- pricing ---------- */
 .toggle { display: inline-flex; padding: 4px; border-radius: 999px; background: white; box-shadow: var(--shadow), 0 0 0 1px var(--line); }
 .toggle button { padding: .55rem 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--ink-soft); font: 600 .9rem var(--sans); cursor: pointer; transition: background var(--dur-press) ease, color var(--dur-move) var(--ease-in-out); }
-.toggle button.on { background: var(--p-1); color: var(--p-6); }
+.toggle button.on { background: var(--p-1); color: white; }
 .toggle em { font-style: normal; color: inherit; opacity: .75; }
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: stretch; }
 .plan {
@@ -213,12 +214,14 @@ p { margin: 0; }
 .plan li { padding-left: 1.6rem; position: relative; }
 .plan li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 6px; border-left: 2px solid var(--p-3); border-bottom: 2px solid var(--p-3); rotate: -45deg; }
 .plan .btn { justify-content: center; }
-.plan-pro { background: var(--p-1); color: var(--p-6); box-shadow: 0 40px 70px -30px color-mix(in srgb, var(--p-1) 70%, transparent); --base-y: -12px; transform: translateY(var(--base-y)); }
-.plan-pro .price small, .plan-pro .plan-for { color: var(--p-5); }
-.plan-pro ul { border-color: color-mix(in srgb, var(--p-5) 25%, transparent); }
-.plan-pro li::before { border-color: var(--p-4); }
-.plan-pro .btn { background: var(--p-4); color: var(--p-1); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35); }
-.badge { align-self: flex-start; margin-bottom: 1rem; padding: .3rem .75rem; border-radius: 999px; background: color-mix(in srgb, var(--p-4) 20%, transparent); color: var(--p-5); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.plan-pro { background: radial-gradient(circle at 85% 0, color-mix(in srgb, var(--p-3) 70%, transparent), transparent 55%), var(--p-2); color: white; box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 40px 70px -30px color-mix(in srgb, var(--p-2) 75%, transparent); --base-y: -12px; transform: translateY(var(--base-y)); }
+.plan-pro .price small, .plan-pro .plan-for { color: color-mix(in srgb, white 80%, var(--p-2)); }
+.plan-pro ul { border-color: rgb(255 255 255 / .25); }
+.plan-pro li::before { border-color: white; }
+.plan-pro .btn { background: white; color: var(--p-2); box-shadow: 0 12px 24px -12px color-mix(in srgb, var(--p-1) 60%, transparent); }
+.badge { align-self: flex-start; margin-bottom: 1rem; padding: .3rem .75rem; border-radius: 999px; background: color-mix(in srgb, var(--p-4) 20%, transparent); color: var(--p-2); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+.plan-pro .badge { background: rgb(255 255 255 / .16); color: white; }
 
 /* ---------- faq ---------- */
 .faq { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -234,14 +237,44 @@ p { margin: 0; }
 html:not(.js) .faq details[open] summary::after, .faq details[data-open] summary::after { rotate: 45deg; }
 .faq details p { padding: 0 3rem 1.6rem 0; color: var(--ink-soft); }
 
+/* ---------- orbits (moodboard: soft 3D spheres, their shadows, thin white curves a ball rides along) ---------- */
+main { overflow-x: clip; }
+.band, .final, #how { isolation: isolate; }
+#how { position: relative; overflow: visible clip; } /* its big ring stays out of the story band above */
+.orbit, .sphere { position: absolute; z-index: -1; left: var(--x); top: var(--y); width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.orbit {
+  border: 1.5px solid white;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--p-1) 7%, transparent), inset 0 1px 2px color-mix(in srgb, var(--p-1) 7%, transparent);
+}
+/* the arm turns around the ring's centre; the ball turns back the other way so its light and shadow stay put */
+.orbit-arm { position: absolute; inset: -1.5px; border-radius: 50%; rotate: var(--orbit-a, calc(var(--from, 0) * 1deg)); }
+.orbit-arm .ball { position: absolute; left: 50%; top: 0; width: clamp(18px, 2.2vw, 30px); translate: -50% -50%; rotate: calc(-1 * var(--orbit-a, calc(var(--from, 0) * 1deg))); }
+.ball, .sphere {
+  aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, white 0 14%, color-mix(in srgb, var(--p-6) 45%, white) 40%, var(--p-6) 70%, color-mix(in srgb, var(--p-6) 70%, var(--p-5)) 100%);
+  box-shadow:
+    inset -6px -9px 18px color-mix(in srgb, var(--p-4) 16%, transparent),
+    inset 3px 4px 8px white,
+    12px 18px 30px -8px color-mix(in srgb, var(--p-1) 24%, transparent);
+}
+.sphere { box-shadow:
+    inset -14px -20px 40px color-mix(in srgb, var(--p-4) 16%, transparent),
+    inset 6px 8px 16px white,
+    calc(var(--d) * .12) calc(var(--d) * .2) calc(var(--d) * .3) calc(var(--d) * -.06) color-mix(in srgb, var(--p-1) 20%, transparent); }
+.sphere-core { box-shadow:
+    inset -30px -44px 90px color-mix(in srgb, var(--p-4) 14%, transparent),
+    inset 10px 14px 30px white,
+    0 0 0 calc(var(--d) * .08) color-mix(in srgb, white 35%, transparent),
+    calc(var(--d) * .08) calc(var(--d) * .16) calc(var(--d) * .3) calc(var(--d) * -.04) color-mix(in srgb, var(--p-1) 16%, transparent); }
+
 /* ---------- final ---------- */
-.final { padding-block: var(--space-section); background: var(--p-1); color: var(--p-6); text-align: center; position: relative; overflow: hidden; }
-.final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--p-4) 55%, transparent), transparent 55%); }
+.final { padding-block: var(--space-section); background: linear-gradient(180deg, var(--p-6), color-mix(in srgb, var(--p-6) 60%, white)); color: var(--ink); text-align: center; position: relative; overflow: hidden; }
+.final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 115%, color-mix(in srgb, var(--p-5) 55%, transparent), transparent 50%); }
 .final-in { position: relative; }
 .final h2 { max-width: 18ch; margin-inline: auto; font-size: clamp(2.6rem, 1.2rem + 4.5vw, 5.6rem); }
-.final em { color: var(--p-4); }
-.final > .wrap > p { margin-top: 1.2rem; font-size: 1.15rem; color: var(--p-6); }
-.signup { display: flex; gap: .5rem; max-width: 480px; margin: 2.2rem auto 0; padding: 6px; border-radius: 999px; background: white; box-shadow: 0 30px 50px -25px var(--p-1); }
+.final em { color: var(--p-2); }
+.final > .wrap > p { margin-top: 1.2rem; font-size: 1.15rem; color: var(--ink-soft); }
+.signup { display: flex; gap: .5rem; max-width: 480px; margin: 2.2rem auto 0; padding: 6px; border-radius: 999px; background: white; box-shadow: inset 0 1px 0 white, 0 30px 50px -25px color-mix(in srgb, var(--p-1) 45%, transparent); }
 .signup input { flex: 1; min-width: 0; padding: .8rem 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--p-1); font: 1rem var(--sans); }
 .signup input:focus { outline: none; }
 .signup:focus-within { box-shadow: 0 0 0 3px var(--p-5), 0 30px 50px -25px var(--p-1); }
