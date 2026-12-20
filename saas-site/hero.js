@@ -264,7 +264,7 @@
   }
 
   // ---------- pointer: tilt the stage, move the glow ----------
-  const hero = $('[data-hero]');
+  const hero = $('[data-reel]'); // the example section: tilt follows the pointer there, and drawing pauses when it is off screen
   const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
   if (hero && !reducedMotion) {
     hero.addEventListener('pointermove', (e) => {
@@ -411,7 +411,7 @@
   const watch = $('#watch');
   if (watch) {
     watch.addEventListener('click', () => {
-      $('#example').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
+      $('#example .stage').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
       seekTo(0);
       play();
     });

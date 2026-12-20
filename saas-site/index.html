@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The hero is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in warm coral.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero has six live backdrops to switch between: coral silk, marbled ink and record-groove shaders, a generative ink flow field that cuts every two bars, a giant word on grain, and a beat engine of 3D film strips. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in warm coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
@@ -31,8 +31,12 @@
 </header>
 
 <main id="main">
-  <!-- HERO: copy, 3D stage around the element reel, working editor timeline -->
+  <!-- HERO: full-screen intro over the beat engine (film strips of the 24 shots, grid floor, spectrum) -->
   <section class="hero" id="top" aria-labelledby="hero-heading" data-hero>
+    <div class="hero-shader" data-shader aria-hidden="true"></div>
+    <canvas class="hero-ink" data-ink aria-hidden="true"></canvas>
+    <canvas class="hero-bg" data-bg aria-hidden="true"></canvas>
+    <p class="hero-word" aria-hidden="true">cut.</p>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -47,8 +51,27 @@
         </div>
       </div>
     </div>
+    <div class="backdrops" role="group" aria-label="Hero backdrop" data-backdrops>
+      <span>Backdrop</span>
+      <button type="button" data-bg-pick="silk" aria-pressed="false">Silk</button>
+      <button type="button" data-bg-pick="marble" aria-pressed="false">Marble</button>
+      <button type="button" data-bg-pick="groove" aria-pressed="false">Groove</button>
+      <button type="button" data-bg-pick="ink" aria-pressed="false">Ink cuts</button>
+      <button type="button" data-bg-pick="word" aria-pressed="false">Giant word</button>
+      <button type="button" data-bg-pick="engine" aria-pressed="false">Beat engine</button>
+    </div>
+    <a class="scroll-cue" href="#example"><span class="cue-line" aria-hidden="true"></span>Scroll to the reel</a>
+  </section>
 
-    <figure class="stage wrap" id="example">
+  <!-- THE EXAMPLE: 3D stage around the element reel, working editor timeline -->
+  <section class="reel-sec" id="example" aria-labelledby="example-heading" data-reel>
+    <header class="wrap sec-head reel-head reveal">
+      <p class="eyebrow">The example</p>
+      <h2 id="example-heading">Twenty-four elements. <em>One clock.</em></h2>
+      <p class="sec-lead">This is the kit Reelglass draws your reel with. Play it, pause it, scrub the timeline.</p>
+    </header>
+
+    <figure class="stage wrap">
       <div class="stage-3d" data-tilt>
         <canvas class="fx fx-back" data-fx="back" aria-hidden="true"></canvas>
         <div class="floor" data-floor aria-hidden="true"></div>
@@ -255,6 +278,8 @@
   <span>Concept site. Reelglass is a fictional product; the example reel is real.</span>
 </footer>
 
+<script type="module" src="backdrop.js"></script>
+<script src="bg.js" defer></script>
 <script src="hero.js" defer></script>
 <script src="app.js" defer></script>
 <script src="fx.js" defer></script>

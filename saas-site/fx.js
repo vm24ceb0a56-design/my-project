@@ -10,7 +10,7 @@
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 
   const SECTIONS = [
-    ['top', 'Example'], ['features', 'Styles'], ['story', 'Story'], ['how', 'Steps'],
+    ['top', 'Intro'], ['example', 'Example'], ['features', 'Styles'], ['story', 'Story'], ['how', 'Steps'],
     ['pricing', 'Pricing'], ['faq', 'FAQ'], ['start', 'Start'],
   ].filter(([id]) => document.getElementById(id));
   const DARK_ZONES = '.band, .studio, .final, .tile-tall, .plan-pro, .screen';
@@ -100,7 +100,7 @@
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
         el.style.translate = `${(dx * MAGNET_PULL).toFixed(1)}px ${(dy * MAGNET_PULL).toFixed(1)}px`;
-        // where the holographic glare sits, in the button's own box
+        // where the metallic glare sits, in the button's own box
         el.style.setProperty('--bx', `${(e.clientX - r.left).toFixed(1)}px`);
         el.style.setProperty('--by', `${(e.clientY - r.top).toFixed(1)}px`);
       });
@@ -108,20 +108,23 @@
     });
   }
 
-  // ---------- holographic buttons: rainbow rim, cursor glare, metallic sweep ----------
+  // ---------- metallic buttons: chrome glare at the pointer, brushed grain, repeating sweep ----------
   function initHolo() {
     if (!finePointer || reducedMotion) return;
     $$('.btn, .tbtn').forEach((el) => {
       el.classList.add('holo');
-      const shine = document.createElement('i');
-      shine.className = 'shine';
-      shine.setAttribute('aria-hidden', 'true');
-      el.append(shine);
+      ['glint', 'shine'].forEach((name) => {
+        const layer = document.createElement('i');
+        layer.className = name;
+        layer.setAttribute('aria-hidden', 'true');
+        el.append(layer);
+      });
       el.addEventListener('pointerenter', () => {
         el.classList.remove('sweep');
         void el.offsetWidth; // restart the sweep on every entry
         el.classList.add('sweep');
       });
+      el.addEventListener('pointerleave', () => el.classList.remove('sweep'));
     });
   }
 
