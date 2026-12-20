@@ -7,7 +7,8 @@
 //   - prices roll digit by digit when you switch Monthly / Yearly, and the toggle's thumb slides
 //   - FAQ answers open and close in place (no animation when opened from the keyboard)
 //   - the signup button turns into "You're in"; a bad email shakes the field once
-//   - each orbit's ball rides its curve as its section scrolls past (1:1 with scroll, so it never lags the page)
+//   - each orbit's ball rides its curve as its section scrolls past, and the spheres drift at their own depth
+//     (data-depth: px of travel across the pass; more = nearer, negative = farther back). All 1:1 with scroll.
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -66,13 +67,22 @@
     return { el, host: el.parentElement, from, sweep: Number(el.dataset.sweep) || 0 };
   });
 
+  const drifters = $$('[data-depth]').map((el) => ({ el, host: el.parentElement, depth: Number(el.dataset.depth) || 0 }));
+
   // p runs 0 → 1 from the section's top entering the viewport to its bottom leaving it
+  const passProgress = (host) => {
+    const r = host.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return null;
+    return clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+  };
   function updateOrbits() {
     orbits.forEach(({ el, host, from, sweep }) => {
-      const r = host.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
-      el.style.setProperty('--orbit-a', `${(from + p * sweep).toFixed(2)}deg`);
+      const p = passProgress(host);
+      if (p !== null) el.style.setProperty('--orbit-a', `${(from + p * sweep).toFixed(2)}deg`);
+    });
+    drifters.forEach(({ el, host, depth }) => {
+      const p = passProgress(host);
+      if (p !== null) el.style.setProperty('--drift', `${((0.5 - p) * depth).toFixed(1)}px`);
     });
   }
 

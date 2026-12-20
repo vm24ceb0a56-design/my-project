@@ -241,14 +241,16 @@ html:not(.js) .faq details[open] summary::after, .faq details[data-open] summary
 main { overflow-x: clip; }
 .band, .final, #how { isolation: isolate; }
 #how { position: relative; overflow: visible clip; } /* its big ring stays out of the story band above */
-.orbit, .sphere { position: absolute; z-index: -1; left: var(--x); top: var(--y); width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none; }
+.orbit, .sphere { position: absolute; z-index: -1; left: var(--x); top: var(--y); width: var(--d); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  transform: translate3d(0, var(--drift, 0px), 0); /* scroll depth, set by motion.js */
+}
 .orbit {
   border: 1.5px solid white;
   box-shadow: 0 1px 2px color-mix(in srgb, var(--p-1) 7%, transparent), inset 0 1px 2px color-mix(in srgb, var(--p-1) 7%, transparent);
 }
 /* the arm turns around the ring's centre; the ball turns back the other way so its light and shadow stay put */
 .orbit-arm { position: absolute; inset: -1.5px; border-radius: 50%; rotate: var(--orbit-a, calc(var(--from, 0) * 1deg)); }
-.orbit-arm .ball { position: absolute; left: 50%; top: 0; width: clamp(18px, 2.2vw, 30px); translate: -50% -50%; rotate: calc(-1 * var(--orbit-a, calc(var(--from, 0) * 1deg))); }
+.orbit-arm .ball { position: absolute; left: 50%; top: 0; width: clamp(20px, 2.6vw, 36px); translate: -50% -50%; rotate: calc(-1 * var(--orbit-a, calc(var(--from, 0) * 1deg))); }
 .ball, .sphere {
   aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle at 34% 30%, white 0 14%, color-mix(in srgb, var(--p-6) 45%, white) 40%, var(--p-6) 70%, color-mix(in srgb, var(--p-6) 70%, var(--p-5)) 100%);
