@@ -1,80 +1,10 @@
-// Reelglass landing page: beat map synced to the example reel, reveals, pricing toggle, signup.
+// Reelglass landing page: nav, reveals, count-up, pricing toggle, signup. The hero lives in hero.js.
 (() => {
   'use strict';
 
-  const CUTS = [4.0, 5.04, 6.0, 7.0, 7.96, 8.92, 9.88, 10.88]; // measured cut times (s)
-  const LENGTH = 12; // timeline length (s)
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.documentElement.classList.add('js');
-
-  const pct = (t) => `${(t / LENGTH) * 100}%`;
-  const formatTime = (t) => {
-    const s = Math.max(0, t);
-    return `00:${String(Math.floor(s)).padStart(2, '0')}.${String(Math.floor((s % 1) * 100)).padStart(2, '0')}`;
-  };
-
-  // ---- build the beat ruler (hero) and cut timeline (story band) ----
-  function buildRuler(track) {
-    CUTS.forEach((t) => {
-      const tick = document.createElement('i');
-      tick.className = 'tick';
-      tick.style.left = pct(t);
-      track.append(tick);
-    });
-    return [...track.querySelectorAll('.tick')];
-  }
-
-  function buildTimeline(track) {
-    const bounds = [0, ...CUTS, LENGTH];
-    const segments = bounds.slice(0, -1).map((start, i) => {
-      const seg = document.createElement('div');
-      seg.className = i === 0 ? 'tl-seg intro' : 'tl-seg';
-      seg.style.left = pct(start);
-      seg.style.width = `calc(${pct(bounds[i + 1] - start)} - 4px)`;
-      const label = document.createElement('span');
-      label.textContent = i === 0 ? 'Intro' : start.toFixed(2);
-      seg.append(label);
-      track.append(seg);
-      return seg;
-    });
-    return segments;
-  }
-
-  const ruler = document.querySelector('[data-beats]');
-  const timeline = document.querySelector('[data-cuts]');
-  const ticks = ruler ? buildRuler(ruler) : [];
-  const segments = timeline ? buildTimeline(timeline) : [];
-  const playheads = [...document.querySelectorAll('[data-playhead]')];
-  const timecode = document.getElementById('tc');
-  const video = document.getElementById('reel');
-
-  function renderTime(t) {
-    playheads.forEach((p) => { p.style.left = pct(t); });
-    if (timecode) timecode.textContent = formatTime(t);
-    ticks.forEach((tick, i) => tick.classList.toggle('hit', t >= CUTS[i] && t < CUTS[i] + 0.35));
-    const active = [0, ...CUTS].filter((c) => t >= c).length - 1;
-    segments.forEach((seg, i) => seg.classList.toggle('live', i === active && i > 0));
-  }
-
-  if (video) {
-    const tick = () => {
-      renderTime(video.currentTime);
-      requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    if (reducedMotion) video.pause();
-  }
-
-  // ---- "Watch the example": bring the reel into view and replay from the top ----
-  const watch = document.getElementById('watch');
-  if (watch && video) {
-    watch.addEventListener('click', () => {
-      document.getElementById('example').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'center' });
-      video.currentTime = 0;
-      video.play().catch(() => { /* autoplay blocked: poster stays visible */ });
-    });
-  }
 
   // ---- nav border once scrolled ----
   const nav = document.querySelector('.nav');
