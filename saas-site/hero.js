@@ -299,6 +299,7 @@
     if (counter) counter.textContent = pad2(shot + 1);
     aimOrbit(shot);
     if (!forward || reducedMotion) return;
+    document.dispatchEvent(new CustomEvent('reel:cut', { detail: { shot } })); // the hero's grooves surge on the same clock
     restart(h1, 'thump');
     restart(screen, 'punch');
     restart(flash, 'on');

@@ -1,0 +1,100 @@
+/* Poses for motion.js: heading word masks, opening bands, nav marker, phone menu, price roll, toggle thumb,
+   FAQ expander and the signup confirmation. Durations and curves are the tokens in styles.css. */
+
+/* ---------- headings rise word by word ---------- */
+.wm { display: inline-block; overflow: clip; vertical-align: top; padding: 0 .08em .16em; margin: 0 -.08em -.16em; }
+.wm > span { display: inline-block; translate: 0 108%; transition: translate var(--dur-reveal) var(--ease); transition-delay: calc(var(--i) * var(--word-step, 40ms)); }
+.reveal[data-from="top"] .wm > span { translate: 0 -108%; }
+.reveal.in .wm > span { translate: none; }
+/* the block around a masked heading holds still; its other lines follow the words */
+.js .reveal.has-words { opacity: 1; translate: none; rotate: none; scale: none; }
+.js .reveal.has-words > :not(h2) { opacity: 0; translate: 0 14px; transition: opacity var(--dur-reveal) var(--ease), translate var(--dur-reveal) var(--ease); transition-delay: 160ms; }
+.js .reveal.has-words.in > :not(h2) { opacity: 1; translate: none; }
+.js .reveal.has-words > .eyebrow { transition-delay: 0ms; }
+
+/* ---------- dark bands open out to full bleed as they scroll in ---------- */
+.js .band, .js .final { clip-path: inset(0 var(--open-x, 0px) round var(--open-r, 0px)); }
+
+/* ---------- nav: a marker slides under the section you're reading ---------- */
+.nav nav { position: relative; }
+.nav nav a.here { color: var(--ink); }
+.nav-marker {
+  position: absolute; left: 0; bottom: -8px; width: 1px; height: 2px; border-radius: 2px;
+  background: var(--p-3); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+  transition: transform var(--dur-move) var(--ease-in-out), opacity var(--dur-pop) ease;
+}
+
+/* ---------- phone menu: grows out of its button ---------- */
+.nav-end { display: flex; align-items: center; gap: .5rem; }
+.menu-btn {
+  display: none; position: relative; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: white; box-shadow: var(--shadow), 0 0 0 1px var(--line); cursor: pointer;
+  transition: scale var(--dur-press) var(--ease-out);
+}
+.menu-btn:active { scale: .97; }
+.menu-btn i {
+  position: absolute; left: 14px; right: 14px; height: 1.5px; border-radius: 2px; background: var(--ink);
+  transition: translate var(--dur-pop) var(--ease-out), rotate var(--dur-pop) var(--ease-out);
+}
+.menu-btn i:first-child { top: 18px; }
+.menu-btn i:last-child { top: 24px; }
+.menu-btn[aria-expanded="true"] i:first-child { translate: 0 3px; rotate: 45deg; }
+.menu-btn[aria-expanded="true"] i:last-child { translate: 0 -3px; rotate: -45deg; }
+.m-menu {
+  position: fixed; z-index: 60; top: 76px; right: clamp(1.25rem, 4vw, 3rem); min-width: 220px;
+  display: grid; padding: .5rem; border-radius: 20px; background: white;
+  box-shadow: 0 0 0 1px var(--line), 0 30px 60px -24px color-mix(in srgb, var(--p-1) 45%, transparent);
+  transform-origin: calc(100% - 22px) -8px; opacity: 0; transform: translateY(-4px) scale(.95); pointer-events: none;
+  transition: opacity var(--dur-pop-out) var(--ease-out), transform var(--dur-pop-out) var(--ease-out);
+}
+.m-menu[data-open] { opacity: 1; transform: none; pointer-events: auto; transition-duration: var(--dur-pop); }
+.m-menu a { padding: .85rem 1rem; border-radius: 12px; color: var(--ink); font-weight: 500; text-decoration: none; }
+.m-menu a:active { background: var(--p-6); }
+@media (max-width: 720px) {
+  .menu-btn { display: block; }
+}
+@media (min-width: 721px) {
+  .m-menu { display: none; }
+}
+
+/* ---------- prices roll digit by digit ---------- */
+.roll { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.roll .cell { position: relative; display: inline-block; }
+.roll .glyph { display: inline-block; }
+.roll .glyph.leaving { position: absolute; left: 0; top: 0; }
+
+/* ---------- the billing toggle's thumb slides to the chosen period ---------- */
+.toggle { position: relative; }
+.toggle button { position: relative; z-index: 1; }
+.toggle:has(.toggle-thumb) button.on { background: none; }
+.toggle-thumb {
+  position: absolute; inset: 4px; border-radius: 999px; background: var(--p-1); pointer-events: none;
+  clip-path: inset(0 calc(var(--thumb-r, 0px) - 4px) 0 calc(var(--thumb-l, 0px) - 4px) round 999px);
+  transition: clip-path var(--dur-move) var(--ease-in-out);
+}
+
+/* ---------- FAQ answers open in place ---------- */
+.ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--dur-collapse) var(--ease-in-out); }
+.faq details[data-open] .ans, html:not(.js) .ans { grid-template-rows: 1fr; transition-duration: var(--dur-expand); }
+.ans-in { min-height: 0; overflow: hidden; }
+.ans-in p { opacity: 0; transition: opacity var(--dur-collapse) ease; }
+.faq details[data-open] .ans-in p, html:not(.js) .ans-in p { opacity: 1; transition-duration: var(--dur-expand); }
+.faq details.instant .ans, .faq details.instant .ans-in p, .faq details.instant summary::after { transition: none; }
+
+/* ---------- signup: the button becomes the confirmation ---------- */
+.signup .btn { display: inline-grid; place-items: center; }
+.signup .lbl {
+  grid-area: 1 / 1; display: inline-flex; align-items: center; gap: .45rem;
+  transition: opacity var(--dur-pop) var(--ease-out), filter var(--dur-pop) var(--ease-out), translate var(--dur-pop) var(--ease-out);
+}
+.signup .lbl-b { opacity: 0; filter: blur(4px); translate: 0 .4em; }
+.signup.done .lbl-a { opacity: 0; filter: blur(4px); translate: 0 -.4em; }
+.signup.done .lbl-b { opacity: 1; filter: none; translate: none; }
+.signup .lbl-b svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 16; stroke-dashoffset: 16; }
+.signup.done .lbl-b svg { stroke-dashoffset: 0; transition: stroke-dashoffset var(--dur-move) var(--ease-out) 80ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-marker, .m-menu, .toggle-thumb, .ans, .signup .lbl, .menu-btn i { transition-property: opacity; }
+  .m-menu { transform: none; }
+  .signup .lbl-b, .signup.done .lbl-a { translate: none; filter: none; }
+}

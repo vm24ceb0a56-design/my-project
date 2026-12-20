@@ -1,4 +1,4 @@
-// Reelglass landing page: nav, reveals, count-up, pricing toggle, signup. The hero lives in hero.js.
+// Reelglass landing page: nav, reveals, count-up, signup checks (prices and the motion around them: motion.js). The hero lives in hero.js.
 (() => {
   'use strict';
 
@@ -72,22 +72,6 @@
     countObserver.observe(counter);
   }
 
-  // ---- pricing toggle ----
-  const toggleButtons = document.querySelectorAll('.toggle button');
-  toggleButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const period = btn.dataset.period;
-      toggleButtons.forEach((b) => {
-        const on = b === btn;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      document.querySelectorAll('.price span').forEach((el) => {
-        el.textContent = `$${period === 'year' ? el.dataset.y : el.dataset.m}`;
-      });
-    });
-  });
-
   // ---- signup (concept: nothing is sent) ----
   const form = document.getElementById('signup');
   const msg = document.getElementById('formMsg');
@@ -96,12 +80,14 @@
       e.preventDefault();
       const email = form.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msg.textContent = 'Please enter a valid email address.';
+        msg.textContent = 'Enter an email like you@yourapp.com.';
         form.email.focus();
+        form.dispatchEvent(new Event('signup:error'));
         return;
       }
       msg.textContent = 'You\u2019re in. This is a concept page, so no email was sent.';
       form.reset();
+      form.dispatchEvent(new Event('signup:done')); // motion.js turns the button into the confirmation
     });
   }
 })();

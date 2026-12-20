@@ -5,7 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reelglass: launch reels from your product UI</title>
 <meta name="description" content="Reelglass turns your app's screenshots into a 12-second launch reel that cuts on the beat, so every feature you ship gets seen.">
-<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero has six live backdrops to switch between: coral silk, marbled ink and record-groove shaders, a generative ink flow field that cuts every two bars, a giant word on grain, and a beat engine of 3D film strips. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in warm coral.">
+<meta name="claude:search" content="A concept landing page for Reelglass, a fictional SaaS that turns app screenshots into 12-second launch reels. The full-screen hero sits on coral record grooves, a live shader that surges on every cut of the element reel. Below it, a separate example section is a mini video editor: a 66-second reel of 24 motion design elements plays in a program monitor orbited in 3D by its shots, with shockwaves on every cut, above a scrubbable timeline. A custom cursor, metallic button glare, 3D-lifting cards and a scroll progress rail run through shot styles, story, steps, pricing, FAQ and signup, in warm coral. Headings rise word by word through masks, the dark story band and final call open out as you scroll, a bar under the nav follows the current section, prices roll digit by digit on the monthly/yearly switch, FAQ answers expand smoothly, and the signup button morphs into a check. Phones get a menu.">
+<meta name="theme-color" content="#FFF4F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23A52E36'/%3E%3Cpath d='M12 9.5v13l10.5-6.5z' fill='%23FFE5DE'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reelglass: launch reels from your product UI">
+<meta property="og:description" content="Turn your app's screenshots into a 12-second launch reel that cuts on the beat. A concept product.">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap">
@@ -13,6 +19,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="hero.css">
 <link rel="stylesheet" href="fx.css">
+<link rel="stylesheet" href="motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,17 +33,24 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-sm" href="#start">Start free</a>
+    <div class="nav-end">
+      <a class="btn btn-sm" href="#start">Start free</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="m-menu" aria-label="Open menu" data-menu><i></i><i></i></button>
+    </div>
   </div>
 </header>
+<nav class="m-menu" id="m-menu" aria-label="Sections" inert>
+  <a href="#example">The example</a>
+  <a href="#features">Shot styles</a>
+  <a href="#how">How it works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#faq">FAQ</a>
+</nav>
 
 <main id="main">
   <!-- HERO: full-screen intro over the beat engine (film strips of the 24 shots, grid floor, spectrum) -->
   <section class="hero" id="top" aria-labelledby="hero-heading" data-hero>
     <div class="hero-shader" data-shader aria-hidden="true"></div>
-    <canvas class="hero-ink" data-ink aria-hidden="true"></canvas>
-    <canvas class="hero-bg" data-bg aria-hidden="true"></canvas>
-    <p class="hero-word" aria-hidden="true">cut.</p>
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -50,15 +64,6 @@
           <button type="button" class="btn-link" id="watch"><span class="play" aria-hidden="true"></span>Watch the element reel</button>
         </div>
       </div>
-    </div>
-    <div class="backdrops" role="group" aria-label="Hero backdrop" data-backdrops>
-      <span>Backdrop</span>
-      <button type="button" data-bg-pick="silk" aria-pressed="false">Silk</button>
-      <button type="button" data-bg-pick="marble" aria-pressed="false">Marble</button>
-      <button type="button" data-bg-pick="groove" aria-pressed="false">Groove</button>
-      <button type="button" data-bg-pick="ink" aria-pressed="false">Ink cuts</button>
-      <button type="button" data-bg-pick="word" aria-pressed="false">Giant word</button>
-      <button type="button" data-bg-pick="engine" aria-pressed="false">Beat engine</button>
     </div>
     <a class="scroll-cue" href="#example"><span class="cue-line" aria-hidden="true"></span>Scroll to the reel</a>
   </section>
@@ -251,10 +256,10 @@
       <h2 id="faq-heading">Questions, answered.</h2>
     </header>
     <div class="faq-list">
-      <details class="reveal"><summary>Do I need to know After Effects?</summary><p>No. You pick screens and a track; the cuts, easing and timing are done for you. There is no timeline to edit.</p></details>
-      <details class="reveal"><summary>How do cuts land on the beat?</summary><p>The kicks in your track are found and each cut is placed on one, measured to the hundredth of a second.</p></details>
-      <details class="reveal"><summary>Can I use my own music?</summary><p>Yes, on Pro and Team. Use tracks you have the rights to.</p></details>
-      <details class="reveal"><summary>What sizes do I get?</summary><p>Vertical 1080×1920 for Reels, Shorts and X on every plan, at 60 fps. Pro and Team also export in 4K.</p></details>
+      <details class="reveal"><summary>Do I need to know After Effects?</summary><div class="ans"><div class="ans-in"><p>No. You pick screens and a track; the cuts, easing and timing are done for you. There is no timeline to edit.</p></div></div></details>
+      <details class="reveal"><summary>How do cuts land on the beat?</summary><div class="ans"><div class="ans-in"><p>The kicks in your track are found and each cut is placed on one, measured to the hundredth of a second.</p></div></div></details>
+      <details class="reveal"><summary>Can I use my own music?</summary><div class="ans"><div class="ans-in"><p>Yes, on Pro and Team. Use tracks you have the rights to.</p></div></div></details>
+      <details class="reveal"><summary>What sizes do I get?</summary><div class="ans"><div class="ans-in"><p>Vertical 1080×1920 for Reels, Shorts and X on every plan, at 60 fps. Pro and Team also export in 4K.</p></div></div></details>
     </div>
   </section>
 
@@ -266,7 +271,7 @@
       <form class="signup" id="signup" novalidate>
         <label for="email" class="sr-only">Work email</label>
         <input id="email" name="email" type="email" autocomplete="email" placeholder="you@yourapp.com" required>
-        <button class="btn btn-dark" type="submit">Start free</button>
+        <button class="btn btn-dark" type="submit"><span class="lbl lbl-a">Start free</span><span class="lbl lbl-b" aria-hidden="true"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>You’re in</span></button>
       </form>
       <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
     </div>
@@ -278,10 +283,10 @@
   <span>Concept site. Reelglass is a fictional product; the example reel is real.</span>
 </footer>
 
-<script type="module" src="backdrop.js"></script>
-<script src="bg.js" defer></script>
+<script type="module" src="groove.js"></script>
 <script src="hero.js" defer></script>
 <script src="app.js" defer></script>
 <script src="fx.js" defer></script>
+<script src="motion.js" defer></script>
 </body>
 </html>
