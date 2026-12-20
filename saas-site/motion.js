@@ -307,17 +307,26 @@
     form.addEventListener('input', () => form.classList.remove('done'));
   }
 
-  /* Ticker: runs at its own pace, and every pixel scrolled down pushes it further along, straight from the finger.
+  /* Ticker: runs at its own pace, and scrolling down pushes it further along. The scroll sets a target;
+     the band glides after it each frame (frame-rate independent), so a flick reads as one smooth surge.
      The push is a separate `translate` on top of the keyframed transform, wrapped at one copy of the items. */
   const tickerTrack = !reducedMotion && document.querySelector('.ticker-track');
   if (tickerTrack) {
-    const TICKER_PUSH = 1.2;   // px of ticker per px scrolled down
-    let lastY = scrollY, pushed = 0;
+    const TICKER_PUSH = 1.2;     // px of ticker per px scrolled down
+    const TICKER_GLIDE = 4;      // how fast it catches up, per second (higher = snappier)
+    let lastY = scrollY, target = 0, shown = 0, last = 0, rafId = 0;
+    const glide = (now) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+      shown += (target - shown) * (1 - Math.exp(-TICKER_GLIDE * dt));
+      tickerTrack.style.translate = `${-(shown % (tickerTrack.scrollWidth / 2))}px 0`;
+      if (target - shown > 0.3) rafId = requestAnimationFrame(glide);
+      else { rafId = 0; last = 0; }
+    };
     addEventListener('scroll', () => {
       const dy = scrollY - lastY; lastY = scrollY;
       if (dy <= 0) return;   // down only
-      pushed = (pushed + dy * TICKER_PUSH) % (tickerTrack.scrollWidth / 2);
-      tickerTrack.style.translate = `${-pushed}px 0`;
+      target += dy * TICKER_PUSH;
+      if (!rafId) rafId = requestAnimationFrame(glide);
     }, { passive: true });
   }
 })();
