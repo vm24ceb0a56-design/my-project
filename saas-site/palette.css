@@ -82,6 +82,16 @@
   --p-6: #FCE9D8;
 }
 
+/* Reelglass brand: black and white with a powdered violet-blue (the user's own colours, over the house palettes). */
+[data-palette="event-horizon"] {
+  --p-1: #0B0B10;
+  --p-2: #4B48B5;
+  --p-3: #7476D6;
+  --p-4: #A0A5EE;
+  --p-5: #C7CAF6;
+  --p-6: #EDEEFD;
+}
+
 /* Semantic roles. Dark is the palettes' native look. */
 :root, [data-mode="dark"] {
   --bg: var(--p-1); --surface: var(--p-2); --border: var(--p-3);

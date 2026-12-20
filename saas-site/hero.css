@@ -1,4 +1,4 @@
-/* Hero: copy, 3D stage (canvas orbit around the program monitor) and the editor timeline. Sunset Coral shades from palette.css. */
+/* Hero: copy, 3D stage (canvas orbit around the program monitor) and the editor timeline. Event Horizon shades from palette.css. */
 
 .hero {
   position: relative; overflow: clip; isolation: isolate;
@@ -23,7 +23,7 @@
 .cue-line::after { content: ""; position: absolute; inset: 0; background: var(--p-3); animation: cue 1.8s var(--ease) infinite; }
 @keyframes cue { from { translate: 0 -100%; } to { translate: 0 100%; } }
 
-/* backdrop: Groove (groove.js); without WebGL2 a still coral gradient stands in */
+/* backdrop: Groove (groove.js); without WebGL2 a still violet gradient stands in */
 .hero-shader { position: absolute; inset: 0; z-index: -3; }
 .hero.no-shader .hero-shader { background: radial-gradient(circle at 78% 46%, var(--p-6) 0 18%, var(--p-5) 30%, var(--bg) 46%, var(--p-6) 60%, var(--bg) 78%); }
 
