@@ -96,7 +96,7 @@
   .ticker-track { font-size: 21px; }
   .ticker-track > * { margin-right: 21px; }
   .tk-star { width: 13px; }
-  .stakes .spark, .dot-grid { display: none; }   /* the line fills the column here: band and ticker carry it */
+  .stakes .spark, .section .spark, .dot-grid { display: none; }   /* text fills the column here: band and ticker carry it */
 }
 
 @media (prefers-reduced-motion: reduce) {
