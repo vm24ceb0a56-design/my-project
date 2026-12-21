@@ -1,14 +1,28 @@
 {
   "extraKnownMarketplaces": {
     "lemolab": {
-      "source": { "source": "github", "repo": "lemomo-ai/lemo-opuscar" }
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar"
+      }
     },
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "earshot": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot",
+        "ref": "v1.0.0"
+      }
     }
   },
   "enabledPlugins": {
     "lemo-opuscar@lemolab": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "earshot@earshot": true
   }
 }

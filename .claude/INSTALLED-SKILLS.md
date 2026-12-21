@@ -17,6 +17,9 @@ Third-party skills run with full agent permissions; review before trusting them.
 - Colour: glow-palettes (house palettes: 10 six-shade scales from the @uiuxaadi carousel, CSS tokens, contrast-checked roles, preview.html)
 - Motion: motion-design (uploaded Motion Design skill pack; renders code-built ads to 4K with Node, Python, ffmpeg and Chrome)
 
+## Plugins (.claude/settings.json)
+- earshot (Leonxlnx/earshot, pinned to v1.0.0): skills `earshot` and `real-sound`, commands `/make` and `/make-set`, and the `earshot` MCP server. Makes sound effects in code, CPU only. The MCP server needs the CLI: `pip install "earshot[mcp] @ git+https://github.com/Leonxlnx/earshot@v1.0.0"`. Reviewed by hand before install (no skillspector here): no hooks, no persistence; the only network path is an opt-in Gemini critique that needs GEMINI_API_KEY and `--yes-upload`.
+
 ## MCP servers (.mcp.json), keyless
 playwright, context7, shopify-dev-mcp
 
