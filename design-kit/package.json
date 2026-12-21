@@ -5,12 +5,18 @@
   "dependencies": {
     "@paper-design/shaders": "0.0.84",
     "@paper-design/shaders-react": "0.0.84",
-    "@react-three/drei": "10.7.9",
-    "@react-three/fiber": "9.8.2",
+    "@react-three/drei": "9.122.0",
+    "@react-three/fiber": "8.18.0",
     "@shadergradient/react": "2.4.20",
     "html2canvas": "1.4.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "three": "0.187.0"
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "three": "0.169.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  },
+  "scripts": {
+    "demo": "esbuild demo/main.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=demo/dist/app.js && cp demo/index.html vendor/liquid-glass-js/glass.css vendor/liquid-glass-js/container.js vendor/liquid-glass-js/button.js node_modules/html2canvas/dist/html2canvas.min.js demo/dist/"
   }
 }

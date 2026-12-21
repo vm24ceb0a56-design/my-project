@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four effects, one page</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="glass.css">
+<style>
+  :root { --violet: #5B3FE6; --lilac: #A48DFF; --silver: #ECECF2; --graphite: #1D1C24; --bg: #F0F0F5; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--bg); color: var(--graphite); font: 400 1.05rem/1.55 "Instrument Sans", system-ui, sans-serif; }
+  .intro { padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem) 2rem; max-width: 60rem; }
+  .intro h1 { font: 400 clamp(2.6rem, 1rem + 6vw, 5.4rem)/.95 "Instrument Serif", serif; letter-spacing: -.02em; }
+  .intro h1 em { color: var(--violet); }
+  .intro p { margin-top: 1.2rem; max-width: 34rem; color: #4a4955; }
+  section { position: relative; min-height: 100svh; overflow: hidden; display: grid; align-items: end; border-top: 1px solid #dcdce6; }
+  section.dark { background: var(--graphite); color: var(--silver); }
+  .stage { position: absolute; inset: 0; }
+  header { position: relative; z-index: 2; pointer-events: none; padding: clamp(1.25rem, 5vw, 4rem); max-width: 40rem; }
+  .tag { display: inline-block; padding: .45em .65em .4em; border-radius: 3px; background: var(--violet); color: white;
+         font: 500 .72rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+  h2 { margin-top: 1rem; font: 400 clamp(2.2rem, 1rem + 4vw, 4rem)/1 "Instrument Serif", serif; letter-spacing: -.02em; }
+  header p { margin-top: .7rem; max-width: 28rem; opacity: .8; }
+  section:first-of-type header { max-width: none; background: linear-gradient(rgb(240 240 245 / 0), rgb(240 240 245 / .9) 45%); }
+  .metal { position: absolute; inset: 6% 10% 34%; }
+  .glass-host { position: absolute; inset: 0; display: grid; place-items: center; }
+  .stripes { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; white-space: nowrap;
+             font: italic 400 clamp(5rem, 18vw, 14rem)/1 "Instrument Serif", serif; color: var(--lilac);
+             background: repeating-linear-gradient(90deg, var(--graphite) 0 28px, #2a2836 28px 56px); }
+  .glass-panel { width: min(70vw, 320px); height: min(44vw, 200px); cursor: grab; z-index: 3; margin-top: -18vh; }
+  .glass-label { font: 500 .8rem/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; color: white; pointer-events: none; }
+  footer { padding: 2rem clamp(1.25rem, 5vw, 4rem) 3rem; font-size: .85rem; color: #5a5966; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Four effects,<br><em>one page.</em></h1>
+    <p>The four repos from the guide, live: ShaderGradient, Paper's liquid metal, Liquid Glass JS and React Three Fiber. Each one only runs while it's on screen, so one WebGL scene works at a time. Scroll down.</p>
+  </div>
+  <div id="root"></div>
+  <footer>Libraries: @shadergradient/react, @paper-design/shaders-react, liquid-glass-js (MIT), @react-three/fiber + drei. Reelglass colours.</footer>
+  <script src="html2canvas.min.js"></script>
+  <script src="container.js"></script>
+  <script src="button.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
