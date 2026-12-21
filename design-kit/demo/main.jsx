@@ -9,8 +9,8 @@ import { RoundedBox } from '@react-three/drei';
 const VIOLET = '#5B3FE6', LILAC = '#A48DFF', SILVER = '#ECECF2', GRAPHITE = '#1D1C24';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MARK = 'data:image/svg+xml,' + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="6" y="6" width="88" height="88" rx="22"/>' +
-  '<path d="M40 30 L72 50 L40 70 Z" fill="white"/></svg>');
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill-rule="evenodd" ' +
+  'd="M28 6H72A22 22 0 0 1 94 28V72A22 22 0 0 1 72 94H28A22 22 0 0 1 6 72V28A22 22 0 0 1 28 6ZM40 30L72 50L40 70Z"/></svg>');
 
 function useOnScreen() {
   const ref = useRef(null); const [on, setOn] = useState(false);

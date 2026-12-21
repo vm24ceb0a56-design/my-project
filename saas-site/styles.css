@@ -278,6 +278,9 @@ main { overflow-x: clip; }
 .final { padding-block: var(--space-section); background: linear-gradient(180deg, var(--p-6), color-mix(in srgb, var(--p-6) 60%, white)); color: var(--ink); text-align: center; position: relative; overflow: hidden; }
 .final::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 115%, color-mix(in srgb, var(--p-5) 55%, transparent), transparent 50%); }
 .final-in { position: relative; }
+/* the logo mark in liquid metal (liquid.js, Paper Shaders): the page's one standout effect, fades in once drawn */
+.metal-mark { position: relative; width: clamp(96px, 10vw, 144px); aspect-ratio: 1; margin: 0 auto 1.6rem; opacity: 0; transition: opacity 700ms var(--ease-out); }
+.metal-mark.on { opacity: 1; }
 .final h2 { max-width: 18ch; margin-inline: auto; font-size: clamp(2.6rem, 1.2rem + 4.5vw, 5.6rem); }
 .final em { color: var(--p-2); }
 .final > .wrap > p { margin-top: 1.2rem; font-size: 1.15rem; color: var(--ink-soft); }

@@ -17,6 +17,7 @@
     "esbuild": "0.25.12"
   },
   "scripts": {
-    "demo": "esbuild demo/main.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=demo/dist/app.js && cp demo/index.html vendor/liquid-glass-js/glass.css vendor/liquid-glass-js/container.js vendor/liquid-glass-js/button.js node_modules/html2canvas/dist/html2canvas.min.js demo/dist/"
+    "demo": "esbuild demo/main.jsx --bundle --minify --format=iife --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=demo/dist/app.js && cp demo/index.html vendor/liquid-glass-js/glass.css vendor/liquid-glass-js/container.js vendor/liquid-glass-js/button.js node_modules/html2canvas/dist/html2canvas.min.js demo/dist/",
+    "site-liquid": "esbuild demo/liquid-site.js --bundle --minify --format=esm --outfile=../saas-site/liquid.js"
   }
 }
