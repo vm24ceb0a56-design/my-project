@@ -1,0 +1,16 @@
+{
+  "name": "design-kit",
+  "private": true,
+  "description": "Four effect libraries from Cindy Zhu's '4 GitHub repos for insane design effects': ShaderGradient, Paper's liquid metal, Liquid Glass JS and React Three Fiber. Exact versions; see README.md.",
+  "dependencies": {
+    "@paper-design/shaders": "0.0.84",
+    "@paper-design/shaders-react": "0.0.84",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@shadergradient/react": "2.4.20",
+    "html2canvas": "1.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  }
+}
