@@ -15,3 +15,16 @@ At the start of every task, pick the skill that best fits the request and invoke
 | Free LLM tokens or an OpenAI-compatible proxy over free providers | `freellmapi` |
 
 Other skills listed in the session apply too: choose whichever matches best.
+
+# Delegation
+
+For every task beyond a quick answer or a small edit, give the work to the agent that fits, then check what comes back. Few focused agents, never a crowd: one agent per separate deliverable, at most 3 at once.
+
+| Work | Agent |
+|---|---|
+| Rebuild a reel or clip in code | `reel-builder`, one per reel |
+| Judge a replica against its reference | `match-checker`; send its fixes back to the same builder until it says MATCH, at most 3 rounds |
+| Find something across the repo | `Explore` |
+| Review code that was just written | `code-reviewer` |
+
+Tell the agent its goal, its input files, the one folder it may write in, and what "done" means. Films go to the user for review before they are added to `fx-elements/` or pushed.
