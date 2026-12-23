@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analog hardware controls</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Analog hardware controls</h1>
+  <p>Nine everyday app controls that press, turn and click like real equipment. Try them with a mouse, a finger or the keyboard.</p>
+</header>
+<main>
+  <section id="mute" aria-labelledby="mute-h">
+    <div class="unit">
+      <button class="key dark big" type="button" aria-pressed="true" aria-label="Mute microphone">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><path class="slash" d="M4 4l16 16"/></svg>
+      </button>
+      <div class="lcd grow"><i class="led"></i><span class="read" role="status">Muted</span><div class="bars" aria-hidden="true"></div></div>
+    </div>
+    <h2 id="mute-h">Push-to-mute key</h2><p>Unmuting asks for your microphone and shows its level. Nothing is recorded.</p>
+  </section>
+
+  <section id="timer" aria-labelledby="timer-h">
+    <div class="unit">
+      <div class="dial" role="slider" tabindex="0" aria-label="Timer minutes" aria-valuemin="0" aria-valuemax="60"><svg viewBox="-50 -50 100 100" aria-hidden="true"><g class="ticks"></g><circle class="knurl" r="34"/><circle class="cap" r="29"/><g class="pointer"><circle cy="-22" r="3"/></g></svg></div>
+      <div class="stack grow">
+        <div class="lcd"><i class="led"></i><span class="seg"></span><span class="sr" role="status"></span></div>
+        <div class="row"><button class="key" type="button" data-act="reset">Reset</button><button class="key dark" type="button" data-act="start">Start</button></div>
+      </div>
+    </div>
+    <h2 id="timer-h">Rotary timer dial</h2><p>Drag the dial or use the arrow keys. It snaps to each minute.</p>
+  </section>
+
+  <section id="like" aria-labelledby="like-h">
+    <div class="unit">
+      <button class="key big" type="button" aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="heart" d="M12 20S4 15 4 9.2A4.2 4.2 0 0 1 12 7a4.2 4.2 0 0 1 8 2.2C20 15 12 20 12 20z"/></svg></button>
+      <div class="drums grow" aria-hidden="true"></div><span class="sr" role="status"></span>
+    </div>
+    <h2 id="like-h">Flip-digit like counter</h2><p>The drums roll up when you like, and back when you undo it.</p>
+  </section>
+
+  <section id="theme" aria-labelledby="theme-h">
+    <div class="unit">
+      <fieldset class="slide grow"><legend class="sr">Theme</legend>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        <i class="thumb" aria-hidden="true"></i>
+      </fieldset>
+    </div>
+    <h2 id="theme-h">Three-way theme switch</h2><p>Changes this whole page. Auto follows your device.</p>
+  </section>
+
+  <section id="charge" aria-labelledby="charge-h">
+    <div class="unit">
+      <div class="lcd cells grow" role="meter" aria-label="Battery charge" aria-valuemin="0" aria-valuemax="100"></div>
+      <div class="stack"><div class="lcd"><i class="led"></i><span class="seg"></span></div><button class="key" type="button" aria-pressed="false">Plug in</button></div>
+    </div>
+    <h2 id="charge-h">Charge cell meter</h2><p>A demo battery. Plug it in and the cells fill one by one.</p>
+  </section>
+
+  <section id="pin" aria-labelledby="pin-h">
+    <div class="unit">
+      <div class="stack grow"><div class="lcd"><i class="led"></i><span class="read" role="status">Enter PIN</span></div><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="pad"></div>
+    </div>
+    <h2 id="pin-h">Tactile PIN pad</h2><p>The demo PIN is 1234. Number keys work once a key has focus.</p>
+  </section>
+
+  <section id="tape" aria-labelledby="tape-h">
+    <div class="unit">
+      <div class="row grow"><button class="key dark" type="button" data-act="back" aria-label="Back 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 6v12L3 12zM21 6v12l-9-6z"/></svg></button><button class="key orange" type="button" data-act="play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M7 5l12 7-12 7z"/></svg></button><button class="key dark" type="button" data-act="fwd" aria-label="Forward 5 seconds"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 6v12l9-6zM3 6v12l9-6z"/></svg></button></div>
+      <div class="lcd"><svg class="reels" viewBox="0 0 84 36" aria-hidden="true"><g class="reel" transform="translate(20 18)"></g><g class="reel" transform="translate(64 18)"></g></svg><span class="seg"></span></div>
+    </div>
+    <h2 id="tape-h">Tape transport player</h2><p>Plays a short tune made in your browser. The reels turn only while it plays.</p>
+  </section>
+
+  <section id="bell" aria-labelledby="bell-h">
+    <div class="unit">
+      <button class="key round" type="button" data-act="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0z"/></svg><b class="badge" aria-hidden="true"></b></button>
+      <div class="lcd grow"><i class="led"></i><span class="read" role="status"></span><ul></ul></div>
+      <button class="key" type="button" data-act="add">Ring</button>
+    </div>
+    <h2 id="bell-h">Notification bell</h2><p>Press the bell to mark everything read. Ring adds a new one.</p>
+  </section>
+
+  <section id="send" aria-labelledby="send-h">
+    <form class="unit">
+      <div class="lcd grow"><i class="led"></i><label class="sr" for="msg">Message</label><input id="msg" autocomplete="off" maxlength="80" value="On my way, 5 min"><span class="read" role="status">Draft</span></div>
+      <button class="key orange big">Send</button>
+    </form>
+    <h2 id="send-h">Send key composer</h2><p>A demo: the message stays on this page.</p>
+  </section>
+</main>
+<script src="panel.js"></script>
+</body>
+</html>
