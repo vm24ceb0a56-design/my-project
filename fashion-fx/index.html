@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>14 edit effects</title>
+<style>
+@font-face{font-family:Wide;src:url(fonts/ArchivoExpanded-Black.ttf);font-weight:900}
+@font-face{font-family:Wide;src:url(fonts/ArchivoExpanded-SemiBold.ttf);font-weight:600}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+await Promise.all([600, 900].map((w) => document.fonts.load(`${w} 40px Wide`)));
+const { init } = await import('./main.js'); await init();
+window.render(0); window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function tick() { window.render((performance.now() - t0) / 1000 % window.DUR); requestAnimationFrame(tick); })(); }
+</script></body></html>
