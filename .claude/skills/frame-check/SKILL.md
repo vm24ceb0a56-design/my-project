@@ -50,6 +50,22 @@ fix: lift the bottom right until the grass shows.
 
 Any check below 4 means OUT; name it. Give one fix for each check below 4, weakest first. If all pass, say IN and skip the fix.
 
+### A frame that passed
+
+`examples/grandma-vase.jpg` (AI image). Open it to calibrate what 4s and 5s look like:
+
+```
+thumbnail  5  woman gazing at an orange vase, reads instantly
+light      5  low sun from the left, roof shadow across face
+colors     5  orange vase and lit skin, about 12%
+shadows    4  right post very dark, wood grain still shows
+depth      5  leaves, grandma, hazy courtyard
+
+IN.
+```
+
+Its first version also scored 4 or higher everywhere but missed the brief: she gazed past the vase. When there is a brief, check the frame against it too, and say so separately from the scores.
+
 ## 4. Be honest
 
 - Don't round up to be kind. A 3 is a 3. This includes frames you made yourself.
