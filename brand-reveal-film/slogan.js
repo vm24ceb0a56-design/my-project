@@ -12,10 +12,14 @@ function words(f, L, y) { let s = ''; g.save(); g.beginPath(); g.rect(0, y - 150
 // letters of "chaos.": start frame, offset from the final place, final tilt, starting tilt (degrees)
 const FALL = [['c', 150.6, -64, 34, 25, 12], ['h', 151.5, 50, 24, -36, -8], ['a', 152.6, 32, -40, 12, 0], ['o', 152.9, 48, 58, 24, 6], ['s', 153.7, 18, -46, 24, 14], ['.', 155, 68, 56, 0, 0]];
 const SNAP = [[180.2, 0], [181, .3], [182, .84], [183, .985], [184, 1]];
+// While they are out of line the letters never rest: each rocks on its own small loop, about 14 frames a swing (measured in the reel).
+// per letter: x size, frame of its right-most point, y size, frame of its lowest point, tilt size, frame of its largest tilt
+const ROCK = [[6, 169, 6.5, 162, 8, 167], [5, 163, 7, 167.5, 8, 168], [5, 163.5, 7, 167, 7, 165], [9, 168, 9.5, 165, 9, 158.5], [8, 165, 8, 158.5, 7, 165], [6, 170, 4, 164, 0, 0]], SWING = 14;
+const swing = (f, a, f0) => a * Math.cos(2 * Math.PI * (f - f0) / SWING);
 function chaos(f) { let s = L1.map((w) => w[0]).join(' ') + ' '; const k = key(f, SNAP);
-  for (const [c, f0, dx, dy, r1, r0] of FALL) { const x = pos(s), w = width(c, FONT, LS); s += c; const q = seg(f, f0, f0 + 2.4); if (q <= 0) continue;
-    const t = 1 - (1 - seg(f, f0, f0 + 11)) ** 2.4, rot = lerp(r0, r1, t) * (1 - k) * Math.PI / 180, o = lerp(.93, 1, t) * (1 - k);
-    alpha(q, () => { g.save(); g.translate(x + w / 2 + dx * o, Y1 - 34 + dy * o); g.rotate(rot); txt(c, -w / 2, 34, FONT, '#fbfbfa', LS); g.restore(); }); }
+  for (const [i, [c, f0, dx, dy, r1, r0]] of FALL.entries()) { const x = pos(s), w = width(c, FONT, LS); s += c; const q = seg(f, f0, f0 + 2.4); if (q <= 0) continue;
+    const t = 1 - (1 - seg(f, f0, f0 + 11)) ** 2.4, o = lerp(.93, 1, t) * (1 - k), [ax, fx, ay, fy, ar, fr] = ROCK[i], rot = (lerp(r0, r1, t) + swing(f, ar, fr)) * (1 - k) * Math.PI / 180;
+    alpha(q, () => { g.save(); g.translate(x + w / 2 + dx * o + swing(f, ax, fx) * (1 - k), Y1 - 34 + dy * o + swing(f, ay, fy) * (1 - k)); g.rotate(rot); txt(c, -w / 2, 34, FONT, '#fbfbfa', LS); g.restore(); }); }
 }
 const GUIDES = [408, 429, 502, 566, 587, 662];
 function guides(f) { GUIDES.forEach((y, i) => { const e = key(f - i * .25, [[172.6, 0], [174, 240], [176, 1500], [178, 2600]]); if (e <= 0) return; g.fillStyle = lin(e - 700, 0, e, 0, [0, 'rgba(238,240,240,.58)'], [1, 'rgba(236,238,238,0)']); g.fillRect(-200, y - 1, Math.min(e, 2500) + 200, 2); });

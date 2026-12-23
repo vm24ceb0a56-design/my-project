@@ -80,3 +80,9 @@ Motion blur: sub-frame averages over the shutter lengths listed in `BLUR` (main.
 - **Phones**: only four fingertips remain; the seat stays dark. The lit panel is cool blue-grey.
 - **Monitor**: the glow fills the true four-corner screen, also under the dashboard panel.
 - **T-shirt**: three hard dark folds on the right sleeve, brighter light beam at the left.
+
+## After the user's review
+
+- **Scooter** (mock2.js): the display is drawn into its four measured corners, (723,316) (1071,243) (1226,575) (862,648), so it leans back like the reel's. Housing, neck and handlebar arms were redrawn to match.
+- **Slogan**: the letters of "chaos." keep rocking while they are out of line, about 14 frames a swing, each letter at its own point (`ROCK` in slogan.js).
+- The transitions are reusable on their own: `.claude/skills/brand-reel-transitions/`.
