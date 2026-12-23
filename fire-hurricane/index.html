@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Fire hurricane</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:100vw;height:56.25vw;max-height:100vh;max-width:177.78vh;margin:auto}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module">import { init } from './main.js'; init(document.getElementById('c')); window.READY = true;
+if (location.search.includes('play')) { const t0 = performance.now(); (function f() { window.render(((performance.now() - t0) / 1000) % window.DUR); requestAnimationFrame(f); })(); }</script></html>
