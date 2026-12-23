@@ -14,6 +14,7 @@ You are given: the reel folder (`v.mp4`, numbered frame sheets `all/s*.jpg`), a 
 2. **Measure the look.** Extract full-size frames for each scene. Sample real pixel values for backgrounds, gradients, highlights and glows; measure positions and sizes. Colour and shine are copied from numbers, never from memory.
 3. **Build.** Canvas 2D (three.js only for true 3D) as small ES modules under 400 lines each. Start from `signal-film/kit.js` if it helps. The page draws on `<canvas id="c">` and sets `window.DUR`, `window.render(t)` and `window.READY`. `render(t)` must give the same picture for the same `t`: use a hash, not `Math.random`.
 4. **Compare and fix.** Render stills with `scripts/render.mjs <project> <out> frames ...`, pair them with `scripts/compare.py` (both in the skill folder), and look. Cover every scene and the middle of every transition. List the differences, fix the most visible first, repeat. Done when a full pass over every scene leaves only the agreed substitutions, or after 5 passes; then list what is still off.
+   Transitions come first: check each one on 6 to 8 consecutive frames. A frame that does not match is fixed and rendered again as a still. **No full render until every transition passes.**
 5. **Render** at 60 fps, encode H.264 yuv420p with no audio, and check the file's frame count and length with ffprobe.
 
 ## Rules
