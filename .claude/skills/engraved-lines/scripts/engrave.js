@@ -1,5 +1,5 @@
 // Redraws a picture as pen strokes that follow its shapes, like an ink engraving. Same picture and options, same drawing.
-// const art = engrave(imageData, { ... }); drawStrokes(ctx, art, progress, { width: 1920 });
+// const art = engrave(imageData, { ... }); createPen(...).draw(...) puts them on a canvas. Transparent parts count as white paper.
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
 const noise = (n) => { const x = Math.sin(n * 91.345 + 47.853) * 47453.5453; return x - Math.floor(x); };
 
@@ -33,8 +33,8 @@ function flow(tone, w, h, soft, rest) {
  * colour(r, g, b, x, y): return a CSS colour to ink that stroke differently, or null. x and y run 0..1.
  */
 export function engrave(imageData, { rest = 0, soft = 3, contrast = 1.15, seed = 1, maxLength = 90, layers = [[.93, 0, .95, 4.6], [.52, 1.05, 1.3, 3.4], [.26, -.75, 1.2, 2.4]], colour = null } = {}) {
-  const { data, width: w, height: h } = imageData, raw = new Float32Array(w * h);
-  for (let i = 0; i < raw.length; i++) raw[i] = clamp(((.2126 * data[i * 4] + .7152 * data[i * 4 + 1] + .0722 * data[i * 4 + 2]) / 255 - .5) * contrast + .5);
+  const { data, width: w, height: h } = imageData, raw = new Float32Array(w * h); soft = Math.max(0, Math.round(soft));
+  for (let i = 0; i < raw.length; i++) { const a = data[i * 4 + 3] / 255; raw[i] = clamp(((.2126 * data[i * 4] + .7152 * data[i * 4 + 1] + .0722 * data[i * 4 + 2]) / 255 * a + 1 - a - .5) * contrast + .5); }
   const tone = blur(raw, w, h, 1), { dir, edge } = flow(blur(raw, w, h, 2), w, h, soft, rest), strokes = [];
   layers.forEach(([below, turn, tight, loose], layer) => {
     const G = 4, gw = w * G, taken = new Uint8Array(gw * h * G), at = (x, y) => (y | 0) * w + (x | 0), inside = (x, y) => x >= 1 && y >= 1 && x < w - 1 && y < h - 1;

@@ -69,7 +69,7 @@ def riser(seconds=1.5, low=90, high=900, seed=3):
 def energy(seconds=2.0, root=110, seed=4):
     """A held, buzzing field: detuned saws opened and closed by a slow filter."""
     t = span(seconds)
-    saw = sum(2 * ((root * d * t + s) % 1) - 1 for d, s in ((1, 0), (1.007, 0.3), (0.5, 0.1), (1.5, 0.7), (2.01, 0.5)))
+    saw = sum(2 * ((root * d * t + s * seed / 4) % 1) - 1 for d, s in ((1, 0), (1.007, 0.3), (0.5, 0.1), (1.5, 0.7), (2.01, 0.5)))
     moved = sweep_filter(saw, 500 + 420 * np.sin(2 * np.pi * 0.9 * t) + 900 * t / seconds, 1.1)
     return level(moved * (0.72 + 0.28 * np.sin(2 * np.pi * 17 * t)) * np.minimum(t / 0.05, 1) * np.minimum((seconds - t) / 0.2, 1))
 
@@ -80,9 +80,9 @@ def glint(pitch=2600, seed=5):
     return level(sum(a * glide(np.full(len(t), min(pitch * k, 20000)), seed * k) * decay(t, 0.0015, d) for k, a, d in parts))
 
 
-def bell_low(pitch=98):
+def bell_low(pitch=98, seed=0):
     t = span(2.6)
-    return level(sum(a * glide(np.full(len(t), pitch * k)) * decay(t, 0.004, d) for k, a, d in ((1, 1, 0.9), (2.01, 0.6, 0.55), (2.74, 0.4, 0.35), (4.07, 0.2, 0.2))))
+    return level(sum(a * glide(np.full(len(t), pitch * k), seed * k) * decay(t, 0.004, d) for k, a, d in ((1, 1, 0.9), (2.01, 0.6, 0.55), (2.74, 0.4, 0.35), (4.07, 0.2, 0.2))))
 
 
 # 3. Physics: what the eye sees
@@ -128,9 +128,9 @@ def zap(seconds=0.45, seed=10):
 
 
 # 4. Weight and air
-def sub(seconds=1.4, start=88, end=30):
+def sub(seconds=1.4, start=88, end=30, seed=0):
     t = span(seconds)
-    return level(np.tanh(1.5 * glide(end + (start - end) * np.exp(-t / (seconds * 0.16)))) * decay(t, 0.004, seconds * 0.33))
+    return level(np.tanh(1.5 * glide(end + (start - end) * np.exp(-t / (seconds * 0.16)), seed)) * decay(t, 0.004, seconds * 0.33))
 
 
 def boom(seconds=2.6, seed=11):

@@ -41,7 +41,8 @@ under -1.2 dB. Every voice takes a `seed`: change it so that two hits are never 
 - One sub at a time. Two overlapping subs turn to mud, and phones cannot play them, so each hit also needs `thump` or `boom`.
 - Follow the picture left and right with `pan`, but keep sub and big transients near the middle.
 - Quiet parts must really be quiet. The wind-up in the example sits about 30 dB under the hit.
-- For a calm brand film use the same layers at a third of the level: `glint`, soft `whoosh`, `bell_low`, `air`. No `boom`.
+- For a calm brand film use the same layers at a third of the level: `glint`, soft `whoosh`, `bell_low`, `air`. No `boom`. Add `"loudness": -20`
+  to the cue sheet: without it everything is brought up to -14, however quiet the cues are.
 
 ## Better than any synth: a phone and the kitchen
 

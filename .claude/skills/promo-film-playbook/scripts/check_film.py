@@ -71,13 +71,17 @@ def runs(flags, least):
 
 def main(path):
     info = probe(path)
-    video = next(s for s in info["streams"] if s["codec_type"] == "video")
+    video = next((s for s in info["streams"] if s["codec_type"] == "video"), None)
+    if video is None:
+        raise SystemExit("no picture in this file")
     sound = [s for s in info["streams"] if s["codec_type"] == "audio"]
     top, bottom = map(int, video["r_frame_rate"].split("/"))
     fps, bad = top / bottom, []
     a, broken = frames(path)
     n = len(a)
     print(f"{video['width']}x{video['height']} {video['codec_name']} {fps:g} fps, {n} frames, {n / fps:.2f} s, {int(info['format']['size']) / 1e6:.1f} MB, sound: {'yes' if sound else 'none'}")
+    if not sound:
+        bad.append("no sound: fine for a silent demo, not for a promo")
     if broken:
         bad.append("the file does not decode cleanly")
     if video.get("pix_fmt") != "yuv420p":
@@ -88,8 +92,10 @@ def main(path):
     odd = [i + 1 for i in range(n - 2) if min(step[i], step[i + 1]) > 4 and over[i] < 0.45 * min(step[i], step[i + 1])]
     print("single frames that jump out and back:", odd or "none")
     print("hard cuts at frames:", [i + 1 for i in range(n - 1) if step[i] > 25] or "none")
-    print("black for 0.25 s or more:", runs(a.max((1, 2, 3)) < 16, fps / 4) or "none")
-    print("no change at all for 0.5 s or more:", runs(step < 0.02, fps / 2) or "none")
+    for name, spans in (("black for 0.25 s or more", runs(a.max((1, 2, 3)) < 16, fps / 4)), ("no change at all for 0.5 s or more", runs(step < 0.02, fps / 2))):
+        print(f"{name}:", spans or "none")
+        if spans:
+            bad.append(f"{name} at frames {spans}: a wanted hold, or a gap?")
     luma = ((a / 255) ** 2.2 * [0.2126, 0.7152, 0.0722]).sum(-1)
     for name, (w, h) in SIZES.items():
         count, at = worst_second(luma, fps, w, h)

@@ -5,7 +5,8 @@ const fs = require('fs'), path = require('path');
 const URL = 'https://designminis.com/loopshots', LOAD_MS = 12000, EXPORT_LIMIT_MS = 20 * 60 * 1000;
 
 async function main([look, out, ...media]) {
-  if (!look || !out || !media.length || media.length > 12) throw new Error('usage: loopshots.cjs "<look>" out.mp4 file1 [... up to 12 files]');
+  if (!look || !/\.mp4$/i.test(out ?? '') || !media.length || media.length > 12) throw new Error('usage: loopshots.cjs "<look>" out.mp4 file1 [... up to 12 files]');
+  if (media.some((f) => path.resolve(f) === path.resolve(out))) throw new Error('the output would overwrite a picture');
   const missing = media.filter((f) => !fs.existsSync(f));
   if (missing.length) throw new Error('not found: ' + missing.join(', '));
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });

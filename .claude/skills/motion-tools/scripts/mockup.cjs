@@ -1,5 +1,5 @@
 // Put a picture on a 3D device in Mockup Studio (free, no account, runs in the browser). Saves a PNG or an MP4.
-// NODE_PATH=$(npm root -g) node mockup.cjs <Display|Phone|Laptop|"Retro computer"> <scene name, e.g. Graphite> picture.jpg out.png|out.mp4 [720p|1080p|4K] [16:9|1:1|4:5|9:16]
+// NODE_PATH=$(npm root -g) node mockup.cjs <Display|Phone|Laptop|"Retro computer"> <scene name, e.g. Graphite> picture.jpg out.png|out.mp4 [720p|1080p|4K] [16:9|1:1|4:5|9:16]   (720p/1080p/4K is for MP4 only)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const URL = 'https://designminis.com/mockup-studio', LOAD_MS = 12000, EXPORT_LIMIT_MS = 25 * 60 * 1000;
@@ -14,6 +14,7 @@ const press = async (locator, what) => {
 async function main([device, scene, picture, out, quality = '1080p', shape = '16:9']) {
   if (!DEVICES.includes(device) || !scene || !/\.(png|mp4)$/.test(out ?? '')) throw new Error('usage: mockup.cjs <' + DEVICES.join('|') + '> <scene name> picture out.png|out.mp4 [720p|1080p|4K] [shape]');
   if (!fs.existsSync(picture)) throw new Error('not found: ' + picture);
+  if (path.resolve(picture) === path.resolve(out)) throw new Error('the output would overwrite the picture');
   const video = out.endsWith('.mp4');
   const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
   try {

@@ -125,7 +125,7 @@ def main():
     fade = np.minimum(np.arange(total)[::-1] / (0.12 * SR), 1)[:, None]
     mix = np.tanh(mix * 1.1) * fade
     for _ in range(4):  # louder pushes the limiter harder, so approach the target
-        mix = limit(mix * db(np.clip(LOUDNESS - loudness(mix), -12, 9)), db(CEILING - 0.8))
+        mix = limit(mix * db(np.clip(sheet.get("loudness", LOUDNESS) - loudness(mix), -12, 9)), db(CEILING - 0.8))
     mix *= db(min(0, CEILING - true_peak(mix)))  # peaks between the samples count too
     write(a.out, mix)
     if a.stems:
@@ -135,6 +135,9 @@ def main():
     peak = true_peak(mix)
     print(f"{a.out}: {len(sheet['cues'])} cues, {loudness(mix):.1f} LUFS, true peak {peak:.1f} dB")
     if a.film:
+        length = float(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=duration", "-of", "csv=p=0", a.film], capture_output=True, text=True, check=True).stdout.strip().strip(",") or 0)
+        if length and abs(length - sheet["seconds"]) > 0.1:
+            print(f"WARNING: the film is {length:.2f} s, the cue sheet {sheet['seconds']} s")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.film, "-i", a.out, "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "320k", "-movflags", "+faststart", a.into], check=True)
         print("film with sound:", a.into)
     return 1 if peak > CEILING + 0.1 else 0

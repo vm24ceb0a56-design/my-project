@@ -2,9 +2,10 @@
 """Cut hard-edged windows from one shot into another, on a beat: day / night, before / after, sketch / product.
 
 python3 window_cuts.py base.mp4 over.mp4 out.mp4 [--seconds 8] [--size 1920x1080] [--focus "0.2,0.3 0.3,0.1"] [--end over]
-Both inputs can be clips or pictures, filmed or framed the same way so that they line up.
+Both inputs can be clips or pictures, filmed or framed the same way so that they line up. Transparent pictures sit on white.
 """
 import argparse
+import os
 import subprocess
 import sys
 
@@ -13,6 +14,24 @@ import numpy as np
 
 MAX_CHANGE = 0.18  # share of the frame that may switch in one step; under a quarter keeps it from counting as a flash
 GRID = (24, 14)  # windows snap to this many columns and rows
+CLOSE_STEPS, CLOSE_SECONDS, HOLD_SECONDS = 9, 0.9, 0.35  # the ending: steps, how long they take, how long the full frame holds
+
+
+def read_picture(path):
+    """A picture as 8-bit colour, transparency laid on white; None if it is not a picture."""
+    raw = cv2.imread(path, cv2.IMREAD_UNCHANGED)
+    if raw is None or raw.ndim < 3 or raw.shape[2] < 4:
+        return None if raw is None else cv2.imread(path)  # the plain read also turns phone photos upright
+    raw = raw.astype(np.float32) / np.iinfo(raw.dtype).max
+    return ((raw[..., :3] * raw[..., 3:] + 1 - raw[..., 3:]) * 255).round().astype(np.uint8)
+
+
+def frame_times(path):
+    """When each frame is shown: phone and screen recordings do not have an even frame rate."""
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", path], capture_output=True, text=True, check=False).stdout
+    rows = [line.split(",") for line in out.splitlines()]
+    times = np.sort([float(r[0]) for r in rows if len(r) > 1 and r[0] not in ("", "N/A") and "D" not in r[1]])
+    return times - times[0] if len(times) else times
 
 
 class Shot:
@@ -20,7 +39,7 @@ class Shot:
 
     def __init__(self, path, size):
         self.size, self.still, self.index, self.frame = size, None, -1, None
-        picture = cv2.imread(path)
+        picture = read_picture(path)
         if picture is not None:
             self.still = self.fit(picture)
             return
@@ -28,6 +47,7 @@ class Shot:
         self.fps = self.clip.get(cv2.CAP_PROP_FPS)
         if not self.clip.isOpened() or not self.fps:
             raise SystemExit(f"cannot read {path}")
+        self.times = frame_times(path)
 
     def fit(self, frame):
         width, height = self.size
@@ -40,7 +60,8 @@ class Shot:
     def at(self, seconds):
         if self.still is not None:
             return self.still
-        while self.index < int(seconds * self.fps + 1e-6):
+        wanted = np.searchsorted(self.times, seconds + 1e-4, "right") - 1 if len(self.times) else int(seconds * self.fps + 1e-6)
+        while self.index < wanted:
             ok, frame = self.clip.read()
             self.index += 1
             if not ok:
@@ -76,8 +97,20 @@ def stretch(rng, rect):
     return tuple(new) if new[2] - new[0] >= 2 and new[3] - new[1] >= 2 else rect
 
 
-def next_layout(rng, rects, focus, most):
-    """Change something every step, never too much of the frame at once."""
+def holds(rect, points):
+    return all(rect[0] <= x * GRID[0] <= rect[2] and rect[1] <= y * GRID[1] <= rect[3] for x, y in points)
+
+
+def around(points):
+    """The smallest window that holds these points."""
+    x, y = [p[0] * GRID[0] for p in points], [p[1] * GRID[1] for p in points]
+    x0, y0 = (int(np.clip(np.floor(min(v)) - 1, 0, g - 3)) for v, g in ((x, GRID[0]), (y, GRID[1])))
+    return (x0, y0, max(x0 + 3, min(GRID[0], int(np.ceil(max(x))) + 1)), max(y0 + 3, min(GRID[1], int(np.ceil(max(y))) + 1)))
+
+
+def next_layout(rng, rects, points, most):
+    """Change something every step, never too much of the frame at once. points: where the subject is until the next step."""
+    focus = points[0] if points else None
     before = cells(rects)
     for _ in range(60):
         new = list(rects)
@@ -92,13 +125,21 @@ def next_layout(rng, rects, focus, most):
             i = int(rng.integers(len(new)))
             new[i] = stretch(rng, new[i])
         if focus is not None:
-            x0, y0, x1, y1 = new[0]
-            if not (x0 <= focus[0] * GRID[0] <= x1 and y0 <= focus[1] * GRID[1] <= y1):
+            if not holds(new[0], points):
                 new[0] = window_near(rng, focus)
+            if not holds(new[0], points):
+                continue
         change = (cells(new) != before).mean()
         if 0 < change <= MAX_CHANGE:
             return new
-    return rects
+    if focus is None or (rects and holds(rects[0], points)):
+        return rects
+    small = around(points)  # no free change fits: reach the subject in the way that switches least
+    options = [[small, *rects[1:]]]
+    if rects:
+        old = rects[0]
+        options.append([(min(old[0], small[0]), min(old[1], small[1]), max(old[2], small[2]), max(old[3], small[3])), *rects[1:]])
+    return min(options, key=lambda o: (cells(o) != before).sum())
 
 
 def cut_times(seconds, fps, beat):
@@ -121,12 +162,15 @@ def focus_at(path, p):
     return path[0] if len(path) == 1 else tuple(path[i][k] + (path[i + 1][k] - path[i][k]) * (q - i) for k in (0, 1))
 
 
-def closing(mask, k, focus):
-    """Cells open outward from the focus until the whole frame has turned."""
+def closing(mask, steps_left, focus):
+    """Open the cells nearest the focus: an even share each step, so the last step completes the frame without a jump."""
     fx, fy = focus or (0.5, 0.5)
     y, x = np.mgrid[0 : GRID[1], 0 : GRID[0]]
     far = np.maximum(abs((x + 0.5) / GRID[0] - fx), abs((y + 0.5) / GRID[1] - fy))
-    return mask | (far <= k * far.max() + 1e-6)
+    order = np.argsort(np.where(mask, np.inf, far), axis=None, kind="stable")[: int(np.ceil((~mask).sum() / steps_left))]
+    out = mask.copy()
+    out.flat[order] = True
+    return out
 
 
 def main():
@@ -145,21 +189,27 @@ def main():
     width, height = (int(v) for v in a.size.lower().split("x"))
     if width % 2 or height % 2 or a.seconds <= 1.5:
         ap.error("size must be even and the film longer than 1.5 seconds")
+    if os.path.realpath(a.out) in (os.path.realpath(a.base), os.path.realpath(a.over)):
+        ap.error("the output would overwrite an input")
     path = [tuple(float(v) for v in p.split(",")) for p in a.focus.split()]
     base, over, rng = Shot(a.base, (width, height)), Shot(a.over, (width, height)), np.random.default_rng(a.seed)
     cuts, rects, step = cut_times(a.seconds, a.fps, a.beat), [], 0
+    mask, closed, close_at = cells(rects), 0, a.seconds - HOLD_SECONDS - CLOSE_SECONDS
     xs, ys = np.round(np.linspace(0, width, GRID[0] + 1)).astype(int), np.round(np.linspace(0, height, GRID[1] + 1)).astype(int)
     pipe = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{width}x{height}", "-r", str(a.fps), "-i", "-", "-threads", "2", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p", "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", a.out], stdin=subprocess.PIPE)
     frames = round(a.seconds * a.fps)
     for n in range(frames):
         t = n / a.fps
         focus = focus_at(path, t / a.seconds)
-        while step < len(cuts) and cuts[step] <= t + 1e-6:
-            rects, step = next_layout(rng, rects, focus, a.most), step + 1
-        mask = cells(rects)
-        left = a.seconds - 0.35 - t
-        if a.end == "over" and left < 0.9:
-            mask = closing(mask, np.ceil(np.clip(1 - left / 0.9, 0, 1) * 9) / 9, focus)
+        if a.end == "over" and t >= close_at:
+            if closed < CLOSE_STEPS and t >= close_at + closed * CLOSE_SECONDS / CLOSE_STEPS - 1e-6:
+                mask, closed = closing(mask, CLOSE_STEPS - closed, focus), closed + 1
+        elif step < len(cuts) and cuts[step] <= t + 1e-6:
+            step += 1
+            until = cuts[step] if step < len(cuts) else a.seconds
+            points = [focus_at(path, min(1, v / a.seconds)) for v in np.linspace(t, until, 5)] if path else []
+            rects = next_layout(rng, rects, points, a.most)
+            mask = cells(rects)
         shown = np.repeat(np.repeat(mask, np.diff(ys), 0), np.diff(xs), 1)
         inner = np.floor(t * a.over_steps) / a.over_steps if a.over_steps else t
         pipe.stdin.write(np.where(shown[..., None], over.at(inner), base.at(t)).astype(np.uint8).tobytes())

@@ -48,7 +48,7 @@ function glyphSheet(chars, font, w, h) {
   return { sheet, count: inked.length };
 }
 
-const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+const rgb = (hex) => { const h = hex.length === 4 ? hex.replace(/[^#]/g, '$&$&') : hex; return [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); };
 
 export async function createAscii({ width, height, chars = ' .:-~=+co*xoO0#%@', font = '700 1em ui-monospace, monospace', family } = {}) {
   const face = family ?? font.replace(/^.*?em\s*/, '');
@@ -64,12 +64,15 @@ export async function createAscii({ width, height, chars = ' .:-~=+co*xoO0#%@', 
   const { sheet, count } = glyphSheet(chars, face, 40, 64);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheet); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
 
+  const most = gl.getParameter(gl.MAX_TEXTURE_SIZE); let small = null; // a phone photo can be larger than the graphics chip takes
+  const fitted = (source, w, h) => { const k = most / Math.max(w, h); if (k >= 1) return source; small ??= document.createElement('canvas'); small.width = Math.floor(w * k); small.height = Math.floor(h * k); small.getContext('2d').drawImage(source, 0, 0, small.width, small.height); return small; };
+
   /** cell = character height in px; lift below 1 opens up a dark picture; reveal 0..1 lets characters pop on in random order; pointer = [x, y, radius] in canvas px from the top left. */
   function draw(source, { cell = 12, aspect = .62, ground = .56, glow = 1.75, sat = 1.25, lift = 1, reveal = 1, seed = 0, pointer = null, push = 0, mono = null } = {}) {
     const w = source.videoWidth || source.naturalWidth || source.width, h = source.videoHeight || source.naturalHeight || source.height;
     if (!w || !h) return; // a video that has not loaded yet
     gl.viewport(0, 0, canvas.width, canvas.height); gl.activeTexture(gl.TEXTURE0);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fitted(source, w, h)); gl.generateMipmap(gl.TEXTURE_2D);
     gl.uniform1i(at('src'), 0); gl.uniform1i(at('atlas'), 1); gl.uniform2f(at('res'), canvas.width, canvas.height); gl.uniform2f(at('srcSize'), w, h);
     for (const [k, v] of Object.entries({ cell, aspect, count, ground, glow, sat, lift, reveal, seed, push, mono: mono ? 1 : 0 })) gl.uniform1f(at(k), v);
     gl.uniform3fv(at('ink'), rgb(mono?.ink ?? '#ffffff')); gl.uniform3fv(at('paper'), rgb(mono?.paper ?? '#000000'));
