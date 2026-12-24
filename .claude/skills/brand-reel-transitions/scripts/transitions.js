@@ -108,7 +108,17 @@ export { windowIn };
 // Draw a transition with motion blur: the average of sub-frames while the shutter is open (blur is in 30 fps frames).
 export function play(g, { len, blur, draw }, a, b, f, samples = 16) {
   if (f <= 0) return put(g, a); if (f >= len) return put(g, b);
-  blurred(g, (x, q) => draw(x, a, b, q), f, blur * Math.min(1, f / .6, (len - f) / .6), samples); // the shutter eases open and shut, so the blur never pops
+  blurred(g, (x, q) => draw(x, a, b, q), f, shutter(f, len, blur), samples);
+}
+const shutter = (f, len, blur) => blur * Math.min(1, f / .6, (len - f) / .6); // eases open and shut, so the blur never pops
+
+// Same picture for final renders: many sub-frames summed exactly, so fast type smears smoothly instead of showing stepped copies. Slow (about 2 s a frame).
+export function playFine(g, { len, blur, draw }, a, b, f, samples = 160) {
+  const open = f > 0 && f < len ? shutter(f, len, blur) : 0; if (open <= .01) return play(g, { len, blur, draw }, a, b, f);
+  const sum = new Float32Array(W * H * 4), out = new ImageData(W, H);
+  for (let i = 0; i < samples; i++) { const d = sheet('fine', (x) => draw(x, a, b, f + ((i + .5) / samples - .5) * open)).getContext('2d', { willReadFrequently: true }).getImageData(0, 0, W, H).data; for (let j = 0; j < sum.length; j++) sum[j] += d[j]; }
+  for (let j = 0; j < sum.length; j++) out.data[j] = sum[j] / samples; // clamps and rounds
+  g.putImageData(out, 0, 0);
 }
 export function blurred(g, draw, f, open, samples = 16) { const n = open > .01 ? samples : 1; for (let i = 0; i < n; i++) { const one = sheet('blur', (x) => draw(x, f + ((i + .5) / n - .5) * open)); g.save(); g.globalAlpha = 1 / (i + 1); g.drawImage(one, 0, 0); g.restore(); } }
 

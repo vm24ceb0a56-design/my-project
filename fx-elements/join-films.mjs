@@ -23,10 +23,10 @@ try {
     const [name, spot] = move.split('@'), last = join(T, `z${i}.png`), first = join(T, `a${i}.png`);
     ffmpeg('-sseof', '-0.5', '-i', films[i], '-update', '1', last); ffmpeg('-i', films[i + 1], '-frames:v', '1', first);
     const count = await page.evaluate(async ([kit, name, spot, a, b]) => {
-      const { TRANSITIONS, play } = await import(kit), t = TRANSITIONS[name]; if (!t) throw new Error(`no transition called ${name}`);
+      const { TRANSITIONS, playFine } = await import(kit), t = TRANSITIONS[name]; if (!t) throw new Error(`no transition called ${name}`);
       const load = async (src) => { const im = new Image(); im.src = src; await im.decode(); return im; }, pages = [await load(a), await load(b)];
       const c = Object.assign(document.createElement('canvas'), { width: 1920, height: 1080 }), g = c.getContext('2d'), at = spot ? spot.split(',').map(Number) : [];
-      window.shot = (n) => { play(g, { ...t, draw: (x, p, q, f) => t.draw(x, p, q, f, ...at) }, ...pages, n / 2); return c.toDataURL('image/png').slice(22); };
+      window.shot = (n) => { playFine(g, { ...t, draw: (x, p, q, f) => t.draw(x, p, q, f, ...at) }, ...pages, n / 2); return c.toDataURL('image/png').slice(22); };
       return Math.ceil(t.len * 2) - 1; // 60 fps frames strictly between the two films
     }, [uri(KIT, 'text/javascript'), name, spot, uri(last, 'image/png'), uri(first, 'image/png')]);
     for (let n = 1; n <= count; n++) writeFileSync(join(T, `m${i}_${String(n).padStart(3, '0')}.png`), Buffer.from(await page.evaluate((k) => window.shot(k), n), 'base64'));

@@ -16,6 +16,9 @@ import { TRANSITIONS, play, blurred, wall, WALL, windowIn, riseWords, jumble } f
 play(ctx, TRANSITIONS.whipLeft, a, b, f);
 ```
 
+For the final render use `playFine` instead of `play`: 16 sub-frames show stepped copies of small type in a whip pan, 160 smear it
+smoothly. It takes a second or two per frame, only during the transition.
+
 Copy `transitions.js` into the project. If a page moves by itself, draw its current moment into a canvas and pass that, so
 nothing freezes during the hand-over. For a logo-shaped window: `{ len: 8, blur: .25, draw: windowIn(traceLogo, [px, py]) }`,
 where the pin is a point inside the logo's solid part.
