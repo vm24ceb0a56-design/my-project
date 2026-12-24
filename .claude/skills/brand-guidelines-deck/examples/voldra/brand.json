@@ -1,0 +1,42 @@
+{
+  "name": "Voldra",
+  "url": "voldra.example",
+  "pageColor": "#FFFFFF",
+  "colors": {
+    "light": { "name": "Paper", "hex": "#ECEAE4" },
+    "accent": { "name": "Current Lime", "hex": "#F9FF42" },
+    "dark": { "name": "Coal", "hex": "#16131A" },
+    "black": { "name": "Blackout", "hex": "#050005" }
+  },
+  "mark": "mark.svg",
+  "wordmark": { "text": "VOLDRA", "font": "Archivo", "weight": 900, "stretch": 75, "tracking": 0, "capHeight": 0.686, "markHeight": 1, "gap": 0.3 },
+  "typeface": {
+    "name": "Inter Display",
+    "font": "Inter",
+    "weights": [{ "name": "Bold", "weight": 700 }, { "name": "Medium", "weight": 500 }, { "name": "Regular", "weight": 400 }],
+    "scale": [
+      { "name": "Poster line", "px": 160, "tracking": -0.05 },
+      { "name": "Page headline", "px": 104, "tracking": -0.045 },
+      { "name": "Section headline", "px": 72, "tracking": -0.04 },
+      { "name": "Card headline", "px": 48, "tracking": -0.03 },
+      { "name": "Lead paragraph", "px": 32, "tracking": -0.02, "weight": 400 },
+      { "name": "Body text for reading", "px": 24, "tracking": -0.01, "weight": 400 },
+      { "name": "Labels and small print", "px": 18, "tracking": 0, "weight": 400 }
+    ]
+  },
+  "fonts": [
+    { "family": "Inter", "file": "fonts/inter-latin-opsz-normal.woff2" },
+    { "family": "Archivo", "file": "fonts/archivo-latin-wdth-normal.woff2", "stretch": "62% 125%" }
+  ],
+  "pattern": { "box": [666, 194, 324, 332], "path": "M666 194H746V350H802V194H990V326H882V426H774V526H666Z" },
+  "photos": ["photos/1.jpg", "photos/2.jpg", "photos/3.jpg", "photos/4.jpg", "photos/5.jpg", "photos/6.jpg"],
+  "copy": {
+    "tagline": "The current under every story.",
+    "headline": ["Many rooms.", "One open signal."],
+    "handle": "@voldra.example",
+    "imagery": "Single objects with strong shapes, lit from the left against a plain ground. Leave space around them for a line of type.",
+    "posts": [["Tuned for", "crowds."], ["Every spark counts.", "We carry them."], ["Doors open", "at sundown."]],
+    "big": "8 pm"
+  },
+  "person": { "name": ["Mara", "Quill"], "role": "Head of Rooms", "email": "mara@voldra.example", "phone": "555 0142" }
+}

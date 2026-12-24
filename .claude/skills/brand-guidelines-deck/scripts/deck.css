@@ -1,0 +1,61 @@
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;font-family:'BRANDFONT',sans-serif;color:var(--ink);-webkit-print-color-adjust:exact}
+.page{position:relative;width:1920px;height:1080px;background:var(--page);overflow:hidden;break-after:page}
+.page:last-child{break-after:auto}
+h1{position:absolute;left:36px;top:24px;margin:0;font-size:90px;line-height:.95;font-weight:500;letter-spacing:-.045em}
+.note{position:absolute;left:36px;bottom:38px;width:440px;margin:0;font-size:19px;line-height:1.4;color:#5c5c62}
+.area{position:absolute;left:744px;top:36px;width:1138px;height:1007px;display:flex;flex-wrap:wrap;gap:23px;align-content:flex-start}
+.panel{border-radius:13px;overflow:hidden;position:relative;flex:none}
+.mid{display:flex;align-items:center;justify-content:center}
+.stack{flex-direction:column;gap:84px}
+svg.logo,svg.mark{fill:currentColor;display:block;overflow:visible;flex:none}
+svg.logo text{white-space:pre}
+.ph{background:#e4e4e6;color:#5c5c62;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;gap:6px}
+.clear{position:relative;background:#fff;outline:1.5px solid #ff4d6d;outline-offset:0}
+.clear>div{outline:1.5px solid #ff4d6d}
+.clear i{position:absolute;background:#0a0a0a;color:#fff;font-style:normal;font-size:15px;display:flex;align-items:center;justify-content:center}
+.face{padding:52px 66px;height:100%;display:flex;flex-direction:column}
+.face h2{margin:0;font-size:206px;line-height:.93;font-weight:500;letter-spacing:-.05em}
+.weights{margin:auto 0;font-size:34px;display:flex;gap:64px}
+.glyphs{margin:0;font-size:33px;line-height:1.75;letter-spacing:.235em}
+.scale{width:100%;padding:44px 62px;border-spacing:0}
+.scale td{padding:0 0 30px;line-height:1.12;white-space:nowrap}
+.scale td+td{text-align:right;font-size:18px;color:#3c3c42}
+.swatches{display:flex}
+.swatches div{flex:1;padding:0 0 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;font-size:20px;line-height:1.45}
+.swatches br{display:block}
+.swatches b{font-weight:600}
+.mosaic{position:relative;width:1138px;height:1007px}
+.mosaic>div{position:absolute}
+.posts{gap:32px}
+.post{width:324px;background:#fff;border-radius:12px;padding:10px;box-shadow:0 1px 3px #0001}
+.who{height:46px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.who span{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.who svg.mark{height:9px!important;width:auto!important}
+.art{position:relative;height:394px;overflow:hidden}
+.full{position:absolute;inset:0}
+.like{height:46px;display:flex;align-items:center;padding-left:6px}
+.art p{position:absolute;margin:0;left:18px;right:14px;font-weight:500;letter-spacing:-.035em;line-height:1.04}
+.t1{top:18px;font-size:32px}
+.t2{bottom:58px;font-size:31px}
+.art .big+.t2{bottom:18px}
+.big{top:4px;font-size:118px;white-space:nowrap}
+.profile{position:absolute;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 14px 40px #0000001f}
+.profile h3{margin:0 0 2px 30px;font-size:28px;font-weight:600;letter-spacing:-.02em}
+.profile p{margin:0 30px 6px;font-size:17px}
+.profile .tag{position:absolute;right:24px;bottom:12px;margin:0;font-size:24px;line-height:1.05;font-weight:500;letter-spacing:-.03em;text-align:left}
+.profile .dim{color:#6a6a70}
+.pic{position:absolute;width:112px;height:112px;border:5px solid #fff;display:flex;align-items:center;justify-content:center}
+.pic.round{border-radius:50%}
+.pills{display:flex;gap:10px;margin-top:26px!important}
+.pills b{font-weight:500;padding:8px 24px;border-radius:30px;border:1.5px solid #0a0a0a}
+.tabs{display:flex;gap:34px;border-top:1.5px solid #e6e6ea;margin:34px 0 0!important;padding:18px 30px;color:#5c5c62}
+.tabs b{color:#0a0a0a}
+.card{position:absolute;width:546px;height:350px;display:flex;align-items:center;justify-content:center;box-shadow:0 22px 50px #00000047;z-index:1}
+.card.back{background:#fff;display:block;box-shadow:0 10px 30px #0000001c;z-index:0}
+.card.back span{position:absolute;left:28px;top:34px}
+.card.back h3{position:absolute;left:272px;top:22px;margin:0;font-size:46px;line-height:1;font-weight:500;letter-spacing:-.04em}
+.card.back p{position:absolute;left:274px;margin:0;font-size:16px;line-height:1.4}
+.card.back p:nth-of-type(1){top:176px}
+.card.back p:nth-of-type(2){bottom:26px}
