@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>First hoodie film</title>
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans.woff2);font-weight:100 1000}
+@font-face{font-family:"DM Display";src:url(fonts/DMSans-Display.woff2);font-weight:100 1000}
+@font-face{font-family:Damion;src:url(fonts/damion.woff2)}
+@font-face{font-family:"Mr Dafoe";src:url(fonts/mr-dafoe.woff2)}
+@font-face{font-family:"Krona One";src:url(fonts/krona-one.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+await Promise.all([...[400, 500, 600, 700, 800].map((w) => `${w} 40px "DM Sans"`), ...[500, 600, 700].map((w) => `${w} 40px "DM Display"`), '400px Damion', '400px "Mr Dafoe"', '40px "Krona One"'].map((f) => document.fonts.load(f)));
+const { ready } = await import('./main.js');
+await ready;
+window.render(0); window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function tick() { window.render((performance.now() - t0) / 1000 % window.DUR); requestAnimationFrame(tick); })(); }
+</script></body></html>
