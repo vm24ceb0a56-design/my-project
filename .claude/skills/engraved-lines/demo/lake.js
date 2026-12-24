@@ -1,0 +1,1 @@
+../../ascii-scenes/demo/lake.js

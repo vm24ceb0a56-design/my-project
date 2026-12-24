@@ -24,7 +24,7 @@ Pick ONE row as the film's world. Take at most two guests from other rows, for t
 | loud, young, street | colour panels, tiles, huge type | `ninja-card-film/`, `lime-brand-film/`, `popup-collage-fx` |
 | made by hand, warm | paper, thread, stamps, light table | `handmade-brand-film/`, `first-hoodie-film/`, `engraved-lines` |
 | product you can hold | parts float apart, x-ray, type behind the object | `maker-film/`, `mockup.cjs` in `motion-tools` |
-| energy, sport, games | fire, slash, smoke, impact frames | `fire-hurricane/`, `smoke-and-slash-fx`, `keyhole-intro/` |
+| energy, sport, games | fire, slash, smoke, impact frames | `fire-hurricane/`, `wall-punch-film/`, `smoke-and-slash-fx`, `keyhole-intro/` |
 | place, travel, story | day and night windows, drawn lines, characters | `window-cuts`, `engraved-lines`, `ascii-scenes` |
 | fashion | 14 cuts and treatments for real footage | `fashion-edit-fx` |
 
@@ -36,6 +36,7 @@ Pick ONE row as the film's world. Take at most two guests from other rows, for t
 | Shot to shot | the shape stays and becomes the next thing: `brand-reel-transitions` has them measured |
 | Explaining | link lines and floating parts (`maker-film`), a real screen on a device (`motion-tools`) |
 | The peak | burst with matching glare (`song-finder-film`), slash and smoke (`smoke-and-slash-fx`), dive through the logo (`lime-brand-film`) |
+| Sound | five layers per hit, silence before the biggest one: `layered-sound` |
 | Rest | one held picture with a slow push; the peak needs quiet before it |
 | Logo | outline traced by light, then filled (`metal-light-trace`), streaks that draw it (`brand-reveal-film`) |
 | Last 2 seconds | logo, one line, one action; hold long enough to read twice |

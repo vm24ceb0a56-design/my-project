@@ -1,0 +1,826 @@
+{
+ "seconds": 6.7,
+ "fps": 30,
+ "gaps": [
+  [
+   42.9,
+   43.9,
+   0.12
+  ],
+  [
+   108.4,
+   110,
+   0.03
+  ],
+  [
+   128.3,
+   128.95,
+   0.08
+  ],
+  [
+   146.2,
+   146.95,
+   0.03
+  ]
+ ],
+ "cues": [
+  {
+   "at": 0,
+   "layer": "ambient",
+   "voice": "air",
+   "gain": -44,
+   "pan": -0.2,
+   "args": {
+    "seconds": 2.1
+   },
+   "note": "empty room"
+  },
+  {
+   "at": 15,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -31,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.2
+   },
+   "note": "looks up"
+  },
+  {
+   "at": 21,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -25,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.26,
+    "seed": 21
+   },
+   "note": "leans"
+  },
+  {
+   "at": 24,
+   "layer": "tonal",
+   "voice": "riser",
+   "gain": -24,
+   "pan": -0.2,
+   "args": {
+    "seconds": 0.51,
+    "low": 70,
+    "high": 420
+   },
+   "note": "tension under the wind-up"
+  },
+  {
+   "at": 25,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -28,
+   "pan": -0.3,
+   "args": {
+    "seconds": 0.3,
+    "low": 200,
+    "high": 1500
+   },
+   "note": "arm reaches"
+  },
+  {
+   "at": 29,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -20,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.24,
+    "seed": 33
+   },
+   "note": "arm folds"
+  },
+  {
+   "at": 36,
+   "layer": "physical",
+   "voice": "crack",
+   "gain": -26,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.16,
+    "grains": 8
+   },
+   "note": "knuckles"
+  },
+  {
+   "at": 39,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -7,
+   "pan": -0.5,
+   "args": {
+    "pitch": 2300
+   },
+   "note": "star in the fist"
+  },
+  {
+   "at": 39.5,
+   "layer": "tonal",
+   "voice": "suck",
+   "gain": -8,
+   "pan": -0.3,
+   "args": {
+    "seconds": 0.15
+   },
+   "note": "air pulled into the fist"
+  },
+  {
+   "at": 41,
+   "layer": "physical",
+   "voice": "zap",
+   "gain": -10,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.3
+   },
+   "note": "burst"
+  },
+  {
+   "at": 44,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -2,
+   "pan": -0.3,
+   "args": {},
+   "note": "white frame"
+  },
+  {
+   "at": 44,
+   "layer": "transient",
+   "voice": "thump",
+   "gain": -1,
+   "pan": -0.2,
+   "args": {
+    "low": 48
+   },
+   "note": "white frame"
+  },
+  {
+   "at": 44,
+   "layer": "sub",
+   "voice": "sub",
+   "gain": -5,
+   "pan": 0,
+   "args": {
+    "seconds": 0.5
+   },
+   "note": "white frame"
+  },
+  {
+   "at": 44,
+   "layer": "physical",
+   "voice": "boom",
+   "gain": -7,
+   "pan": -0.2,
+   "args": {
+    "seconds": 0.9
+   },
+   "note": "white frame"
+  },
+  {
+   "at": 48,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -7,
+   "pan": -0.1,
+   "args": {
+    "seed": 5
+   },
+   "note": "ink shards"
+  },
+  {
+   "at": 50,
+   "layer": "physical",
+   "voice": "crack",
+   "gain": -9,
+   "pan": 0,
+   "args": {
+    "seconds": 0.3,
+    "seed": 50
+   },
+   "note": "colour split"
+  },
+  {
+   "at": 53,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -6,
+   "pan": -0.1,
+   "args": {
+    "seconds": 0.32,
+    "low": 300,
+    "high": 7000,
+    "peak": 0.45
+   },
+   "note": "light opens"
+  },
+  {
+   "at": 57,
+   "layer": "transient",
+   "voice": "thump",
+   "gain": -6,
+   "pan": -0.2,
+   "args": {
+    "low": 80,
+    "seed": 9
+   },
+   "note": "arm locks"
+  },
+  {
+   "at": 57,
+   "layer": "physical",
+   "voice": "boom",
+   "gain": -13,
+   "pan": 0.1,
+   "args": {
+    "seconds": 1.0,
+    "seed": 57
+   },
+   "note": "shock leaves the fist"
+  },
+  {
+   "at": 58,
+   "layer": "tonal",
+   "voice": "energy",
+   "gain": -9,
+   "pan": 0,
+   "args": {
+    "seconds": 0.95,
+    "root": 165
+   },
+   "note": "power hangs in the air"
+  },
+  {
+   "at": 58,
+   "layer": "ambient",
+   "voice": "air",
+   "gain": -19,
+   "pan": 0.2,
+   "args": {
+    "seconds": 1.2,
+    "low": 200,
+    "high": 2600
+   },
+   "note": "wind"
+  },
+  {
+   "at": 62,
+   "layer": "tonal",
+   "voice": "riser",
+   "gain": -9,
+   "pan": -0.1,
+   "args": {
+    "seconds": 0.76,
+    "low": 110,
+    "high": 1250
+   },
+   "note": "second wind-up"
+  },
+  {
+   "at": 76,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -10,
+   "pan": -0.4,
+   "args": {
+    "seconds": 0.2,
+    "seed": 76
+   },
+   "note": "fist pulled back"
+  },
+  {
+   "at": 83,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -2,
+   "pan": -0.3,
+   "args": {
+    "seconds": 0.36,
+    "low": 220,
+    "high": 6500,
+    "peak": 0.35
+   },
+   "note": "dash starts"
+  },
+  {
+   "at": 84,
+   "layer": "physical",
+   "voice": "zap",
+   "gain": -9,
+   "pan": -0.2,
+   "args": {
+    "seconds": 0.3,
+    "seed": 84
+   },
+   "note": "body breaks into light"
+  },
+  {
+   "at": 85,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -3,
+   "pan": 0,
+   "args": {
+    "bright": 0.8
+   },
+   "note": "glow"
+  },
+  {
+   "at": 85,
+   "layer": "physical",
+   "voice": "boom",
+   "gain": -7,
+   "pan": 0,
+   "args": {
+    "seconds": 1.1,
+    "seed": 85
+   },
+   "note": "glow"
+  },
+  {
+   "at": 90,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -6,
+   "pan": 0.4,
+   "args": {
+    "seconds": 0.22,
+    "low": 500,
+    "high": 8000,
+    "peak": 0.7
+   },
+   "note": "reaches the wall"
+  },
+  {
+   "at": 93,
+   "layer": "transient",
+   "voice": "thump",
+   "gain": 0,
+   "pan": 0.5,
+   "args": {
+    "low": 40,
+    "seed": 93
+   },
+   "note": "fist meets wall"
+  },
+  {
+   "at": 93,
+   "layer": "sub",
+   "voice": "sub",
+   "gain": -3,
+   "pan": 0,
+   "args": {
+    "seconds": 1.5,
+    "start": 95,
+    "end": 27
+   },
+   "note": "time stops"
+  },
+  {
+   "at": 93,
+   "layer": "tonal",
+   "voice": "bell_low",
+   "gain": -7,
+   "pan": 0.3,
+   "args": {
+    "pitch": 73
+   },
+   "note": "time stops"
+  },
+  {
+   "at": 93,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -1,
+   "pan": 0.5,
+   "args": {
+    "seed": 93
+   },
+   "note": "fist meets wall"
+  },
+  {
+   "at": 94,
+   "layer": "tonal",
+   "voice": "energy",
+   "gain": -10,
+   "pan": 0.3,
+   "args": {
+    "seconds": 0.55,
+    "root": 220
+   },
+   "note": "shock rings hang"
+  },
+  {
+   "at": 94,
+   "layer": "tonal",
+   "voice": "riser",
+   "gain": -9,
+   "pan": 0.2,
+   "args": {
+    "seconds": 0.48,
+    "low": 130,
+    "high": 1900,
+    "seed": 94
+   },
+   "note": "pressure builds"
+  },
+  {
+   "at": 105,
+   "layer": "physical",
+   "voice": "zap",
+   "gain": -10,
+   "pan": 0.2,
+   "args": {
+    "seconds": 0.13,
+    "seed": 105
+   },
+   "note": "picture tears"
+  },
+  {
+   "at": 110,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -8,
+   "pan": 0.7,
+   "args": {
+    "bright": 0.6
+   },
+   "note": "ring on the wall"
+  },
+  {
+   "at": 110,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -15,
+   "pan": 0.7,
+   "args": {
+    "pitch": 1700
+   },
+   "note": "ring on the wall"
+  },
+  {
+   "at": 110,
+   "layer": "tonal",
+   "voice": "suck",
+   "gain": -6,
+   "pan": 0.5,
+   "args": {
+    "seconds": 0.63,
+    "seed": 110
+   },
+   "note": "pulls into the break"
+  },
+  {
+   "at": 114,
+   "layer": "physical",
+   "voice": "crack",
+   "gain": -9,
+   "pan": 0.7,
+   "args": {
+    "seconds": 0.22,
+    "seed": 114,
+    "grains": 12
+   },
+   "note": "first cracks"
+  },
+  {
+   "at": 117,
+   "layer": "physical",
+   "voice": "crack",
+   "gain": -6,
+   "pan": 0.7,
+   "args": {
+    "seconds": 0.3,
+    "seed": 117,
+    "grains": 26
+   },
+   "note": "cracks spread"
+  },
+  {
+   "at": 120,
+   "layer": "physical",
+   "voice": "crack",
+   "gain": -4,
+   "pan": 0.6,
+   "args": {
+    "seconds": 0.4,
+    "seed": 120,
+    "grains": 44
+   },
+   "note": "wall gives"
+  },
+  {
+   "at": 125,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -5,
+   "pan": 0.3,
+   "args": {
+    "seconds": 0.18,
+    "low": 600,
+    "high": 9000
+   },
+   "note": "streaks"
+  },
+  {
+   "at": 129,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": -1,
+   "pan": 0.6,
+   "args": {
+    "seed": 129
+   },
+   "note": "break"
+  },
+  {
+   "at": 129,
+   "layer": "transient",
+   "voice": "thump",
+   "gain": 0,
+   "pan": 0.4,
+   "args": {
+    "low": 50,
+    "seed": 129
+   },
+   "note": "break"
+  },
+  {
+   "at": 129,
+   "layer": "physical",
+   "voice": "boom",
+   "gain": -5,
+   "pan": 0.4,
+   "args": {
+    "seconds": 1.6,
+    "seed": 129
+   },
+   "note": "break"
+  },
+  {
+   "at": 129,
+   "layer": "sub",
+   "voice": "sub",
+   "gain": -5,
+   "pan": 0,
+   "args": {
+    "seconds": 0.7
+   },
+   "note": "break"
+  },
+  {
+   "at": 133,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": 0.7,
+   "args": {
+    "pitch": 2100
+   },
+   "note": "spark"
+  },
+  {
+   "at": 134,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": -0.6,
+   "args": {
+    "pitch": 3400
+   },
+   "note": "spark"
+  },
+  {
+   "at": 135,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": 0.3,
+   "args": {
+    "pitch": 2750
+   },
+   "note": "spark"
+  },
+  {
+   "at": 137,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": 0.6,
+   "args": {
+    "pitch": 2300
+   },
+   "note": "spark"
+  },
+  {
+   "at": 138,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": -0.3,
+   "args": {
+    "pitch": 3050
+   },
+   "note": "spark"
+  },
+  {
+   "at": 139,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": 0.7,
+   "args": {
+    "pitch": 2550
+   },
+   "note": "spark"
+  },
+  {
+   "at": 140,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": -0.1,
+   "args": {
+    "pitch": 3700
+   },
+   "note": "spark"
+  },
+  {
+   "at": 141,
+   "layer": "tonal",
+   "voice": "glint",
+   "gain": -13,
+   "pan": 0,
+   "args": {
+    "pitch": 4300
+   },
+   "note": "spark"
+  },
+  {
+   "at": 141,
+   "layer": "tonal",
+   "voice": "suck",
+   "gain": -3,
+   "pan": 0.3,
+   "args": {
+    "seconds": 0.2,
+    "seed": 141
+   },
+   "note": "everything pulled in"
+  },
+  {
+   "at": 144,
+   "layer": "physical",
+   "voice": "whoosh",
+   "gain": -8,
+   "pan": 0.1,
+   "args": {
+    "seconds": 0.14,
+    "low": 900,
+    "high": 9000
+   },
+   "note": "light streaks"
+  },
+  {
+   "at": 147,
+   "layer": "transient",
+   "voice": "snap",
+   "gain": 0,
+   "pan": 0.4,
+   "args": {
+    "seed": 147
+   },
+   "note": "it goes off"
+  },
+  {
+   "at": 147,
+   "layer": "transient",
+   "voice": "thump",
+   "gain": 0,
+   "pan": 0.2,
+   "args": {
+    "low": 38,
+    "seed": 147
+   },
+   "note": "it goes off"
+  },
+  {
+   "at": 147.3,
+   "layer": "physical",
+   "voice": "boom",
+   "gain": -3,
+   "pan": 0.2,
+   "args": {
+    "seconds": 2.2,
+    "seed": 147
+   },
+   "note": "it goes off"
+  },
+  {
+   "at": 147.3,
+   "layer": "sub",
+   "voice": "sub",
+   "gain": -4,
+   "pan": 0,
+   "args": {
+    "seconds": 1.1,
+    "start": 80,
+    "end": 25
+   },
+   "note": "it goes off"
+  },
+  {
+   "at": 148,
+   "layer": "ambient",
+   "voice": "air",
+   "gain": -15,
+   "pan": -0.2,
+   "args": {
+    "seconds": 1.7,
+    "low": 90,
+    "high": 1900,
+    "seed": 14
+   },
+   "note": "dust and wind"
+  },
+  {
+   "at": 150,
+   "layer": "physical",
+   "voice": "debris",
+   "gain": -1,
+   "pan": 0.5,
+   "args": {
+    "seconds": 1.7,
+    "seed": 150
+   },
+   "note": "rubble"
+  },
+  {
+   "at": 158,
+   "layer": "physical",
+   "voice": "debris",
+   "gain": -7,
+   "pan": 0.1,
+   "args": {
+    "seconds": 1.4,
+    "seed": 158
+   },
+   "note": "small stones"
+  },
+  {
+   "at": 166,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -14,
+   "pan": 0.7,
+   "args": {
+    "seconds": 0.26,
+    "seed": 166
+   },
+   "note": "pulls the fist out"
+  },
+  {
+   "at": 170,
+   "layer": "ambient",
+   "voice": "air",
+   "gain": -22,
+   "pan": -0.2,
+   "args": {
+    "seconds": 1.03,
+    "low": 120,
+    "high": 1200,
+    "seed": 15
+   },
+   "note": "wind"
+  },
+  {
+   "at": 172,
+   "layer": "tonal",
+   "voice": "bell_low",
+   "gain": -17,
+   "pan": 0,
+   "args": {
+    "pitch": 55
+   },
+   "note": "after-ring"
+  },
+  {
+   "at": 174,
+   "layer": "physical",
+   "voice": "cloth",
+   "gain": -17,
+   "pan": 0.7,
+   "args": {
+    "seconds": 0.3,
+    "seed": 174
+   },
+   "note": "stands up"
+  }
+ ]
+}
