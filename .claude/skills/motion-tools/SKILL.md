@@ -47,7 +47,7 @@ node scripts/mockup.cjs Phone Graphite screen.jpg out.png 1080p 9:16
 | butter.video | quick edits | 720p, watermark |
 | mckp.live | live device embeds | 3 projects, "Made with" mark |
 | ultramock.io | mockups through its own connector | 1 video and 5 pictures a week, 720p, watermark, sign-in |
-| doppio.design | mockups through its own connector | needs sign-in; price not found |
+| doppio.design | designs into motion reels, knobs instead of keyframes | some templates; paid from USD 12 a month, needs sign-in |
 | meltkit.com | melting gradient backgrounds | nothing: USD 19 desktop app |
 
 Prices and limits change: open the pricing page again before promising anything. Never sign up, pay or connect an account

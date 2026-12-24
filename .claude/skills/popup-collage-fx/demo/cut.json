@@ -1,0 +1,42 @@
+{
+  "bpm": 128, "fps": 60, "size": [1920, 1080], "seed": 4,
+  "captions": { "tl": "POPUP COLLAGE FX|DEC 2026", "tr": "TEST REEL", "bc": "YOUR PICTURES, YOUR CLIPS, THIS PACE" },
+  "shots": [
+    { "src": "head_left.jpg", "fx": "xray", "len": "12f", "back": "halo", "tint": "#8ec8e6", "cx": 0.46, "out": "smear" },
+    { "src": "head_right.jpg", "fx": "xray", "len": "5f", "in": "smear", "tint": "#12a51c", "cx": 0.52 },
+    { "src": "head_right.jpg", "fx": "xray", "len": "9f", "tint": "#e00812", "cx": 0.52 },
+    { "src": "city.jpg", "fx": "tunnel", "len": "10f", "more": "man_fall.mp4", "speed": 0.7 },
+
+    { "src": "radio.jpg", "fx": "drawing", "len": "5f", "draw": 0, "detail": 0.4, "title": "POCKET RADIO, FRONT VIEW", "labels": "Antenna@.97,.02;Station window@.2,.24;Tuning dial@.2,.6;Volume keys@.12,.86;Speaker grille@.7,.5;Body, cream@.9,.95", "width": "168 mm", "height": "104 mm", "scale": "SCALE 1:1" },
+    { "src": "radio.jpg", "fx": "pop", "len": "4f", "size": 0.56, "width": 0.347 },
+    { "src": "camera.jpg", "fx": "pop", "len": "4f", "size": 0.56, "width": 0.347 },
+    { "src": "calculator.jpg", "fx": "pop", "len": "4f", "size": 0.56, "width": 0.347 },
+
+    { "src": "city.jpg", "fx": "parade", "len": "20f", "more": ["man_stand.jpg", "head_front.jpg", "man_run.mp4", "camera.jpg"] },
+    { "src": "man_stand.jpg", "fx": "horizon", "len": "22f" },
+    { "src": "man_run.mp4", "fx": "horizon", "len": "32f", "orb": 0, "floor": 0.18, "grow": 0.1, "tint": "#ffab2e" },
+    { "src": "hands.mp4", "fx": "thermal", "len": "24f", "phase": 0.52 },
+
+    { "src": "ring.jpg", "fx": "pop", "len": "3f", "back": "dark" },
+    { "src": "coin.jpg", "fx": "pop", "len": "3f", "back": "dark" },
+    { "src": "watch.jpg", "fx": "pop", "len": "3f", "back": "dark", "size": 0.58 },
+    { "src": "lens.jpg", "fx": "pop", "len": "3f", "back": "dark" },
+    { "src": "gauge.jpg", "fx": "pop", "len": "3f", "back": "dark" },
+    { "src": "record.jpg", "fx": "pop", "len": "3f", "back": "dark" },
+    { "src": "ring.jpg", "fx": "pop", "len": "9f", "back": "dark", "copies": 3, "every": 2 },
+    { "src": "water.mp4", "fx": "filmframe", "len": "22f" },
+
+    { "src": "leaf.jpg", "fx": "drawing", "len": "20f", "draw": 0.36, "size": 0.62, "invert": true, "labels": "Tip@.5,.02;Midrib@.5,.45;Lobe@.93,.36;Margin@.1,.42;Stem@.5,.93", "width": "120 mm", "height": "145 mm" },
+    { "src": "leaf.jpg", "fx": "pop", "len": "6f", "back": "dark", "size": 0.62, "width": 0.384 },
+    { "src": "head_right.jpg", "fx": "collage", "len": "10f", "cx": 0.42, "out": "smear" },
+    { "src": "head_left.jpg", "fx": "xray", "len": "11f", "in": "smear", "cx": 0.55, "tint": "#e00812" },
+    { "src": "head_front.jpg", "fx": "patches", "len": "15f" },
+    { "src": "head_front.jpg", "fx": "slats", "len": "6f" },
+    { "src": "head_front.jpg", "fx": "tiles", "len": "15f", "assemble": 0.45 },
+
+    { "src": "city.jpg", "fx": "tunnel", "then": ["thermal"], "len": "26f", "more": "man_fall.mp4", "phase": 0.12 },
+    { "src": "city.jpg", "fx": "tunnel", "then": ["lightning"], "len": "24f", "more": "man_fall.mp4", "strike": 0.13 },
+    { "src": "man_run.mp4", "fx": "writing", "len": "44f", "text": "YOURS", "write": 0.75 },
+    { "src": "head_left.jpg", "fx": "stack", "len": "72f", "more": ["coin.jpg", "man_stand.jpg"], "text": "(made to be seen)", "fade": 0.42 }
+  ]
+}

@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Glow and gloss, live</title>
+<style>@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2);font-weight:100 900}
+body{margin:0;background:#050705;color:#f1f4e4;font:400 18px/1.5 Outfit,sans-serif}section{position:relative;height:100svh;overflow:hidden;display:grid;place-items:center;background:#0d160a}
+section+section{background:#0a0418}canvas{position:absolute;inset:0;width:100%;height:100%}h1,h2{position:relative;margin:0;font-weight:600;font-size:clamp(2.5rem,8vw,6.5rem);letter-spacing:-.02em;text-shadow:0 2px 40px #0009}</style>
+<section><canvas id="fur" aria-hidden="true"></canvas><h1>Soft on purpose</h1></section>
+<section><canvas id="glow" aria-hidden="true"></canvas><h2>Glows on its own</h2></section>
+<script type="module">
+import { live, velvet, aura } from '../scripts/glow-and-gloss.js';
+try {
+  live(document.getElementById('fur'), (g, t, k) => velvet(g, { t, scale: .7 * k, amount: .8 }), { still: 1.5 });
+  live(document.getElementById('glow'), (g, t, k) => aura(g, { t, size: g.canvas.height * .8, grow: Math.min(1, t / 1.6), scale: .5 * k }), { still: 4 });
+} catch (e) { console.warn('No WebGL 2: the plain background stays.', e); }
+</script></html>
