@@ -33,6 +33,22 @@ The lifted view only shows whether detail exists. Score the shadows on the origi
 | shadows | Not flat, not absolutely black. Depth depends on the frame's intention. | Look inside the three darkest areas. | Deep, and you can still make out what is in them. | A large area is flat black, or the shadows are washed out. |
 | depth | Clear foreground, midground and background. Haze can heighten it. | Name what is in front, in the middle and behind. | Three separate layers, helped by haze or scale. | The layers merge, or one is missing. |
 
+### Name the composition
+
+A frame that passes usually leans on one clear structure. Name it, draw its lines over the frame in your head, and see if the
+subject sits on them. This is not a sixth score: use it to explain a weak `thumbnail` or `depth` and to write the fix.
+
+| Structure | The lines | Works when |
+|---|---|---|
+| Scale contrast | circles round the big and the small | a tiny figure against something huge; both read at once |
+| Rule of thirds | two lines each way | eyes or subject land on a crossing |
+| Leading diagonal | one slope, corner to corner | the slope carries the eye to the subject, who sits on it |
+| Double frame | two boxes and a gap | two windows, two stories, equal weight |
+| Repetition | the same circle three times | a rhythm, with one small difference in it |
+
+In a film, draw the lines first on black for about half a second, let the picture arrive under them, then fade the lines.
+(From https://www.instagram.com/reel/DgabGqZIeQ6/)
+
 ## 3. Answer in this shape
 
 Five lines in this order, each note under ten words, then the verdict:
