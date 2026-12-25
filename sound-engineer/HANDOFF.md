@@ -16,6 +16,12 @@ Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip.
 ## Feedback (Dec 25)
 - Meghana loves boom_808_E1 and the other booms/beats; the first whooshes/riser/swell sounded awful (rebuilt since). Make the 808 family the signature; keep whooshes sparing.
 
+## Reference analysis (Dec 25)
+- The 1,500+ counter reel = IMG_49084 (her original, with audio). `ref_analyze.py ref.wav out.json` splits it into tones, clicks, subs and noise bursts.
+- Its sound: 120 BPM; near-pure sine blips (2nd harmonic -20 to -30 dB, 0.2 to 0.7 s, some glide down about 2 semitones, tiny onset click); hats every eighth (about 16 ms to -20 dB); a rounded half-time swish on beat 3 (about 50 ms rise, centred 2.4 to 3.2 kHz); 808 bassline; beep + tick roll intro; bass drops out under the counter and slams back. Mostly mono, -14 LUFS.
+- Rebuilt as blip_*, hat_ref, swish_snare, knock_low, beep_tick_roll (own tune in E minor, not the reel's melody). `demo_loop.py` = 16 s style demo.
+- `mixlib.py` = shared engine (Mixer.cue / mute / render). `score.py` = IN BETWEEN spotting; re-time its cue lines when the rebuilt picture's SFX-TIMING.md lands.
+
 ## Next
 1. Wait for the silent showcase MP4 and its SFX timing sheet from the thread "Showcase clip with all transitions" (it pushes to a claude/ branch in this repo).
 2. Spot: extract frames around each transition; drops/cinematic hits on big reveals, 808 or sub impact on scene changes, reverse swell or riser ending on each reveal, whoosh only on movement, clicks on small UI motion. Write `cues.json` (time, frame, sound, reason).

@@ -415,6 +415,52 @@ def cut_digital():
     return stereo(x * dec(n, 0.012, 0.0002), 0.2)
 
 
+# ---- sounds rebuilt from the 1,500+ counter reel (measured: see ref_analyze.py) ----
+def blip_sine(freq, dur=0.3, glide_semis=0.0, h2_db=-26, decay_db_s=-20, click=0.25):
+    """Near-pure sine blip: soft 3 ms attack with a tiny click, gentle decay, optional downward glide, 40 ms release."""
+    n = n_of(dur + 0.05); t = tt(n)
+    f = freq * 2 ** (glide_semis * np.minimum(t / dur, 1) / 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) + 10 ** (h2_db / 20) * np.sin(2 * ph)
+    a = np.minimum(t / 0.003, 1) * 10 ** (decay_db_s * t / 20)
+    rel = np.clip((dur + 0.04 - t) / 0.04, 0, 1); x *= a * rel
+    clk = hp(noise(n_of(0.003)), 4000) * dec(n_of(0.003), 0.0008)
+    return stereo(x + pad(clk, n) * click, 0.05)
+
+
+def beep_tick_roll(freq=2000, dur=0.35, ticks=6, gap=0.06):
+    n = n_of(dur + 0.05); x = np.sin(2 * np.pi * freq * tt(n)) * np.minimum(tt(n) / 0.004, 1) * np.clip((dur - tt(n)) / 0.01, 0, 1) * 0.5
+    out = stereo(x, 0.05)
+    for k in range(ticks):
+        c = hat_ref(0.012) * 0.9; st = n_of(k * gap); m = min(len(c), n - st); out[st:st + m] += c[:m]
+    return out
+
+
+def knock_low(freq=211, dur=0.12):
+    n = n_of(dur); t = tt(n)
+    ph = 2 * np.pi * np.cumsum(freq * (1 + 0.15 * np.exp(-t / 0.01))) / SR
+    x = (np.sin(ph) + 0.32 * np.sin(2 * ph)) * dec(n, 0.03, 0.001)
+    return stereo(x + pad(hp(noise(n_of(0.004)), 2000) * dec(n_of(0.004), 0.001), n) * 0.2)
+
+
+def swish_snare(dur=0.11, peak=0.45, centre=1900):
+    """The reel's half-time 'tsh': a rounded noise swish (about 50 ms rise), centred near 2.7 kHz, with a little body."""
+    n = n_of(dur); u = np.linspace(0, 1, n)
+    shape = np.where(u < peak, np.sin(np.pi / 2 * u / peak) ** 2, np.cos(np.pi / 2 * (u - peak) / (1 - peak)) ** 1.5)
+    x = bp(noise(n), centre * 0.45, centre * 2.4, 2) * shape
+    body = np.sin(2 * np.pi * 200 * tt(n)) * shape * 0.15
+    dry = stereo(x + body)
+    tail = reverb(dry, 0.6, 600, 0.5)[:n + n_of(0.25)] * 0.12
+    return mixl(dry, tail)
+
+
+def hat_ref(tau=0.008):
+    """Broadband click, about 16 ms to -20 dB with energy centred near 2.6 kHz, like the reel's hats."""
+    n = n_of(0.08)
+    x = bp(noise(n), 1800, 9000, 2) * dec(n, tau, 0.0003) + hp(noise(n), 1200, 2) * dec(n, 0.004, 0.0002) * 0.5
+    return stereo(x)
+
+
 def main(folder):
     os.makedirs(folder, exist_ok=True)
     for name, hz in (('E1', 41.2), ('G1', 49.0), ('A1', 55.0)):
@@ -452,6 +498,14 @@ def main(folder):
     save('cut_reverse', cut_reverse(), folder)
     save('cut_snap_sub', cut_snap_sub(), folder)
     save('cut_digital', cut_digital(), folder)
+    # rebuilt from the 1,500+ counter reel (timbres, not its tune)
+    for nm, f, d, g in (('blip_E5_glide', 659.3, 0.45, -2.2), ('blip_B4', 493.9, 0.25, 0), ('blip_G4_long', 392.0, 0.7, -0.5),
+                        ('blip_D5', 587.3, 0.24, 0), ('blip_E6_glide', 1318.5, 0.4, -2.2), ('blip_A4', 440.0, 0.45, -0.4)):
+        save(nm, blip_sine(f, d, g), folder, tail_fade=False)
+    save('beep_tick_roll', beep_tick_roll(), folder)
+    save('knock_low', knock_low(), folder)
+    save('swish_snare', swish_snare(), folder)
+    save('hat_ref', hat_ref(), folder)
     save('impact_sub_1', sub_impact(70, 34, 1.0), folder)
     save('impact_sub_2', sub_impact(60, 30, 1.3), folder)
     save('impact_sub_3', sub_impact(82, 40, 0.8), folder)
