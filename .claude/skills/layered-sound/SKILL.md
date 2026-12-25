@@ -59,6 +59,7 @@ Measure the reference, then rebuild its shape from free sounds. Its audio is nev
 python3 scripts/match.py reference.wav samples.txt cues.json --keep story.json --start 8.2 --seconds 6.133 --layers 50
 python3 scripts/score.py cues.json mix.wav
 python3 scripts/follow.py mix.wav reference.wav final.wav --start 8.2
+ffmpeg -i silent.mp4 -i final.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 320k -movflags +faststart film.mp4
 ```
 
 In the wall punch this went from about 7 dB off to about 2 dB off on average. That proves the punch, the silences and the weight are in the right

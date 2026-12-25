@@ -14,7 +14,7 @@ import numpy as np
 from scipy.signal import istft, stft
 
 from match import EDGES, WINDOW
-from score import CEILING, LOUDNESS, db, limit, load, loudness, true_peak, write
+from score import CEILING, db, limit, load, loudness, true_peak, write
 from voices import SR, energy, noise
 
 HOP = WINDOW // 4
@@ -69,8 +69,10 @@ def main():
     a = ap.parse_args()
     mix = load(a.mix, stereo=True)
     ref = load(a.reference)[round(a.start * SR) :][: round((a.seconds or len(mix) / SR) * SR)]
-    n = min(len(mix), len(ref))
-    mix, ref = mix[:n], ref[:n]
+    n, target = len(mix), loudness(mix)
+    if len(ref) < n - 0.05 * SR:
+        raise SystemExit(f"the reference has only {len(ref) / SR:.2f} s from --start, the mix is {n / SR:.2f} s")
+    ref = np.pad(ref[:n], (0, n - len(ref[:n])))
     ref = ref * np.sqrt((mix.mean(1) ** 2).mean() / (ref**2).mean())
     wanted, middle = power(spectrum(ref)), power(spectrum(mix.mean(1)))
     missing = np.maximum(wanted - middle, 0) * a.fill
@@ -83,7 +85,7 @@ def main():
     gain = 10 ** (spread(np.clip(10 * np.log10((wanted + QUIET) / (both + QUIET)) * a.strength, -DOWN, UP)) / 20)
     out = np.stack([istft(s * gain, SR, nperseg=WINDOW, noverlap=WINDOW - HOP)[1][:n] for s in sides], 1)
     for _ in range(4):
-        out = limit(out * db(np.clip(LOUDNESS - loudness(out), -12, 9)), db(CEILING - 0.8))
+        out = limit(out * db(np.clip(target - loudness(out), -12, 9)), db(CEILING - 0.8))
     out = out * db(min(0, CEILING - true_peak(out)))
     write(a.out, out)
     print(f"{a.out}: {loudness(out):.1f} LUFS, true peak {true_peak(out):.1f} dB")

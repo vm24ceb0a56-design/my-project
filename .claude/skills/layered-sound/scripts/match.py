@@ -9,6 +9,7 @@ gains are set; the search then fills what is still missing. It only measures how
 """
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def library(paths, longest):
         for speed in SPEEDS:
             for back in (False, True) if len(raw) / SR > 0.6 and speed in (0.75, 1.0) else (False,):
                 sound = shape(raw / np.abs(raw).max(), speed, longest, back)
-                out.append({"file": str(path), "speed": speed, "reverse": back, "seconds": round(len(sound) / SR, 3), "power": calm(bands(sound))})
+                out.append({"file": str(path), "speed": speed, "reverse": back, "seconds": np.ceil(len(sound) / SR * 1000) / 1000, "power": calm(bands(sound))})
     return out
 
 
@@ -137,21 +138,29 @@ def main():
     grid = sorted(set(hits(exact)) | set(range(0, len(target), 12)))  # hits, and a loose grid for held sounds
     sounds = library([Path(p) for p in a.samples.read_text().split("\n") if p.strip()], a.longest)
     print(f"{len(sounds)} variants, {len(grid)} moments", flush=True)
-    story = json.loads(a.keep.read_text())["cues"] if a.keep else []
-    for cue in story:
-        raw = load(a.keep.parent / cue["file"])
-        sound = shape(raw, cue.get("speed", 1.0), cue.get("seconds"), cue.get("reverse", False))
-        cue["spot"], cue["power"] = round(cue["at"] / a.fps * RATE), calm(bands(sound))
+    sheet = json.loads(a.keep.read_text()) if a.keep else {}
+    beat = a.fps / sheet.get("fps", 30)  # the story may count in other frames
+    home, story = a.cues.resolve().parent, []
+    for cue in sheet.get("cues", []):
+        if "file" not in cue:
+            raise SystemExit(f"--keep takes cues with a file only; the one at {cue['at']} has none. Add built-in voices to {a.cues} afterwards")
+        path = a.keep.parent / cue["file"]
+        sound = shape(load(path), cue.get("speed", 1.0), cue.get("seconds"), cue.get("reverse", False))
+        at = cue["at"] * beat
+        story.append({**cue, "at": round(at, 2), "file": os.path.relpath(path, home), "spot": round(at / a.fps * RATE), "power": calm(bands(sound))})
     chosen, gains, fit = pick(target, sounds, grid, a.layers, story, a.repeat)
     power = {(s["file"], s["speed"], s["reverse"]): s["power"] for s in sounds}
     cues = [{**{k: v for k, v in c.items() if k not in ("spot", "power")}, "gain": round(float(10 * np.log10(g + 1e-9)), 1)} for c, g in zip(story, gains)]
     for c, g in zip(chosen, gains[len(story) :]):
         if g <= 1e-7:
             continue
-        cues.append({"at": round(c["spot"] / RATE * a.fps, 2), "layer": layer_of(c, power[(c["file"], c["speed"], c["reverse"])]), "file": c["file"], "speed": c["speed"],
+        cues.append({"at": round(c["spot"] / RATE * a.fps, 2), "layer": layer_of(c, power[(c["file"], c["speed"], c["reverse"])]), "file": os.path.relpath(c["file"], home), "speed": c["speed"],
                      **({"reverse": True} if c["reverse"] else {}), "seconds": c["seconds"], "gain": round(float(10 * np.log10(g) - 20 * np.log10(np.abs(load(c["file"])).max())), 1), "pan": 0})
     cues.sort(key=lambda c: c["at"])
-    a.cues.write_text(json.dumps({"seconds": round(len(ref) / SR, 3), "fps": a.fps, "cues": cues}, indent=1))
+    kept = {"loudness": sheet["loudness"]} if "loudness" in sheet else {}
+    if "gaps" in sheet:
+        kept["gaps"] = [[start * beat, end * beat, stays] for start, end, stays in sheet["gaps"]]
+    a.cues.write_text(json.dumps({"seconds": round(len(ref) / SR, 3), "fps": a.fps, **kept, "cues": cues}, indent=1))
     print(f"{len(cues)} cues in {a.cues}; loudness picture explained: {fit:.0%}")
 
 

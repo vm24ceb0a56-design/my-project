@@ -52,7 +52,8 @@ def draw_board(board, folder, cell):
     if not 4 <= len(paths) <= 9:
         raise SystemExit(f"board {board.get('name')!r} has {len(paths)} pictures; give it 4 to 9, nine is best")
     try:
-        pictures = [ImageOps.exif_transpose(Image.open(p)).convert("RGB") for p in paths]
+        pictures = [ImageOps.exif_transpose(Image.open(p)).convert("RGBA") for p in paths]
+        pictures = [Image.alpha_composite(Image.new("RGBA", p.size, PAPER), p).convert("RGB") for p in pictures]
     except OSError as err:
         raise SystemExit(f"cannot open a picture: {err}") from err
     gap, head, foot = cell // 40, cell // 2, cell // 2
