@@ -70,3 +70,5 @@ Red 233,44,38. Cream 240,236,224. Paper 250,248,244. Drawing page 249,250,244. B
 - X-ray: same pieces and places, simpler inner detail.
 - Turning switch: the pink column bows a little at 169-171 because rows are shifted, not modelled.
 - Tracked points, orbits, boxes and red blocks (27-50) follow the count and spread of the reference, not each single position.
+
+`maker-film-slow.mp4` is the same film at 80% speed: `node render.mjs . <out> 75 3`, then encode those frames at 60 fps.
