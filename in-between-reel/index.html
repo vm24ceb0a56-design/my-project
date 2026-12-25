@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>IN BETWEEN</title>
+<style>html,body{margin:0;background:#111314}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+// Browser preview: ?t=12.5 shows one frame; no parameter plays the film in real time.
+import { setup, renderFrame, DUR } from './main.js';
+const fonts = [['Archivo', 'fonts/ArchivoBlack.ttf', {}], ['ISerif', 'fonts/InstrumentSerif-Italic.ttf', { style: 'italic' }], ['Mono', 'fonts/JetBrainsMono.ttf', { weight: '100 800' }]];
+await Promise.all(fonts.map(async ([n, u, d]) => { const f = new FontFace(n, `url(${u})`, d); await f.load(); document.fonts.add(f); }));
+const thumbs = await Promise.all(Array.from({ length: 42 }, (_, i) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = `thumbs/t${String(i).padStart(2, '0')}.jpg`; })));
+setup(thumbs);
+const ctx = document.getElementById('c').getContext('2d');
+const q = new URLSearchParams(location.search).get('t');
+if (q != null) renderFrame(ctx, +q);
+else { const t0 = performance.now(); const tick = () => { renderFrame(ctx, ((performance.now() - t0) / 1000) % DUR); requestAnimationFrame(tick); }; tick(); }
+</script></body></html>
