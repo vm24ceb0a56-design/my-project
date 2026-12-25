@@ -13,6 +13,9 @@ Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip.
 - `palette/` holds the rendered 24-bit 48 kHz FLACs.
 - Needs: python3, numpy, scipy, soundfile (pip), ffmpeg.
 
+## Feedback (Dec 25)
+- Meghana loves boom_808_E1 and the other booms/beats; the first whooshes/riser/swell sounded awful (rebuilt since). Make the 808 family the signature; keep whooshes sparing.
+
 ## Next
 1. Wait for the silent showcase MP4 and its SFX timing sheet from the thread "Showcase clip with all transitions" (it pushes to a claude/ branch in this repo).
 2. Spot: extract frames around each transition; drops/cinematic hits on big reveals, 808 or sub impact on scene changes, reverse swell or riser ending on each reveal, whoosh only on movement, clicks on small UI motion. Write `cues.json` (time, frame, sound, reason).
