@@ -222,8 +222,8 @@
   "what": "tiles fly out"
  },
  {
-  "t": 18.35,
-  "frame": 1101,
+  "t": 18.2,
+  "frame": 1092,
   "sound": "pop",
   "what": "square"
  },
@@ -252,8 +252,8 @@
   "what": "card fills frame"
  },
  {
-  "t": 21.25,
-  "frame": 1275,
+  "t": 21.15,
+  "frame": 1269,
   "sound": "water drop",
   "what": "dot drops"
  },

@@ -7,9 +7,11 @@ export { clamp, lerp, rng, mixLinear };
 export const W = 1920, H = 1080, CX = 960, CY = 540;
 export const SAFE = { x: 96, y: 54, sub: 920 }; // EBU graphics safe; keep key type above y 920 (subtitles)
 
-// Sanzo Wada combination 298 + Sanzo White
-export const C = { K: '#111314', W: '#ffffff', Y: '#f8ed43', R: '#f15a30', S: '#bb7125' };
-export const RGB = { K: [17, 19, 20], W: [255, 255, 255], Y: [248, 237, 67], R: [241, 90, 48], S: [187, 113, 37] };
+// Tone of the reels: near-black and white with the electric blue of the blue square film (#2748F5),
+// supported by Royal Sapphire from the glow-palettes house colours. Keys keep their roles:
+// K ground, W paper, R accent (clip blue), Y highlight (Sapphire 5), S deep (Sapphire 2).
+export const C = { K: '#0b0b0d', W: '#ffffff', R: '#2748f5', Y: '#7db2ff', S: '#0d2c8e', P: '#e6f0ff' };
+export const RGB = { K: [11, 11, 13], W: [255, 255, 255], R: [39, 72, 245], Y: [125, 178, 255], S: [13, 44, 142], P: [230, 240, 255] };
 export const rgbStr = (a) => `rgb(${a[0]},${a[1]},${a[2]})`;
 
 // One easing family: quint

@@ -4,14 +4,14 @@
 //   node render.mjs stills t1,t2,... [outDir]                    -> PNG stills t_12.340.png
 //   node render.mjs cues                                         -> cues.json + SFX-TIMING.md
 import { createRequire } from 'node:module';
-import { mkdirSync, writeFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawn } from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const req = createRequire(join(process.env.NAPI_CANVAS_DIR || here, 'x.js'));
-const { createCanvas, loadImage, GlobalFonts } = req('@napi-rs/canvas');
+const { createCanvas, loadImage, GlobalFonts, Image } = req('@napi-rs/canvas');
 GlobalFonts.registerFromPath(join(here, 'fonts/ArchivoBlack.ttf'), 'Archivo');
 GlobalFonts.registerFromPath(join(here, 'fonts/InstrumentSerif-Italic.ttf'), 'ISerif');
 GlobalFonts.registerFromPath(join(here, 'fonts/JetBrainsMono.ttf'), 'Mono');
@@ -20,7 +20,16 @@ const { setCanvasFactory } = await import('./lib.js');
 setCanvasFactory((w, h) => createCanvas(w, h));
 const { setup, renderFrame, DUR, CUES } = await import('./main.js');
 const thumbs = await Promise.all(readdirSync(join(here, 'thumbs')).filter((f) => f.endsWith('.jpg')).sort().map((f) => loadImage(join(here, 'thumbs', f))));
-setup(thumbs);
+// footage: frames from the Claude-made clips, decoded on demand (sync), last frame per clip cached
+const FOOT = {}, footCache = {};
+for (const n of readdirSync(join(here, 'footage')).filter((d) => !d.includes('.'))) FOOT[n] = readdirSync(join(here, 'footage', n)).filter((f) => f.endsWith('.jpg')).sort();
+function footage(name, i) {
+  const list = FOOT[name]; if (!list || !list.length) return null;
+  const f = list[Math.min(i, list.length - 1)], key = `${name}/${f}`;
+  if (footCache[name]?.key !== key) { const im = new Image(); im.src = readFileSync(join(here, 'footage', name, f)); footCache[name] = { key, im }; }
+  return footCache[name].im;
+}
+setup(thumbs, footage);
 
 const FPS = 60, canvas = createCanvas(1920, 1080), ctx = canvas.getContext('2d');
 async function shoot(t, path) {

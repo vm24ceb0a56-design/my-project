@@ -41,12 +41,12 @@ Picture: 1920x1080, 60 fps, 33.5 s, no audio. Timecode is 00:seconds:frames at 6
 | 17.00 | 00:17:00 | 1020 | whoosh short | wall step |
 | 17.50 | 00:17:30 | 1050 | whoosh short | wall step |
 | 18.00 | 00:18:00 | 1080 | scatter / paper flurry | tiles fly out |
-| 18.35 | 00:18:21 | 1101 | pop | square |
+| 18.20 | 00:18:12 | 1092 | pop | square |
 | 18.60 | 00:18:36 | 1116 | swell | card grows, white bloom |
 | 19.20 | 00:19:12 | 1152 | card flip | flip 1 |
 | 20.15 | 00:20:09 | 1209 | card flip | flip 2 |
 | 20.70 | 00:20:42 | 1242 | whoosh | card fills frame |
-| 21.25 | 00:21:15 | 1275 | water drop | dot drops |
+| 21.15 | 00:21:09 | 1269 | water drop | dot drops |
 | 21.55 | 00:21:33 | 1293 | deep whoosh | circle opens |
 | 21.75 | 00:21:45 | 1305 | hit | Nothing |
 | 22.55 | 00:22:33 | 1353 | glitch burst | 0.2 s |

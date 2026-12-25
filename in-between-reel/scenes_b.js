@@ -1,6 +1,6 @@
 // Scenes 8–15: wall, card flip, ripple reveal, glitch, still, parallax rows, end title, loop.
 import { W, H, CX, CY, C, RGB, E, P, sp, bg, zoomAt, rrect, text, rise, measure, cover, lerp, clamp, rng, buf, typeOn, mixLinear, rgbStr } from './lib.js';
-import { ctxData, hookShot0 } from './scenes_a.js';
+import { ctxData, hookShot0, clip } from './scenes_a.js';
 
 // ---------- 8. Tilted wall of clip stills ----------
 const TW = 420, TH = 236, PX = 440, PY = 256, ROT = -9 * Math.PI / 180;
@@ -41,7 +41,7 @@ export function wall(ctx, t) {
   ctx.restore();
   // vignette for the caption
   const g = ctx.createLinearGradient(0, H - 420, 0, H);
-  g.addColorStop(0, 'rgba(17,19,20,0)'); g.addColorStop(1, 'rgba(17,19,20,0.85)');
+  g.addColorStop(0, 'rgba(11,11,13,0)'); g.addColorStop(1, 'rgba(11,11,13,0.85)');
   ctx.fillStyle = g; ctx.fillRect(0, H - 420, W, 420);
   // caption pill (above the subtitle band)
   const pa = sp('pop', t - 15.6) * (1 - E.i(P(t, 18.0, 0.25)));
@@ -56,7 +56,8 @@ export function wall(ctx, t) {
 
 /** Ripple from the accent square: grid swells at the front, mosaic band, wall inside. */
 export function mosaicReveal(ctx, t, counterFn, acc) {
-  const r = E.io(P(t, 14.65, 0.78)) * 2350, bw = 240 * E.o(P(t, 14.65, 0.3));
+  const p = P(t, 14.65, 0.78), rMax = Math.hypot(W - acc.x, H - acc.y) + 40;
+  const r = E.io(p) * rMax, bw = 240 * E.o(P(t, 14.65, 0.3)) * (1 - E.io(p));
   counterFn(ctx, t, r + bw);
   const B = buf('B'); wall(B.x, t);
   const small = buf('mos', Math.ceil(W / 30), Math.ceil(H / 30));
@@ -82,7 +83,7 @@ function face(i) {
   if (i === 0) {
     x.fillStyle = C.R; x.fillRect(0, 0, CARD.w, CARD.h);
     text(x, 'one side', CARD.w / 2, CARD.h / 2 + 52, 150, 'serif', C.W, 'center');
-    text(x, 'SIDE A', 36, 56, 20, 'mono', C.K);
+    text(x, 'SIDE A', 36, 56, 20, 'mono', C.W);
   } else if (i === 1) {
     cover(x, ctxData.thumbs[33], 0, 0, CARD.w, CARD.h);
     x.fillStyle = 'rgba(17,19,20,0.75)'; rrect(x, 26, 26, 118, 42, 21); x.fill();
@@ -117,7 +118,7 @@ export function flip(ctx, t) {
   bg(ctx, C.K);
   const bloom = E.io(P(t, 18.6, 0.7)) * 1400;
   if (bloom > 0) { ctx.fillStyle = C.W; ctx.beginPath(); ctx.arc(CX, CY, bloom, 0, Math.PI * 2); ctx.fill(); }
-  if (t < 18.6) { const z = 72 * sp('snap', t - 18.35); ctx.fillStyle = C.R; ctx.fillRect(CX - z / 2, CY - z / 2, z, z); return; }
+  if (t < 18.6) { const z = 72 * sp('snap', t - 18.2); ctx.fillStyle = C.R; ctx.fillRect(CX - z / 2, CY - z / 2, z, z); return; }
   const g = sp('pop', t - 18.6);
   let w = lerp(72, CARD.w, g), h = lerp(72, CARD.h, g);
   const fill = E.io(P(t, 20.7, 0.5));
@@ -141,7 +142,11 @@ export function flip(ctx, t) {
   }
   // rounded corners on the turning card: draw into a rounded face buffer
   const fb = buf('faceR', CARD.w, CARD.h);
-  rrect(fb.x, 0, 0, CARD.w, CARD.h, 26); fb.x.clip(); fb.x.drawImage(faces[fi], 0, 0);
+  rrect(fb.x, 0, 0, CARD.w, CARD.h, 26); fb.x.clip();
+  if (fi === 1) { // side B plays the blue square film (the 1,500+ counter)
+    const im = clip('face1', Math.min(t - 18.6, 1.58)); if (im) fb.x.drawImage(im, 0, 0, CARD.w, CARD.h);
+    fb.x.fillStyle = 'rgba(11,11,13,0.75)'; rrect(fb.x, 26, 26, 118, 42, 21); fb.x.fill(); text(fb.x, 'SIDE B', 44, 54, 20, 'mono', C.W);
+  } else fb.x.drawImage(faces[fi], 0, 0);
   // turning away from the top-left key light darkens the face (clipped to the rounded card)
   const shade = 0.22 * (1 - Math.abs(Math.cos(phi)));
   if (shade > 0.002) { fb.x.globalAlpha = shade; fb.x.fillStyle = C.K; fb.x.fillRect(0, 0, CARD.w, CARD.h); fb.x.globalAlpha = 1; }
@@ -159,7 +164,7 @@ export function rippleReveal(ctx, t) {
     ctx.globalAlpha = 0.85 * a; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(CX, CY, r, 0, Math.PI * 2); ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  const d = 36 * sp('snap', t - 21.25); ctx.fillStyle = C.K; ctx.beginPath(); ctx.arc(CX, CY, d / 2, 0, Math.PI * 2); ctx.fill();
+  const d = 36 * sp('snap', t - 21.15); ctx.fillStyle = C.K; ctx.beginPath(); ctx.arc(CX, CY, d / 2, 0, Math.PI * 2); ctx.fill();
   const rh = E.io(P(t, 21.55, 0.6)) * 1150;
   if (rh > 0) { ctx.save(); ctx.beginPath(); ctx.arc(CX, CY, rh, 0, Math.PI * 2); ctx.clip(); nothing(ctx, t); ctx.restore(); }
 }
@@ -226,7 +231,7 @@ function rows(ctx, t) {
 }
 export function rowsScene(ctx, t) {
   bg(ctx, C.K);
-  const k = E.io(P(t, 24.8, 0.5)), side = k * 2300, rot = (1 - k) * 0.3;
+  const k = E.o(P(t, 24.8, 0.55)), side = k * 2300, rot = (1 - k) * 0.3;
   const back = E.io(P(t, 27.35, 0.4));
   if (back > 0) {
     const w = lerp(W, 72, back), h = lerp(H, 72, back);
@@ -257,7 +262,7 @@ export function endTitle(ctx, t) {
   rise(ctx, 'IN', L.x0, L.by, 280, 'display', C.W, t, 28.0, { stag: 0.05, exit: ex });
   rise(ctx, 'between', L.xb, L.by, 330, 'serif', C.Y, t, 28.15, { stag: 0.04, exit: ex + 0.05 });
   rise(ctx, 'A REEL ABOUT THE FRAMES BETWEEN FRAMES', CX, CY + 200, 26, 'mono', C.W, t, 28.8, { stag: 0.012, dur: 0.45, align: 'center', exit: ex + 0.1, exitStag: 0.004, alpha: 0.8 });
-  rise(ctx, '514 TRANSITIONS  ·  23 REELS  ·  PALETTE: SANZO WADA 298', CX, CY + 246, 18, 'mono', C.W, t, 29.2, { stag: 0.008, dur: 0.45, align: 'center', exit: ex + 0.14, exitStag: 0.003, alpha: 0.5 });
+  rise(ctx, '514 TRANSITIONS  ·  23 REELS  ·  PALETTE: ROYAL SAPPHIRE + CLIP BLUE', CX, CY + 246, 18, 'mono', C.W, t, 29.2, { stag: 0.008, dur: 0.45, align: 'center', exit: ex + 0.08, exitStag: 0.002, exitDur: 0.35, alpha: 0.5 });
 }
 
 // ---------- 15. Colour fill and pull-out of the "U" (loop match to frame 0) ----------
@@ -266,7 +271,7 @@ export function loop(ctx, t) {
   if (t < 32.3) {
     bg(ctx, C.K);
     const side = lerp(72, 2300, E.i(p));
-    ctx.fillStyle = rgbStr(mixLinear(RGB.R, RGB.Y, E.io(p)));
+    ctx.fillStyle = C.R;
     rrect(ctx, CX - side / 2, CY - side / 2, side, side, lerp(4, 0, p)); ctx.fill();
     return;
   }

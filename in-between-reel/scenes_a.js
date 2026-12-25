@@ -1,15 +1,17 @@
 // Scenes 1–7: hook, "Every frame", carousel, whip pan, palette bands, zoom-through, counter.
 import { W, H, CX, CY, C, E, P, sp, bg, zoomAt, rrect, text, rise, measure, cover, lerp, clamp } from './lib.js';
 
-export const ctxData = { thumbs: [], probes: {} };
+export const ctxData = { thumbs: [], probes: {}, footage: () => null };
+/** Footage from the Claude-made clips: frame of clip `name` at local time lt (60 fps), or null. */
+export const clip = (name, lt) => ctxData.footage(name, Math.max(0, Math.floor(lt * 60)));
 
 // ---------- 1. Hook: "CUT" in four looks, a hard cut every 0.25 s ----------
 export function hookShot0(ctx, t, settled = false) {
-  bg(ctx, C.Y);
+  bg(ctx, C.R);
   // frame 0 equals the film's last frame, so the reel loops without a seam
   ctx.save();
   zoomAt(ctx, CX, CY, settled ? 1 : 1 + 0.05 * E.o(clamp(t / 0.25)));
-  text(ctx, 'CUT', CX, CY + 200, 560, 'display', C.K, 'center');
+  text(ctx, 'CUT', CX, CY + 200, 560, 'display', C.W, 'center');
   ctx.restore();
 }
 
@@ -17,13 +19,12 @@ export function hook(ctx, t) {
   const shot = Math.min(3, Math.floor(t / 0.25)), lt = t - shot * 0.25, push = 1 + 0.035 * (lt / 0.25);
   if (shot === 0) return hookShot0(ctx, t);
   ctx.save();
-  if (shot === 1) { bg(ctx, C.K); zoomAt(ctx, CX, CY, push); text(ctx, 'CUT', CX, CY + 270, 760, 'display', C.Y, 'center'); }
-  if (shot === 2) { bg(ctx, C.R); zoomAt(ctx, CX, CY, push); text(ctx, 'U', CX, CY + 520, 1460, 'display', C.W, 'center'); }
-  if (shot === 3) {
-    bg(ctx, C.W); zoomAt(ctx, CX, CY, 1.04 - 0.04 * (lt / 0.25));
-    text(ctx, 'CUT', CX, CY + 58, 160, 'display', C.K, 'center');
-    ctx.fillStyle = C.R; ctx.fillRect(CX - 300, CY - 6, 60, 12); ctx.fillRect(CX + 240, CY - 6, 60, 12);
+  // rhythmic montage: footage from the song-finder and ninja-card films between the type cuts
+  if (shot === 1 || shot === 3) {
+    bg(ctx, C.K); zoomAt(ctx, CX, CY, shot === 1 ? push : 1.04 - 0.04 * (lt / 0.25));
+    const im = clip(shot === 1 ? 'hookA' : 'hookB', lt); if (im) ctx.drawImage(im, 0, 0, W, H);
   }
+  if (shot === 2) { bg(ctx, C.W); zoomAt(ctx, CX, CY, push); text(ctx, 'U', CX, CY + 520, 1460, 'display', C.R, 'center'); }
   ctx.restore();
 }
 
@@ -60,7 +61,7 @@ export function sceneEvery(ctx, t) {
 }
 
 // ---------- 3. Carousel ----------
-const CAR = [22, 28, 9, 31];
+const CAR = ['car0', 'car1', 'car2', 'car3']; // song-finder and ninja-card footage
 const CW = 880, CH = 495, CD = CW + 70;
 export function carouselPos(t) {
   let p = lerp(-2.4, 0, E.o(P(t, 3.25, 0.42)));
@@ -81,7 +82,7 @@ export function sceneCarousel(ctx, t) {
     ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 60; ctx.shadowOffsetX = 18; ctx.shadowOffsetY = 26;
     rrect(ctx, x - w / 2, y - h / 2, w, h, 22 * s); ctx.fillStyle = C.K; ctx.fill();
     ctx.shadowColor = 'transparent';
-    ctx.clip(); cover(ctx, ctxData.thumbs[CAR[i]], x - w / 2, y - h / 2, w, h);
+    ctx.clip(); const im = clip(CAR[i], t - 3.25); if (im) ctx.drawImage(im, x - w / 2, y - h / 2, w, h);
     ctx.restore();
   }
 }
@@ -114,10 +115,10 @@ export function whipPan(ctx, t) {
 
 // ---------- 5. Palette bands ----------
 const BANDS = [
-  { col: C.Y, ink: C.K, name: 'LEMON YELLOW', hex: '#F8ED43' },
-  { col: C.R, ink: C.K, name: 'PEACH RED', hex: '#F15A30' },
-  { col: C.S, ink: C.W, name: 'RAW SIENNA', hex: '#BB7125' },
-  { col: C.K, ink: C.Y, name: 'BLACK', hex: '#111314' },
+  { col: C.S, ink: C.W, name: 'SAPPHIRE 2', hex: '#0D2C8E' },
+  { col: C.R, ink: C.W, name: 'CLIP BLUE', hex: '#2748F5' },
+  { col: C.Y, ink: C.K, name: 'SAPPHIRE 5', hex: '#7DB2FF' },
+  { col: C.P, ink: C.K, name: 'SAPPHIRE 6', hex: '#E6F0FF' },
 ];
 function bandGeom(k, t) {
   const xl = k * 480 - (k > 0 ? 140 : 0), xr = (k + 1) * 480 + (k < 3 ? 2 : 0);
@@ -140,12 +141,12 @@ export function palette(ctx, t, under) {
     ctx.lineTo(g.xr + g.dx - g.sh, H + 2); ctx.lineTo(g.xl + g.dx - g.sh, H + 2); ctx.closePath();
     ctx.fillStyle = b.col; ctx.fill(); ctx.clip();
     const lx = k * 480 + g.dx + 96, lt = 7.72 + k * 0.06;
-    rise(ctx, `0${k + 1}`, lx, 54 + 170, 150, 'display', b.ink, t, lt, { stag: 0.05 });
+    rise(ctx, `0${k + 1}`, lx, 54 + 250, 150, 'display', b.ink, t, lt, { stag: 0.05 });
     rise(ctx, b.name, lx, H - 236, 24, 'mono', b.ink, t, lt + 0.12, { stag: 0.012, dur: 0.45 });
     rise(ctx, b.hex, lx, H - 200, 24, 'mono', b.ink, t, lt + 0.18, { stag: 0.012, dur: 0.45, alpha: 0.7 });
     if (k === 3) {
-      rise(ctx, 'SANZO WADA', lx, H - 320, 20, 'mono', C.W, t, lt + 0.3, { stag: 0.01, dur: 0.45, alpha: 0.6 });
-      rise(ctx, 'COMBINATION 298', lx, H - 292, 20, 'mono', C.W, t, lt + 0.34, { stag: 0.01, dur: 0.45, alpha: 0.6 });
+      rise(ctx, 'GLOW PALETTES', lx, H - 320, 20, 'mono', C.K, t, lt + 0.3, { stag: 0.01, dur: 0.45, alpha: 0.6 });
+      rise(ctx, 'ROYAL SAPPHIRE', lx, H - 292, 20, 'mono', C.K, t, lt + 0.34, { stag: 0.01, dur: 0.45, alpha: 0.6 });
     }
     ctx.restore();
   }
@@ -195,7 +196,7 @@ export function counter(ctx, t, ripple = -1) {
   bg(ctx, C.W);
   const m = E.io(P(t, 11.6, 0.4));
   const ax = lerp(CX, ACC.x, m), ay = lerp(CY, ACC.y, m);
-  ctx.fillStyle = C.R; ctx.fillRect(ax - 36, ay - 36, 72, 72);
+  ctx.fillStyle = C.R; rrect(ctx, ax - 36, ay - 36, 72, 72, 8); ctx.fill();
   // number: rises, then cross-dissolves at each step
   let L = -1; for (let j = 0; j < STEP.length; j++) if (t >= STEP[j]) L = j;
   if (L >= 0) {

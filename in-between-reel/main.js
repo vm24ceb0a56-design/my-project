@@ -19,7 +19,7 @@ function film(ctx, t) {
   if (t < 15.45) return mosaicReveal(ctx, t, counter, ACC);
   if (t < 18.6) {
     wall(ctx, t);
-    if (t >= 18.35) { const z = 72 * sp('snap', t - 18.35); ctx.fillStyle = C.R; ctx.fillRect(CX - z / 2, CY - z / 2, z, z); }
+    if (t >= 18.2) { const z = 72 * sp('snap', t - 18.2); ctx.fillStyle = C.R; ctx.fillRect(CX - z / 2, CY - z / 2, z, z); }
     return;
   }
   if (t < 21.2) return flip(ctx, t);
@@ -43,7 +43,7 @@ const LABELS = [
 ];
 const QUIET = [[27.62, 32.3], [33.3, 99]]; // no labels on the end title and the final hold
 // ink by what sits under the top-right corner at time t
-const INK = [[0, C.W], [4.95, C.K], [7.22, C.Y], [8.75, C.W], [11.25, C.K], [15.15, C.W], [18.97, C.K], [21.95, C.W],
+const INK = [[0, C.W], [4.95, C.K], [7.22, C.K], [8.75, C.W], [11.25, C.K], [15.15, C.W], [18.97, C.K], [21.95, C.W],
   [23.45, C.K], [24.66, C.W], [32.3, C.K]];
 const PILL = [[14.95, 18.6], [24.95, 27.7]]; // busy backgrounds: dark pill behind the label
 const inkAt = (t) => { let c = C.W; for (const [t0, col] of INK) if (t >= t0) c = col; return c; };
@@ -58,7 +58,7 @@ function hud(ctx, t) {
     const pill = inWin(t0 + 0.01, PILL), ink = pill ? C.W : inkAt(t), x = W - 96, y = 54 + 30;
     if (pill) {
       const k = E.o(P(t, t0, 0.3)) * (1 - E.o(P(t, ex, 0.2)));
-      ctx.save(); ctx.globalAlpha = 0.82 * k; ctx.fillStyle = C.K;
+      ctx.save(); ctx.globalAlpha = 0.92 * k; ctx.fillStyle = C.K;
       const w = measure(ctx, name, 'mono', 20) + 40;
       ctx.beginPath(); ctx.roundRect(x - w + 20, y - 30, w, 72, 12); ctx.fill(); ctx.restore();
     }
@@ -101,9 +101,9 @@ export const CUES = [
   [13.75, 'click', '256'], [14.25, 'click + bass', '514'], [14.65, 'water ripple / shimmer', 'mosaic reveal'],
   [15.5, 'whoosh short', 'wall step'], [16.0, 'whoosh short', 'wall step'], [16.5, 'whoosh short', 'wall step'],
   [17.0, 'whoosh short', 'wall step'], [17.5, 'whoosh short', 'wall step'], [15.78, 'typing', 'caption types on (about 1.8 s)'],
-  [18.0, 'scatter / paper flurry', 'tiles fly out'], [18.35, 'pop', 'square'], [18.6, 'swell', 'card grows, white bloom'],
+  [18.0, 'scatter / paper flurry', 'tiles fly out'], [18.2, 'pop', 'square'], [18.6, 'swell', 'card grows, white bloom'],
   [19.2, 'card flip', 'flip 1'], [20.15, 'card flip', 'flip 2'], [20.7, 'whoosh', 'card fills frame'],
-  [21.25, 'water drop', 'dot drops'], [21.55, 'deep whoosh', 'circle opens'], [21.75, 'hit', 'Nothing'],
+  [21.15, 'water drop', 'dot drops'], [21.55, 'deep whoosh', 'circle opens'], [21.75, 'hit', 'Nothing'],
   [22.55, 'glitch burst', '0.2 s'], [23.45, 'hard snap', 'invert cut'], [23.48, 'silence', 'still. holds (leave it dry)'],
   [24.3, 'tape stop / low pass', 'defocus'], [24.8, 'whoosh', 'square opens'], [24.95, 'swish x6', 'rows slide in'],
   [27.35, 'reverse whoosh', 'pull-back'], [27.75, 'pop', 'square'], [28.0, 'hit', 'IN'], [28.15, 'shimmer', 'between'],
@@ -111,8 +111,9 @@ export const CUES = [
 ].sort((a, b) => a[0] - b[0]);
 
 /** Call once fonts are registered: thumbs = 42 loaded images. */
-export function setup(thumbs) {
+export function setup(thumbs, footage) {
   ctxData.thumbs = thumbs;
+  if (footage) ctxData.footage = footage; // (name, frameIndex) => image or null
   ctxData.probes.o = probeGlyph('o', 'display', 400, 0.27, 'stroke');
   ctxData.probes.U = probeGlyph('U', 'display', 560, 0.4, 'counter');
 }
