@@ -19,11 +19,12 @@ reel is in it. The staging follows the original closely, so keep it as a practic
 |---|---|
 | `ink.js` | brushes, dry strokes, glints, split-colour light |
 | `body.js` | the see-through fighter and its poses; colour goes down first, a few lines are inked again on top |
-| `smolder.js`, `smoke/` | baked smoke stills cut to flat tones, white light or black ink (from `smoke-and-slash-fx`) |
+| `smolder.js`, `smoke/` | baked smoke stills as white light or black ink, for the impact frames (from `smoke-and-slash-fx`) |
+| `dust.js` | the dust after the blast: big flat puffs and brush hatching, redrawn every 2 or 3 drawings |
 | `scenes-a.js`, `scenes-b.js`, `main.js` | the shots, shakes and extra smolder |
 | `cues.json`, `samples/` | the sound: 95 cues from 73 free recordings, sources in `samples/SOURCES.md` |
 
-Changed on purpose: frame 147 is light on black and 149 is not inverted (the original flashes more than three times a second,
+Changed on purpose: frame 147 is light on black, 149 is not inverted, 49 and 51 hold the drawing before them, 52 is dark smolder and 151 is lighter (the original flashes more than three times a second,
 which is not safe for everybody).
 
 Render, from this folder:
