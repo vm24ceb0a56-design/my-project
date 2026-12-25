@@ -22,6 +22,10 @@ Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip.
 - Rebuilt as blip_*, hat_ref, swish_snare, knock_low, beep_tick_roll (own tune in E minor, not the reel's melody). `demo_loop.py` = 16 s style demo.
 - `mixlib.py` = shared engine (Mixer.cue / mute / render). `score.py` = IN BETWEEN spotting; re-time its cue lines when the rebuilt picture's SFX-TIMING.md lands.
 
+## Delivered (Dec 25, 05:50 UTC)
+- `final/in-between-with-sound.mp4` (picture commit 727bc966 on claude/project-thread-22nryo + soundtrack), `final/in-between-soundtrack.wav` (24-bit 48 kHz), `final/in-between-soundtrack-cues.md`.
+- Measured: -14.0 LUFS, true peak -1.8 dBTP (-1.6 after AAC), mono loss 0.1 LU, "still." section silent. Rebuild: `python3 score.py palette final/in-between-soundtrack.wav`, then the ffmpeg mux below.
+
 ## Next
 1. Wait for the silent showcase MP4 and its SFX timing sheet from the thread "Showcase clip with all transitions" (it pushes to a claude/ branch in this repo).
 2. Spot: extract frames around each transition; drops/cinematic hits on big reveals, 808 or sub impact on scene changes, reverse swell or riser ending on each reveal, whoosh only on movement, clicks on small UI motion. Write `cues.json` (time, frame, sound, reason).
