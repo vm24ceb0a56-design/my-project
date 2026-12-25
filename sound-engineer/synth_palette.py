@@ -329,6 +329,92 @@ def boom_808_reverse_into(note_hz=41.2, lead=0.9):
     return mono_low(np.concatenate([rev, boom_808(note_hz, 2.0, 0.6)]))
 
 
+def tick(freq, tau=0.018, click_amt=0.6):
+    """Counter tick from the reference style: a short pitched ping (about 20 ms) on a crisp broadband click."""
+    n = n_of(0.12)
+    ping = (np.sin(2 * np.pi * freq * tt(n)) + 0.3 * np.sin(2 * np.pi * freq * 3 * tt(n))) * dec(n, tau, 0.0004)
+    clk = hp(noise(n), 2500, 2) * dec(n, 0.004, 0.0002)
+    return stereo(ping * 0.8 + clk * click_amt, 0.1)
+
+
+def hat_click(tau=0.02, bright=6000):
+    n = n_of(0.1)
+    x = hp(noise(n), bright, 4) * dec(n, tau, 0.0003) + bp(noise(n), 1500, 5000) * dec(n, 0.004, 0.0002) * 0.4
+    return stereo(x, 0.2)
+
+
+def counter_roll(dur=1.6, f0=4, f1=45, freq=784, glide_to=1175):
+    """Ticks that speed up from f0 to f1 per second until they blur into a tone (granular density sweep)."""
+    n = n_of(dur + 0.2); out = np.zeros((n, 2)); t = 0.0
+    while t < dur:
+        u = t / dur; rate = f0 * (f1 / f0) ** u
+        g = tick(freq * (glide_to / freq) ** u, 0.012 + 0.02 * u, 0.5 * (1 - u) + 0.1) * (0.5 + 0.5 * u)
+        st = n_of(t); m = min(len(g), n - st); out[st:st + m] += g[:m]; t += 1 / rate
+    return out
+
+
+def bloop(f0=500, f1=1600, dur=0.14):
+    n = n_of(dur)
+    x = sweep(f0, f1, n) * dec(n, 0.05, 0.002)
+    return stereo(x, 0.2)
+
+
+def water_drop(f0=1100, rise=1.6, tau=0.035, dur=0.25, splash=0.25):
+    """Bubble model (Minnaert resonance): a sine whose pitch climbs as it rings out, plus a tiny impact click."""
+    n = n_of(dur); t = tt(n)
+    f = f0 * (1 + (rise - 1) * (1 - np.exp(-t / (tau * 1.5))))
+    ring = np.sin(2 * np.pi * np.cumsum(f) / SR) * dec(n, tau, 0.0015)
+    clk = hp(noise(n_of(0.006)), 3000) * dec(n_of(0.006), 0.0012)
+    return stereo(ring + pad(clk, n) * splash, 0.08)
+
+
+def drop_cluster(times, freqs, taus, dur=1.2):
+    out = np.zeros((n_of(dur), 2))
+    for t0, f, ta in zip(times, freqs, taus):
+        d = water_drop(f, 1.5, ta, 0.25) * 0.8; st = n_of(t0); m = min(len(d), len(out) - st); out[st:st + m] += d[:m]
+    return out
+
+
+def cut_sharp(tone_hz=3200):
+    n = n_of(0.06)
+    burst = hp(noise(n), 2500, 4) * dec(n, 0.003, 0.0001)
+    tone = np.sin(2 * np.pi * tone_hz * tt(n)) * dec(n, 0.008, 0.0001)
+    return stereo(burst + tone * 0.5, 0.1)
+
+
+def cut_zip():
+    n = n_of(0.05)
+    return stereo(sweep(9000, 900, n) * dec(n, 0.012, 0.0002) + hp(noise(n), 4000) * dec(n, 0.002) * 0.6, 0.15)
+
+
+def cut_slice():
+    """A blade: fast rising air that stops dead, then a short metallic ring."""
+    n = n_of(0.09); u = np.linspace(0, 1, n)
+    air = svf(noise(n), 2000 * (9000 / 2000) ** u, 2.0, 'band') * u ** 1.5
+    air[-n_of(0.002):] *= np.linspace(1, 0, n_of(0.002))
+    m = n_of(0.12); ring = sum(np.sin(2 * np.pi * f * tt(m)) * a for f, a in ((4200, 1), (6100, .5), (8900, .3))) * dec(m, 0.03, 0.0002)
+    return stereo(np.concatenate([air / (np.abs(air).max() + 1e-9), ring * 0.4]), 0.2)
+
+
+def cut_reverse(dur=0.14):
+    n = n_of(dur); x = hp(noise(n), 1500, 2) * np.linspace(0, 1, n) ** 3
+    x[-n_of(0.0015):] = 0
+    return stereo(x, 0.3)
+
+
+def cut_snap_sub():
+    n = n_of(0.25)
+    sub = pitch_drop(160, 55, n, 0.012) * dec(n, 0.06, 0.0003)
+    clk = hp(noise(n), 3000, 4) * dec(n, 0.002, 0.0001)
+    return mono_low(stereo(sat(sub, 2) + clk * 0.7))
+
+
+def cut_digital():
+    n = n_of(0.03); t = tt(n)
+    x = np.sign(np.sin(2 * np.pi * 1400 * t)) * np.round(np.sin(2 * np.pi * 90 * t) * 4) / 4
+    return stereo(x * dec(n, 0.012, 0.0002), 0.2)
+
+
 def main(folder):
     os.makedirs(folder, exist_ok=True)
     for name, hz in (('E1', 41.2), ('G1', 49.0), ('A1', 55.0)):
@@ -344,6 +430,28 @@ def main(folder):
     save('boom_808_double', boom_808_pattern([(0, 0, 1.0), (0.19, -2, 0.9)]), folder)
     save('boom_808_roll', boom_808_pattern([(0, 0, .7), (0.24, 0, .75), (0.42, 0, .8), (0.54, 3, .85), (0.62, 5, .9), (0.70, 0, 1.0)]), folder)
     save('boom_808_reverse_into', boom_808_reverse_into(41.2, 0.9), folder)
+    # reference-style counter kit (E minor: E G B D)
+    for nm, f in (('tick_G5', 784.0), ('tick_B5', 987.8), ('tick_D6', 1174.7), ('tick_E6', 1318.5), ('tick_G4', 392.0), ('tick_E5', 659.3)):
+        save(nm, tick(f), folder)
+    save('hat_click', hat_click(), folder)
+    save('hat_click_open', hat_click(0.06, 5000), folder)
+    save('counter_roll', counter_roll(), folder)
+    save('drop_bloop', bloop(), folder)
+    save('kick_808_E1_short', boom_808(41.2, 0.7, 0.22), folder)
+    # water drops (bubble model) and sharp cuts
+    for i, (f, r, ta, sp) in enumerate(((1400, 1.5, 0.03, .25), (950, 1.7, 0.045, .2), (2100, 1.4, 0.022, .3), (650, 1.9, 0.06, .15), (1700, 1.6, 0.03, .4))):
+        save(f'water_drop_{i + 1}', water_drop(f, r, ta, 0.3, sp), folder)
+    save('water_plop_low', water_drop(380, 2.2, 0.08, 0.4, 0.1), folder)
+    wd = water_drop(1200, 1.6, 0.035, 0.3); save('water_drop_cave', mixl(wd, reverb(wd, 2.5, 300, 0.5) * 0.8), folder)
+    save('water_drop_bass', mixl(water_drop(900, 1.7, 0.04, 0.3) * 0.7, boom_808(41.2, 1.6, 0.5)), folder)
+    save('water_drip_cluster', drop_cluster([0, .11, .19, .34, .41], [1500, 1100, 1900, 1300, 2300], [.03, .04, .025, .035, .02]), folder)
+    save('cut_sharp_hi', cut_sharp(3200), folder)
+    save('cut_sharp_lo', cut_sharp(1600), folder)
+    save('cut_zip', cut_zip(), folder)
+    save('cut_slice', cut_slice(), folder)
+    save('cut_reverse', cut_reverse(), folder)
+    save('cut_snap_sub', cut_snap_sub(), folder)
+    save('cut_digital', cut_digital(), folder)
     save('impact_sub_1', sub_impact(70, 34, 1.0), folder)
     save('impact_sub_2', sub_impact(60, 30, 1.3), folder)
     save('impact_sub_3', sub_impact(82, 40, 0.8), folder)
