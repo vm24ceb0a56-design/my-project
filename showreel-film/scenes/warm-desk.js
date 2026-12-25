@@ -1,0 +1,62 @@
+// 380-396: the page on a laptop on a blue desk; the camera pulls back fast, then settles. Positions are those of frame 396.
+import { track, layer, hash } from '../kit.js';
+import { loadUi, fit, flower, grad } from './warm-ui.js';
+import { wash } from './warm-tones.js';
+import { page, landing } from './warm-page.js';
+const Z = 2.4; let still = null, shot = null;
+// Measured colours of the wall and desk, 80 x 60 apart; '-' = hidden by the laptop.
+const WALL = `9cafc0 a8b5c3 8498ac 8ca5be 96aec5 97b0c6 95aec4 90a8bf 87a0b8 7a96b0 6c8aa9 5f7fa1 547699 4c6b8d 4a6c91 48688d
+7592ae 98afc5 9bb0c5 9cb2c8 8ca5be 8aa3bd 91aac1 91aac0 8da6bc 8ba5bb 87a1b8 809ab4 738fab 617e9b 577698 4d6c90
+728fac 839eb8 9aafc4 acbecf a2b6c8 98aec3 93aac0 91a8be 8fa6bc 8ea5bb 8ca3b9 88a0b7 829cb4 7a94ad 7792ac 6e89a5
+809ab3 86a0b9 8099b4 9cb2c7 - - - - - - - - 7d97b0 7590a9 7690a9 738ea7
+7d98b3 95aec4 92abc2 95aec4 - - - - - - - - 7b96b1 7893ac 7b96ae 7893ab
+5e7d9f 88a2bb 96adc3 a5b9cd - - - - - - - - 6484a3 65819f 738ea8 7490a8
+718daa 718fab 88a1b9 a2b9cc - - - - - - - - 7b95b0 617c9a 5c7898 627d9b
+7893ad 859fb7 7b96b1 92abc3 - - - - - - - - 88a1b8 7993ac 6c88a4 5b7695`, DESK = `9ca9b6 9aa8b6 9ba9b7 97a6b5 - - - - - - - - 82919f 7a8a9a 788899 748596
+919ca5 a3adb6 a4adb7 a1abb6 - - - - - - - - 72808f 768492 768493 758493
+84909c 929ca7 a2acb5 a4aeb7 - - - - - - - - 6a7886 7e8b98 85919c 838f9c
+7d8995 7c8894 8a95a0 9aa4ad 858d95 838c94 788089 6b747d 737c85 7a838c 7a828c 747c85 6a7582 697784 74808d 7e8a96`;
+const cells = (t, y0) => t.split('\n').flatMap((r, j) => r.split(' ').map((c, i) => [i * 80 + 40, y0 + j * 60, c])).filter((p) => p[2] !== '-');
+const SCREEN = [[362,195,'010623'],[450,195,'020526'],[600,195,'010220'],[760,195,'00001e'],[918,195,'01001b'],[362,240,'020727'],[450,240,'000733'],[600,240,'000735'],[700,240,'00022b'],[820,240,'000021'],[918,240,'030026'],[362,300,'03072d'],[450,300,'040b41'],[640,325,'060a50'],[820,300,'000139'],[918,300,'020028'],[362,340,'050c42'],[450,340,'040c3d'],[820,340,'020053'],[918,340,'02003f'],[362,380,'061160'],[400,380,'031361'],[450,380,'05115b'],[820,380,'030164'],[918,380,'030053'],[362,420,'081482'],[450,420,'081c8f'],[820,420,'050080'],[918,420,'050068'],[362,460,'0d33b8'],[400,460,'0b41c5'],[450,460,'0f3dc4'],[520,460,'0b2caf'],[600,460,'071487'],[640,460,'040a7c'],[700,460,'060786'],[760,460,'060aa1'],[820,460,'0a0bb1'],[880,460,'0806a5'],[918,460,'060199'],[362,500,'144ed6'],[400,500,'1c79f0'],[450,500,'1a7eed'],[520,500,'1865db'],[600,500,'0b3abe'],[640,500,'0c28b7'],[700,500,'0820b4'],[760,500,'0e29d0'],[820,500,'1237de'],[880,500,'133bdb'],[918,500,'0c24ba'],[362,530,'145adc'],[400,530,'2299f7'],[450,530,'29b4f5'],[520,530,'24a2ef'],[600,530,'1d75df'],[640,530,'1a65dc'],[700,530,'1757dd'],[760,530,'144fe9'],[820,530,'1756f3'],[880,530,'1960f0'],[918,530,'1240d3'],[362,552,'1f7be2'],[400,552,'23b6f9'],[450,552,'2bcdfb'],[520,552,'2fc6f5'],[600,552,'28a3f0'],[640,552,'2599f0'],[700,552,'2594ee'],[760,552,'248af6'],[820,552,'1e82f1'],[880,552,'226ef5'],[918,552,'1a4ce1']];
+const blurred = (g, px, draw) => { const t = layer(g.c.width, g.c.height); t.scale(Z, Z); draw(t); g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.filter = `blur(${px * Z}px)`; g.drawImage(t.c, 0, 0); g.restore(); };
+const poly = (g, p, c) => { g.fillStyle = c; g.beginPath(); p.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x, y)); g.closePath(); g.fill(); };
+function room(g) {
+  g.drawImage(wash(cells(WALL, 30), 1280, 720, 256, 144, 30), 0, 0, 1280, 720);
+  blurred(g, 13, (t) => { for (const [p, a] of [[[[-60, 70], [190, 178], [420, 290], [420, 330], [190, 232], [-60, 135]], .42], [[[-60, 262], [190, 400], [420, 500], [420, 560], [190, 462], [-60, 340]], .46], [[[190, -20], [420, 70], [700, 170], [700, 215], [420, 125], [190, 40]], .3], [[[900, 200], [1300, 330], [1300, 400], [900, 280]], .22]]) poly(t, p, `rgba(52,90,140,${a})`); poly(t, [[185, 120], [345, 190], [345, 250], [185, 190]], 'rgba(200,214,228,.35)'); poly(t, [[185, 260], [345, 340], [345, 440], [185, 370]], 'rgba(200,214,228,.3)'); });
+  for (const [x0, y0, x1, y1] of [[0, 233, 1280, 233], [185, 0, 187, 508], [1096, 0, 1098, 508]]) { const v = x1 - x0 < 5, n = 60, dx = v ? 1 : 0, dy = v ? 0 : 1; // grout: a dark groove, its lower or right lip catching light
+    for (let i = 0; i < n; i++) { const a = i / n, b = (i + 1.1) / n, X = x0 + (x1 - x0) * a, Y = y0 + (y1 - y0) * a, w = v ? 0 : (x1 - x0) * (b - a), h = v ? (y1 - y0) * (b - a) : 0, k = .62 + .3 * hash(Math.floor(i / 6), x0 + y0); g.fillStyle = `rgba(200,218,234,.3)`; g.fillRect(X + dx * 2.6, Y + dy * 2.4, w || 1.6, h || 1.4); g.fillStyle = `rgba(66,98,140,${k * .6})`; g.fillRect(X - dx * 2.8, Y - dy * 2.3, w || 5.8, h || 5); g.fillStyle = `rgba(48,80,124,${k})`; g.fillRect(X - dx, Y - dy * .8, w || 2.5, h || 2.1); } }
+  g.save(); g.beginPath(); g.rect(0, 508, 1280, 212); g.clip(); g.drawImage(wash(cells(DESK, 518), 1280, 720, 256, 144, 34), 0, 0, 1280, 720); g.fillStyle = grad(g, 0, 508, 0, 516, [[0, 'rgba(120,140,160,.5)'], [1, 'rgba(150,164,178,0)']]); g.fillRect(0, 508, 1280, 8); g.fillStyle = grad(g, 0, 712, 0, 720, [[0, 'rgba(50,62,74,0)'], [1, 'rgba(50,62,74,.75)']]); g.fillRect(0, 712, 1280, 8); g.restore();
+  blurred(g, 5, (t) => { t.fillStyle = 'rgba(40,60,86,.5)'; t.beginPath(); t.ellipse(74, 531, 52, 7, 0, 0, 7); t.fill(); }); // disc
+  g.fillStyle = grad(g, 0, 0, 103, 0, [[0, '#dfe1e4'], [.8, '#d3d6da'], [1, '#a7afb8']]); g.beginPath(); g.moveTo(-60, 512); g.lineTo(101, 511); g.lineTo(101, 523); g.bezierCurveTo(90, 540, 20, 541, -60, 540); g.fill(); g.fillStyle = '#e9ebed'; g.beginPath(); g.ellipse(20, 511, 81, 11.5, 0, 0, 7); g.fill();
+  g.strokeStyle = '#c6ced6'; g.lineWidth = 14; g.lineCap = 'round'; g.beginPath(); g.moveTo(-10, 48); g.lineTo(80, -10); g.stroke(); g.strokeStyle = '#eceef0'; g.lineWidth = 8; g.beginPath(); g.moveTo(-12, 45); g.lineTo(78, -13); g.stroke(); // lamp
+  g.fillStyle = grad(g, 103, 0, 200, 0, [[0, '#cfd4da'], [.25, '#eef0f1'], [.7, '#dadde0'], [1, '#b9c0c8']]); g.beginPath(); g.moveTo(103, -4); g.lineTo(115, 44); g.quadraticCurveTo(160, 52, 199, 23); g.lineTo(188, -6); g.closePath(); g.fill(); g.save(); g.translate(157, 35); g.rotate(-.27); g.fillStyle = '#c3c6c9'; g.beginPath(); g.ellipse(0, 0, 43, 8.5, 0, 0, 7); g.fill(); g.fillStyle = 'rgba(120,126,134,.55)'; g.beginPath(); g.ellipse(2, -1.6, 38, 6, 0, 0, 7); g.fill(); g.restore();
+}
+function laptop(g) {
+  blurred(g, 7, (t) => { poly(t, [[300, 664], [985, 664], [972, 677], [318, 676]], 'rgba(20,28,38,.6)'); poly(t, [[935, 540], [1010, 610], [1045, 668], [940, 672]], 'rgba(40,56,78,.45)'); }); blurred(g, 1.6, (t) => { poly(t, [[310, 664], [976, 664], [968, 671.5], [322, 671.5]], '#0e131a'); });
+  // deck
+  poly(g, [[345, 580], [935, 580], [984, 651], [984, 658], [294, 658], [294, 651]], grad(g, 294, 0, 984, 0, [[0, '#a3adb8'], [.25, '#a5aeb7'], [.55, '#99a3ac'], [.8, '#8f9aa5'], [1, '#8a97a5']])); poly(g, [[345, 580], [935, 580], [945, 594], [336, 594]], grad(g, 0, 580, 0, 594, [[0, 'rgba(58,68,78,.65)'], [1, 'rgba(90,100,110,0)']]));
+  poly(g, [[370, 585.5], [912, 585.5], [932, 622.5], [350, 622.5]], '#545c63'); const rows = [[586.2, 590.2, 14], [591, 596.6, 14], [597.4, 603, 13], [603.8, 609.6, 12], [610.4, 615.6, 11], [616.4, 622, 0]], L = (y) => 370 - (y - 585.5) / 37 * 20, R = (y) => 912 + (y - 585.5) / 37 * 20;
+  const key = (a, b, y0, y1, seed) => { const x = (u, y) => L(y) + (R(y) - L(y)) * u, p = .0014; poly(g, [[x(a + p, y0), y0], [x(b - p, y0), y0], [x(b - p, y1), y1], [x(a + p, y1), y1]], grad(g, 0, y0, 0, y1, [[0, '#3b4045'], [.3, '#2c3035'], [1, '#262a2e']])); g.fillStyle = `rgba(214,222,230,${.35 + .4 * hash(seed, 2)})`; const m = (x(a, y1) + x(b, y1)) / 2; g.fillRect(m - 1.8, (y0 + y1) / 2 - .5, 1.6 + 2.4 * hash(seed, 3), 1.1); };
+  rows.forEach(([y0, y1, n], j) => { if (!n) { [0, .055, .112, .172, .238, .585, .655, .72, .78, .84, .92, 1].slice(0, -1).forEach((a, i, all) => key(a, all[i + 1] ?? 1, y0, y1, 90 + i)); return; } const w0 = [.07, .07, .1, .12, .14][j], inner = (1 - 2 * w0) / (n - 2); key(0, w0, y0, y1, j * 20); for (let i = 0; i < n - 2; i++) key(w0 + inner * i, w0 + inner * (i + 1), y0, y1, j * 20 + i + 1); key(1 - w0, 1, y0, y1, j * 20 + 19); });
+  g.strokeStyle = 'rgba(60,70,80,.6)'; g.lineWidth = .9; g.beginPath(); g.moveTo(500, 625); g.lineTo(492, 650); g.moveTo(780, 625); g.lineTo(790, 650); g.stroke();
+  // front lip with the thumb cut-out
+  g.fillStyle = grad(g, 0, 651, 0, 666, [[0, '#a9b4be'], [.25, '#87929c'], [.8, '#717c86'], [1, '#4c555e']]); g.beginPath(); g.roundRect(294, 651.5, 691, 14, [2, 2, 11, 11]); g.fill(); g.fillStyle = grad(g, 294, 0, 325, 0, [[0, 'rgba(240,244,248,.85)'], [1, 'rgba(240,244,248,0)']]); g.fillRect(295, 653, 30, 10); g.fillStyle = grad(g, 0, 651, 0, 660, [[0, '#a2adb6'], [1, '#97a2ab']]); g.beginPath(); g.roundRect(592, 650.5, 100, 9.5, [0, 0, 5, 5]); g.fill(); poly(g, [[688, 653], [693, 653], [691, 660], [687, 660]], '#f2f6fa'); poly(g, [[588, 653], [592, 653], [594, 660], [590, 659]], '#5e6973');
+  // lid
+  g.fillStyle = grad(g, 343, 0, 937, 0, [[0, '#aeb7c0'], [.01, '#777f88'], [.99, '#4b535c'], [1, '#8e98a2']]); g.beginPath(); g.roundRect(343.5, 166, 593, 415, [16, 16, 3, 3]); g.fill(); g.fillStyle = '#030304'; g.beginPath(); g.roundRect(345.4, 167.2, 589.2, 413.4, [14.5, 14.5, 3, 3]); g.fill(); g.fillStyle = grad(g, 0, 558, 0, 581, [[0, '#050506'], [.8, '#131416'], [1, '#2a2d31']]); g.fillRect(347, 558, 586, 22.5);
+  g.save(); g.beginPath(); g.rect(357, 187, 567, 370); g.clip(); g.drawImage(wash(SCREEN.map(([x, y, c]) => [x - 357, y - 187, c]), 567, 370, 284, 186, 70, 3), 357, 187, 567, 370); g.save(); g.filter = `blur(${22 * Z}px)`; poly(g, [[357, 200], [520, 187], [924, 420], [924, 480]], 'rgba(60,40,170,.17)'); g.restore(); g.restore();
+}
+export const loadDesk = async () => { await loadUi(); const g = layer(1280 * Z, 720 * Z); g.scale(Z, Z); room(g); laptop(g); still = g.c; };
+const CAM = [[380, 1.6013], [381, 1.43], [382, 1.2952], [383, 1.2484], [384, 1.2058], [386, 1.132], [388, 1.0859], [390, 1.0475], [392, 1.0254], [394, 1.0095], [396, 1], [397, .998]];
+const SUB = [[381, 0], [382, 3], [383, 4], [384, 6], [385, 9], [386, 15], [387, 19], [388, 23], [389, 27], [390, 35], [391, 38], [392, 43], [393, 45]], ASK = [[381, 0], [382, 2], [383, 3], [384, 5], [385, 7], [386, 11], [388, 17], [389, 19], [390, 26], [391, 29], [392, 32]];
+const PLAY = { up: 36, upSub: 18, head: (i) => (i < 5 ? 378 + i * .3 : 380.35 + (i - 6) * .06), cool: 7.4, name: (i) => 387.4 + i * .1, sub: landing(SUB), ask: landing(ASK), bloom: [[382.6, 0], [383, 1.25], [384, .7], [385, .42], [386, .1], [387, 0]], glow: '222,190,255', flash: '#f4eeff', flashy: 1.6, hole: '#120c40', opens: 382.7, turn: [381, 390, .85], warm: [383, 387], rise: [[395, 46], [396, 39], [397, 36]], panel: { blur: 14, mul: [.45, .45, .42], add: [.135, .15, .42], rim: 22, bend: 20, glow: .3, line: .3, lit: .8, grey: 0 } };
+const NAV = [['community', 538, 577], ['pricing', 587, 610], ['enterprise', 620, 654], ['learn', 663, 680], ['launched', 692, 725]];
+function site(g, f) {
+  g.save(); g.beginPath(); g.rect(357, 187, 567, 370); g.clip(); flower(g, 389, 213, 10.4, { hole: '#0a1a66' }); g.fillStyle = '#f3f4ff'; fit(g, 'luvia', 403, 221, 39, '500 21px Inter'); g.fillStyle = 'rgba(232,234,255,.9)'; for (const [t, a, b] of NAV) fit(g, t, a, 214.5, b - a, '400 8.6px Inter');
+  g.strokeStyle = 'rgba(220,224,255,.85)'; g.lineWidth = .8; g.beginPath(); g.roundRect(797.5, 203.5, 42.5, 18, 9); g.stroke(); fit(g, 'login', 810, 215, 17, '400 8.4px Inter'); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(856, 201.5, 60, 21, 10.5); g.fill(); g.fillStyle = '#23242c'; fit(g, 'Get Started', 866, 215.2, 41, '400 8.6px Inter');
+  g.translate(502, 346); g.scale(.3865, .3865); g.translate(-253, -274); page(g, f, PLAY); g.restore();
+}
+function view(g, f) { const s = track(CAM, f); g.save(); g.translate(-639.6 * (s - 1), -490 * (s - 1)); g.scale(s, s); g.imageSmoothingQuality = 'high'; g.drawImage(still, 0, 0, 1280, 720); site(g, f); g.restore(); }
+export function drawDesk(g, f) {
+  const v = Math.abs(track(CAM, f + .26) - track(CAM, f)) * 640, n = Math.min(12, Math.ceil(v / 1.6)); if (n < 2) { view(g, f); return; }
+  const t = shot ||= layer(1920, 1080); t.setTransform(1.5, 0, 0, 1.5, 0, 0); for (let i = 0; i < n; i++) { view(t, f + .26 * i / (n - 1)); g.save(); g.globalAlpha = 1 / (i + 1); g.drawImage(t.c, 0, 0, 1280, 720); g.restore(); }
+}
