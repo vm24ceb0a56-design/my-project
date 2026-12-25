@@ -1,6 +1,6 @@
 # Claude-made clips
 
-Rendered in code by Claude (ffmpeg libx264, 60 fps, exact durations). The original reels they were
+Rendered in code by Claude. Most are ffmpeg libx264 at 60 fps; the last three are 1280x720 at 30 fps. The original reels they were
 made from are not in this folder.
 
 | File | Size | Length | What it is |
@@ -14,5 +14,8 @@ made from are not in this folder.
 | IMG_49107.mp4 | 1080x1920 | 29.5 s | Phone mock-up shop-site template promo |
 | IMG_49108.mp4 | 1920x1080 | 20.0 s | Night-train brand motion showreel |
 | IMG_49110.mp4 | 1920x1080 | 16.0 s | Cursor micro-interaction demo on a lamp product page |
+| IMG_49053.mp4 | 1280x720 | 14.8 s | Calm-sound app launch spot (swirl texture, card to phone) |
+| IMG_49109.mp4 | 1280x720 | 13.0 s | Pixel willow-by-the-lake scene through the seasons |
+| IMG_49111.mp4 | 1280x720 | 11.0 s | Ink line-art strokes morphing into a willow landscape |
 
 The lime, song-finder and ninja-card films are already on branch claude/vigilant-rubin-17m8on at full resolution.
