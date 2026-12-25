@@ -54,9 +54,9 @@ excerpts with attribution), **link** (read only, no licence for reuse).
 ## Fonts already in the repo
 
 `Inter`, `Archivo Black`, `Instrument Serif`, `JetBrains Mono` and `Playfair Display` are all open fonts
-(SIL OFL 1.1). The OFL requires its licence text to travel with the font files. The `fonts/` folders in
-`fx-elements` and `demand-clip` include `OFL-PlayfairDisplay.txt` only; the other four licence files should be
-added from each family's folder in the Google Fonts repository.
+(SIL OFL 1.1). The OFL requires its licence text to travel with the font files, so each `fonts/` folder that
+ships them (`ai-electronics`, `demand-clip`, `fx-elements`) holds one `OFL-<Family>.txt` per family, copied
+from that family's folder in the Google Fonts repository.
 
 ## Books with no open equivalent
 
