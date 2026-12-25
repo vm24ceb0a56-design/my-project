@@ -83,7 +83,7 @@ export function growMenu(g, p, { button, panel, paper, fill, edge, items, mark, 
   const rect = mixRect(button, panel, p), solid = clamp(p / .2 + .02);
   // The patch is never see-through: it takes the colour of the paper and darkens as it grows.
   g.save();
-  g.shadowColor = `rgba(8,8,11,${.42 * p})`; g.shadowBlur = 60 * p; g.shadowOffsetY = 30 * p;
+  g.shadowColor = `rgba(8,8,11,${.35 * p})`; g.shadowBlur = 60 * p; g.shadowOffsetY = 30 * p;
   box(g, rect); g.fillStyle = blend(paper, fill, solid); g.fill(); g.shadowColor = 'transparent';
   if (edge) { g.strokeStyle = edge; g.lineWidth = 1; g.stroke(); }
   g.save(); box(g, rect); g.clip();

@@ -54,7 +54,7 @@ function stand(f) {
 function glow(g, x, y, rx, ry, a) {
   g.save(); g.translate(x, y); g.scale(rx, ry);
   const r = g.createRadialGradient(0, 0, 0, 0, 0, 1);
-  for (let i = 0; i <= 10; i++) { const k = i / 10; r.addColorStop(k, `rgba(255,250,255,${a * (1 - k) ** 1.25})`); }
+  for (let i = 0; i <= 10; i++) { const k = i / 10; r.addColorStop(k, `rgba(255,250,255,${a * (1 - k) ** 1.0})`); }
   g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore();
 }
 let grain;
