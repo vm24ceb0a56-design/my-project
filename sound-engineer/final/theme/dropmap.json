@@ -1,0 +1,53 @@
+{
+ "bpm": 138.462,
+ "fps": 60,
+ "beat_frames": 26,
+ "bar_frames": 104,
+ "sections": {
+  "intro": {
+   "s": 0.0,
+   "frame": 0
+  },
+  "build": {
+   "s": 3.4667,
+   "frame": 208
+  },
+  "drop1": {
+   "s": 10.4,
+   "frame": 624
+  },
+  "break": {
+   "s": 24.2667,
+   "frame": 1456
+  },
+  "drop2": {
+   "s": 27.7333,
+   "frame": 1664
+  },
+  "outro": {
+   "s": 34.6667,
+   "frame": 2080
+  }
+ },
+ "drops": [
+  {
+   "name": "drop 1",
+   "fall_start_s": 8.6667,
+   "fall_start_frame": 520,
+   "silence_start_s": 9.9667,
+   "silence_start_frame": 598,
+   "impact_s": 10.4,
+   "impact_frame": 624
+  },
+  {
+   "name": "drop 2",
+   "fall_start_s": 26.0,
+   "fall_start_frame": 1560,
+   "silence_start_s": 27.3,
+   "silence_start_frame": 1638,
+   "impact_s": 27.7333,
+   "impact_frame": 1664
+  }
+ ],
+ "length_s": 36.4
+}
