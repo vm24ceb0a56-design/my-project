@@ -1,0 +1,17 @@
+{
+  "about": "Rules every rendered stem must pass. Starting values unless noted.",
+  "clicks":  { "attackMaxMs": 10, "decayCapMs": 150, "defaultDecayMs": 40, "note": "attack and cap from Meghana's pasted list; the test suite enforces the cap" },
+  "whooshes": { "highpassMinHz": 250, "note": "keeps whooshes clear of sub drops; from the pasted list" },
+  "fades":   { "inMs": 0.5, "outMs": 2, "shape": "raised cosine", "zeroCrossingTrim": true, "note": "every stem starts and ends at silence so cuts never pop" },
+  "impact": {
+    "layers": {
+      "sub":   { "bandHz": [30, 90],    "lowpassHz": 120, "offsetMs": 0, "gain": 0.9 },
+      "body":  { "bandHz": [150, 1000], "offsetMs": 1,   "gain": 0.7 },
+      "click": { "bandHz": [2000, 8000], "offsetMs": 0,  "gain": 0.5 }
+    },
+    "note": "the body layer carries the weight on phone speakers, which reproduce little sub; never let the sub alone sell the hit"
+  },
+  "levels":  { "peakCeilingDbfs": -1, "note": "per stem; the final mix loudness is set in the edit" },
+  "repeats": { "minSpacingMs": 30, "pitchJitterSemitones": 0.5, "gainJitterDb": 1.5, "duckPerOverlapDb": -2, "note": "for rapid repeated clicks: vary each hit a little and pull overlapping ones down so they never stack into clipping" },
+  "naming":  { "pattern": "CATEGORY_Material_Variant_NN", "examples": ["UI_Click_Matte_01", "WHOOSH_Air_EaseOut_01", "IMPACT_BoldType_01"] }
+}

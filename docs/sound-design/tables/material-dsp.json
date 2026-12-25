@@ -1,0 +1,87 @@
+{
+  "about": "Visual material -> synthesis recipe. Every number is a starting value unless 'source' says otherwise. Units: ms, Hz, gains 0..1.",
+  "sampleRate": 48000,
+  "materials": {
+    "matte_card": {
+      "feel": "dry, soft, tactile polymer; no ring",
+      "generator": "click",
+      "impulseMs": 1.5, "noiseBand": { "hz": 2200, "q": 1.2 },
+      "modes": [[620, 0.5, 18], [1450, 0.3, 12], [2900, 0.15, 7]],
+      "decayMs": 35, "highpassHz": 150,
+      "source": "starting value; method (noise burst into band-pass plus short exponential decay) follows Farnell practical 20, clocks"
+    },
+    "glass_panel": {
+      "feel": "bright, glossy, short ring",
+      "generator": "click",
+      "impulseMs": 0.5, "noiseBand": { "hz": 5500, "q": 4 },
+      "modes": [[2400, 0.5, 90], [3880, 0.35, 70], [6100, 0.2, 45]],
+      "decayMs": 110, "highpassHz": 400,
+      "source": "starting value"
+    },
+    "wood_tap": {
+      "feel": "warm knock, quick damping",
+      "generator": "click",
+      "impulseMs": 1.0, "noiseBand": { "hz": 1500, "q": 2 },
+      "modes": [[780, 0.6, 30], [2030, 0.3, 18], [3200, 0.12, 10]],
+      "decayMs": 50, "highpassHz": 120,
+      "source": "starting value"
+    },
+    "metal_chip": {
+      "feel": "the cheap metallic beep to avoid for premium UI; use for alerts only",
+      "generator": "click",
+      "impulseMs": 0.3, "noiseBand": { "hz": 4000, "q": 6 },
+      "modes": [[1800, 0.5, 260], [4961, 0.3, 200], [9727, 0.15, 140]],
+      "decayMs": 300, "highpassHz": 300,
+      "source": "mode ratios 1 : 2.756 : 5.404 are the free-free bar ratios (standard beam physics); the rest are starting values"
+    },
+    "liquid_blob": {
+      "feel": "bubble pop, upward chirp",
+      "generator": "pop",
+      "baseHz": 900, "chirpRatio": 2.718, "chirpMs": 60,
+      "attackMs": 10, "decayMs": 70, "highpassHz": 500,
+      "source": "attack 10 ms, decay 50 to 80 ms, pitch rising by a factor of 1 to e, high-pass 500 Hz and the 1 to 3 kHz size range follow the bubble port (fig 35.8) in the Designing Sound in SuperCollider Wikibook; bubble pitch rises as size falls (Minnaert: f * r is about 3.3 m/s in water)"
+    },
+    "ui_dot": {
+      "feel": "small signature pop for a blue square or dot",
+      "generator": "pop",
+      "baseHz": 1400, "chirpRatio": 1.5, "chirpMs": 25,
+      "attackMs": 1, "decayMs": 45, "highpassHz": 300,
+      "source": "starting value"
+    },
+    "bold_type": {
+      "feel": "heavy title slam",
+      "generator": "impact",
+      "sub": { "startHz": 70, "endHz": 42, "decayMs": 260 },
+      "body": { "hz": 320, "q": 0.9, "decayMs": 90 },
+      "click": { "hz": 4200, "q": 1.5, "decayMs": 5 },
+      "source": "starting value; layer bands from mix-guardrails.json"
+    },
+    "thin_type": {
+      "feel": "light text tick, letter by letter",
+      "generator": "click",
+      "impulseMs": 0.4, "noiseBand": { "hz": 3200, "q": 2.5 },
+      "modes": [], "decayMs": 15, "highpassHz": 800,
+      "source": "starting value"
+    },
+    "glowing_grid": {
+      "feel": "airy shimmer as a grid lights up",
+      "generator": "shimmer",
+      "partialsHz": [2093, 2637, 3136, 4186, 5274],
+      "detuneCents": 7, "tremoloHz": 11, "attackMs": 40, "decayMs": 420, "highpassHz": 1500,
+      "source": "starting value; partials are a C major chord voiced from C7"
+    },
+    "air": {
+      "feel": "wind / whoosh for moves",
+      "generator": "whoosh",
+      "bandQ": 1.4, "lowHz": 400, "highHz": 4500, "highpassHz": 250,
+      "source": "starting value; high-pass floor from mix-guardrails.json"
+    },
+    "grain_counter": {
+      "feel": "counter 2 to 1,500+: ticks speeding up until they blur into a tone",
+      "generator": "riser",
+      "grainMs": 18, "grainShape": "gaussian", "startRateHz": 4, "endRateHz": 60,
+      "startHz": 700, "endHz": 1400, "pitchQuantize": "pentatonic",
+      "source": "grain length 10 to 30 ms (Truax, SFU granular synthesis page); rates and pitches are starting values"
+    }
+  }
+}

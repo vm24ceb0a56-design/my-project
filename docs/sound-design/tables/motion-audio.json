@@ -1,0 +1,24 @@
+{
+  "about": "Animation easing curve -> audio envelope. The whoosh's loudness follows the curve's speed (its slope), and its filter centre follows the same speed on a log scale. All numbers are starting values.",
+  "fps": 60,
+  "curves": {
+    "linear":       { "bezier": [0, 0, 1, 1],        "use": "scrolls, constant drifts", "whoosh": "flat bed at -12 dB, no sweep" },
+    "ease_out":     { "bezier": [0, 0, 0.2, 1],      "use": "fast-out/slow-in arrivals", "whoosh": "peak in the first quarter, long tail, filter falls high to low" },
+    "ease_in":      { "bezier": [0.4, 0, 1, 1],      "use": "exits, wind-ups", "whoosh": "builds to the end like a riser; put an impact on the landing frame" },
+    "ease_in_out":  { "bezier": [0.65, 0, 0.35, 1],  "use": "panel slides, camera moves", "whoosh": "symmetric swell, peak at the middle" },
+    "overshoot":    { "bezier": [0.34, 1.56, 0.64, 1], "use": "springy pops", "whoosh": "short swell, plus a quiet tick (-9 dB) at the overshoot peak" },
+    "expo_scale":   { "bezier": [0.7, 0, 0.84, 0],   "use": "zoom-ins, scale-ups", "whoosh": "rising filter, with pitch climbing in steps (see pitchSteps)" }
+  },
+  "mapping": {
+    "gainDb":      { "rule": "gainDb = minDb + (0 - minDb) * v, v = speed / peak speed", "minDb": -30 },
+    "filterHz":    { "rule": "hz = lowHz * (highHz / lowHz) ^ v, using the material 'air' range" },
+    "whooshStart": { "rule": "start the whoosh 2 frames before the move so its swell meets the fastest frame", "frames": 2 },
+    "impactLead":  { "rule": "heavy impacts may start up to 1 frame early so the sound's attack lands with the contact frame", "frames": 1, "note": "from Meghana's pasted list; unchecked" }
+  },
+  "pitchSteps": {
+    "counter":  { "scale": "major pentatonic", "semitones": [0, 2, 4, 7, 9], "wrapAtOctave": true, "rule": "step up one scale degree per tick; above 20 ticks per second stop stepping and glide, since ticks fuse into a tone" },
+    "progress": { "rule": "rise by a perfect fifth (7 semitones) from 0 % to 100 %, finish on a major-third chime" },
+    "success":  { "semitones": [0, 4, 7], "rule": "rising major triad for a positive result" },
+    "error":    { "semitones": [0, -1], "rule": "falling semitone for a negative result" }
+  }
+}
