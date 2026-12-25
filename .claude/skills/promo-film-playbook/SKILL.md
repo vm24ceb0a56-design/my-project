@@ -14,6 +14,8 @@ who watches, the one thing they remember, what they do next, and what may be cla
 
 ## 2. Choose one world
 
+Not sure, or people disagree? Make three boards with `moodboard` and let the client pick before anything is designed.
+
 Pick ONE row as the film's world. Take at most two guests from other rows, for the peak and the ending.
 
 | The brand is | World | Made with |
