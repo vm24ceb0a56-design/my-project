@@ -1,0 +1,21 @@
+# Sound engineer pass: handoff
+
+Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip. Her taste: more bass, more reverb, sharp drop sound effects. She may send her own sound sources; use them if they come.
+
+## Done
+- `synth_palette.py` builds a 29-sound palette from scratch (no samples, nothing downloaded): `python3 synth_palette.py palette`
+  - 808 booms (E1, G1, A1), layered sub impacts (sub + knock + mid + crack), cinematic hits with 4.5 to 6 s reverb tails
+  - sharp drops: downlifters (short, long), bass-drop hits (450 Hz to sub glide into an 808 body), tape stop
+  - reverse-reverb swells (1 s, 2 s; place with align end), risers (2 s, 4 s; hard stop), whooshes high-passed at 250 Hz
+  - UI clicks (hi, mid, lo), whip snap, glitch stutter, loopable sub drone and air beds, wet-only reverb tails
+  - every sound: low end below 120 Hz kept mono, DC blocked, silence trimmed, click-free fade
+- `analyze.py palette` prints length, RMS, share of energy below 120 Hz, centroid, DC and end level per sound.
+- `palette/` holds the rendered 24-bit 48 kHz FLACs.
+- Needs: python3, numpy, scipy, soundfile (pip), ffmpeg.
+
+## Next
+1. Wait for the silent showcase MP4 and its SFX timing sheet from the thread "Showcase clip with all transitions" (it pushes to a claude/ branch in this repo).
+2. Spot: extract frames around each transition; drops/cinematic hits on big reveals, 808 or sub impact on scene changes, reverse swell or riser ending on each reveal, whoosh only on movement, clicks on small UI motion. Write `cues.json` (time, frame, sound, reason).
+3. Mix: `.claude/skills/motion-design/scripts/mix.py cues.json out.wav --lib sound-engineer/palette` places cues and checks sync. Add ducking of beds under impacts, master to about -14 LUFS, true peak below -1 dBTP, mono-check.
+4. Mux: `ffmpeg -i clip.mp4 -i sfx.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest clip_sound.mp4`; preview copy under 30 MB.
+5. Push to branch claude/project-thread-r8ny9x (no PR).
