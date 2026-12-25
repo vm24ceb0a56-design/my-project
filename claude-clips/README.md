@@ -19,3 +19,7 @@ made from are not in this folder.
 | IMG_49111.mp4 | 1280x720 | 11.0 s | Ink line-art strokes morphing into a willow landscape |
 
 The lime, song-finder and ninja-card films are already on branch claude/vigilant-rubin-17m8on at full resolution.
+
+## Frames
+
+frames/<clip>/ holds every frame of each clip as a JPG (f_00001.jpg is the first frame; frame N is at (N-1)/fps seconds). 14,302 frames in all.
