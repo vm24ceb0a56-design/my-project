@@ -20,6 +20,7 @@ their text is copied here. Openly licensed material that covers the same ground 
 | [06-type-scale-and-rhythm.md](06-type-scale-and-rhythm.md) | Modular scales for 16:9 and 9:16, leading, tracking, measure, reading time |
 | [07-grids-and-safe-zones.md](07-grids-and-safe-zones.md) | 12-column 16:9 and 4 or 6-column 9:16 grids, EBU safe areas, vertical social safe stage, composition |
 | [resources.md](resources.md) | Open resources with licences, and which books have no open equivalent |
+| [inspiration.md](inspiration.md) | Design and motion inspiration galleries |
 
 ## Code
 
