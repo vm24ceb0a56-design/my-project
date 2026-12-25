@@ -1,10 +1,10 @@
-# "IN BETWEEN" theme v2: fast (140 BPM), sharp staccato notes, long drops. E minor, Em | C | G | D.
+# "IN BETWEEN" theme v3: fast (140 BPM), sharp staccato notes, long drops; bass ONLY in the drops, no climbing lines. E minor, Em | C | G | D.
 #   python3 compose.py palette out.wav
 # Intro (2 bars) : sharp melody alone, tick roll
 # Build (4 bars) : 16th hats, snare roll that speeds up, 808 roots, then a long downlifter falls into the drop
 # Drop 1 (8 bars): 808 bassline, clap on 2 and 4, 16th hats, sharp melody + 16th arpeggio
 # Break (2 bars) : bass out, counter ticks climb, a long 808 glide falls away, second long downlifter
-# Drop 2 (4 bars): everything back, melody an octave up
+# Drop 2 (4 bars): everything back
 # Outro (1 bar)  : last 808 rings out (v1 at 120 BPM is compose_v1_120bpm.py)
 # Chords: Em | C | G | D, one per bar. Sounds are synthesized (synth_palette.py) or taken from the palette folder.
 import sys, numpy as np
@@ -21,11 +21,11 @@ CHORDS = [  # semitones from E5 for pad voicings, and the 808 root as semitones 
     ('D', [-14, -10, -7, -2], -2),
 ]
 # melody, 4 bars, (beat, semitones from E5, length in beats)
-MEL = [  # same tune as v1, played staccato with 16th pickups
-    [(0, 3, .25), (.5, 2, .25), (1, 0, .5), (1.75, 0, .25), (2, -5, .25), (2.5, -2, .25), (3, 0, .5), (3.75, 2, .25)],
-    [(0, 3, .25), (.5, 0, .25), (1, -2, .5), (1.75, -2, .25), (2, -4, .5), (3, -4, .25), (3.5, -2, .25)],
-    [(0, -2, .25), (.5, 0, .25), (1, 3, .5), (1.75, 3, .25), (2, 5, .25), (2.5, 3, .25), (3, 2, .5), (3.75, 3, .25)],
-    [(0, 2, .25), (.5, 3, .25), (1, 2, .25), (1.5, -2, .25), (2, -2, .25), (2.25, 0, .25), (2.5, -2, 1.5)],
+MEL = [  # v3: every phrase starts high and falls (no climbing lines), staccato
+    [(0, 7, .25), (.5, 3, .25), (1, 2, .25), (1.5, 0, .5), (2, 7, .25), (2.5, 5, .25), (3, 3, .5)],      # B G F# E . B A G
+    [(0, 3, .25), (.5, 0, .25), (1, -2, .25), (1.5, -4, .5), (2, 0, .25), (2.5, -2, .25), (3, -4, .5)],  # G E D C . E D C
+    [(0, 10, .25), (.5, 7, .25), (1, 5, .25), (1.5, 3, .5), (2, 10, .25), (2.5, 7, .25), (3, 3, .5)],    # D B A G . D B G
+    [(0, 5, .25), (.5, 2, .25), (1, 0, .25), (1.5, -2, .25), (2, -2, 1.5)],                               # A F# E D . D (falls away)
 ]
 
 
@@ -103,9 +103,9 @@ def melody(b0, nbars=4, octave=0, db=-6, rv=0.2):
 def arp(b0, nbars, db=-16):
     for i in range(nbars):
         _, voicing, _ = CHORDS[(b0 - 1 + i) % 4]
-        tones = [hz(s + 12) for s in voicing]
+        tones = sorted([hz(s + 12) for s in voicing], reverse=True)   # arpeggio only falls
         for k in range(16):
-            M.add(bar_t(b0 + i) + k * BEAT / 4, arp_note(tones[(k * 3) % 4] * (2 if k % 8 == 7 else 1)), db, pan=(-0.3, 0.3)[k % 2], why='arp')
+            M.add(bar_t(b0 + i) + k * BEAT / 4, arp_note(tones[k % 4]), db, pan=(-0.3, 0.3)[k % 2], why='falling arp')
 
 
 def pads(b0, nbars, db=-21):
@@ -135,7 +135,7 @@ def bassline(b0, nbars, full=True):
         t0 = bar_t(b0 + i)
         if not full:
             M.add(t0, bass808(root, 4, 0.6), -3, bus='groove', why='808 root'); continue
-        for beat, ln, semi in ((0, 0.75, 0), (0.75, 0.75, 0), (1.5, 0.5, 0), (2, 0.75, 0), (2.75, 0.5, 12), (3.25, 0.75, 0)):
+        for beat, ln, semi in ((0, 0.75, 0), (0.75, 0.75, 0), (1.5, 0.5, 0), (2, 0.75, 0), (2.75, 0.5, 0), (3.25, 0.75, 0)):
             M.add(t0 + beat * BEAT, bass808(root + semi, ln, 0.22 if ln < 0.75 else 0.3), -3, bus='groove', why='808 bassline')
 
 
@@ -158,13 +158,11 @@ pads(I, 2, -22)
 # Build
 melody(B, 4, 0, -7, 0.25)
 hats(B, 4, sixteenths=False, db=-19); hats(B + 2, 2, db=-19)
-bassline(B, 3, full=False)
 k, t = 0, bar_t(B + 2)                              # snare roll that speeds up over the last two bars
 while t < bar_t(D1) - 1.6:
     u = (t - bar_t(B + 2)) / (2 * BAR)
     M.add(t, snare(0.7), -16 + 8 * u, bus='groove', why='snare roll')
     t += BEAT / (2 if u < 0.25 else 4 if u < 0.6 else 8)
-M.cue(bar_t(D1) - 1.6, 'riser_2s', -14, align='end', why='riser into the long drop')
 long_drop_into(D1)
 # Drop 1
 big_hit(D1)
@@ -173,19 +171,19 @@ melody(D1, 4, 0, -6, 0.2); melody(D1 + 4, 4, 0, -6, 0.2)
 arp(D1 + 4, 4, -17)
 pads(D1, 8, -23)
 # Break: bass out, counter ticks climb, a long 808 glide falls away, second long drop
-M.cue(bar_t(BR), 'boom_808_glide_E1_to_B0', -2, bus='hit', rv=0.3, why='long 808 glide down')
-for k, semi in enumerate((-9, -9, -5, -5, -2, -2, 0, 0, 3, 3, 5, 7)):
-    M.add(bar_t(BR) + k * BEAT / 2, sp.tick(hz(semi + 12)), -9, why='counter ticks climb')
+for k, semi in enumerate((7, 7, 5, 5, 3, 3, 2, 2, 0, 0, -2, -5)):
+    M.add(bar_t(BR) + k * BEAT / 2, sp.tick(hz(semi + 12)), -9, why='counter ticks fall')
+M.cue(bar_t(BR) + 2 * BEAT, 'water_drop_2', -11, rv=0.35, why='water drop')
 pads(BR, 2, -21)
 long_drop_into(D2)
 # Drop 2
 big_hit(D2)
 bassline(D2, 4); hats(D2, 4); claps(D2, 4)
-melody(D2, 4, 1, -8, 0.25)
+melody(D2, 4, 0, -6, 0.25)
 arp(D2, 4, -17)
 # Outro
-M.cue(bar_t(O), 'boom_808_E1_long', -1, bus='hit', rv=0.3, why='last 808')
-M.add(bar_t(O), lead_sharp(hz(0), 3, -0.5), -7, rv=0.5, why='last note')
+M.cue(bar_t(O), 'water_drop_1', -9, rv=0.5, why='last water drop')
+M.add(bar_t(O), lead_sharp(hz(0), 3, -1.0), -7, rv=0.5, why='last note falls')
 M.add(bar_t(O), pad_chord(CHORDS[0][1], 1.5), -20, rv=0.4, why='pad Em')
 print(f'{BPM} BPM, {TOTAL_BARS} bars = {TOTAL_BARS * BAR:.1f} s; sections:', {k: round(bar_t(v), 2) for k, v in START.items()})
-M.render(sys.argv[2], ceiling_dbtp=-1.6, title='IN BETWEEN theme v2 (music only)')
+M.render(sys.argv[2], ceiling_dbtp=-1.6, title='IN BETWEEN theme v3 (music only)')
