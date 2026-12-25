@@ -26,6 +26,11 @@ Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip.
 - `final/in-between-with-sound.mp4` (picture commit 727bc966 on claude/project-thread-22nryo + soundtrack), `final/in-between-soundtrack.wav` (24-bit 48 kHz), `final/in-between-soundtrack-cues.md`.
 - Measured: -14.0 LUFS, true peak -1.8 dBTP (-1.6 after AAC), mono loss 0.1 LU, "still." section silent. Rebuild: `python3 score.py palette final/in-between-soundtrack.wav`, then the ffmpeg mux below.
 
+## Feedback round 2 (Dec 25, 05:55 UTC)
+- She found the first full mix rushed: no tune, everything stacked at once. The picture is being rebuilt again with more elements.
+- `compose.py` = a composed theme: 120 BPM, E minor, Em | C | G | D, lead melody (sine-blip timbre), pad, 808 bassline; intro 4 bars, build 4 (one beat of silence before the drop), drop 8 (second half an octave up), break 1 (counter ticks climb), outro 1. 36 s. Music-only preview sent for her reaction.
+- Next: when the new picture and timing sheet land, fit the sections to the picture (bars can be added or dropped per section) and place only a few sound effects, inside the beat.
+
 ## Next
 1. Wait for the silent showcase MP4 and its SFX timing sheet from the thread "Showcase clip with all transitions" (it pushes to a claude/ branch in this repo).
 2. Spot: extract frames around each transition; drops/cinematic hits on big reveals, 808 or sub impact on scene changes, reverse swell or riser ending on each reveal, whoosh only on movement, clicks on small UI motion. Write `cues.json` (time, frame, sound, reason).

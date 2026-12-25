@@ -31,7 +31,12 @@ class Mixer:
 
     def cue(self, t, name, db=0.0, align='peak', semis=0, pan=0.0, bus='sfx', rv=0.0, dur=None, why=''):
         """Place a sound so its peak / start / end lands on time t (seconds)."""
-        s = repitch(self.load(name), semis)
+        self.add(t, repitch(self.load(name), semis), db, align, pan, bus, rv, dur, why, name)
+
+    def add(self, t, s, db=0.0, align='start', pan=0.0, bus='sfx', rv=0.0, dur=None, why='', name='synth'):
+        """Place a generated stereo array (n, 2)."""
+        s = np.asarray(s, float)
+        if s.ndim == 1: s = np.stack([s, s], 1)
         if dur: s = s[:int(dur * SR)].copy(); f = min(len(s), int(0.01 * SR)); s[-f:] *= np.linspace(1, 0, f)[:, None]
         s = s * 10 ** (db / 20)
         if pan: s = s * np.array([np.sqrt(1 - pan), np.sqrt(1 + pan)])
