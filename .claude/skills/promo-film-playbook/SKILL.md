@@ -37,6 +37,8 @@ Pick ONE row as the film's world. Take at most two guests from other rows, for t
 | First 2 seconds | a word that builds itself (`song-finder-film` letters), extreme close-up that pulls back (`ascii-scenes`), an object lit from black (`metal-light-trace`) |
 | Shot to shot | the shape stays and becomes the next thing: `brand-reel-transitions` has them measured |
 | Explaining | link lines and floating parts (`maker-film`), a real screen on a device (`motion-tools`) |
+| Any named effect | 20 ready calls with measured timing (pop in, count up, flip, stamp, liquid wipe): `twenty-motion-effects` |
+| Using the product | a pointer that leads the eye: `cursor-effects` |
 | The peak | burst with matching glare (`song-finder-film`), slash and smoke (`smoke-and-slash-fx`), dive through the logo (`lime-brand-film`) |
 | Sound | five layers per hit, silence before the biggest one: `layered-sound` |
 | Rest | one held picture with a slow push; the peak needs quiet before it |

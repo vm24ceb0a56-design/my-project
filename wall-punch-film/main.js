@@ -1,11 +1,18 @@
-import { W, H, seg, smooth, rng } from './kit.js';
-import { windup, glint, white, strike, dash, disc, dent, sparks, blast, settle } from './scenes.js';
-const DUR = 6.7, g = document.getElementById('c').getContext('2d'), shot = new OffscreenCanvas(W, H), s = shot.getContext('2d');
-const SHOTS = [[39, windup], [44, glint], [57, white], [83, strike], [91, dash], [109, disc], [133, dent], [147, sparks], [149, blast], [999, settle]];
-const SHAKES = [[57, 26, 9], [85, 40, 6], [93, 22, 8], [125, 30, 6], [149, 46, 20]]; // from frame, pixels, frames it takes to calm down
-function render(t) {
-  const f = t * 30 + 1e-4; s.reset(); SHOTS.find(([end]) => f < end)[1](s, f);
-  let dx = 0, dy = 0; for (const [at, size, calm] of SHAKES) if (f >= at) { const k = Math.exp(-(f - at) / calm * 3), r = rng(at * 9 + Math.floor(f)); dx += r(-1, 1) * size * k; dy += r(-1, 1) * size * k; }
-  const z = Math.max(1, 1 + 2 * Math.max(Math.abs(dx) / W, Math.abs(dy) / H) + .002 * Math.sign(Math.round(Math.hypot(dx, dy)))) + .012 * smooth(seg(f, 0, 39)) * (f < 39 ? 1 : 0); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(shot, W / 2 - W * z / 2 + dx, H / 2 - H * z / 2 + dy, W * z, H * z);
+// 0 to 183 are the frames of the reference (30 a second). Each drawing is held for one frame of the 30, as in the original.
+import { W, H, U, units, fill, rng, glow, WHITE } from './ink.js';
+import { windup, burst, impact, strike, dash } from './scenes-a.js';
+import { rings, hit, sparks, blast, settle } from './scenes-b.js';
+import { loaded, smolder } from './smolder.js';
+const DUR = 184 / 30, g = document.getElementById('c').getContext('2d');
+const SHOTS = [[39, windup], [44, burst], [57, impact], [83, strike], [93, dash], [109, rings], [133, hit], [144, sparks], [149, blast], [999, settle]];
+// smolder on top of the drawn light and ink
+function extra(g, k) {
+  if (k === 88) smolder(g, 'jet0', { x: 300, y: 384, w: 1050, h: 300 }); if (k === 91) smolder(g, 'jet1', { x: 200, y: 275, w: 1150, h: 330, a: .8 }); if (k === 92) smolder(g, 'jet2', { x: 210, y: 275, w: 1200, h: 340, a: .62 });
 }
-Object.assign(window, { DUR, render, READY: true });
+const SHAKES = [[57, 9, 7], [93, 6, 5], [125, 9, 5], [149, 16, 16]]; // from frame, size, frames until calm
+function render(t) {
+  const k = Math.min(183, Math.floor(t * 30 + 1e-3)); g.reset(); units(g); let dx = 0, dy = 0;
+  for (const [at, size, calm] of SHAKES) if (k >= at) { const e = Math.exp(-(k - at) / calm * 2.6), r = rng(at * 9 + k); dx += r(-1, 1) * size * e; dy += r(-1, 1) * size * e; }
+  g.translate(dx, dy); SHOTS.find(([end]) => k < end)[1](g, k); g.filter = 'none'; g.globalAlpha = 1; extra(g, k);
+}
+Object.assign(window, { DUR, render }); loaded.then(() => { window.READY = true; });

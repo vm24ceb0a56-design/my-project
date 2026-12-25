@@ -6,7 +6,8 @@ python3 score.py cues.json out.wav [--film silent.mp4 --into film.mp4] [--stems 
 cues.json: {"seconds": 6.7, "fps": 30, "gaps": [[108.6, 110.4, 0.04]], "cues": [
   {"at": 57, "layer": "sub", "voice": "sub", "gain": -4, "pan": 0, "args": {"seconds": 1.2}, "note": "fist lands"}]}
 "at" counts frames of "fps". gain is in dB. gaps: from, to, how loud it stays (near-silence before a big hit).
-A cue may use "file": "kick.wav" (your own recording) in place of "voice".
+A cue may use "file": "kick.wav" (your own recording or a free sample) in place of "voice", with optional
+"speed" (0.5 = an octave lower and twice as long), "seconds" (cut to length with a fade) and "reverse": true.
 """
 import argparse
 import json
@@ -30,11 +31,12 @@ def db(value):
     return 10 ** (value / 20)
 
 
-def load(path):
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
+def load(path, stereo=False):
+    out = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "2" if stereo else "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True)
     if out.returncode or not out.stdout:
         raise SystemExit(f"cannot read sound {path}: {out.stderr.decode().strip()}")
-    return np.frombuffer(out.stdout, np.float32).astype(float)
+    sound = np.frombuffer(out.stdout, np.float32).astype(float)
+    return sound.reshape(-1, 2) if stereo else sound
 
 
 def room(seconds=1.9):
@@ -78,9 +80,24 @@ def loudness(x):
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", out.stderr.decode())[-1])
 
 
+def shape(sound, speed=1.0, seconds=None, reverse=False):
+    """Pitch and length together like tape, then trim. match.py uses this too, so its guesses sound as measured."""
+    if not 0.2 <= speed <= 5:
+        raise SystemExit(f"speed {speed} is outside 0.2 to 5")
+    if speed != 1:
+        sound = resample_poly(sound, 100, round(100 * speed))
+    if reverse:
+        sound = sound[::-1]
+    if seconds and seconds * SR < len(sound):
+        sound = sound[: round(seconds * SR)]
+        fall = min(len(sound), round(min(0.12, seconds * 0.4) * SR))
+        sound = np.r_[sound[: len(sound) - fall], sound[len(sound) - fall :] * np.linspace(1, 0, fall) ** 1.5]
+    return sound
+
+
 def place(cue, bed, fps, folder):
     if "file" in cue:
-        sound = load(folder / cue["file"])
+        sound = shape(load(folder / cue["file"]), cue.get("speed", 1.0), cue.get("seconds"), cue.get("reverse", False))
     elif cue.get("voice") in VOICES:
         sound = VOICES[cue["voice"]](**cue.get("args", {}))
     else:
