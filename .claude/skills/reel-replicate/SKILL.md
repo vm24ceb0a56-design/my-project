@@ -104,5 +104,10 @@ Its shared code is in `ai-electronics/`.
 
 ## Scripts
 
+- `scripts/fetch.py <url> <dir>`: gets a public reel, its caption and a numbered sheet of every frame. Start here.
+- `scripts/render.mjs <project> <out> frames 22,72` for stills by 30 fps frame number, or `<project> <out> 60 2` for every frame.
+- `scripts/compare.py <reel dir> <stills dir> <out prefix>`: contact sheets, reference above and ours below.
 - `scripts/measure.py`: `track` (colour centroid and area per frame, by pts) and `arc` (band angles around a point).
   Run with `python3 -I`, outside the folder of any downloaded file.
+
+The `reel-builder` agent runs this whole method for one reel; `match-checker` judges the result.

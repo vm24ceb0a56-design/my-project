@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ferrowick brand film</title>
+<style>
+@font-face{font-family:"Albert Sans";src:url(fonts/albert-sans-latin-wght-normal.woff2);font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+@font-face{font-family:"Archivo Expanded";src:url(fonts/ArchivoExpanded-SemiBold.ttf);font-weight:600}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+await Promise.all([...[300, 400, 500, 600, 700, 800].map((w) => `${w} 40px "Albert Sans"`), '600 40px "JetBrains Mono"', '700 40px "JetBrains Mono"', '600 40px "Archivo Expanded"'].map((f) => document.fonts.load(f)));
+await import('./main.js');
+window.render(0); window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function tick() { window.render((performance.now() - t0) / 1000 % window.DUR); requestAnimationFrame(tick); })(); }
+</script></body></html>

@@ -1,0 +1,22 @@
+// The stand under the laptop, painted: an opaque black cup in a bright yoke, a lever, a round base.
+import { g, box, lin, curve, blob, stroke, fillPoly, group, rr, line } from './kit.js';
+const steel = (x0, x1, ...s) => lin(x0, 0, x1, 0, ...s);
+// drawn four times too large: 1 unit = 1/3.97 of the frame at 288, origin at 559, 540
+export function stand() {
+  g.beginPath(); g.moveTo(150, 740); g.bezierCurveTo(150, 690, 180, 652, 240, 650); g.lineTo(455, 650); g.bezierCurveTo(515, 652, 545, 690, 552, 740); g.lineTo(600, 960); g.lineTo(100, 960); g.closePath(); g.fillStyle = steel(110, 590, [0, '#060506'], [.18, '#19181a'], [.4, '#08070a'], [.66, '#1c1b1e'], [.76, '#8c9092'], [.86, '#1b1a1c'], [1, '#060506']); g.fill(); g.lineWidth = 5; g.strokeStyle = '#080708'; g.stroke(); stroke([[176, 690], [206, 664], [260, 657]], 'rgb(150 150 152 / .5)', 5, 3);
+  // cup: solid black, one broad highlight
+  g.beginPath(); g.moveTo(130, 60); g.lineTo(565, 60); g.lineTo(565, 340); g.lineTo(520, 400); g.lineTo(505, 470); g.bezierCurveTo(480, 540, 420, 566, 346, 566); g.bezierCurveTo(270, 566, 215, 540, 190, 470); g.lineTo(178, 400); g.lineTo(130, 340); g.closePath(); g.fillStyle = '#0b090a'; g.fill();
+  g.beginPath(); g.ellipse(340, 122, 158, 20, 0, 0, 7); g.fillStyle = steel(185, 495, [0, '#2a2627'], [.2, '#8d8c88'], [.5, '#a7a8a2'], [.8, '#77746f'], [1, '#221f20']); g.fill(); g.beginPath(); g.ellipse(340, 156, 162, 22, 0, 0, 7); g.fillStyle = '#0a0809'; g.fill();
+  const barrel = [[0, '#0b090a'], [.1, '#2c2f2d'], [.2, '#6f7873'], [.34, '#a9b1aa'], [.44, '#8d968f'], [.56, '#a3aba4'], [.68, '#6a726d'], [.8, '#8b938d'], [.9, '#343836'], [1, '#0b090a']];
+  g.beginPath(); g.moveTo(180, 176); g.quadraticCurveTo(342, 200, 506, 176); g.lineTo(506, 262); g.quadraticCurveTo(342, 284, 180, 262); g.closePath(); g.fillStyle = steel(180, 506, ...barrel); g.fill(); stroke([[182, 268], [342, 288], [504, 268]], '#0a0909', 7);
+  group(() => { g.beginPath(); g.moveTo(186, 272); g.quadraticCurveTo(342, 296, 500, 272); g.lineTo(496, 420); g.bezierCurveTo(480, 520, 420, 552, 344, 552); g.bezierCurveTo(260, 552, 205, 520, 192, 420); g.closePath(); g.clip(); box(steel(186, 500, [0, '#0b090a'], [.07, '#141313'], [.16, '#4d5551'], [.3, '#a7b2a9'], [.42, '#8b968e'], [.55, '#9daaa0'], [.7, '#59615c'], [.84, '#191a19'], [1, '#0b090a']), 180, 260, 330, 300); box(lin(0, 290, 0, 520, [0, 'rgb(11 9 10 / .1)'], [.35, 'rgb(11 9 10 / 0)'], [.62, 'rgb(11 9 10 / .4)'], [.86, 'rgb(11 9 10 / .98)'], [1, 'rgb(11 9 10 / 1)']), 180, 260, 330, 300); blob([[190, 330], [226, 370], [240, 460], [200, 450]], 'rgb(8 6 7 / .85)', 8); });
+  // yoke: light slides under the cup, then the bright metal
+  stroke([[198, 480], [236, 536], [300, 562], [346, 566], [394, 561], [456, 534], [494, 480]], '#e01418', 26, 2); stroke([[206, 494], [246, 542], [304, 563], [346, 566], [390, 562], [448, 540], [488, 494]], '#fff0ee', 11, 2.4);
+  g.beginPath(); g.moveTo(128, 372); g.lineTo(168, 360); g.lineTo(178, 384); g.lineTo(178, 446); g.bezierCurveTo(196, 540, 262, 588, 346, 588); g.bezierCurveTo(430, 588, 500, 540, 518, 446); g.lineTo(518, 384); g.lineTo(528, 360); g.lineTo(566, 372); g.lineTo(566, 520); g.bezierCurveTo(556, 600, 520, 646, 460, 652); g.lineTo(236, 652); g.bezierCurveTo(172, 646, 136, 600, 128, 520); g.closePath();
+  g.fillStyle = steel(128, 566, [0, '#7d8184'], [.05, '#c3c8cc'], [.12, '#a5abaf'], [.3, '#c9d1da'], [.55, '#d6dee8'], [.8, '#b4bbc2'], [.92, '#8b9094'], [.97, '#d0d5d9'], [1, '#6e7174']); g.fill(); g.lineWidth = 3; g.strokeStyle = 'rgb(20 18 20 / .8)'; g.stroke(); box(lin(0, 610, 0, 652, [0, 'rgb(20 20 24 / 0)'], [1, 'rgb(20 20 24 / .55)']), 176, 610, 342, 42); stroke([[182, 470], [214, 548], [290, 592], [346, 596]], 'rgb(255 255 255 / .55)', 5, 2);
+  // axle, both sides
+  const axle = (x, y, w, h, hot) => { rr(x, y, w, h, 7); g.fillStyle = lin(0, y, 0, y + h, [0, '#0a0909'], [.25, '#1c1b1c'], [.42, hot], [.56, '#3a3839'], [.75, '#111011'], [1, '#050505']); g.fill(); };
+  axle(76, 332, 34, 106, '#b9bcba'); axle(104, 322, 28, 126, '#3f3f40'); axle(562, 322, 24, 128, '#4a4a4b'); axle(580, 332, 54, 98, '#a9adab'); axle(632, 366, 40, 26, '#c9cccb'); axle(666, 312, 74, 142, '#d3d7d5');
+  fillPoly([[680, 268], [718, 264], [718, 316], [680, 316]], steel(680, 718, [0, '#4f5250'], [.5, '#b6bab8'], [1, '#2c2d2c']));
+  fillPoly([[680, 454], [718, 454], [778, 960], [628, 960]], steel(640, 770, [0, '#5e6262'], [.2, '#adb2b3'], [.6, '#c2c8ca'], [.85, '#8f9495'], [1, '#3c3e3e'])); line(680, 454, 628, 960, 'rgb(20 18 18 / .6)', 5);
+}

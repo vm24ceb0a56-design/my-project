@@ -1,0 +1,19 @@
+// 266-330: the typeface: a weight wave runs over the name, a type scale, then alphabet rows running against each other.
+import { g, W, H, seg, cl, lerp, key, alpha, F, txt, width, lin, sm } from './kit.js';
+const BG = '#f3f4f4', INK = '#959594', masked = (y0, y1, fn) => { g.save(); g.beginPath(); g.rect(-100, y0, 2200, y1 - y0); g.clip(); fn(); g.restore(); };
+const IN = [[-.8, 270], [0, 128], [1, 42], [2, 9], [3, 0]], OUT = [[0, 0], [1, 12], [2, 80], [2.8, 330], [3.4, 520]];
+const NAME = 'Manrope';
+function name(f) { let x = lerp(136, 112, seg(f, 268, 287)); const y = 538 - lerp(0, 4, seg(f, 270, 287)) + key(f - 267, IN) - key(f - 286, OUT);
+  masked(252, 640, () => { if (f < 270) { g.beginPath(); g.rect(-100, 252, 2200, 328); g.clip(); }
+    for (let i = 0; i < NAME.length; i++) { const w = 300 + 400 * sm(seg(f, 268.9 + i * .7, 273 + i * .7)) * (1 - sm(seg(f, 277.8 + i * .78, 281 + i * .78))), fnt = F(w.toFixed(1), 325); txt(NAME[i], x, y, fnt, lin(120, 0, 1420, 0, [0, '#929493'], [1, '#a39a99'])); x += width(NAME[i], fnt) - 12; } }); }
+function side(f) { [['Bold', 700, '#868686'], ['Medium', 500, '#969696'], ['Regular', 400, '#b2b2b2'], ['Light', 300, '#cccccc']].forEach(([s, w, c], i) => alpha(seg(f, 269.6 + i * 1.1, 271.6 + i * 1.1) * (1 - seg(f, 286.9 + i * .8, 288.4 + i * .8)), () => txt(s, 1784, 346 + i * 66 + 12 * (1 - seg(f, 269.6 + i * 1.1, 272.6 + i * 1.1)), F(w, 38), c, -.5, 'right')));
+  ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz', '0123456789?!()[]@'].forEach((s, i) => alpha(1 - seg(f, 287.6 + i * .7, 289 + i * .7), () => { const e = seg(f, 272.2 + i * .9, 276 + i * .9); if (e > 0) txt(s, 106, 672 + i * 51, F(400, 32), lin(106 + 700 * e - 260, 0, 106 + 700 * e, 0, [0, 'rgba(178,178,178,.85)'], [1, 'rgba(190,190,190,0)'])); })); }
+const SCALE = [['Display Title', 292, 152, -2.6, 291], ['H1 Headline', 462, 103, -1.5, 292], ['H2 Headline', 592, 80, -1.1, 293], ['H3 Headline', 706, 64, -.8, 293.7], ['H4 Headline', 787, 38, -.4, 294.6], ['Body copy, twenty points', 852, 26, 0, 295.4]];
+function scale(f) { const dx = lerp(4, -3, seg(f, 292, 306)); SCALE.forEach(([s, y, z, ls, f0], i) => { const o = f - f0, q = f - 304.2 - i * .85; if (o < -.8) return;
+    masked(y - z * .95, y + z * .32, () => txt(s, 114 + dx, y + key(o, IN) * z / 325 * .9 - key(q, OUT) * z / 150, F(300, z), i < 4 ? '#8b8d8c' : 'rgba(150,152,152,.6)', ls)); }); }
+// rows: [text, size, weight, baseline, start frame, x of the repeated text's origin at frame 327, speed px/frame, colour]
+const ROW = [['ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 500, 320, 310.2, 'G', 4, -33.2], ['abcdefghijklmnopqrstuvwxyz ', 250, 606, 311.2, 'a', 1210, 33.2], ['0123456789?!()[]@ ', 600, 894, 312.5, '@', 1000, -33.2]], SZ = 222, LS = -4;
+function rows(f) { ROW.forEach(([s, w, y, f0, c, x327, v], r) => { if (f < f0 - 1) return; const fnt = F(w, SZ), W1 = width(s, fnt, LS), x0 = x327 - width(s.slice(0, s.indexOf(c)), fnt, LS) + (f - 327) * v; let x = x0 - Math.ceil(x0 / W1 + 1) * W1;
+    const e = 300 + (f - 328) * 760, col = r === 2 ? f > 327.4 ? lin(e, 700, e + 500, 1021, [0, '#e8431e'], [.4, '#ea6420'], [1, '#e4c000']) : lin(0, 0, W, 0, [0, '#dcdc00'], [.4, '#e0d600'], [.7, '#e3c200'], [1, '#e8a600']) : r ? '#949696' : '#8b8d8d';
+    masked(y - 200, y + 58, () => { for (; x < W; x += W1) { const o = f - f0; if (o > 5) txt(s, x, y, fnt, col, LS); else for (let i = 0; i < s.length; i++) { const cx = x + width(s.slice(0, i), fnt, LS); if (cx > -200 && cx < W) txt(s[i], cx, y + 1.9 * key(o - (1 - cl(cx / W)) * .7 + .3, [[-1.5, 160], [-.6, 118], [0, 72], [1, 17], [2, 5], [3.4, 0]]), fnt, col); } } }); }); }
+export function typeface(f) { g.fillStyle = BG; g.fillRect(0, 0, W, H); if (f < 291) { if (f > 266.1) name(f); if (f > 269) side(f); } else if (f < 310) scale(f); if (f > 309) rows(f); }

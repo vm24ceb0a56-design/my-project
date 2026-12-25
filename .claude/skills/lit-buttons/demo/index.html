@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lit buttons</title>
+<link rel="stylesheet" href="../scripts/lit-buttons.css">
+<style>
+body{margin:0;font:16px/1.5 "Inter Tight",system-ui,sans-serif;color:#1d1e26;background:#e9eaf0}
+main{max-width:980px;margin:auto;padding:56px 24px;display:grid;gap:44px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}h2{font-size:16px;margin:0 0 16px}p{margin:8px 0 0;max-width:56ch}
+.row{display:flex;flex-wrap:wrap;gap:20px;align-items:center}.big{font-size:26px;border-radius:16px}
+.dark{background:#14151d;color:#eceef6;border-radius:20px;padding:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:26px 20px}.steps div{display:grid;gap:12px;justify-items:start;align-content:start;font-size:14px}
+.s0,.s1,.s2,.s3{pointer-events:none}.s0{background:var(--btn);box-shadow:none}.s1{box-shadow:inset 0 1px 0 var(--edge)}.s2{box-shadow:inset 0 1px 0 var(--edge),inset 0 -2px 0 var(--under)}.s3{box-shadow:inset 0 1px 0 var(--edge),inset 0 -2px 0 var(--under),0 1px 2px var(--contact)}
+.down{translate:0 1px;filter:brightness(.94);box-shadow:inset 0 2px 4px rgb(0 0 0/.27)}
+</style><main>
+<header><h1>Buttons that look lit from above</h1><p>One colour in, four light effects out. Press them, tab through them, try them on a phone.</p></header>
+<section><button class="lit big">Get started <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button></section>
+<section><h2>How it builds up</h2><div class="steps">
+<div><span class="lit s0">Get started</span>Flat</div><div><span class="lit s1">Get started</span>Light on the top edge</div><div><span class="lit s2">Get started</span>Shade on the bottom</div><div><span class="lit s3">Get started</span>Contact with the page</div><div><span class="lit">Get started</span>Glow in its own colour</div><div><span class="lit down">Get started</span>Pressed</div></div></section>
+<section><h2>Any colour</h2><div class="row"><button class="lit" style="--btn:#b92612">Record</button><button class="lit" style="--btn:#0c6b40">Confirm order</button><button class="lit" style="--btn:#1b1c22">Sign in</button><button class="lit" style="--btn:#ffc42e;--ink:#2b1d00">Buy ticket</button><button class="lit lit--pale">Cancel</button><button class="lit" disabled>Sold out</button></div></section>
+<section class="dark"><h2>On a dark page</h2><div class="row"><button class="lit lit--on-dark">Get started</button><button class="lit lit--on-dark lit--round" style="--btn:#b92612">Go live</button><button class="lit lit--pale lit--on-dark lit--icon lit--round" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div></section>
+</main></html>

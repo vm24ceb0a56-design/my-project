@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Signal film</title>
+<style>
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans.woff2);font-weight:100 1000}
+@font-face{font-family:Mono;src:url(fonts/JetBrainsMono.ttf);font-weight:100 800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+await Promise.all([300, 400, 500, 600, 700].flatMap((w) => [document.fonts.load(`${w} 40px "DM Sans"`), document.fonts.load(`${w} 40px Mono`)]));
+await import('./main.js');
+window.render(0); window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function tick() { window.render((performance.now() - t0) / 1000 % window.DUR); requestAnimationFrame(tick); })(); }
+</script></body></html>
