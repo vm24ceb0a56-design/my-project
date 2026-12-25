@@ -36,13 +36,8 @@ def pitch_drop(f_start, f_end, n, drop_time):
 
 
 def band_sweep(n, f_lo_path, width=0.6):
-    """Noise through a band-pass whose centre follows f_lo_path (array of n centre freqs), done in short overlapping blocks."""
-    x = noise(n); out = np.zeros(n); seg = 512; win = np.hanning(seg * 2)
-    for i in range(0, n - seg * 2, seg):
-        fc = f_lo_path[i + seg]
-        lo, hi = max(fc * (1 - width), 30), min(fc * (1 + width), SR / 2 - 200)
-        out[i:i + seg * 2] += bp(x[i:i + seg * 2], lo, hi) * win
-    return out
+    """Noise through one smooth band-pass whose centre follows f_lo_path, changed every sample (no grain or zipper)."""
+    return svf(noise(n), np.asarray(f_lo_path), q=1 / max(width, 0.05) * 0.6, out='band')
 
 
 def stereo(x, width_ms=0.0, pan=0.0):
@@ -197,26 +192,27 @@ def reverse_swell(length=1.5):
     src_n = n_of(0.6)
     t = tt(src_n)
     chord = sum(np.sin(2 * np.pi * f * t) for f in (220, 277.2, 329.6, 440)) * dec(src_n, 0.15)
-    burst = bp(noise(src_n), 300, 6000) * dec(src_n, 0.06)
-    src = stereo(chord * 0.4 + burst)
+    burst = bp(noise(src_n), 200, 2500) * dec(src_n, 0.03)
+    src = stereo(chord * 0.8 + burst * 0.3)
     wet = reverb(src, rt60=length * 1.6, hp_send=250, bright=0.6, predelay=0.01)
     wet = wet[::-1]
     k = n_of(length)
     wet = wet[-k:].copy()
     wet *= (np.linspace(0, 1, k) ** 2.2)[:, None]
-    sub = sweep(30, 55, k) * np.linspace(0, 1, k) ** 3 * 0.5   # a low swell under it adds weight
+    sub = sweep(30, 55, k) * np.linspace(0, 1, k) ** 3 * 0.8   # a low swell under it adds weight
     return mono_low(wet / (np.abs(wet).max() + 1e-9) + stereo(sub))
 
 
 def riser(dur=2.5):
     n = n_of(dur)
     u = np.linspace(0, 1, n)
-    centre = 500 * (9000 / 500) ** u
-    air = band_sweep(n, centre, 0.45)
+    centre = 300 * (5000 / 300) ** u
+    air = band_sweep(n, centre, 0.5)
     vib = 1 + 0.015 * u * np.sin(2 * np.pi * (4 + 10 * u) * tt(n))
     f = 110 * (880 / 110) ** u * vib
     tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.5 * np.sin(2 * np.pi * np.cumsum(f * 1.5) / SR)
-    x = stereo(air * 0.8, 0.5) + stereo(tone * 0.35)
+    sub = sweep(35, 70, n) * 0.6
+    x = stereo(air * 0.6, 0.5) + stereo(tone * 0.35) + stereo(sub)
     x *= (u ** 2.4)[:, None]
     w = reverb(x, 1.2, 300, 0.6)[:n] * 0.35
     out = x + w
@@ -224,15 +220,33 @@ def riser(dur=2.5):
     return out
 
 
-def whoosh(dur, peak_hz, pan_from=-0.7, pan_to=0.7):
+def svf(x, cutoff, q=0.9, out='low'):
+    """Chamberlin state-variable filter with a cutoff that changes every sample (smooth, no block artifacts)."""
+    y = np.zeros_like(x); yb = np.zeros_like(x); low = band = 0.0
+    f = 2 * np.sin(np.pi * np.clip(cutoff, 20, SR / 6) / SR); damp = 1 / q
+    for i in range(len(x)):
+        high = x[i] - low - damp * band
+        band += f[i] * high
+        low += f[i] * band
+        y[i] = low; yb[i] = band
+    return yb if out == 'band' else y
+
+
+def whoosh(dur, peak_hz, pan_from=-0.7, pan_to=0.7, weight=1.0, peak_at=0.62):
+    """A body passing the camera: brown-ish noise through one smooth resonant low-pass sweep,
+    asymmetric swell (slow in, faster out), a low air push at the pass point and a short room tail."""
     n = n_of(dur)
     u = np.linspace(0, 1, n)
-    centre = 400 + (peak_hz - 400) * np.sin(np.pi * u) ** 1.5
-    x = band_sweep(n, centre, 0.55)
-    x = hp(x, 250, 4)                                  # keep whooshes out of the bass
-    x *= np.sin(np.pi * u) ** 2
+    shape = np.where(u < peak_at, (u / peak_at) ** 2.2, ((1 - u) / (1 - peak_at)) ** 1.4)
+    z = np.cumsum(noise(n)); z = hp(z, 40, 2); z /= np.abs(z).max() + 1e-9        # brown noise: full, not hissy
+    z = z * 0.8 + bp(noise(n), 800, 6000) * 0.12                                     # a little sheen on top
+    cutoff = 120 + (peak_hz - 120) * shape
+    body = svf(z, cutoff, 1.4) * shape
+    push = sweep(70, 38, n) * np.exp(-((u - peak_at) / 0.12) ** 2) * 0.35 * weight   # the air push you feel
     pan = pan_from + (pan_to - pan_from) * u
-    return np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 + pan) / 2)], 1) * 1.414
+    x = np.stack([body * np.sqrt((1 - pan) / 2), body * np.sqrt((1 + pan) / 2)], 1) * 1.414 + stereo(push)
+    tail = reverb(x, 1.4, hp_send=300, bright=0.5, predelay=0.015) * 0.28
+    return mono_low(mixl(x, tail))
 
 
 def click(freq, dur=0.04):
@@ -279,10 +293,57 @@ def tail_only(rt60, bright):
     return reverb(src, rt60, hp_send=220, bright=bright, predelay=0.04)
 
 
+def boom_808_glide(note_from, note_to, glide_at=0.25, glide_time=0.3, dur=2.4, tau=0.8, drive=2.2):
+    """808 that slides from one note to another after the hit (trap-style glide)."""
+    n = n_of(dur); t = tt(n)
+    base = note_to + (note_from - note_to) / (1 + np.exp((t - glide_at - glide_time / 2) / (glide_time / 8)))
+    f = base + (base * 2.2) * np.exp(-t / 0.035)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * dec(n, tau, 0.0008)
+    click = pad(bp(noise(n_of(0.004)), 1200, 7000) * dec(n_of(0.004), 0.0012), n) * 0.25
+    return mono_low(stereo(lp(sat(body, drive) + click, 7000)))
+
+
+def boom_808_reverb(note_hz=41.2, rt60=3.5, wet=0.6):
+    dry = boom_808(note_hz, 2.0, 0.6)
+    w = reverb(dry, rt60, hp_send=150, bright=0.45, predelay=0.025)
+    return mono_low(mixl(dry, w * wet))
+
+
+def boom_808_pattern(hits, note_hz=41.2, last_tau=0.7):
+    """Several 808 hits: hits = [(time s, semitone offset, gain)], the last one rings out."""
+    end = hits[-1][0] + 2.0; out = np.zeros((n_of(end), 2))
+    for k, (t0, semi, g) in enumerate(hits):
+        last = k == len(hits) - 1
+        nxt = hits[k + 1][0] if not last else end
+        b = boom_808(note_hz * 2 ** (semi / 12), min(2.0, nxt - t0) if not last else 2.0, last_tau if last else 0.35)
+        if not last: b = fade_out(b, 0.03)
+        st = n_of(t0); out[st:st + len(b)] += b[:len(out) - st] * g
+    return out
+
+
+def boom_808_reverse_into(note_hz=41.2, lead=0.9):
+    """Reversed 808 + reverb sucking up into a dry 808 hit. The hit sits exactly `lead` seconds in."""
+    wet = boom_808_reverb(note_hz, 3.0, 1.0)[::-1]
+    k = n_of(lead); rev = wet[-k:] * (np.linspace(0, 1, k) ** 1.8)[:, None]
+    rev = rev / (np.abs(rev).max() + 1e-9) * 0.7
+    return mono_low(np.concatenate([rev, boom_808(note_hz, 2.0, 0.6)]))
+
+
 def main(folder):
     os.makedirs(folder, exist_ok=True)
     for name, hz in (('E1', 41.2), ('G1', 49.0), ('A1', 55.0)):
         save(f'boom_808_{name}', boom_808(hz), folder)
+    # the 808 family (Meghana's favourite was boom_808_E1)
+    save('boom_808_D1', boom_808(36.7), folder)
+    save('boom_808_C2', boom_808(65.4), folder)
+    save('boom_808_E1_long', boom_808(41.2, 3.2, 1.1), folder)
+    save('boom_808_E1_dirty', lp(boom_808(41.2, 1.8, 0.55, 5.0), 4000), folder)
+    save('boom_808_E1_reverb', boom_808_reverb(41.2), folder)
+    save('boom_808_glide_A1_to_E1', boom_808_glide(55.0, 41.2), folder)
+    save('boom_808_glide_E1_to_B0', boom_808_glide(41.2, 30.9, 0.35, 0.5, 2.8, 1.0), folder)
+    save('boom_808_double', boom_808_pattern([(0, 0, 1.0), (0.19, -2, 0.9)]), folder)
+    save('boom_808_roll', boom_808_pattern([(0, 0, .7), (0.24, 0, .75), (0.42, 0, .8), (0.54, 3, .85), (0.62, 5, .9), (0.70, 0, 1.0)]), folder)
+    save('boom_808_reverse_into', boom_808_reverse_into(41.2, 0.9), folder)
     save('impact_sub_1', sub_impact(70, 34, 1.0), folder)
     save('impact_sub_2', sub_impact(60, 30, 1.3), folder)
     save('impact_sub_3', sub_impact(82, 40, 0.8), folder)
@@ -297,9 +358,9 @@ def main(folder):
     save('swell_reverse_2s', reverse_swell(2.0), folder, tail_fade=False)
     save('riser_2s', riser(2.0), folder, tail_fade=False)
     save('riser_4s', riser(4.0), folder, tail_fade=False)
-    save('whoosh_short', whoosh(0.35, 5500, -0.5, 0.5), folder)
-    save('whoosh_mid', whoosh(0.7, 4000, 0.6, -0.6), folder)
-    save('whoosh_long', whoosh(1.2, 3000, -0.8, 0.8), folder)
+    save('whoosh_short', whoosh(0.4, 2600, -0.5, 0.5, 0.8, 0.55), folder)
+    save('whoosh_mid', whoosh(0.75, 2200, 0.6, -0.6, 1.0), folder)
+    save('whoosh_long', whoosh(1.3, 1800, -0.8, 0.8, 1.2), folder)
     save('click_ui_hi', click(2600), folder)
     save('click_ui_mid', click(1700), folder)
     save('click_ui_lo', click(1000, 0.05), folder)
