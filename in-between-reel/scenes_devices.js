@@ -262,7 +262,7 @@ export function phone(ctx, t) {
   });
   // watch joins in front, lower-left
   if (t > 3.5) {
-    const wk = sp('pop', t - 3.5), wx = -215, wy = lerp(760, 230, wk) + bob * 1.2;
+    const wk = sp('pop', t - 3.5), wx = -335, wy = lerp(760, 230, wk) + bob * 1.2;
     ctx.save(); ctx.setTransform(s, 0, 0, s, CX - fx * s, CY - fy * s);
     ctx.translate(wx, wy); ctx.rotate(lerp(22, -7, wk) * DEG);
     softShadow(ctx, -100 + 22, -118 + 34, 200, 236, 58, [4, 10, 40], 0.45 * settle, 22);

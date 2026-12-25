@@ -39,7 +39,7 @@ export function smolder(ctx, lt) {
   bg(ctx, C.K);
   const fin = E.o(P(lt, 0, 0.45));            // grows out of black
   const push = E.io(P(lt, 5.55, 0.45));        // push-in into the word
-  const s = lerp(1.07, 1, fin) * (1 + 0.035 * (lt / 6)) * (1 + 0.3 * push);
+  const s = lerp(1.07, 1, fin) * (1 + 0.035 * (lt / 6)) * (1 + 0.08 * push);
   const im = clip('smk_smolder', lt);
   if (im && fin > 0) {
     ctx.save(); ctx.globalAlpha = fin; zoomAt(ctx, CX, CY, s);
