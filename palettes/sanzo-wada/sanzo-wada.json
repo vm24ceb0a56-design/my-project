@@ -1,0 +1,7214 @@
+{
+  "source": "https://github.com/mattdesl/dictionary-of-colour-combinations",
+  "license": "MIT (dataset compilation)",
+  "credit": "Colour combinations by Sanzo Wada, A Dictionary of Color Combinations (Seigensha)",
+  "colorCount": 159,
+  "combinationCount": 348,
+  "colors": [
+    {
+      "id": 0,
+      "name": "Hermosa Pink",
+      "hex": "#f9c1ce",
+      "rgb": [
+        249,
+        193,
+        206
+      ],
+      "cmyk": [
+        0,
+        30,
+        6,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 1,
+      "name": "Corinthian Pink",
+      "hex": "#f8b6ba",
+      "rgb": [
+        248,
+        182,
+        186
+      ],
+      "cmyk": [
+        0,
+        35,
+        15,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 2,
+      "name": "Cameo Pink",
+      "hex": "#e0b3b6",
+      "rgb": [
+        224,
+        179,
+        182
+      ],
+      "cmyk": [
+        10,
+        32,
+        19,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 3,
+      "name": "Fawn",
+      "hex": "#d1b0a7",
+      "rgb": [
+        209,
+        176,
+        167
+      ],
+      "cmyk": [
+        18,
+        31,
+        30,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 4,
+      "name": "Light Brown Drab",
+      "hex": "#b59392",
+      "rgb": [
+        181,
+        147,
+        146
+      ],
+      "cmyk": [
+        8,
+        30,
+        20,
+        25
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 5,
+      "name": "Coral Red",
+      "hex": "#f58e84",
+      "rgb": [
+        245,
+        142,
+        132
+      ],
+      "cmyk": [
+        0,
+        55,
+        40,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 6,
+      "name": "Fresh Color",
+      "hex": "#f6917e",
+      "rgb": [
+        246,
+        145,
+        126
+      ],
+      "cmyk": [
+        0,
+        53,
+        45,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 7,
+      "name": "Grenadine Pink",
+      "hex": "#f48067",
+      "rgb": [
+        244,
+        128,
+        103
+      ],
+      "cmyk": [
+        0,
+        62,
+        58,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 8,
+      "name": "Eosine Pink",
+      "hex": "#f37f94",
+      "rgb": [
+        243,
+        127,
+        148
+      ],
+      "cmyk": [
+        0,
+        63,
+        23,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 9,
+      "name": "Spinel Red",
+      "hex": "#f27291",
+      "rgb": [
+        242,
+        114,
+        145
+      ],
+      "cmyk": [
+        0,
+        70,
+        21,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 10,
+      "name": "Old Rose",
+      "hex": "#d46d7a",
+      "rgb": [
+        212,
+        109,
+        122
+      ],
+      "cmyk": [
+        15,
+        70,
+        40,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 11,
+      "name": "Eugenia Red | A",
+      "hex": "#e2625e",
+      "rgb": [
+        226,
+        98,
+        94
+      ],
+      "cmyk": [
+        7,
+        76,
+        60,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 12,
+      "name": "Eugenia Red | B",
+      "hex": "#da525d",
+      "rgb": [
+        218,
+        82,
+        93
+      ],
+      "cmyk": [
+        0,
+        80,
+        50,
+        10
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 13,
+      "name": "Raw Sienna",
+      "hex": "#bb7125",
+      "rgb": [
+        187,
+        113,
+        37
+      ],
+      "cmyk": [
+        18,
+        58,
+        100,
+        12
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 14,
+      "name": "Vinaceous Tawny",
+      "hex": "#c56127",
+      "rgb": [
+        197,
+        97,
+        39
+      ],
+      "cmyk": [
+        17,
+        72,
+        100,
+        6
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 15,
+      "name": "Jasper Red",
+      "hex": "#eb5324",
+      "rgb": [
+        235,
+        83,
+        36
+      ],
+      "cmyk": [
+        2,
+        83,
+        100,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 16,
+      "name": "Spectrum Red",
+      "hex": "#e31f26",
+      "rgb": [
+        227,
+        31,
+        38
+      ],
+      "cmyk": [
+        5,
+        100,
+        100,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 17,
+      "name": "Red Orange",
+      "hex": "#dd4027",
+      "rgb": [
+        221,
+        64,
+        39
+      ],
+      "cmyk": [
+        9,
+        90,
+        100,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 18,
+      "name": "Etruscan Red",
+      "hex": "#c55347",
+      "rgb": [
+        197,
+        83,
+        71
+      ],
+      "cmyk": [
+        16,
+        80,
+        74,
+        6
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 19,
+      "name": "Burnt Sienna",
+      "hex": "#ae5224",
+      "rgb": [
+        174,
+        82,
+        36
+      ],
+      "cmyk": [
+        22,
+        76,
+        100,
+        15
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 20,
+      "name": "Ochre Red",
+      "hex": "#ab544d",
+      "rgb": [
+        171,
+        84,
+        77
+      ],
+      "cmyk": [
+        18,
+        73,
+        63,
+        20
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 21,
+      "name": "Scarlet",
+      "hex": "#cb2f43",
+      "rgb": [
+        203,
+        47,
+        67
+      ],
+      "cmyk": [
+        10,
+        95,
+        72,
+        7
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 22,
+      "name": "Carmine",
+      "hex": "#cc1236",
+      "rgb": [
+        204,
+        18,
+        54
+      ],
+      "cmyk": [
+        0,
+        100,
+        75,
+        16
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 23,
+      "name": "Indian Lake",
+      "hex": "#c53c69",
+      "rgb": [
+        197,
+        60,
+        105
+      ],
+      "cmyk": [
+        12,
+        89,
+        35,
+        9
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 24,
+      "name": "Rosolanc Purple",
+      "hex": "#b73f74",
+      "rgb": [
+        183,
+        63,
+        116
+      ],
+      "cmyk": [
+        30,
+        90,
+        33,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 25,
+      "name": "Pomegranite Purple",
+      "hex": "#b71f57",
+      "rgb": [
+        183,
+        31,
+        87
+      ],
+      "cmyk": [
+        23,
+        100,
+        50,
+        6
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 26,
+      "name": "Hydrangea Red",
+      "hex": "#a94151",
+      "rgb": [
+        169,
+        65,
+        81
+      ],
+      "cmyk": [
+        38,
+        90,
+        70,
+        0
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 27,
+      "name": "Brick Red",
+      "hex": "#a84222",
+      "rgb": [
+        168,
+        66,
+        34
+      ],
+      "cmyk": [
+        22,
+        84,
+        100,
+        18
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 28,
+      "name": "Carmine Red",
+      "hex": "#a62c37",
+      "rgb": [
+        166,
+        44,
+        55
+      ],
+      "cmyk": [
+        25,
+        95,
+        80,
+        16
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 29,
+      "name": "Pompeian Red",
+      "hex": "#ab2439",
+      "rgb": [
+        171,
+        36,
+        57
+      ],
+      "cmyk": [
+        18,
+        97,
+        74,
+        19
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 30,
+      "name": "Red",
+      "hex": "#a72144",
+      "rgb": [
+        167,
+        33,
+        68
+      ],
+      "cmyk": [
+        30,
+        100,
+        70,
+        10
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 31,
+      "name": "Brown",
+      "hex": "#7c4226",
+      "rgb": [
+        124,
+        66,
+        38
+      ],
+      "cmyk": [
+        35,
+        74,
+        90,
+        35
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 32,
+      "name": "Hay's Russet",
+      "hex": "#793327",
+      "rgb": [
+        121,
+        51,
+        39
+      ],
+      "cmyk": [
+        37,
+        85,
+        87,
+        35
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 33,
+      "name": "Vandyke Red",
+      "hex": "#82241f",
+      "rgb": [
+        130,
+        36,
+        31
+      ],
+      "cmyk": [
+        32,
+        95,
+        95,
+        33
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 34,
+      "name": "Pansy Purple",
+      "hex": "#7d133a",
+      "rgb": [
+        125,
+        19,
+        58
+      ],
+      "cmyk": [
+        34,
+        100,
+        60,
+        34
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 35,
+      "name": "Pale Burnt Lake",
+      "hex": "#802626",
+      "rgb": [
+        128,
+        38,
+        38
+      ],
+      "cmyk": [
+        25,
+        90,
+        80,
+        40
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 36,
+      "name": "Violet Red",
+      "hex": "#642d5e",
+      "rgb": [
+        100,
+        45,
+        94
+      ],
+      "cmyk": [
+        75,
+        100,
+        50,
+        5
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 37,
+      "name": "Vistoris Lake",
+      "hex": "#6d4145",
+      "rgb": [
+        109,
+        65,
+        69
+      ],
+      "cmyk": [
+        40,
+        71,
+        55,
+        40
+      ],
+      "swatch": 0
+    },
+    {
+      "id": 38,
+      "name": "Sulpher Yellow",
+      "hex": "#f5ecc2",
+      "rgb": [
+        245,
+        236,
+        194
+      ],
+      "cmyk": [
+        4,
+        4,
+        28,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 39,
+      "name": "Pale Lemon Yellow",
+      "hex": "#ffefae",
+      "rgb": [
+        255,
+        239,
+        174
+      ],
+      "cmyk": [
+        0,
+        4,
+        38,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 40,
+      "name": "Naples Yellow",
+      "hex": "#fbe6a0",
+      "rgb": [
+        251,
+        230,
+        160
+      ],
+      "cmyk": [
+        2,
+        7,
+        44,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 41,
+      "name": "Ivory Buff",
+      "hex": "#ebd3a2",
+      "rgb": [
+        235,
+        211,
+        162
+      ],
+      "cmyk": [
+        8,
+        15,
+        40,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 42,
+      "name": "Seashell Pink",
+      "hex": "#fdd4bd",
+      "rgb": [
+        253,
+        212,
+        189
+      ],
+      "cmyk": [
+        0,
+        19,
+        23,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 43,
+      "name": "Light Pinkish Cinnamon",
+      "hex": "#fcc79b",
+      "rgb": [
+        252,
+        199,
+        155
+      ],
+      "cmyk": [
+        0,
+        25,
+        40,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 44,
+      "name": "Pinkish Cinnamon",
+      "hex": "#eeb480",
+      "rgb": [
+        238,
+        180,
+        128
+      ],
+      "cmyk": [
+        5,
+        32,
+        53,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 45,
+      "name": "Cinnamon Buff",
+      "hex": "#fdc57e",
+      "rgb": [
+        253,
+        197,
+        126
+      ],
+      "cmyk": [
+        0,
+        25,
+        57,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 46,
+      "name": "Cream Yellow",
+      "hex": "#fdbf68",
+      "rgb": [
+        253,
+        191,
+        104
+      ],
+      "cmyk": [
+        0,
+        28,
+        68,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 47,
+      "name": "Golden Yellow",
+      "hex": "#f3a257",
+      "rgb": [
+        243,
+        162,
+        87
+      ],
+      "cmyk": [
+        2,
+        42,
+        74,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 48,
+      "name": "Vinaceous Cinnamon",
+      "hex": "#eea78c",
+      "rgb": [
+        238,
+        167,
+        140
+      ],
+      "cmyk": [
+        4,
+        40,
+        42,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 49,
+      "name": "Ochraceous Salmon",
+      "hex": "#d8a37b",
+      "rgb": [
+        216,
+        163,
+        123
+      ],
+      "cmyk": [
+        15,
+        38,
+        55,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 50,
+      "name": "Isabella Color",
+      "hex": "#c5a56e",
+      "rgb": [
+        197,
+        165,
+        110
+      ],
+      "cmyk": [
+        15,
+        28,
+        60,
+        10
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 51,
+      "name": "Maple",
+      "hex": "#c59f6b",
+      "rgb": [
+        197,
+        159,
+        107
+      ],
+      "cmyk": [
+        5,
+        26,
+        56,
+        20
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 52,
+      "name": "Olive Buff",
+      "hex": "#c1c494",
+      "rgb": [
+        193,
+        196,
+        148
+      ],
+      "cmyk": [
+        16,
+        6,
+        42,
+        12
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 53,
+      "name": "Ecru",
+      "hex": "#c2ae93",
+      "rgb": [
+        194,
+        174,
+        147
+      ],
+      "cmyk": [
+        20,
+        25,
+        40,
+        6
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 54,
+      "name": "Yellow",
+      "hex": "#fff200",
+      "rgb": [
+        255,
+        242,
+        0
+      ],
+      "cmyk": [
+        0,
+        0,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 55,
+      "name": "Lemon Yellow",
+      "hex": "#f8ed43",
+      "rgb": [
+        248,
+        237,
+        67
+      ],
+      "cmyk": [
+        5,
+        0,
+        85,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 56,
+      "name": "Apricot Yellow",
+      "hex": "#ffdd00",
+      "rgb": [
+        255,
+        221,
+        0
+      ],
+      "cmyk": [
+        0,
+        10,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 57,
+      "name": "Pyrite Yellow",
+      "hex": "#cab356",
+      "rgb": [
+        202,
+        179,
+        86
+      ],
+      "cmyk": [
+        23,
+        25,
+        80,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 58,
+      "name": "Olive Ocher",
+      "hex": "#d6b43e",
+      "rgb": [
+        214,
+        180,
+        62
+      ],
+      "cmyk": [
+        18,
+        26,
+        90,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 59,
+      "name": "Yellow Ocher",
+      "hex": "#e2b540",
+      "rgb": [
+        226,
+        181,
+        64
+      ],
+      "cmyk": [
+        12,
+        28,
+        88,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 60,
+      "name": "Orange Yellow",
+      "hex": "#fcb315",
+      "rgb": [
+        252,
+        179,
+        21
+      ],
+      "cmyk": [
+        0,
+        33,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 61,
+      "name": "Yellow Orange",
+      "hex": "#f99d1b",
+      "rgb": [
+        249,
+        157,
+        27
+      ],
+      "cmyk": [
+        0,
+        45,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 62,
+      "name": "Apricot Orange",
+      "hex": "#f68c50",
+      "rgb": [
+        246,
+        140,
+        80
+      ],
+      "cmyk": [
+        0,
+        55,
+        75,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 63,
+      "name": "Orange",
+      "hex": "#f37420",
+      "rgb": [
+        243,
+        116,
+        32
+      ],
+      "cmyk": [
+        0,
+        68,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 64,
+      "name": "Peach Red",
+      "hex": "#f15a30",
+      "rgb": [
+        241,
+        90,
+        48
+      ],
+      "cmyk": [
+        0,
+        80,
+        90,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 65,
+      "name": "English Red",
+      "hex": "#d96629",
+      "rgb": [
+        217,
+        102,
+        41
+      ],
+      "cmyk": [
+        13,
+        73,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 66,
+      "name": "Cinnamon Rufous",
+      "hex": "#c27544",
+      "rgb": [
+        194,
+        117,
+        68
+      ],
+      "cmyk": [
+        20,
+        60,
+        82,
+        5
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 67,
+      "name": "Orange Rufous",
+      "hex": "#c16b27",
+      "rgb": [
+        193,
+        107,
+        39
+      ],
+      "cmyk": [
+        18,
+        65,
+        100,
+        8
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 68,
+      "name": "Sulphine Yellow",
+      "hex": "#c19f2c",
+      "rgb": [
+        193,
+        159,
+        44
+      ],
+      "cmyk": [
+        24,
+        32,
+        100,
+        4
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 69,
+      "name": "Khaki",
+      "hex": "#bc892b",
+      "rgb": [
+        188,
+        137,
+        43
+      ],
+      "cmyk": [
+        24,
+        45,
+        100,
+        6
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 70,
+      "name": "Citron Yellow",
+      "hex": "#b2b73e",
+      "rgb": [
+        178,
+        183,
+        62
+      ],
+      "cmyk": [
+        35,
+        17,
+        95,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 71,
+      "name": "Citrine",
+      "hex": "#b09f36",
+      "rgb": [
+        176,
+        159,
+        54
+      ],
+      "cmyk": [
+        36,
+        32,
+        100,
+        0
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 72,
+      "name": "Buffy Citrine",
+      "hex": "#96874d",
+      "rgb": [
+        150,
+        135,
+        77
+      ],
+      "cmyk": [
+        42,
+        40,
+        82,
+        8
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 73,
+      "name": "Dark Citrine",
+      "hex": "#8b835b",
+      "rgb": [
+        139,
+        131,
+        91
+      ],
+      "cmyk": [
+        38,
+        34,
+        67,
+        20
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 74,
+      "name": "Light Grayish Olive",
+      "hex": "#848061",
+      "rgb": [
+        132,
+        128,
+        97
+      ],
+      "cmyk": [
+        43,
+        36,
+        62,
+        19
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 75,
+      "name": "Krongbergs Green",
+      "hex": "#84875e",
+      "rgb": [
+        132,
+        135,
+        94
+      ],
+      "cmyk": [
+        48,
+        35,
+        70,
+        12
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 76,
+      "name": "Olive",
+      "hex": "#837e31",
+      "rgb": [
+        131,
+        126,
+        49
+      ],
+      "cmyk": [
+        48,
+        38,
+        100,
+        15
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 77,
+      "name": "Orange Citrine",
+      "hex": "#986f2d",
+      "rgb": [
+        152,
+        111,
+        45
+      ],
+      "cmyk": [
+        28,
+        48,
+        92,
+        24
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 78,
+      "name": "Sudan Brown",
+      "hex": "#a36752",
+      "rgb": [
+        163,
+        103,
+        82
+      ],
+      "cmyk": [
+        25,
+        60,
+        65,
+        19
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 79,
+      "name": "Olive Green",
+      "hex": "#6b7140",
+      "rgb": [
+        107,
+        113,
+        64
+      ],
+      "cmyk": [
+        56,
+        40,
+        85,
+        22
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 80,
+      "name": "Light Brownish Olive",
+      "hex": "#806e4b",
+      "rgb": [
+        128,
+        110,
+        75
+      ],
+      "cmyk": [
+        42,
+        46,
+        73,
+        24
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 81,
+      "name": "Deep Grayish Olive",
+      "hex": "#635a3a",
+      "rgb": [
+        99,
+        90,
+        58
+      ],
+      "cmyk": [
+        50,
+        48,
+        78,
+        37
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 82,
+      "name": "Pale Raw Umber",
+      "hex": "#71502f",
+      "rgb": [
+        113,
+        80,
+        47
+      ],
+      "cmyk": [
+        46,
+        63,
+        87,
+        32
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 83,
+      "name": "Sepia",
+      "hex": "#644b1e",
+      "rgb": [
+        100,
+        75,
+        30
+      ],
+      "cmyk": [
+        48,
+        60,
+        100,
+        40
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 84,
+      "name": "Madder Brown",
+      "hex": "#762c19",
+      "rgb": [
+        118,
+        44,
+        25
+      ],
+      "cmyk": [
+        36,
+        88,
+        100,
+        38
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 85,
+      "name": "Mars Brown Tobacco",
+      "hex": "#653514",
+      "rgb": [
+        101,
+        53,
+        20
+      ],
+      "cmyk": [
+        39,
+        76,
+        100,
+        47
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 86,
+      "name": "Vandyke Brown",
+      "hex": "#4b3317",
+      "rgb": [
+        75,
+        51,
+        23
+      ],
+      "cmyk": [
+        56,
+        71,
+        97,
+        52
+      ],
+      "swatch": 1
+    },
+    {
+      "id": 87,
+      "name": "Turquoise Green",
+      "hex": "#b5decc",
+      "rgb": [
+        181,
+        222,
+        204
+      ],
+      "cmyk": [
+        29,
+        0,
+        24,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 88,
+      "name": "Glaucous Green",
+      "hex": "#b4cdc2",
+      "rgb": [
+        180,
+        205,
+        194
+      ],
+      "cmyk": [
+        30,
+        9,
+        24,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 89,
+      "name": "Dark Greenish Glaucous",
+      "hex": "#b7c2a9",
+      "rgb": [
+        183,
+        194,
+        169
+      ],
+      "cmyk": [
+        30,
+        15,
+        36,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 90,
+      "name": "Yellow Green",
+      "hex": "#afd472",
+      "rgb": [
+        175,
+        212,
+        114
+      ],
+      "cmyk": [
+        35,
+        0,
+        72,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 91,
+      "name": "Light Green Yellow",
+      "hex": "#c7d14f",
+      "rgb": [
+        199,
+        209,
+        79
+      ],
+      "cmyk": [
+        26,
+        5,
+        85,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 92,
+      "name": "Night Green",
+      "hex": "#87c540",
+      "rgb": [
+        135,
+        197,
+        64
+      ],
+      "cmyk": [
+        52,
+        0,
+        100,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 93,
+      "name": "Olive Yellow",
+      "hex": "#a6a159",
+      "rgb": [
+        166,
+        161,
+        89
+      ],
+      "cmyk": [
+        40,
+        30,
+        80,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 94,
+      "name": "Artemesia Green",
+      "hex": "#709390",
+      "rgb": [
+        112,
+        147,
+        144
+      ],
+      "cmyk": [
+        57,
+        28,
+        39,
+        8
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 95,
+      "name": "Andover Green",
+      "hex": "#6d7e77",
+      "rgb": [
+        109,
+        126,
+        119
+      ],
+      "cmyk": [
+        60,
+        40,
+        50,
+        10
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 96,
+      "name": "Rainette Green",
+      "hex": "#8fa071",
+      "rgb": [
+        143,
+        160,
+        113
+      ],
+      "cmyk": [
+        42,
+        20,
+        62,
+        10
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 97,
+      "name": "Chromium Green",
+      "hex": "#719470",
+      "rgb": [
+        113,
+        148,
+        112
+      ],
+      "cmyk": [
+        50,
+        16,
+        58,
+        20
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 98,
+      "name": "Pistachio Green",
+      "hex": "#648f7b",
+      "rgb": [
+        100,
+        143,
+        123
+      ],
+      "cmyk": [
+        64,
+        29,
+        56,
+        6
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 99,
+      "name": "Sea Green",
+      "hex": "#00b49b",
+      "rgb": [
+        0,
+        180,
+        155
+      ],
+      "cmyk": [
+        80,
+        0,
+        51,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 100,
+      "name": "Benzol Green",
+      "hex": "#00978d",
+      "rgb": [
+        0,
+        151,
+        141
+      ],
+      "cmyk": [
+        100,
+        15,
+        55,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 101,
+      "name": "Light Porcelain Green",
+      "hex": "#00908a",
+      "rgb": [
+        0,
+        144,
+        138
+      ],
+      "cmyk": [
+        86,
+        22,
+        50,
+        3
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 102,
+      "name": "Green",
+      "hex": "#489b6e",
+      "rgb": [
+        72,
+        155,
+        110
+      ],
+      "cmyk": [
+        75,
+        21,
+        73,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 103,
+      "name": "Dull Viridian Green",
+      "hex": "#009465",
+      "rgb": [
+        0,
+        148,
+        101
+      ],
+      "cmyk": [
+        90,
+        20,
+        80,
+        0
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 104,
+      "name": "Oil Green",
+      "hex": "#819238",
+      "rgb": [
+        129,
+        146,
+        56
+      ],
+      "cmyk": [
+        53,
+        28,
+        100,
+        8
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 105,
+      "name": "Diamine Green",
+      "hex": "#1a7444",
+      "rgb": [
+        26,
+        116,
+        68
+      ],
+      "cmyk": [
+        87,
+        32,
+        91,
+        18
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 106,
+      "name": "Cossack Green",
+      "hex": "#437742",
+      "rgb": [
+        67,
+        119,
+        66
+      ],
+      "cmyk": [
+        76,
+        32,
+        91,
+        18
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 107,
+      "name": "Lincoln Green",
+      "hex": "#555832",
+      "rgb": [
+        85,
+        88,
+        50
+      ],
+      "cmyk": [
+        60,
+        48,
+        86,
+        37
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 108,
+      "name": "Blackish Olive",
+      "hex": "#42533e",
+      "rgb": [
+        66,
+        83,
+        62
+      ],
+      "cmyk": [
+        56,
+        32,
+        63,
+        55
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 109,
+      "name": "Deep Slate Olive",
+      "hex": "#253122",
+      "rgb": [
+        37,
+        49,
+        34
+      ],
+      "cmyk": [
+        76,
+        60,
+        80,
+        62
+      ],
+      "swatch": 2
+    },
+    {
+      "id": 110,
+      "name": "Nile Blue",
+      "hex": "#bce4e5",
+      "rgb": [
+        188,
+        228,
+        229
+      ],
+      "cmyk": [
+        25,
+        0,
+        10,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 111,
+      "name": "Pale King's Blue",
+      "hex": "#a7d4e4",
+      "rgb": [
+        167,
+        212,
+        228
+      ],
+      "cmyk": [
+        33,
+        4,
+        7,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 112,
+      "name": "Light Glaucous Blue",
+      "hex": "#a5c8d1",
+      "rgb": [
+        165,
+        200,
+        209
+      ],
+      "cmyk": [
+        35,
+        10,
+        14,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 113,
+      "name": "Salvia Blue",
+      "hex": "#97acc8",
+      "rgb": [
+        151,
+        172,
+        200
+      ],
+      "cmyk": [
+        41,
+        25,
+        10,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 114,
+      "name": "Cobalt Green",
+      "hex": "#96d1aa",
+      "rgb": [
+        150,
+        209,
+        170
+      ],
+      "cmyk": [
+        42,
+        0,
+        42,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 115,
+      "name": "Calamine BLue",
+      "hex": "#78cdd0",
+      "rgb": [
+        120,
+        205,
+        208
+      ],
+      "cmyk": [
+        50,
+        0,
+        20,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 116,
+      "name": "Venice Green",
+      "hex": "#62c6bf",
+      "rgb": [
+        98,
+        198,
+        191
+      ],
+      "cmyk": [
+        58,
+        0,
+        30,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 117,
+      "name": "Cerulian Blue",
+      "hex": "#0093a5",
+      "rgb": [
+        0,
+        147,
+        165
+      ],
+      "cmyk": [
+        84,
+        26,
+        32,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 118,
+      "name": "Peacock Blue",
+      "hex": "#00939b",
+      "rgb": [
+        0,
+        147,
+        155
+      ],
+      "cmyk": [
+        100,
+        19,
+        43,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 119,
+      "name": "Green Blue",
+      "hex": "#099197",
+      "rgb": [
+        9,
+        145,
+        151
+      ],
+      "cmyk": [
+        82,
+        24,
+        40,
+        3
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 120,
+      "name": "Olympic Blue",
+      "hex": "#5a82b3",
+      "rgb": [
+        90,
+        130,
+        179
+      ],
+      "cmyk": [
+        69,
+        44,
+        10,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 121,
+      "name": "Blue",
+      "hex": "#006eb8",
+      "rgb": [
+        0,
+        110,
+        184
+      ],
+      "cmyk": [
+        95,
+        54,
+        0,
+        0
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 122,
+      "name": "Antwarp Blue",
+      "hex": "#007190",
+      "rgb": [
+        0,
+        113,
+        144
+      ],
+      "cmyk": [
+        100,
+        40,
+        30,
+        10
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 123,
+      "name": "Helvetia Blue",
+      "hex": "#005b8d",
+      "rgb": [
+        0,
+        91,
+        141
+      ],
+      "cmyk": [
+        100,
+        62,
+        19,
+        10
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 124,
+      "name": "Dark Medici Blue",
+      "hex": "#547076",
+      "rgb": [
+        84,
+        112,
+        118
+      ],
+      "cmyk": [
+        70,
+        45,
+        45,
+        15
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 125,
+      "name": "Dusky Green",
+      "hex": "#004f46",
+      "rgb": [
+        0,
+        79,
+        70
+      ],
+      "cmyk": [
+        100,
+        30,
+        64,
+        50
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 126,
+      "name": "Deep Lyons Blue",
+      "hex": "#1c4286",
+      "rgb": [
+        28,
+        66,
+        134
+      ],
+      "cmyk": [
+        100,
+        85,
+        15,
+        6
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 127,
+      "name": "Violet Blue",
+      "hex": "#40456a",
+      "rgb": [
+        64,
+        69,
+        106
+      ],
+      "cmyk": [
+        85,
+        79,
+        38,
+        16
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 128,
+      "name": "Vandar Poel's Blue",
+      "hex": "#064f6e",
+      "rgb": [
+        6,
+        79,
+        110
+      ],
+      "cmyk": [
+        100,
+        73,
+        43,
+        10
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 129,
+      "name": "Dark Tyrian Blue",
+      "hex": "#12354e",
+      "rgb": [
+        18,
+        53,
+        78
+      ],
+      "cmyk": [
+        90,
+        66,
+        36,
+        50
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 130,
+      "name": "Dull Violet Black",
+      "hex": "#1e0e3f",
+      "rgb": [
+        30,
+        14,
+        63
+      ],
+      "cmyk": [
+        95,
+        106,
+        38,
+        50
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 131,
+      "name": "Deep Indigo",
+      "hex": "#051230",
+      "rgb": [
+        5,
+        18,
+        48
+      ],
+      "cmyk": [
+        100,
+        92,
+        52,
+        60
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 132,
+      "name": "Deep Slate Green",
+      "hex": "#112f2c",
+      "rgb": [
+        17,
+        47,
+        44
+      ],
+      "cmyk": [
+        80,
+        50,
+        60,
+        70
+      ],
+      "swatch": 3
+    },
+    {
+      "id": 133,
+      "name": "Grayish Lavender - A",
+      "hex": "#b5b1d8",
+      "rgb": [
+        181,
+        177,
+        216
+      ],
+      "cmyk": [
+        28,
+        28,
+        0,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 134,
+      "name": "Grayish Lavender - B",
+      "hex": "#c0a9b3",
+      "rgb": [
+        192,
+        169,
+        179
+      ],
+      "cmyk": [
+        25,
+        33,
+        20,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 135,
+      "name": "Laelia Pink",
+      "hex": "#ca92a8",
+      "rgb": [
+        202,
+        146,
+        168
+      ],
+      "cmyk": [
+        20,
+        48,
+        18,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 136,
+      "name": "Lilac",
+      "hex": "#b984af",
+      "rgb": [
+        185,
+        132,
+        175
+      ],
+      "cmyk": [
+        28,
+        54,
+        8,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 137,
+      "name": "Eupatorium Purple",
+      "hex": "#bf5892",
+      "rgb": [
+        191,
+        88,
+        146
+      ],
+      "cmyk": [
+        25,
+        79,
+        12,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 138,
+      "name": "Light Mauve",
+      "hex": "#9a72aa",
+      "rgb": [
+        154,
+        114,
+        170
+      ],
+      "cmyk": [
+        43,
+        62,
+        5,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 139,
+      "name": "Aconite Violet",
+      "hex": "#a36aa5",
+      "rgb": [
+        163,
+        106,
+        165
+      ],
+      "cmyk": [
+        39,
+        68,
+        5,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 140,
+      "name": "Dull Blue Violet",
+      "hex": "#80719e",
+      "rgb": [
+        128,
+        113,
+        158
+      ],
+      "cmyk": [
+        57,
+        60,
+        17,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 141,
+      "name": "Dark Soft Violet",
+      "hex": "#66629c",
+      "rgb": [
+        102,
+        98,
+        156
+      ],
+      "cmyk": [
+        70,
+        68,
+        13,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 142,
+      "name": "Blue Violet",
+      "hex": "#6450a1",
+      "rgb": [
+        100,
+        80,
+        161
+      ],
+      "cmyk": [
+        72,
+        80,
+        0,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 143,
+      "name": "Purple Drab",
+      "hex": "#84565b",
+      "rgb": [
+        132,
+        86,
+        91
+      ],
+      "cmyk": [
+        38,
+        65,
+        49,
+        26
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 144,
+      "name": "Deep Violet / Plumbeous",
+      "hex": "#70727c",
+      "rgb": [
+        112,
+        114,
+        124
+      ],
+      "cmyk": [
+        61,
+        52,
+        43,
+        7
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 145,
+      "name": "Veronia Purple",
+      "hex": "#8c4c62",
+      "rgb": [
+        140,
+        76,
+        98
+      ],
+      "cmyk": [
+        42,
+        78,
+        46,
+        15
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 146,
+      "name": "Dark Slate Purple",
+      "hex": "#704357",
+      "rgb": [
+        112,
+        67,
+        87
+      ],
+      "cmyk": [
+        64,
+        85,
+        60,
+        10
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 147,
+      "name": "Taupe Brown",
+      "hex": "#7a4456",
+      "rgb": [
+        122,
+        68,
+        86
+      ],
+      "cmyk": [
+        30,
+        70,
+        35,
+        40
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 148,
+      "name": "Violet Carmine",
+      "hex": "#713b4c",
+      "rgb": [
+        113,
+        59,
+        76
+      ],
+      "cmyk": [
+        64,
+        90,
+        70,
+        10
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 149,
+      "name": "Violet",
+      "hex": "#4f4086",
+      "rgb": [
+        79,
+        64,
+        134
+      ],
+      "cmyk": [
+        85,
+        90,
+        18,
+        0
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 150,
+      "name": "Red Violet",
+      "hex": "#59256a",
+      "rgb": [
+        89,
+        37,
+        106
+      ],
+      "cmyk": [
+        76,
+        100,
+        25,
+        15
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 151,
+      "name": "Cotinga Purple",
+      "hex": "#501345",
+      "rgb": [
+        80,
+        19,
+        69
+      ],
+      "cmyk": [
+        66,
+        100,
+        42,
+        40
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 152,
+      "name": "Dusky Madder Violet",
+      "hex": "#4e1d4c",
+      "rgb": [
+        78,
+        29,
+        76
+      ],
+      "cmyk": [
+        75,
+        100,
+        46,
+        30
+      ],
+      "swatch": 4
+    },
+    {
+      "id": 153,
+      "name": "White",
+      "hex": "#ffffff",
+      "rgb": [
+        255,
+        255,
+        255
+      ],
+      "cmyk": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "swatch": 5
+    },
+    {
+      "id": 154,
+      "name": "Neutral Gray",
+      "hex": "#b6bfc1",
+      "rgb": [
+        182,
+        191,
+        193
+      ],
+      "cmyk": [
+        29,
+        18,
+        20,
+        0
+      ],
+      "swatch": 5
+    },
+    {
+      "id": 155,
+      "name": "Mineral Gray",
+      "hex": "#a2b0ad",
+      "rgb": [
+        162,
+        176,
+        173
+      ],
+      "cmyk": [
+        33,
+        18,
+        25,
+        7
+      ],
+      "swatch": 5
+    },
+    {
+      "id": 156,
+      "name": "Warm Gray",
+      "hex": "#a1a39a",
+      "rgb": [
+        161,
+        163,
+        154
+      ],
+      "cmyk": [
+        37,
+        28,
+        36,
+        3
+      ],
+      "swatch": 5
+    },
+    {
+      "id": 157,
+      "name": "Slate Color",
+      "hex": "#34454c",
+      "rgb": [
+        52,
+        69,
+        76
+      ],
+      "cmyk": [
+        85,
+        70,
+        62,
+        30
+      ],
+      "swatch": 5
+    },
+    {
+      "id": 158,
+      "name": "Black",
+      "hex": "#111314",
+      "rgb": [
+        17,
+        19,
+        20
+      ],
+      "cmyk": [
+        20,
+        10,
+        15,
+        100
+      ],
+      "swatch": 5
+    }
+  ],
+  "combinations": [
+    {
+      "id": 1,
+      "colors": [
+        "English Red",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#d96629",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 2,
+      "colors": [
+        "Yellow Orange",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#f99d1b",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 3,
+      "colors": [
+        "Raw Sienna",
+        "Pale Lemon Yellow"
+      ],
+      "hex": [
+        "#bb7125",
+        "#ffefae"
+      ]
+    },
+    {
+      "id": 4,
+      "colors": [
+        "Isabella Color",
+        "Red Violet"
+      ],
+      "hex": [
+        "#c5a56e",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 5,
+      "colors": [
+        "Cossack Green",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#437742",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 6,
+      "colors": [
+        "Grenadine Pink",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#f48067",
+        "#051230"
+      ]
+    },
+    {
+      "id": 7,
+      "colors": [
+        "Orange",
+        "Glaucous Green"
+      ],
+      "hex": [
+        "#f37420",
+        "#b4cdc2"
+      ]
+    },
+    {
+      "id": 8,
+      "colors": [
+        "Cinnamon Rufous",
+        "Grayish Lavender - A"
+      ],
+      "hex": [
+        "#c27544",
+        "#b5b1d8"
+      ]
+    },
+    {
+      "id": 9,
+      "colors": [
+        "Violet Red",
+        "Dull Blue Violet"
+      ],
+      "hex": [
+        "#642d5e",
+        "#80719e"
+      ]
+    },
+    {
+      "id": 10,
+      "colors": [
+        "Cinnamon Rufous",
+        "Dark Citrine"
+      ],
+      "hex": [
+        "#c27544",
+        "#8b835b"
+      ]
+    },
+    {
+      "id": 11,
+      "colors": [
+        "Ivory Buff",
+        "Mineral Gray"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#a2b0ad"
+      ]
+    },
+    {
+      "id": 12,
+      "colors": [
+        "Isabella Color",
+        "Green Blue"
+      ],
+      "hex": [
+        "#c5a56e",
+        "#099197"
+      ]
+    },
+    {
+      "id": 13,
+      "colors": [
+        "Raw Sienna",
+        "Veronia Purple"
+      ],
+      "hex": [
+        "#bb7125",
+        "#8c4c62"
+      ]
+    },
+    {
+      "id": 14,
+      "colors": [
+        "Spinel Red",
+        "Naples Yellow"
+      ],
+      "hex": [
+        "#f27291",
+        "#fbe6a0"
+      ]
+    },
+    {
+      "id": 15,
+      "colors": [
+        "Benzol Green",
+        "Grayish Lavender - A"
+      ],
+      "hex": [
+        "#00978d",
+        "#b5b1d8"
+      ]
+    },
+    {
+      "id": 16,
+      "colors": [
+        "Vandyke Red",
+        "Pale King's Blue"
+      ],
+      "hex": [
+        "#82241f",
+        "#a7d4e4"
+      ]
+    },
+    {
+      "id": 17,
+      "colors": [
+        "Eugenia Red | B",
+        "Sea Green"
+      ],
+      "hex": [
+        "#da525d",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 18,
+      "colors": [
+        "Fawn",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#d1b0a7",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 19,
+      "colors": [
+        "Mars Brown Tobacco",
+        "Night Green"
+      ],
+      "hex": [
+        "#653514",
+        "#87c540"
+      ]
+    },
+    {
+      "id": 20,
+      "colors": [
+        "Calamine BLue",
+        "Laelia Pink"
+      ],
+      "hex": [
+        "#78cdd0",
+        "#ca92a8"
+      ]
+    },
+    {
+      "id": 21,
+      "colors": [
+        "Grenadine Pink",
+        "Sea Green"
+      ],
+      "hex": [
+        "#f48067",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 22,
+      "colors": [
+        "Yellow",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#fff200",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 23,
+      "colors": [
+        "Cinnamon Buff",
+        "Light Mauve"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#9a72aa"
+      ]
+    },
+    {
+      "id": 24,
+      "colors": [
+        "Sepia",
+        "Veronia Purple"
+      ],
+      "hex": [
+        "#644b1e",
+        "#8c4c62"
+      ]
+    },
+    {
+      "id": 25,
+      "colors": [
+        "Etruscan Red",
+        "Nile Blue"
+      ],
+      "hex": [
+        "#c55347",
+        "#bce4e5"
+      ]
+    },
+    {
+      "id": 26,
+      "colors": [
+        "Golden Yellow",
+        "Pale Raw Umber"
+      ],
+      "hex": [
+        "#f3a257",
+        "#71502f"
+      ]
+    },
+    {
+      "id": 27,
+      "colors": [
+        "Corinthian Pink",
+        "Slate Color"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 28,
+      "colors": [
+        "Madder Brown",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#762c19",
+        "#051230"
+      ]
+    },
+    {
+      "id": 29,
+      "colors": [
+        "Krongbergs Green",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#84875e",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 30,
+      "colors": [
+        "Pompeian Red",
+        "Mineral Gray"
+      ],
+      "hex": [
+        "#ab2439",
+        "#a2b0ad"
+      ]
+    },
+    {
+      "id": 31,
+      "colors": [
+        "Red Orange",
+        "Pale Lemon Yellow"
+      ],
+      "hex": [
+        "#dd4027",
+        "#ffefae"
+      ]
+    },
+    {
+      "id": 32,
+      "colors": [
+        "Ochraceous Salmon",
+        "Night Green"
+      ],
+      "hex": [
+        "#d8a37b",
+        "#87c540"
+      ]
+    },
+    {
+      "id": 33,
+      "colors": [
+        "Raw Sienna",
+        "Slate Color"
+      ],
+      "hex": [
+        "#bb7125",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 34,
+      "colors": [
+        "Eosine Pink",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#f37f94",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 35,
+      "colors": [
+        "Light Brown Drab",
+        "Carmine Red"
+      ],
+      "hex": [
+        "#b59392",
+        "#a62c37"
+      ]
+    },
+    {
+      "id": 36,
+      "colors": [
+        "Sulphine Yellow",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#c19f2c",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 37,
+      "colors": [
+        "Brick Red",
+        "Red Violet"
+      ],
+      "hex": [
+        "#a84222",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 38,
+      "colors": [
+        "Diamine Green",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#1a7444",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 39,
+      "colors": [
+        "Carmine",
+        "Helvetia Blue"
+      ],
+      "hex": [
+        "#cc1236",
+        "#005b8d"
+      ]
+    },
+    {
+      "id": 40,
+      "colors": [
+        "Vinaceous Tawny",
+        "Citron Yellow"
+      ],
+      "hex": [
+        "#c56127",
+        "#b2b73e"
+      ]
+    },
+    {
+      "id": 41,
+      "colors": [
+        "Dark Citrine",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#8b835b",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 42,
+      "colors": [
+        "Yellow Ocher",
+        "Violet"
+      ],
+      "hex": [
+        "#e2b540",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 43,
+      "colors": [
+        "Corinthian Pink",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 44,
+      "colors": [
+        "Light Porcelain Green",
+        "Olympic Blue"
+      ],
+      "hex": [
+        "#00908a",
+        "#5a82b3"
+      ]
+    },
+    {
+      "id": 45,
+      "colors": [
+        "Seashell Pink",
+        "Lemon Yellow"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#f8ed43"
+      ]
+    },
+    {
+      "id": 46,
+      "colors": [
+        "Orange",
+        "Black"
+      ],
+      "hex": [
+        "#f37420",
+        "#111314"
+      ]
+    },
+    {
+      "id": 47,
+      "colors": [
+        "Etruscan Red",
+        "Grayish Lavender - B"
+      ],
+      "hex": [
+        "#c55347",
+        "#c0a9b3"
+      ]
+    },
+    {
+      "id": 48,
+      "colors": [
+        "Rosolanc Purple",
+        "Helvetia Blue"
+      ],
+      "hex": [
+        "#b73f74",
+        "#005b8d"
+      ]
+    },
+    {
+      "id": 49,
+      "colors": [
+        "Pale King's Blue",
+        "Blue"
+      ],
+      "hex": [
+        "#a7d4e4",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 50,
+      "colors": [
+        "Ivory Buff",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 51,
+      "colors": [
+        "Carmine Red",
+        "Blue"
+      ],
+      "hex": [
+        "#a62c37",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 52,
+      "colors": [
+        "Sulpher Yellow",
+        "Black"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#111314"
+      ]
+    },
+    {
+      "id": 53,
+      "colors": [
+        "Yellow Orange",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#f99d1b",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 54,
+      "colors": [
+        "Benzol Green",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#00978d",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 55,
+      "colors": [
+        "Old Rose",
+        "White"
+      ],
+      "hex": [
+        "#d46d7a",
+        "#ffffff"
+      ]
+    },
+    {
+      "id": 56,
+      "colors": [
+        "Grayish Lavender - B",
+        "Violet"
+      ],
+      "hex": [
+        "#c0a9b3",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 57,
+      "colors": [
+        "Taupe Brown",
+        "Slate Color"
+      ],
+      "hex": [
+        "#7a4456",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 58,
+      "colors": [
+        "Hay's Russet",
+        "Sea Green"
+      ],
+      "hex": [
+        "#793327",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 59,
+      "colors": [
+        "Eosine Pink",
+        "Citrine"
+      ],
+      "hex": [
+        "#f37f94",
+        "#b09f36"
+      ]
+    },
+    {
+      "id": 60,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#ffefae",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 61,
+      "colors": [
+        "Light Green Yellow",
+        "Cotinga Purple"
+      ],
+      "hex": [
+        "#c7d14f",
+        "#501345"
+      ]
+    },
+    {
+      "id": 62,
+      "colors": [
+        "Yellow",
+        "Black"
+      ],
+      "hex": [
+        "#fff200",
+        "#111314"
+      ]
+    },
+    {
+      "id": 63,
+      "colors": [
+        "Vistoris Lake",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#6d4145",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 64,
+      "colors": [
+        "Aconite Violet",
+        "Dark Soft Violet"
+      ],
+      "hex": [
+        "#a36aa5",
+        "#66629c"
+      ]
+    },
+    {
+      "id": 65,
+      "colors": [
+        "Sulphine Yellow",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#c19f2c",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 66,
+      "colors": [
+        "Olive Ocher",
+        "Olive Green"
+      ],
+      "hex": [
+        "#d6b43e",
+        "#6b7140"
+      ]
+    },
+    {
+      "id": 67,
+      "colors": [
+        "Olympic Blue",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#5a82b3",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 68,
+      "colors": [
+        "Light Brown Drab",
+        "Yellow"
+      ],
+      "hex": [
+        "#b59392",
+        "#fff200"
+      ]
+    },
+    {
+      "id": 69,
+      "colors": [
+        "Warm Gray",
+        "Black"
+      ],
+      "hex": [
+        "#a1a39a",
+        "#111314"
+      ]
+    },
+    {
+      "id": 70,
+      "colors": [
+        "Raw Sienna",
+        "Lincoln Green"
+      ],
+      "hex": [
+        "#bb7125",
+        "#555832"
+      ]
+    },
+    {
+      "id": 71,
+      "colors": [
+        "Pompeian Red",
+        "Ochraceous Salmon"
+      ],
+      "hex": [
+        "#ab2439",
+        "#d8a37b"
+      ]
+    },
+    {
+      "id": 72,
+      "colors": [
+        "Sulpher Yellow",
+        "Pale King's Blue"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#a7d4e4"
+      ]
+    },
+    {
+      "id": 73,
+      "colors": [
+        "Pale Raw Umber",
+        "Rainette Green"
+      ],
+      "hex": [
+        "#71502f",
+        "#8fa071"
+      ]
+    },
+    {
+      "id": 74,
+      "colors": [
+        "Turquoise Green",
+        "Green Blue"
+      ],
+      "hex": [
+        "#b5decc",
+        "#099197"
+      ]
+    },
+    {
+      "id": 75,
+      "colors": [
+        "Pale King's Blue",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#a7d4e4",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 76,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#ffefae",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 77,
+      "colors": [
+        "Eugenia Red | B",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#da525d",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 78,
+      "colors": [
+        "Pinkish Cinnamon",
+        "Venice Green"
+      ],
+      "hex": [
+        "#eeb480",
+        "#62c6bf"
+      ]
+    },
+    {
+      "id": 79,
+      "colors": [
+        "Madder Brown",
+        "Green Blue"
+      ],
+      "hex": [
+        "#762c19",
+        "#099197"
+      ]
+    },
+    {
+      "id": 80,
+      "colors": [
+        "Sulpher Yellow",
+        "Light Mauve"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#9a72aa"
+      ]
+    },
+    {
+      "id": 81,
+      "colors": [
+        "Golden Yellow",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#f3a257",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 82,
+      "colors": [
+        "Hay's Russet",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#793327",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 83,
+      "colors": [
+        "Olive Buff",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#c1c494",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 84,
+      "colors": [
+        "Seashell Pink",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 85,
+      "colors": [
+        "Vinaceous Tawny",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#c56127",
+        "#007190"
+      ]
+    },
+    {
+      "id": 86,
+      "colors": [
+        "Raw Sienna",
+        "Sea Green"
+      ],
+      "hex": [
+        "#bb7125",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 87,
+      "colors": [
+        "Corinthian Pink",
+        "Citron Yellow"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#b2b73e"
+      ]
+    },
+    {
+      "id": 88,
+      "colors": [
+        "Seashell Pink",
+        "Blue"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 89,
+      "colors": [
+        "Yellow Orange",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#f99d1b",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 90,
+      "colors": [
+        "Eosine Pink",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#f37f94",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 91,
+      "colors": [
+        "Vistoris Lake",
+        "Orange Rufous"
+      ],
+      "hex": [
+        "#6d4145",
+        "#c16b27"
+      ]
+    },
+    {
+      "id": 92,
+      "colors": [
+        "Coral Red",
+        "Benzol Green"
+      ],
+      "hex": [
+        "#f58e84",
+        "#00978d"
+      ]
+    },
+    {
+      "id": 93,
+      "colors": [
+        "Citrine",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#b09f36",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 94,
+      "colors": [
+        "Ivory Buff",
+        "Dusky Green"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#004f46"
+      ]
+    },
+    {
+      "id": 95,
+      "colors": [
+        "Hay's Russet",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#793327",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 96,
+      "colors": [
+        "Yellow Ocher",
+        "Olive"
+      ],
+      "hex": [
+        "#e2b540",
+        "#837e31"
+      ]
+    },
+    {
+      "id": 97,
+      "colors": [
+        "Corinthian Pink",
+        "Etruscan Red"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#c55347"
+      ]
+    },
+    {
+      "id": 98,
+      "colors": [
+        "Madder Brown",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#762c19",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 99,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#ffefae",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 100,
+      "colors": [
+        "Buffy Citrine",
+        "Dull Blue Violet"
+      ],
+      "hex": [
+        "#96874d",
+        "#80719e"
+      ]
+    },
+    {
+      "id": 101,
+      "colors": [
+        "Cameo Pink",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 102,
+      "colors": [
+        "Ivory Buff",
+        "Orange Rufous"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#c16b27"
+      ]
+    },
+    {
+      "id": 103,
+      "colors": [
+        "Cinnamon Rufous",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#c27544",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 104,
+      "colors": [
+        "Carmine Red",
+        "Sulpher Yellow"
+      ],
+      "hex": [
+        "#a62c37",
+        "#f5ecc2"
+      ]
+    },
+    {
+      "id": 105,
+      "colors": [
+        "Cameo Pink",
+        "Chromium Green"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#719470"
+      ]
+    },
+    {
+      "id": 106,
+      "colors": [
+        "Antwarp Blue",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#007190",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 107,
+      "colors": [
+        "Apricot Yellow",
+        "Light Grayish Olive"
+      ],
+      "hex": [
+        "#ffdd00",
+        "#848061"
+      ]
+    },
+    {
+      "id": 108,
+      "colors": [
+        "Eosine Pink",
+        "Brick Red"
+      ],
+      "hex": [
+        "#f37f94",
+        "#a84222"
+      ]
+    },
+    {
+      "id": 109,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Blackish Olive"
+      ],
+      "hex": [
+        "#ffefae",
+        "#42533e"
+      ]
+    },
+    {
+      "id": 110,
+      "colors": [
+        "Brown",
+        "Vandyke Brown"
+      ],
+      "hex": [
+        "#7c4226",
+        "#4b3317"
+      ]
+    },
+    {
+      "id": 111,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Yellow Green"
+      ],
+      "hex": [
+        "#ffefae",
+        "#afd472"
+      ]
+    },
+    {
+      "id": 112,
+      "colors": [
+        "Grenadine Pink",
+        "Black"
+      ],
+      "hex": [
+        "#f48067",
+        "#111314"
+      ]
+    },
+    {
+      "id": 113,
+      "colors": [
+        "Seashell Pink",
+        "Vandyke Brown"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#4b3317"
+      ]
+    },
+    {
+      "id": 114,
+      "colors": [
+        "Orange Yellow",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#fcb315",
+        "#007190"
+      ]
+    },
+    {
+      "id": 115,
+      "colors": [
+        "Naples Yellow",
+        "Peach Red"
+      ],
+      "hex": [
+        "#fbe6a0",
+        "#f15a30"
+      ]
+    },
+    {
+      "id": 116,
+      "colors": [
+        "Cameo Pink",
+        "Blue Violet"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#6450a1"
+      ]
+    },
+    {
+      "id": 117,
+      "colors": [
+        "Carmine",
+        "Black"
+      ],
+      "hex": [
+        "#cc1236",
+        "#111314"
+      ]
+    },
+    {
+      "id": 118,
+      "colors": [
+        "Yellow Ocher",
+        "Vandyke Brown"
+      ],
+      "hex": [
+        "#e2b540",
+        "#4b3317"
+      ]
+    },
+    {
+      "id": 119,
+      "colors": [
+        "Light Glaucous Blue",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#a5c8d1",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 120,
+      "colors": [
+        "Cameo Pink",
+        "Pompeian Red"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#ab2439"
+      ]
+    },
+    {
+      "id": 121,
+      "colors": [
+        "Brown",
+        "Ochraceous Salmon",
+        "Lincoln Green"
+      ],
+      "hex": [
+        "#7c4226",
+        "#d8a37b",
+        "#555832"
+      ]
+    },
+    {
+      "id": 122,
+      "colors": [
+        "Carmine",
+        "Cream Yellow",
+        "Benzol Green"
+      ],
+      "hex": [
+        "#cc1236",
+        "#fdbf68",
+        "#00978d"
+      ]
+    },
+    {
+      "id": 123,
+      "colors": [
+        "Coral Red",
+        "Lemon Yellow",
+        "Taupe Brown"
+      ],
+      "hex": [
+        "#f58e84",
+        "#f8ed43",
+        "#7a4456"
+      ]
+    },
+    {
+      "id": 124,
+      "colors": [
+        "Pale Burnt Lake",
+        "Yellow Ocher",
+        "Olive Yellow"
+      ],
+      "hex": [
+        "#802626",
+        "#e2b540",
+        "#a6a159"
+      ]
+    },
+    {
+      "id": 125,
+      "colors": [
+        "Fawn",
+        "Cerulian Blue",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#d1b0a7",
+        "#0093a5",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 126,
+      "colors": [
+        "Ivory Buff",
+        "Yellow Ocher",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#e2b540",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 127,
+      "colors": [
+        "Cinnamon Buff",
+        "Pistachio Green",
+        "Dark Soft Violet"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#648f7b",
+        "#66629c"
+      ]
+    },
+    {
+      "id": 128,
+      "colors": [
+        "Corinthian Pink",
+        "Venice Green",
+        "Light Mauve"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#62c6bf",
+        "#9a72aa"
+      ]
+    },
+    {
+      "id": 129,
+      "colors": [
+        "Apricot Yellow",
+        "Khaki",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#ffdd00",
+        "#bc892b",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 130,
+      "colors": [
+        "Raw Sienna",
+        "Carmine Red",
+        "Violet"
+      ],
+      "hex": [
+        "#bb7125",
+        "#a62c37",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 131,
+      "colors": [
+        "Raw Sienna",
+        "English Red",
+        "Peacock Blue"
+      ],
+      "hex": [
+        "#bb7125",
+        "#d96629",
+        "#00939b"
+      ]
+    },
+    {
+      "id": 132,
+      "colors": [
+        "Sulpher Yellow",
+        "Golden Yellow",
+        "Citrine"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#f3a257",
+        "#b09f36"
+      ]
+    },
+    {
+      "id": 133,
+      "colors": [
+        "Vandyke Red",
+        "Citrine",
+        "Sea Green"
+      ],
+      "hex": [
+        "#82241f",
+        "#b09f36",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 134,
+      "colors": [
+        "Eosine Pink",
+        "Light Mauve",
+        "Red Violet"
+      ],
+      "hex": [
+        "#f37f94",
+        "#9a72aa",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 135,
+      "colors": [
+        "Sulpher Yellow",
+        "Cossack Green",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#437742",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 136,
+      "colors": [
+        "Scarlet",
+        "Dull Viridian Green",
+        "Red Violet"
+      ],
+      "hex": [
+        "#cb2f43",
+        "#009465",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 137,
+      "colors": [
+        "Etruscan Red",
+        "Cinnamon Buff",
+        "Pistachio Green"
+      ],
+      "hex": [
+        "#c55347",
+        "#fdc57e",
+        "#648f7b"
+      ]
+    },
+    {
+      "id": 138,
+      "colors": [
+        "Golden Yellow",
+        "Lemon Yellow",
+        "Venice Green"
+      ],
+      "hex": [
+        "#f3a257",
+        "#f8ed43",
+        "#62c6bf"
+      ]
+    },
+    {
+      "id": 139,
+      "colors": [
+        "Salvia Blue",
+        "Deep Indigo",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#97acc8",
+        "#051230",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 140,
+      "colors": [
+        "Golden Yellow",
+        "Antwarp Blue",
+        "Slate Color"
+      ],
+      "hex": [
+        "#f3a257",
+        "#007190",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 141,
+      "colors": [
+        "Orange",
+        "Yellow Green",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#f37420",
+        "#afd472",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 142,
+      "colors": [
+        "Hydrangea Red",
+        "Sulphine Yellow",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#a94151",
+        "#c19f2c",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 143,
+      "colors": [
+        "Blue",
+        "Lilac",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#006eb8",
+        "#b984af",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 144,
+      "colors": [
+        "Rosolanc Purple",
+        "Orange",
+        "Black"
+      ],
+      "hex": [
+        "#b73f74",
+        "#f37420",
+        "#111314"
+      ]
+    },
+    {
+      "id": 145,
+      "colors": [
+        "Brown",
+        "Citron Yellow",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#7c4226",
+        "#b2b73e",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 146,
+      "colors": [
+        "Khaki",
+        "Deep Grayish Olive",
+        "Diamine Green"
+      ],
+      "hex": [
+        "#bc892b",
+        "#635a3a",
+        "#1a7444"
+      ]
+    },
+    {
+      "id": 147,
+      "colors": [
+        "Spinel Red",
+        "Vandyke Red",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#f27291",
+        "#82241f",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 148,
+      "colors": [
+        "Olive Ocher",
+        "Orange Yellow",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#d6b43e",
+        "#fcb315",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 149,
+      "colors": [
+        "Olive Ocher",
+        "Orange",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#d6b43e",
+        "#f37420",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 150,
+      "colors": [
+        "Seashell Pink",
+        "Citron Yellow",
+        "Glaucous Green"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#b2b73e",
+        "#b4cdc2"
+      ]
+    },
+    {
+      "id": 151,
+      "colors": [
+        "Sulpher Yellow",
+        "Yellow Orange",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#f99d1b",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 152,
+      "colors": [
+        "Etruscan Red",
+        "Hay's Russet",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#c55347",
+        "#793327",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 153,
+      "colors": [
+        "Eosine Pink",
+        "Orange Yellow",
+        "Citron Yellow"
+      ],
+      "hex": [
+        "#f37f94",
+        "#fcb315",
+        "#b2b73e"
+      ]
+    },
+    {
+      "id": 154,
+      "colors": [
+        "Carmine",
+        "Yellow",
+        "Blue"
+      ],
+      "hex": [
+        "#cc1236",
+        "#fff200",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 155,
+      "colors": [
+        "Jasper Red",
+        "Benzol Green",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#eb5324",
+        "#00978d",
+        "#051230"
+      ]
+    },
+    {
+      "id": 156,
+      "colors": [
+        "Olive Ocher",
+        "Cobalt Green",
+        "Violet"
+      ],
+      "hex": [
+        "#d6b43e",
+        "#96d1aa",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 157,
+      "colors": [
+        "Pansy Purple",
+        "Olive Ocher",
+        "Olympic Blue"
+      ],
+      "hex": [
+        "#7d133a",
+        "#d6b43e",
+        "#5a82b3"
+      ]
+    },
+    {
+      "id": 158,
+      "colors": [
+        "Lemon Yellow",
+        "Cinnamon Rufous",
+        "Night Green"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#c27544",
+        "#87c540"
+      ]
+    },
+    {
+      "id": 159,
+      "colors": [
+        "Khaki",
+        "Calamine BLue",
+        "Grayish Lavender - A"
+      ],
+      "hex": [
+        "#bc892b",
+        "#78cdd0",
+        "#b5b1d8"
+      ]
+    },
+    {
+      "id": 160,
+      "colors": [
+        "Sulphine Yellow",
+        "Pale Raw Umber",
+        "Dark Medici Blue"
+      ],
+      "hex": [
+        "#c19f2c",
+        "#71502f",
+        "#547076"
+      ]
+    },
+    {
+      "id": 161,
+      "colors": [
+        "Brown",
+        "Pinkish Cinnamon",
+        "Helvetia Blue"
+      ],
+      "hex": [
+        "#7c4226",
+        "#eeb480",
+        "#005b8d"
+      ]
+    },
+    {
+      "id": 162,
+      "colors": [
+        "Old Rose",
+        "Rainette Green",
+        "Lilac"
+      ],
+      "hex": [
+        "#d46d7a",
+        "#8fa071",
+        "#b984af"
+      ]
+    },
+    {
+      "id": 163,
+      "colors": [
+        "Apricot Yellow",
+        "Turquoise Green",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#ffdd00",
+        "#b5decc",
+        "#007190"
+      ]
+    },
+    {
+      "id": 164,
+      "colors": [
+        "Red Orange",
+        "Orange Yellow",
+        "Violet"
+      ],
+      "hex": [
+        "#dd4027",
+        "#fcb315",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 165,
+      "colors": [
+        "Cameo Pink",
+        "Spinel Red",
+        "Vistoris Lake"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#f27291",
+        "#6d4145"
+      ]
+    },
+    {
+      "id": 166,
+      "colors": [
+        "Grenadine Pink",
+        "Naples Yellow",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#f48067",
+        "#fbe6a0",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 167,
+      "colors": [
+        "Ecru",
+        "Pale King's Blue",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#c2ae93",
+        "#a7d4e4",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 168,
+      "colors": [
+        "Lemon Yellow",
+        "Vandar Poel's Blue",
+        "Veronia Purple"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#064f6e",
+        "#8c4c62"
+      ]
+    },
+    {
+      "id": 169,
+      "colors": [
+        "Corinthian Pink",
+        "Pale Lemon Yellow",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#ffefae",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 170,
+      "colors": [
+        "Rosolanc Purple",
+        "Orange Yellow",
+        "Red Violet"
+      ],
+      "hex": [
+        "#b73f74",
+        "#fcb315",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 171,
+      "colors": [
+        "Pale Burnt Lake",
+        "Yellow Orange",
+        "Glaucous Green"
+      ],
+      "hex": [
+        "#802626",
+        "#f99d1b",
+        "#b4cdc2"
+      ]
+    },
+    {
+      "id": 172,
+      "colors": [
+        "Cinnamon Rufous",
+        "Antwarp Blue",
+        "Red Violet"
+      ],
+      "hex": [
+        "#c27544",
+        "#007190",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 173,
+      "colors": [
+        "Lemon Yellow",
+        "Madder Brown",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#762c19",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 174,
+      "colors": [
+        "Corinthian Pink",
+        "Grayish Lavender - B",
+        "Taupe Brown"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#c0a9b3",
+        "#7a4456"
+      ]
+    },
+    {
+      "id": 175,
+      "colors": [
+        "Pinkish Cinnamon",
+        "Olive Buff",
+        "Blue Violet"
+      ],
+      "hex": [
+        "#eeb480",
+        "#c1c494",
+        "#6450a1"
+      ]
+    },
+    {
+      "id": 176,
+      "colors": [
+        "Hermosa Pink",
+        "Seashell Pink",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#f9c1ce",
+        "#fdd4bd",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 177,
+      "colors": [
+        "Pale Burnt Lake",
+        "Buffy Citrine",
+        "Grayish Lavender - A"
+      ],
+      "hex": [
+        "#802626",
+        "#96874d",
+        "#b5b1d8"
+      ]
+    },
+    {
+      "id": 178,
+      "colors": [
+        "Ivory Buff",
+        "Light Glaucous Blue",
+        "Green Blue"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#a5c8d1",
+        "#099197"
+      ]
+    },
+    {
+      "id": 179,
+      "colors": [
+        "Red Orange",
+        "Golden Yellow",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#dd4027",
+        "#f3a257",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 180,
+      "colors": [
+        "Cinnamon Buff",
+        "Light Mauve",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#9a72aa",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 181,
+      "colors": [
+        "Carmine Red",
+        "Violet",
+        "Cotinga Purple"
+      ],
+      "hex": [
+        "#a62c37",
+        "#4f4086",
+        "#501345"
+      ]
+    },
+    {
+      "id": 182,
+      "colors": [
+        "Raw Sienna",
+        "Vandyke Brown",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#bb7125",
+        "#4b3317",
+        "#051230"
+      ]
+    },
+    {
+      "id": 183,
+      "colors": [
+        "Deep Violet / Plumbeous",
+        "Veronia Purple",
+        "Red Violet"
+      ],
+      "hex": [
+        "#70727c",
+        "#8c4c62",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 184,
+      "colors": [
+        "Spinel Red",
+        "Ivory Buff",
+        "Light Grayish Olive"
+      ],
+      "hex": [
+        "#f27291",
+        "#ebd3a2",
+        "#848061"
+      ]
+    },
+    {
+      "id": 185,
+      "colors": [
+        "Light Brown Drab",
+        "Etruscan Red",
+        "Pale Lemon Yellow"
+      ],
+      "hex": [
+        "#b59392",
+        "#c55347",
+        "#ffefae"
+      ]
+    },
+    {
+      "id": 186,
+      "colors": [
+        "Hay's Russet",
+        "Ochraceous Salmon",
+        "Blue"
+      ],
+      "hex": [
+        "#793327",
+        "#d8a37b",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 187,
+      "colors": [
+        "Helvetia Blue",
+        "Grayish Lavender - B",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#005b8d",
+        "#c0a9b3",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 188,
+      "colors": [
+        "Rainette Green",
+        "Salvia Blue",
+        "Cobalt Green"
+      ],
+      "hex": [
+        "#8fa071",
+        "#97acc8",
+        "#96d1aa"
+      ]
+    },
+    {
+      "id": 189,
+      "colors": [
+        "Lemon Yellow",
+        "Deep Slate Olive",
+        "Venice Green"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#253122",
+        "#62c6bf"
+      ]
+    },
+    {
+      "id": 190,
+      "colors": [
+        "Ivory Buff",
+        "English Red",
+        "Black"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#d96629",
+        "#111314"
+      ]
+    },
+    {
+      "id": 191,
+      "colors": [
+        "Light Brown Drab",
+        "Yellow Ocher",
+        "Blue"
+      ],
+      "hex": [
+        "#b59392",
+        "#e2b540",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 192,
+      "colors": [
+        "Cream Yellow",
+        "Vandyke Brown",
+        "Deep Violet / Plumbeous"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#4b3317",
+        "#70727c"
+      ]
+    },
+    {
+      "id": 193,
+      "colors": [
+        "Grenadine Pink",
+        "Naples Yellow",
+        "Light Porcelain Green"
+      ],
+      "hex": [
+        "#f48067",
+        "#fbe6a0",
+        "#00908a"
+      ]
+    },
+    {
+      "id": 194,
+      "colors": [
+        "Jasper Red",
+        "Seashell Pink",
+        "Olympic Blue"
+      ],
+      "hex": [
+        "#eb5324",
+        "#fdd4bd",
+        "#5a82b3"
+      ]
+    },
+    {
+      "id": 195,
+      "colors": [
+        "Spinel Red",
+        "Pale Lemon Yellow",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#f27291",
+        "#ffefae",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 196,
+      "colors": [
+        "Citron Yellow",
+        "Pale King's Blue",
+        "Blue Violet"
+      ],
+      "hex": [
+        "#b2b73e",
+        "#a7d4e4",
+        "#6450a1"
+      ]
+    },
+    {
+      "id": 197,
+      "colors": [
+        "Eosine Pink",
+        "Dark Soft Violet",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#f37f94",
+        "#66629c",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 198,
+      "colors": [
+        "Burnt Sienna",
+        "Apricot Yellow",
+        "Green"
+      ],
+      "hex": [
+        "#ae5224",
+        "#ffdd00",
+        "#489b6e"
+      ]
+    },
+    {
+      "id": 199,
+      "colors": [
+        "Ochre Red",
+        "Light Brownish Olive",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#ab544d",
+        "#806e4b",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 200,
+      "colors": [
+        "Carmine Red",
+        "Olive Buff",
+        "Chromium Green"
+      ],
+      "hex": [
+        "#a62c37",
+        "#c1c494",
+        "#719470"
+      ]
+    },
+    {
+      "id": 201,
+      "colors": [
+        "Grenadine Pink",
+        "Olive",
+        "Cobalt Green"
+      ],
+      "hex": [
+        "#f48067",
+        "#837e31",
+        "#96d1aa"
+      ]
+    },
+    {
+      "id": 202,
+      "colors": [
+        "Turquoise Green",
+        "Cobalt Green",
+        "Slate Color"
+      ],
+      "hex": [
+        "#b5decc",
+        "#96d1aa",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 203,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Vinaceous Cinnamon",
+        "Lincoln Green"
+      ],
+      "hex": [
+        "#ffefae",
+        "#eea78c",
+        "#555832"
+      ]
+    },
+    {
+      "id": 204,
+      "colors": [
+        "Rosolanc Purple",
+        "Cinnamon Rufous",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#b73f74",
+        "#c27544",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 205,
+      "colors": [
+        "Pale Burnt Lake",
+        "Vinaceous Cinnamon",
+        "Violet"
+      ],
+      "hex": [
+        "#802626",
+        "#eea78c",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 206,
+      "colors": [
+        "Corinthian Pink",
+        "Golden Yellow",
+        "Cinnamon Rufous"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#f3a257",
+        "#c27544"
+      ]
+    },
+    {
+      "id": 207,
+      "colors": [
+        "Sudan Brown",
+        "Glaucous Green",
+        "Black"
+      ],
+      "hex": [
+        "#a36752",
+        "#b4cdc2",
+        "#111314"
+      ]
+    },
+    {
+      "id": 208,
+      "colors": [
+        "Sulpher Yellow",
+        "Green Blue",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#099197",
+        "#007190"
+      ]
+    },
+    {
+      "id": 209,
+      "colors": [
+        "Ivory Buff",
+        "Yellow Orange",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#f99d1b",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 210,
+      "colors": [
+        "Cinnamon Buff",
+        "Lemon Yellow",
+        "Lincoln Green"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#f8ed43",
+        "#555832"
+      ]
+    },
+    {
+      "id": 211,
+      "colors": [
+        "Apricot Orange",
+        "Olive Yellow",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#f68c50",
+        "#a6a159",
+        "#051230"
+      ]
+    },
+    {
+      "id": 212,
+      "colors": [
+        "Pompeian Red",
+        "Orange Citrine",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#ab2439",
+        "#986f2d",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 213,
+      "colors": [
+        "Vinaceous Cinnamon",
+        "Apricot Yellow",
+        "Pale King's Blue"
+      ],
+      "hex": [
+        "#eea78c",
+        "#ffdd00",
+        "#a7d4e4"
+      ]
+    },
+    {
+      "id": 214,
+      "colors": [
+        "Ivory Buff",
+        "Sudan Brown",
+        "Violet"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#a36752",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 215,
+      "colors": [
+        "Cream Yellow",
+        "Blue",
+        "Eupatorium Purple"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#006eb8",
+        "#bf5892"
+      ]
+    },
+    {
+      "id": 216,
+      "colors": [
+        "Jasper Red",
+        "Green",
+        "Black"
+      ],
+      "hex": [
+        "#eb5324",
+        "#489b6e",
+        "#111314"
+      ]
+    },
+    {
+      "id": 217,
+      "colors": [
+        "Pale Burnt Lake",
+        "Ochraceous Salmon",
+        "Diamine Green"
+      ],
+      "hex": [
+        "#802626",
+        "#d8a37b",
+        "#1a7444"
+      ]
+    },
+    {
+      "id": 218,
+      "colors": [
+        "Helvetia Blue",
+        "Grayish Lavender - A",
+        "Deep Violet / Plumbeous"
+      ],
+      "hex": [
+        "#005b8d",
+        "#b5b1d8",
+        "#70727c"
+      ]
+    },
+    {
+      "id": 219,
+      "colors": [
+        "Jasper Red",
+        "Chromium Green",
+        "Dusky Green"
+      ],
+      "hex": [
+        "#eb5324",
+        "#719470",
+        "#004f46"
+      ]
+    },
+    {
+      "id": 220,
+      "colors": [
+        "Pomegranite Purple",
+        "Ochraceous Salmon",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#b71f57",
+        "#d8a37b",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 221,
+      "colors": [
+        "Carmine Red",
+        "Neutral Gray",
+        "Black"
+      ],
+      "hex": [
+        "#a62c37",
+        "#b6bfc1",
+        "#111314"
+      ]
+    },
+    {
+      "id": 222,
+      "colors": [
+        "Yellow Ocher",
+        "Yellow Orange",
+        "Orange Rufous"
+      ],
+      "hex": [
+        "#e2b540",
+        "#f99d1b",
+        "#c16b27"
+      ]
+    },
+    {
+      "id": 223,
+      "colors": [
+        "Light Brown Drab",
+        "Ochraceous Salmon",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#b59392",
+        "#d8a37b",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 224,
+      "colors": [
+        "Spinel Red",
+        "Dark Medici Blue",
+        "Taupe Brown"
+      ],
+      "hex": [
+        "#f27291",
+        "#547076",
+        "#7a4456"
+      ]
+    },
+    {
+      "id": 225,
+      "colors": [
+        "Carmine",
+        "Dusky Green",
+        "Dark Slate Purple"
+      ],
+      "hex": [
+        "#cc1236",
+        "#004f46",
+        "#704357"
+      ]
+    },
+    {
+      "id": 226,
+      "colors": [
+        "Vistoris Lake",
+        "Cream Yellow",
+        "Violet"
+      ],
+      "hex": [
+        "#6d4145",
+        "#fdbf68",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 227,
+      "colors": [
+        "Hermosa Pink",
+        "Light Glaucous Blue",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#f9c1ce",
+        "#a5c8d1",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 228,
+      "colors": [
+        "Carmine Red",
+        "Pale Lemon Yellow",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#a62c37",
+        "#ffefae",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 229,
+      "colors": [
+        "Golden Yellow",
+        "Deep Slate Olive",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#f3a257",
+        "#253122",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 230,
+      "colors": [
+        "Grenadine Pink",
+        "Turquoise Green",
+        "Cobalt Green"
+      ],
+      "hex": [
+        "#f48067",
+        "#b5decc",
+        "#96d1aa"
+      ]
+    },
+    {
+      "id": 231,
+      "colors": [
+        "Cameo Pink",
+        "Hay's Russet",
+        "Olympic Blue"
+      ],
+      "hex": [
+        "#e0b3b6",
+        "#793327",
+        "#5a82b3"
+      ]
+    },
+    {
+      "id": 232,
+      "colors": [
+        "Carmine",
+        "Pinkish Cinnamon",
+        "Deep Indigo"
+      ],
+      "hex": [
+        "#cc1236",
+        "#eeb480",
+        "#051230"
+      ]
+    },
+    {
+      "id": 233,
+      "colors": [
+        "Carmine Red",
+        "Buffy Citrine",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#a62c37",
+        "#96874d",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 234,
+      "colors": [
+        "Cinnamon Buff",
+        "Pale Raw Umber",
+        "Pale King's Blue"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#71502f",
+        "#a7d4e4"
+      ]
+    },
+    {
+      "id": 235,
+      "colors": [
+        "Ivory Buff",
+        "Yellow Orange",
+        "Grayish Lavender - B"
+      ],
+      "hex": [
+        "#ebd3a2",
+        "#f99d1b",
+        "#c0a9b3"
+      ]
+    },
+    {
+      "id": 236,
+      "colors": [
+        "Khaki",
+        "Deep Lyons Blue",
+        "Purple Drab"
+      ],
+      "hex": [
+        "#bc892b",
+        "#1c4286",
+        "#84565b"
+      ]
+    },
+    {
+      "id": 237,
+      "colors": [
+        "Carmine Red",
+        "Madder Brown",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#a62c37",
+        "#762c19",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 238,
+      "colors": [
+        "Ochraceous Salmon",
+        "Cotinga Purple",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#d8a37b",
+        "#501345",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 239,
+      "colors": [
+        "Light Brown Drab",
+        "Pyrite Yellow",
+        "Glaucous Green"
+      ],
+      "hex": [
+        "#b59392",
+        "#cab356",
+        "#b4cdc2"
+      ]
+    },
+    {
+      "id": 240,
+      "colors": [
+        "Fresh Color",
+        "Yellow",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#f6917e",
+        "#fff200",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 241,
+      "colors": [
+        "Red Orange",
+        "Pale Lemon Yellow",
+        "Isabella Color",
+        "Dark Medici Blue"
+      ],
+      "hex": [
+        "#dd4027",
+        "#ffefae",
+        "#c5a56e",
+        "#547076"
+      ]
+    },
+    {
+      "id": 242,
+      "colors": [
+        "Eosine Pink",
+        "Burnt Sienna",
+        "Diamine Green",
+        "Black"
+      ],
+      "hex": [
+        "#f37f94",
+        "#ae5224",
+        "#1a7444",
+        "#111314"
+      ]
+    },
+    {
+      "id": 243,
+      "colors": [
+        "Raw Sienna",
+        "Ivory Buff",
+        "Olive Green",
+        "Slate Color"
+      ],
+      "hex": [
+        "#bb7125",
+        "#ebd3a2",
+        "#6b7140",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 244,
+      "colors": [
+        "Light Brown Drab",
+        "Vinaceous Tawny",
+        "Andover Green",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#b59392",
+        "#c56127",
+        "#6d7e77",
+        "#007190"
+      ]
+    },
+    {
+      "id": 245,
+      "colors": [
+        "Carmine Red",
+        "Oil Green",
+        "Dark Tyrian Blue",
+        "Slate Color"
+      ],
+      "hex": [
+        "#a62c37",
+        "#819238",
+        "#12354e",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 246,
+      "colors": [
+        "Corinthian Pink",
+        "Brick Red",
+        "Sulpher Yellow",
+        "Cinnamon Buff"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#a84222",
+        "#f5ecc2",
+        "#fdc57e"
+      ]
+    },
+    {
+      "id": 247,
+      "colors": [
+        "Raw Sienna",
+        "Apricot Yellow",
+        "Benzol Green",
+        "Deep Lyons Blue"
+      ],
+      "hex": [
+        "#bb7125",
+        "#ffdd00",
+        "#00978d",
+        "#1c4286"
+      ]
+    },
+    {
+      "id": 248,
+      "colors": [
+        "Eosine Pink",
+        "Khaki",
+        "Grayish Lavender - A",
+        "Dark Slate Purple"
+      ],
+      "hex": [
+        "#f37f94",
+        "#bc892b",
+        "#b5b1d8",
+        "#704357"
+      ]
+    },
+    {
+      "id": 249,
+      "colors": [
+        "Hay's Russet",
+        "Ecru",
+        "Olive Ocher",
+        "Dark Medici Blue"
+      ],
+      "hex": [
+        "#793327",
+        "#c2ae93",
+        "#d6b43e",
+        "#547076"
+      ]
+    },
+    {
+      "id": 250,
+      "colors": [
+        "Pyrite Yellow",
+        "Peach Red",
+        "Sea Green",
+        "Nile Blue"
+      ],
+      "hex": [
+        "#cab356",
+        "#f15a30",
+        "#00b49b",
+        "#bce4e5"
+      ]
+    },
+    {
+      "id": 251,
+      "colors": [
+        "Red",
+        "Yellow",
+        "Diamine Green",
+        "Slate Color"
+      ],
+      "hex": [
+        "#a72144",
+        "#fff200",
+        "#1a7444",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 252,
+      "colors": [
+        "Eugenia Red | B",
+        "Raw Sienna",
+        "Sulphine Yellow",
+        "Green Blue"
+      ],
+      "hex": [
+        "#da525d",
+        "#bb7125",
+        "#c19f2c",
+        "#099197"
+      ]
+    },
+    {
+      "id": 253,
+      "colors": [
+        "Lemon Yellow",
+        "Apricot Orange",
+        "Cotinga Purple",
+        "Slate Color"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#f68c50",
+        "#501345",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 254,
+      "colors": [
+        "Corinthian Pink",
+        "Sulpher Yellow",
+        "Olive",
+        "Laelia Pink"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#f5ecc2",
+        "#837e31",
+        "#ca92a8"
+      ]
+    },
+    {
+      "id": 255,
+      "colors": [
+        "Raw Sienna",
+        "Pyrite Yellow",
+        "Calamine BLue",
+        "Black"
+      ],
+      "hex": [
+        "#bb7125",
+        "#cab356",
+        "#78cdd0",
+        "#111314"
+      ]
+    },
+    {
+      "id": 256,
+      "colors": [
+        "Vinaceous Cinnamon",
+        "Orange",
+        "Dull Viridian Green",
+        "Black"
+      ],
+      "hex": [
+        "#eea78c",
+        "#f37420",
+        "#009465",
+        "#111314"
+      ]
+    },
+    {
+      "id": 257,
+      "colors": [
+        "Spectrum Red",
+        "Orange Yellow",
+        "Blue",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#e31f26",
+        "#fcb315",
+        "#006eb8",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 258,
+      "colors": [
+        "Pale Burnt Lake",
+        "Pinkish Cinnamon",
+        "Olive",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#802626",
+        "#eeb480",
+        "#837e31",
+        "#007190"
+      ]
+    },
+    {
+      "id": 259,
+      "colors": [
+        "Lemon Yellow",
+        "Green Blue",
+        "Helvetia Blue",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#099197",
+        "#005b8d",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 260,
+      "colors": [
+        "Old Rose",
+        "Vinaceous Cinnamon",
+        "Glaucous Green",
+        "Sea Green"
+      ],
+      "hex": [
+        "#d46d7a",
+        "#eea78c",
+        "#b4cdc2",
+        "#00b49b"
+      ]
+    },
+    {
+      "id": 261,
+      "colors": [
+        "Red",
+        "Pale Lemon Yellow",
+        "Calamine BLue",
+        "Warm Gray"
+      ],
+      "hex": [
+        "#a72144",
+        "#ffefae",
+        "#78cdd0",
+        "#a1a39a"
+      ]
+    },
+    {
+      "id": 262,
+      "colors": [
+        "Eugenia Red | B",
+        "Ivory Buff",
+        "Citrine",
+        "Cossack Green"
+      ],
+      "hex": [
+        "#da525d",
+        "#ebd3a2",
+        "#b09f36",
+        "#437742"
+      ]
+    },
+    {
+      "id": 263,
+      "colors": [
+        "Burnt Sienna",
+        "Pinkish Cinnamon",
+        "Turquoise Green",
+        "Slate Color"
+      ],
+      "hex": [
+        "#ae5224",
+        "#eeb480",
+        "#b5decc",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 264,
+      "colors": [
+        "Corinthian Pink",
+        "Red Orange",
+        "Dark Greenish Glaucous",
+        "Cerulian Blue"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#dd4027",
+        "#b7c2a9",
+        "#0093a5"
+      ]
+    },
+    {
+      "id": 265,
+      "colors": [
+        "Old Rose",
+        "Apricot Yellow",
+        "Olive Yellow",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#d46d7a",
+        "#ffdd00",
+        "#a6a159",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 266,
+      "colors": [
+        "Spectrum Red",
+        "Ivory Buff",
+        "Rainette Green",
+        "Benzol Green"
+      ],
+      "hex": [
+        "#e31f26",
+        "#ebd3a2",
+        "#8fa071",
+        "#00978d"
+      ]
+    },
+    {
+      "id": 267,
+      "colors": [
+        "Cream Yellow",
+        "Yellow Orange",
+        "Benzol Green",
+        "Blue"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#f99d1b",
+        "#00978d",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 268,
+      "colors": [
+        "Light Brown Drab",
+        "Raw Sienna",
+        "Deep Slate Olive",
+        "Nile Blue"
+      ],
+      "hex": [
+        "#b59392",
+        "#bb7125",
+        "#253122",
+        "#bce4e5"
+      ]
+    },
+    {
+      "id": 269,
+      "colors": [
+        "Raw Sienna",
+        "Pale Burnt Lake",
+        "Aconite Violet",
+        "Black"
+      ],
+      "hex": [
+        "#bb7125",
+        "#802626",
+        "#a36aa5",
+        "#111314"
+      ]
+    },
+    {
+      "id": 270,
+      "colors": [
+        "Eugenia Red | B",
+        "Sulpher Yellow",
+        "Olive Green",
+        "Cossack Green"
+      ],
+      "hex": [
+        "#da525d",
+        "#f5ecc2",
+        "#6b7140",
+        "#437742"
+      ]
+    },
+    {
+      "id": 271,
+      "colors": [
+        "Pomegranite Purple",
+        "Cobalt Green",
+        "Green Blue",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#b71f57",
+        "#96d1aa",
+        "#099197",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 272,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Orange",
+        "Turquoise Green",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#ffefae",
+        "#f37420",
+        "#b5decc",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 273,
+      "colors": [
+        "Hermosa Pink",
+        "Pansy Purple",
+        "Sudan Brown",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#f9c1ce",
+        "#7d133a",
+        "#a36752",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 274,
+      "colors": [
+        "Peach Red",
+        "Dark Citrine",
+        "Olympic Blue",
+        "Light Mauve"
+      ],
+      "hex": [
+        "#f15a30",
+        "#8b835b",
+        "#5a82b3",
+        "#9a72aa"
+      ]
+    },
+    {
+      "id": 275,
+      "colors": [
+        "Etruscan Red",
+        "Ecru",
+        "Madder Brown",
+        "Taupe Brown"
+      ],
+      "hex": [
+        "#c55347",
+        "#c2ae93",
+        "#762c19",
+        "#7a4456"
+      ]
+    },
+    {
+      "id": 276,
+      "colors": [
+        "Eosine Pink",
+        "Seashell Pink",
+        "Yellow Green",
+        "Black"
+      ],
+      "hex": [
+        "#f37f94",
+        "#fdd4bd",
+        "#afd472",
+        "#111314"
+      ]
+    },
+    {
+      "id": 277,
+      "colors": [
+        "Spinel Red",
+        "Rosolanc Purple",
+        "Olive",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#f27291",
+        "#b73f74",
+        "#837e31",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 278,
+      "colors": [
+        "Cream Yellow",
+        "Olive Ocher",
+        "Cossack Green",
+        "Dusky Green"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#d6b43e",
+        "#437742",
+        "#004f46"
+      ]
+    },
+    {
+      "id": 279,
+      "colors": [
+        "Raw Sienna",
+        "Vinaceous Cinnamon",
+        "Ecru",
+        "Dark Tyrian Blue"
+      ],
+      "hex": [
+        "#bb7125",
+        "#eea78c",
+        "#c2ae93",
+        "#12354e"
+      ]
+    },
+    {
+      "id": 280,
+      "colors": [
+        "Eugenia Red | B",
+        "Lincoln Green",
+        "Laelia Pink",
+        "Taupe Brown"
+      ],
+      "hex": [
+        "#da525d",
+        "#555832",
+        "#ca92a8",
+        "#7a4456"
+      ]
+    },
+    {
+      "id": 281,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Benzol Green",
+        "Cobalt Green",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#ffefae",
+        "#00978d",
+        "#96d1aa",
+        "#007190"
+      ]
+    },
+    {
+      "id": 282,
+      "colors": [
+        "Eugenia Red | B",
+        "Maple",
+        "Cobalt Green",
+        "Lilac"
+      ],
+      "hex": [
+        "#da525d",
+        "#c59f6b",
+        "#96d1aa",
+        "#b984af"
+      ]
+    },
+    {
+      "id": 283,
+      "colors": [
+        "Ochre Red",
+        "Pale Burnt Lake",
+        "Chromium Green",
+        "Venice Green"
+      ],
+      "hex": [
+        "#ab544d",
+        "#802626",
+        "#719470",
+        "#62c6bf"
+      ]
+    },
+    {
+      "id": 284,
+      "colors": [
+        "Eugenia Red | A",
+        "Apricot Yellow",
+        "Sea Green",
+        "Dusky Green"
+      ],
+      "hex": [
+        "#e2625e",
+        "#ffdd00",
+        "#00b49b",
+        "#004f46"
+      ]
+    },
+    {
+      "id": 285,
+      "colors": [
+        "Light Brown Drab",
+        "Burnt Sienna",
+        "Peach Red",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#b59392",
+        "#ae5224",
+        "#f15a30",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 286,
+      "colors": [
+        "Burnt Sienna",
+        "Orange Yellow",
+        "Peacock Blue",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#ae5224",
+        "#fcb315",
+        "#00939b",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 287,
+      "colors": [
+        "Eosine Pink",
+        "Pyrite Yellow",
+        "Pale King's Blue",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#f37f94",
+        "#cab356",
+        "#a7d4e4",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 288,
+      "colors": [
+        "Yellow Orange",
+        "Sepia",
+        "Taupe Brown",
+        "Black"
+      ],
+      "hex": [
+        "#f99d1b",
+        "#644b1e",
+        "#7a4456",
+        "#111314"
+      ]
+    },
+    {
+      "id": 289,
+      "colors": [
+        "Lemon Yellow",
+        "Light Green Yellow",
+        "Violet Blue",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#c7d14f",
+        "#40456a",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 290,
+      "colors": [
+        "Vistoris Lake",
+        "Pale Lemon Yellow",
+        "Lincoln Green",
+        "Cobalt Green"
+      ],
+      "hex": [
+        "#6d4145",
+        "#ffefae",
+        "#555832",
+        "#96d1aa"
+      ]
+    },
+    {
+      "id": 291,
+      "colors": [
+        "Light Green Yellow",
+        "Sea Green",
+        "Cobalt Green",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#c7d14f",
+        "#00b49b",
+        "#96d1aa",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 292,
+      "colors": [
+        "Pale Lemon Yellow",
+        "Pinkish Cinnamon",
+        "Isabella Color",
+        "Ecru"
+      ],
+      "hex": [
+        "#ffefae",
+        "#eeb480",
+        "#c5a56e",
+        "#c2ae93"
+      ]
+    },
+    {
+      "id": 293,
+      "colors": [
+        "Raw Sienna",
+        "Turquoise Green",
+        "Artemesia Green",
+        "Green"
+      ],
+      "hex": [
+        "#bb7125",
+        "#b5decc",
+        "#709390",
+        "#489b6e"
+      ]
+    },
+    {
+      "id": 294,
+      "colors": [
+        "Sulpher Yellow",
+        "Cream Yellow",
+        "Cossack Green",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#fdbf68",
+        "#437742",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 295,
+      "colors": [
+        "Cream Yellow",
+        "Yellow",
+        "Blue",
+        "Dull Violet Black"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#fff200",
+        "#006eb8",
+        "#1e0e3f"
+      ]
+    },
+    {
+      "id": 296,
+      "colors": [
+        "Sulpher Yellow",
+        "Ochraceous Salmon",
+        "Pale Raw Umber",
+        "Slate Color"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#d8a37b",
+        "#71502f",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 297,
+      "colors": [
+        "Burnt Sienna",
+        "Yellow Orange",
+        "Olive Green",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#ae5224",
+        "#f99d1b",
+        "#6b7140",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 298,
+      "colors": [
+        "Raw Sienna",
+        "Lemon Yellow",
+        "Peach Red",
+        "Black"
+      ],
+      "hex": [
+        "#bb7125",
+        "#f8ed43",
+        "#f15a30",
+        "#111314"
+      ]
+    },
+    {
+      "id": 299,
+      "colors": [
+        "Indian Lake",
+        "Vinaceous Cinnamon",
+        "Oil Green",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#c53c69",
+        "#eea78c",
+        "#819238",
+        "#007190"
+      ]
+    },
+    {
+      "id": 300,
+      "colors": [
+        "Grenadine Pink",
+        "Cream Yellow",
+        "Turquoise Green",
+        "Calamine BLue"
+      ],
+      "hex": [
+        "#f48067",
+        "#fdbf68",
+        "#b5decc",
+        "#78cdd0"
+      ]
+    },
+    {
+      "id": 301,
+      "colors": [
+        "Spectrum Red",
+        "Ivory Buff",
+        "Rainette Green",
+        "Aconite Violet"
+      ],
+      "hex": [
+        "#e31f26",
+        "#ebd3a2",
+        "#8fa071",
+        "#a36aa5"
+      ]
+    },
+    {
+      "id": 302,
+      "colors": [
+        "Cream Yellow",
+        "Ecru",
+        "Nile Blue",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#c2ae93",
+        "#bce4e5",
+        "#007190"
+      ]
+    },
+    {
+      "id": 303,
+      "colors": [
+        "Naples Yellow",
+        "Peach Red",
+        "Deep Slate Olive",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#fbe6a0",
+        "#f15a30",
+        "#253122",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 304,
+      "colors": [
+        "Hay's Russet",
+        "Cream Yellow",
+        "Dark Citrine",
+        "Benzol Green"
+      ],
+      "hex": [
+        "#793327",
+        "#fdbf68",
+        "#8b835b",
+        "#00978d"
+      ]
+    },
+    {
+      "id": 305,
+      "colors": [
+        "Pinkish Cinnamon",
+        "Apricot Yellow",
+        "Citron Yellow",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#eeb480",
+        "#ffdd00",
+        "#b2b73e",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 306,
+      "colors": [
+        "Lemon Yellow",
+        "Benzol Green",
+        "Dull Viridian Green",
+        "Nile Blue"
+      ],
+      "hex": [
+        "#f8ed43",
+        "#00978d",
+        "#009465",
+        "#bce4e5"
+      ]
+    },
+    {
+      "id": 307,
+      "colors": [
+        "Carmine",
+        "Grayish Lavender - A",
+        "Aconite Violet",
+        "Cotinga Purple"
+      ],
+      "hex": [
+        "#cc1236",
+        "#b5b1d8",
+        "#a36aa5",
+        "#501345"
+      ]
+    },
+    {
+      "id": 308,
+      "colors": [
+        "Fawn",
+        "Scarlet",
+        "English Red",
+        "Cobalt Green"
+      ],
+      "hex": [
+        "#d1b0a7",
+        "#cb2f43",
+        "#d96629",
+        "#96d1aa"
+      ]
+    },
+    {
+      "id": 309,
+      "colors": [
+        "Golden Yellow",
+        "Apricot Orange",
+        "Violet Blue",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#f3a257",
+        "#f68c50",
+        "#40456a",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 310,
+      "colors": [
+        "Sulpher Yellow",
+        "Pinkish Cinnamon",
+        "Olive",
+        "Deep Slate Olive"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#eeb480",
+        "#837e31",
+        "#253122"
+      ]
+    },
+    {
+      "id": 311,
+      "colors": [
+        "Pompeian Red",
+        "Cream Yellow",
+        "Dark Greenish Glaucous",
+        "Light Green Yellow"
+      ],
+      "hex": [
+        "#ab2439",
+        "#fdbf68",
+        "#b7c2a9",
+        "#c7d14f"
+      ]
+    },
+    {
+      "id": 312,
+      "colors": [
+        "Burnt Sienna",
+        "Yellow Orange",
+        "Artemesia Green",
+        "Helvetia Blue"
+      ],
+      "hex": [
+        "#ae5224",
+        "#f99d1b",
+        "#709390",
+        "#005b8d"
+      ]
+    },
+    {
+      "id": 313,
+      "colors": [
+        "Carmine",
+        "Yellow",
+        "Diamine Green",
+        "Black"
+      ],
+      "hex": [
+        "#cc1236",
+        "#fff200",
+        "#1a7444",
+        "#111314"
+      ]
+    },
+    {
+      "id": 314,
+      "colors": [
+        "Eosine Pink",
+        "Hay's Russet",
+        "Deep Lyons Blue",
+        "Dusky Madder Violet"
+      ],
+      "hex": [
+        "#f37f94",
+        "#793327",
+        "#1c4286",
+        "#4e1d4c"
+      ]
+    },
+    {
+      "id": 315,
+      "colors": [
+        "Grenadine Pink",
+        "Sulpher Yellow",
+        "Golden Yellow",
+        "Eupatorium Purple"
+      ],
+      "hex": [
+        "#f48067",
+        "#f5ecc2",
+        "#f3a257",
+        "#bf5892"
+      ]
+    },
+    {
+      "id": 316,
+      "colors": [
+        "Vandyke Red",
+        "Dull Viridian Green",
+        "Violet",
+        "Red Violet"
+      ],
+      "hex": [
+        "#82241f",
+        "#009465",
+        "#4f4086",
+        "#59256a"
+      ]
+    },
+    {
+      "id": 317,
+      "colors": [
+        "Light Pinkish Cinnamon",
+        "Ecru",
+        "Lemon Yellow",
+        "Turquoise Green"
+      ],
+      "hex": [
+        "#fcc79b",
+        "#c2ae93",
+        "#f8ed43",
+        "#b5decc"
+      ]
+    },
+    {
+      "id": 318,
+      "colors": [
+        "Light Brownish Olive",
+        "Blackish Olive",
+        "Dusky Green",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#806e4b",
+        "#42533e",
+        "#004f46",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 319,
+      "colors": [
+        "Raw Sienna",
+        "Apricot Yellow",
+        "Yellow Orange",
+        "Cossack Green"
+      ],
+      "hex": [
+        "#bb7125",
+        "#ffdd00",
+        "#f99d1b",
+        "#437742"
+      ]
+    },
+    {
+      "id": 320,
+      "colors": [
+        "Coral Red",
+        "Sulpher Yellow",
+        "Oil Green",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#f58e84",
+        "#f5ecc2",
+        "#819238",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 321,
+      "colors": [
+        "Light Brown Drab",
+        "Sulpher Yellow",
+        "Deep Slate Olive",
+        "Salvia Blue"
+      ],
+      "hex": [
+        "#b59392",
+        "#f5ecc2",
+        "#253122",
+        "#97acc8"
+      ]
+    },
+    {
+      "id": 322,
+      "colors": [
+        "Spectrum Red",
+        "Brick Red",
+        "Eupatorium Purple",
+        "Blue Violet"
+      ],
+      "hex": [
+        "#e31f26",
+        "#a84222",
+        "#bf5892",
+        "#6450a1"
+      ]
+    },
+    {
+      "id": 323,
+      "colors": [
+        "Cinnamon Buff",
+        "Citron Yellow",
+        "Madder Brown",
+        "Black"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#b2b73e",
+        "#762c19",
+        "#111314"
+      ]
+    },
+    {
+      "id": 324,
+      "colors": [
+        "Pompeian Red",
+        "Olympic Blue",
+        "Aconite Violet",
+        "Neutral Gray"
+      ],
+      "hex": [
+        "#ab2439",
+        "#5a82b3",
+        "#a36aa5",
+        "#b6bfc1"
+      ]
+    },
+    {
+      "id": 325,
+      "colors": [
+        "Eugenia Red | B",
+        "Naples Yellow",
+        "Yellow Ocher",
+        "Deep Slate Green"
+      ],
+      "hex": [
+        "#da525d",
+        "#fbe6a0",
+        "#e2b540",
+        "#112f2c"
+      ]
+    },
+    {
+      "id": 326,
+      "colors": [
+        "Sulpher Yellow",
+        "Peach Red",
+        "Yellow Green",
+        "Night Green"
+      ],
+      "hex": [
+        "#f5ecc2",
+        "#f15a30",
+        "#afd472",
+        "#87c540"
+      ]
+    },
+    {
+      "id": 327,
+      "colors": [
+        "Eosine Pink",
+        "Raw Sienna",
+        "Ecru",
+        "Grayish Lavender - B"
+      ],
+      "hex": [
+        "#f37f94",
+        "#bb7125",
+        "#c2ae93",
+        "#c0a9b3"
+      ]
+    },
+    {
+      "id": 328,
+      "colors": [
+        "Brick Red",
+        "Apricot Orange",
+        "Vandyke Brown",
+        "Light Porcelain Green"
+      ],
+      "hex": [
+        "#a84222",
+        "#f68c50",
+        "#4b3317",
+        "#00908a"
+      ]
+    },
+    {
+      "id": 329,
+      "colors": [
+        "Cream Yellow",
+        "Grayish Lavender - B",
+        "Cotinga Purple",
+        "Slate Color"
+      ],
+      "hex": [
+        "#fdbf68",
+        "#c0a9b3",
+        "#501345",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 330,
+      "colors": [
+        "Olive Buff",
+        "Nile Blue",
+        "Salvia Blue",
+        "Green Blue"
+      ],
+      "hex": [
+        "#c1c494",
+        "#bce4e5",
+        "#97acc8",
+        "#099197"
+      ]
+    },
+    {
+      "id": 331,
+      "colors": [
+        "Indian Lake",
+        "Dull Violet Black",
+        "Light Mauve",
+        "Violet"
+      ],
+      "hex": [
+        "#c53c69",
+        "#1e0e3f",
+        "#9a72aa",
+        "#4f4086"
+      ]
+    },
+    {
+      "id": 332,
+      "colors": [
+        "Coral Red",
+        "Scarlet",
+        "Deep Slate Olive",
+        "Dusky Green"
+      ],
+      "hex": [
+        "#f58e84",
+        "#cb2f43",
+        "#253122",
+        "#004f46"
+      ]
+    },
+    {
+      "id": 333,
+      "colors": [
+        "Burnt Sienna",
+        "Lemon Yellow",
+        "Cobalt Green",
+        "Blue"
+      ],
+      "hex": [
+        "#ae5224",
+        "#f8ed43",
+        "#96d1aa",
+        "#006eb8"
+      ]
+    },
+    {
+      "id": 334,
+      "colors": [
+        "Seashell Pink",
+        "Olive",
+        "Yellow Green",
+        "Antwarp Blue"
+      ],
+      "hex": [
+        "#fdd4bd",
+        "#837e31",
+        "#afd472",
+        "#007190"
+      ]
+    },
+    {
+      "id": 335,
+      "colors": [
+        "Vandyke Red",
+        "Yellow Orange",
+        "Violet",
+        "Slate Color"
+      ],
+      "hex": [
+        "#82241f",
+        "#f99d1b",
+        "#4f4086",
+        "#34454c"
+      ]
+    },
+    {
+      "id": 336,
+      "colors": [
+        "Eosine Pink",
+        "Hay's Russet",
+        "Pale Lemon Yellow",
+        "Blackish Olive"
+      ],
+      "hex": [
+        "#f37f94",
+        "#793327",
+        "#ffefae",
+        "#42533e"
+      ]
+    },
+    {
+      "id": 337,
+      "colors": [
+        "Vistoris Lake",
+        "Laelia Pink",
+        "Violet Carmine",
+        "Black"
+      ],
+      "hex": [
+        "#6d4145",
+        "#ca92a8",
+        "#713b4c",
+        "#111314"
+      ]
+    },
+    {
+      "id": 338,
+      "colors": [
+        "Carmine Red",
+        "Orange Yellow",
+        "Dusky Green",
+        "Grayish Lavender - B"
+      ],
+      "hex": [
+        "#a62c37",
+        "#fcb315",
+        "#004f46",
+        "#c0a9b3"
+      ]
+    },
+    {
+      "id": 339,
+      "colors": [
+        "Ochraceous Salmon",
+        "English Red",
+        "Light Glaucous Blue",
+        "Violet Blue"
+      ],
+      "hex": [
+        "#d8a37b",
+        "#d96629",
+        "#a5c8d1",
+        "#40456a"
+      ]
+    },
+    {
+      "id": 340,
+      "colors": [
+        "Peach Red",
+        "Sea Green",
+        "Neutral Gray",
+        "Black"
+      ],
+      "hex": [
+        "#f15a30",
+        "#00b49b",
+        "#b6bfc1",
+        "#111314"
+      ]
+    },
+    {
+      "id": 341,
+      "colors": [
+        "Grenadine Pink",
+        "Cossack Green",
+        "Deep Slate Olive",
+        "Light Glaucous Blue"
+      ],
+      "hex": [
+        "#f48067",
+        "#437742",
+        "#253122",
+        "#a5c8d1"
+      ]
+    },
+    {
+      "id": 342,
+      "colors": [
+        "Corinthian Pink",
+        "Cream Yellow",
+        "Orange Citrine",
+        "Deep Slate Olive"
+      ],
+      "hex": [
+        "#f8b6ba",
+        "#fdbf68",
+        "#986f2d",
+        "#253122"
+      ]
+    },
+    {
+      "id": 343,
+      "colors": [
+        "Burnt Sienna",
+        "Ivory Buff",
+        "Deep Grayish Olive",
+        "Vandar Poel's Blue"
+      ],
+      "hex": [
+        "#ae5224",
+        "#ebd3a2",
+        "#635a3a",
+        "#064f6e"
+      ]
+    },
+    {
+      "id": 344,
+      "colors": [
+        "Cinnamon Buff",
+        "Deep Lyons Blue",
+        "Aconite Violet",
+        "Black"
+      ],
+      "hex": [
+        "#fdc57e",
+        "#1c4286",
+        "#a36aa5",
+        "#111314"
+      ]
+    },
+    {
+      "id": 345,
+      "colors": [
+        "Hay's Russet",
+        "Nile Blue",
+        "Venice Green",
+        "Blue Violet"
+      ],
+      "hex": [
+        "#793327",
+        "#bce4e5",
+        "#62c6bf",
+        "#6450a1"
+      ]
+    },
+    {
+      "id": 346,
+      "colors": [
+        "Rosolanc Purple",
+        "Turquoise Green",
+        "Light Green Yellow",
+        "Andover Green"
+      ],
+      "hex": [
+        "#b73f74",
+        "#b5decc",
+        "#c7d14f",
+        "#6d7e77"
+      ]
+    },
+    {
+      "id": 347,
+      "colors": [
+        "Olive Yellow",
+        "Sea Green",
+        "Helvetia Blue",
+        "Lilac"
+      ],
+      "hex": [
+        "#a6a159",
+        "#00b49b",
+        "#005b8d",
+        "#b984af"
+      ]
+    },
+    {
+      "id": 348,
+      "colors": [
+        "Olive Buff",
+        "Cossack Green",
+        "Deep Slate Olive",
+        "Cotinga Purple"
+      ],
+      "hex": [
+        "#c1c494",
+        "#437742",
+        "#253122",
+        "#501345"
+      ]
+    }
+  ]
+}
