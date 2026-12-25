@@ -1,79 +1,76 @@
-// IN BETWEEN: timeline, motion blur, transition labels, sound-effect cues.
+// IN BETWEEN v3: picture cut to the approved gravity track (138.46 BPM, 26 frames a beat, 104 a bar).
+// Drops land at 10.400 s (frame 624) and 27.733 s (frame 1664); one beat of hang before each.
 import { shutterSamples } from './motion-kit.mjs';
-import { W, H, CX, CY, C, E, P, sp, buf, rise, probeGlyph, clamp, measure } from './lib.js';
-import { ctxData, hook, sceneEvery, sceneCarousel, whipPan, sceneBecome, palette, sceneNext, implode, counter, ACC } from './scenes_a.js';
-import { wall, mosaicReveal, flip, rippleReveal, glitch, still, rowsScene, endTitle, loop } from './scenes_b.js';
+import { W, C, E, P, buf, rise, probeGlyph, measure } from './lib.js';
+import { ctxData, hook, sceneEvery, counter } from './scenes_a.js';
+import { smolder, icon, SMOLDER_BLUR, ICON_BLUR } from './scenes_smolder.js';
+import { words, WORDS_BLUR } from './scenes_words.js';
+import { phone, desktop, PHONE_BLUR, DESKTOP_BLUR } from './scenes_devices.js';
+import { BEAT, fallingSquare, impactRing, coinBreak, cogito, engraved, outro } from './scenes_c.js';
 
-export const DUR = 33.5;
+const F = (n) => n / 60;
+ctxData.footScale = BEAT / 0.25; // hook footage plays at its own speed while the shots stretch to a beat
+export const DUR = F(2305); // the track with its tail, 38.42 s
+
+// [global start, global end, draw(ctx, local), local start, speed k, blur list in local time]
+const SEGS = [
+  [0, F(104), (c, t) => { const s = Math.min(3, Math.floor(t / BEAT)); hook(c, s * 0.25 + (t - s * BEAT) * (0.25 / BEAT)); }, 0, 1, []],
+  [F(104), F(208), (c, t) => sceneEvery(c, t), 1.0, 1.85 / F(104), []],
+  [F(208), F(598), (c, t) => smolder(c, t), 0, 6 / F(390), SMOLDER_BLUR],
+  [F(598), F(624), (c) => { c.fillStyle = C.K; c.fillRect(0, 0, 1920, 1080); }, 0, 1, []], // the hang
+  [F(624), F(832), (c, t) => icon(c, t), 0, 4 / F(208), ICON_BLUR],
+  [F(832), F(1144), (c, t) => phone(c, t), 0.12, 5.88 / F(312), PHONE_BLUR],
+  [F(1144), F(1352), (c, t) => words(c, t), 0, 4 / F(208), WORDS_BLUR],
+  [F(1352), F(1456), (c, t) => counter(c, t), 11.6, 3.0 / F(104), []],
+  [F(1456), F(1664), (c, t) => coinBreak(c, t), 0, 1, [[0.01, 2.87, 6]]],
+  [F(1664), F(1768), (c, t) => cogito(c, t), 0, 1, [[0.1, 1.0, 6]]],
+  [F(1768), F(1872), (c, t) => engraved(c, t), 0, 1, []],
+  [F(1872), F(2080), (c, t) => desktop(c, t), 0, 4 / F(208), DESKTOP_BLUR],
+  [F(2080), DUR + 1, (c, t) => outro(c, t), 0, 1, [[0.02, 2.2, 6]]],
+];
+const segAt = (t) => SEGS.find((s) => t >= s[0] && t < s[1]) || SEGS[SEGS.length - 1];
 
 function film(ctx, t) {
-  if (t < 1.0) return hook(ctx, t);
-  if (t < 3.25) return sceneEvery(ctx, t);
-  if (t < 4.75) return sceneCarousel(ctx, t);
-  if (t < 5.4) return whipPan(ctx, t);
-  if (t < 7.0) return sceneBecome(ctx, t);
-  if (t < 9.12) return palette(ctx, t, t < 7.9 ? sceneBecome : sceneNext);
-  if (t < 11.15) return sceneNext(ctx, t);
-  if (t < 11.6) return implode(ctx, t);
-  if (t < 14.65) return counter(ctx, t);
-  if (t < 15.45) return mosaicReveal(ctx, t, counter, ACC);
-  if (t < 18.6) {
-    wall(ctx, t);
-    if (t >= 18.2) { const z = 72 * sp('snap', t - 18.2); ctx.fillStyle = C.R; ctx.fillRect(CX - z / 2, CY - z / 2, z, z); }
-    return;
-  }
-  if (t < 21.2) return flip(ctx, t);
-  if (t < 22.55) return rippleReveal(ctx, t);
-  if (t < 23.45 + 2 / 60) return glitch(ctx, t);
-  if (t < 24.8) return still(ctx, t);
-  if (t < 27.75) return rowsScene(ctx, t);
-  if (t < 31.85) return endTitle(ctx, t);
-  return loop(ctx, t);
+  const s = segAt(t);
+  s[2](ctx, s[3] + (t - s[0]) * s[4]);
+  if (t >= F(520) && t < F(624)) fallingSquare(ctx, t - F(520)); // falls on the falling tone, hangs in the silence
+  if (t >= F(624) && t < F(624) + 0.6) impactRing(ctx, t - F(624));
 }
 
-// ---------- transition labels (top-right, inside graphics safe) ----------
+// ---------- labels: small mono name of each element, top-right on a dark pill ----------
 const LABELS = [
-  [1.35, 'MASKED RISE'], [2.85, 'HEADLINE TO HEADER HAND-OFF'], [3.7, 'WHIP SLIDE + MOTION BLUR'],
-  [4.75, 'WHIP PAN'], [6.0, 'CROSS-DISSOLVE + PUNCH-IN'], [7.05, 'DIAGONAL BAND WIPE'], [8.5, 'SLIDE-OFF WIPE'],
-  [10.55, 'ZOOM-THROUGH'], [11.15, 'IMPLODE INTO ACCENT'], [11.75, 'COUNTER SWAP + GRID SPLIT'],
-  [14.65, 'RIPPLE TO MOSAIC REVEAL'], [15.5, 'STEPPED WALL SCROLL'], [16.4, 'TYPE-ON'], [18.0, 'SCATTER DISSOLVE'],
-  [18.97, 'RADIAL FILL + 3D CARD FLIP'], [20.7, 'CARD TO FIELD'],
-  [21.3, 'RIPPLE + CIRCLE REVEAL'], [22.55, 'GLITCH SLICE'], [23.45, 'INVERT CUT'], [24.3, 'DEFOCUS + DISSOLVE'],
-  [24.95, 'SQUARE MASK REVEAL'], [25.7, 'PARALLAX ROWS'], [27.0, 'PULL-BACK HAND-OFF'], [32.3, 'LOOP MATCH CUT'],
+  [F(104) + 0.1, 'MASKED RISE'], [3.9, 'SMOLDER'], [F(520), 'FALL + HANG'], [10.45, 'ICON MORPH'], [11.27, 'METAL LIGHT TRACE'],
+  [13.9, 'PHONE SHOWCASE'], [14.7, 'BLUE RIPPLE'], [15.8, '3D TURN'], [17.0, 'WATCH JOINS'],
+  [19.1, 'SILK'], [19.9, '3D-SHIFTED WORDS'], [22.55, 'COUNTER + GRID SPLIT'], [24.3, 'COIN BOUNCE'], [26.6, 'CIRCULAR TEXT'],
+  [27.76, 'COGITO EDITORIAL'], [29.5, 'ENGRAVED LINES'], [31.25, 'FLOATING DESKTOP'], [32.0, 'CURSOR + CLICK'], [32.7, 'WINDOW CUTS'],
 ];
-const QUIET = [[27.62, 32.3], [33.3, 99]]; // no labels on the end title and the final hold
-// ink by what sits under the top-right corner at time t
-const INK = [[0, C.W], [4.95, C.K], [7.22, C.K], [8.75, C.W], [11.25, C.K], [15.15, C.W], [18.97, C.K], [21.95, C.W],
-  [23.45, C.K], [24.66, C.W], [32.3, C.K]];
-const PILL = [[14.95, 18.6], [24.95, 27.7]]; // busy backgrounds: dark pill behind the label
-const inkAt = (t) => { let c = C.W; for (const [t0, col] of INK) if (t >= t0) c = col; return c; };
-const inWin = (t, wins) => wins.some(([a, b]) => t >= a && t < b);
+const QUIET = [F(598), F(1638)];
 function hud(ctx, t) {
+  if (t >= F(2080)) return;
   for (let i = 0; i < LABELS.length; i++) {
     const [t0, name] = LABELS[i];
-    const next = i + 1 < LABELS.length ? LABELS[i + 1][0] : 99;
-    const quiet = QUIET.find(([a]) => a > t0)[0];
-    const ex = Math.min(t0 + 1.3, next - 0.24, quiet - 0.24);
-    if (t < t0 || t > ex + 0.3 || inWin(t, QUIET)) continue;
-    const pill = inWin(t0 + 0.01, PILL), ink = pill ? C.W : inkAt(t), x = W - 96, y = 54 + 30;
-    if (pill) {
-      const k = E.o(P(t, t0, 0.3)) * (1 - E.o(P(t, ex, 0.2)));
-      ctx.save(); ctx.globalAlpha = 0.92 * k; ctx.fillStyle = C.K;
-      const w = measure(ctx, name, 'mono', 20) + 40;
-      ctx.beginPath(); ctx.roundRect(x - w + 20, y - 30, w, 72, 12); ctx.fill(); ctx.restore();
-    }
+    const next = i + 1 < LABELS.length ? LABELS[i + 1][0] : F(2080);
+    const quiet = QUIET.find((q) => q > t0) ?? 99;
+    const ex = Math.min(t0 + 1.3, next - 0.24, quiet - 0.25); // labels are gone before each silence
+    if (t < t0 || t > ex + 0.3) continue;
+    const x = W - 96, y = 54 + 30;
+    const k = E.o(P(t, t0, 0.3)) * (1 - E.o(P(t, ex, 0.2)));
+    ctx.save(); ctx.globalAlpha = 0.85 * k; ctx.fillStyle = C.K;
+    const w = measure(ctx, name, 'mono', 20) + 40;
+    ctx.beginPath(); ctx.roundRect(x - w + 20, y - 30, w, 72, 12); ctx.fill(); ctx.restore();
     const o = { dur: 0.35, stag: 0.008, align: 'right', exit: ex, exitDur: 0.2, exitStag: 0.003, exitEase: E.o };
-    rise(ctx, name, x, y, 20, 'mono', ink, t, t0, o);
-    rise(ctx, String(i + 1).padStart(2, '0'), x, y + 30, 20, 'mono', ink, t, t0 + 0.05, { ...o, alpha: 0.5 });
+    rise(ctx, name, x, y, 20, 'mono', C.W, t, t0, o);
+    rise(ctx, String(i + 1).padStart(2, '0'), x, y + 30, 20, 'mono', C.Y, t, t0 + 0.05, o);
   }
 }
 
-// ---------- motion blur: 180-degree shutter only during fast moves ----------
-const BLUR = [[2.85, 3.25, 8], [3.25, 3.62, 10], [3.78, 4.04, 10], [4.24, 4.5, 10], [4.75, 5.2, 12], [7.05, 7.6, 16],
-  [8.5, 9.12, 16], [10.7, 11.13, 12], [11.15, 11.57, 10], [15.5, 15.72, 10], [16.0, 16.22, 10], [16.5, 16.72, 10],
-  [17.0, 17.22, 10], [17.5, 17.72, 10], [18.05, 18.56, 8], [20.7, 21.2, 10], [27.35, 27.75, 10], [31.95, 32.3, 8], [32.3, 32.85, 12]];
-const samplesAt = (t) => { for (const [a, b, n] of BLUR) if (t >= a && t < b) return n; return 1; };
-
+// ---------- motion blur: 180-degree shutter where the scene asks for it ----------
+function samplesAt(t) {
+  const s = segAt(t), lt = s[3] + (t - s[0]) * s[4];
+  for (const [a, b, n] of s[5]) if (lt >= a && lt < b) return n;
+  if (t >= F(520) && t < F(598)) return 6; // the falling square
+  return 1;
+}
 function draw(ctx, t) { film(ctx, t); hud(ctx, t); }
 
 /** Draw frame t into ctx (2D context of a 1920x1080 canvas). */
@@ -88,27 +85,26 @@ export function renderFrame(ctx, t) {
   ctx.drawImage(acc.c, 0, 0);
 }
 
-// ---------- sound-effect cues (no audio rendered; Meghana supplies sources) ----------
+// ---------- picture map against the music (the sound is the approved track) ----------
 export const CUES = [
-  [0.0, 'impact', 'opening hit on CUT (same frame as the last, so it loops)'], [0.25, 'cut hit', 'jump cut'], [0.5, 'cut hit', 'punch-in'], [0.75, 'cut hit', 'pull-out'],
-  [1.0, 'pop', 'accent square lands'], [1.5, 'soft riser', 'Every frame rises'], [2.2, 'tick', 'underline'],
-  [2.85, 'whoosh short', 'headline flies to header'], [3.25, 'whoosh', 'carousel whips in'], [3.78, 'whoosh short', 'carousel step'],
-  [4.24, 'whoosh short', 'carousel step'], [4.75, 'whoosh big', 'whip pan'], [4.98, 'thud', 'pan lands'],
-  [6.0, 'snap', 'dissolve to become'], [7.0, 'swish x4', 'colour bands, one per band 70 ms apart'], [7.72, 'ticks', 'labels'],
-  [8.5, 'swish x4', 'bands slide off'], [9.0, 'soft riser', 'the next'], [9.25, 'hit', 'one.'],
-  [10.55, 'riser to whoosh', 'zoom-through'], [11.13, 'impact', 'red fills frame'], [11.15, 'reverse whoosh', 'implode'],
-  [11.57, 'pop', 'accent lands'], [11.75, 'click', 'counter 2'], [12.25, 'click', '4'], [12.75, 'click', '16'], [13.25, 'click', '64'],
-  [13.75, 'click', '256'], [14.25, 'click + bass', '514'], [14.65, 'water ripple / shimmer', 'mosaic reveal'],
-  [15.5, 'whoosh short', 'wall step'], [16.0, 'whoosh short', 'wall step'], [16.5, 'whoosh short', 'wall step'],
-  [17.0, 'whoosh short', 'wall step'], [17.5, 'whoosh short', 'wall step'], [15.78, 'typing', 'caption types on (about 1.8 s)'],
-  [18.0, 'scatter / paper flurry', 'tiles fly out'], [18.2, 'pop', 'square'], [18.6, 'swell', 'card grows, white bloom'],
-  [19.2, 'card flip', 'flip 1'], [20.15, 'card flip', 'flip 2'], [20.7, 'whoosh', 'card fills frame'],
-  [21.15, 'water drop', 'dot drops'], [21.55, 'deep whoosh', 'circle opens'], [21.75, 'hit', 'Nothing'],
-  [22.55, 'glitch burst', '0.2 s'], [23.45, 'hard snap', 'invert cut'], [23.48, 'silence', 'still. holds (leave it dry)'],
-  [24.3, 'tape stop / low pass', 'defocus'], [24.8, 'whoosh', 'square opens'], [24.95, 'swish x6', 'rows slide in'],
-  [27.35, 'reverse whoosh', 'pull-back'], [27.75, 'pop', 'square'], [28.0, 'hit', 'IN'], [28.15, 'shimmer', 'between'],
-  [31.1, 'swish', 'title exits'], [31.85, 'riser', 'colour fill'], [32.3, 'reverse whoosh', 'pull-out of the U'], [33.0, 'impact', 'CUT lands, loop'],
-].sort((a, b) => a[0] - b[0]);
+  [0, 'intro bar 1', 'hook: CUT / song-finder / U / ninja-card, one shot per beat'],
+  [F(104), 'intro bar 2', 'accent square lands, Every frame rises'],
+  [F(208), 'build bars 3-6', 'SMOLDER: smoke, arcs strike, chrome word'],
+  [F(520), 'fall start', 'blue square falls from the top, accelerating with the falling tone'],
+  [F(598), 'silence (1 beat)', 'square hangs dead still in black'],
+  [F(624), 'DROP 1 impact', 'square slams, ring bursts, morphs into the app icon'],
+  [11.27, 'drop 1', 'metal light trace runs round the icon mark'],
+  [F(832), 'drop 1 bar 9', 'icon fills the frame: it is the phone screen, pull back to the phone on the blue ripple'],
+  [F(1144), 'drop 1 bar 12', '3D-shifted words "wants to become" on silk'],
+  [F(1352), 'drop 1 bar 14', 'counter 2 to 514 with the splitting grid'],
+  [F(1456), 'break', 'coin bounces on every bouncing-ball hit (f1456, 1508, 1545, 1572, 1592, 1606, 1616, 1623, 1628)'],
+  [26.6, 'break', 'circular text rings the resting coin'],
+  [F(1638), 'silence (1 beat)', 'everything freezes, ring text stops'],
+  [F(1664), 'DROP 2 impact', 'Cogito editorial on cream: giant type lands, layers drop per eighth note'],
+  [F(1768), 'drop 2 bar 18', 'engraved metal lines draw the architecture, light grazes across'],
+  [F(1872), 'drop 2 bars 19-20', 'floating desktop on silk, cursor clicks, window cuts, collapses to a coin'],
+  [F(2080), 'outro', 'coin drops and bounces on each water drop (f2098, 2137, 2164, 2182, 2194, 2202, 2208, 2212), ripples, end title'],
+];
 
 /** Call once fonts are registered: thumbs = 42 loaded images. */
 export function setup(thumbs, footage) {

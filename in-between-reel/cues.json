@@ -2,355 +2,103 @@
  {
   "t": 0,
   "frame": 0,
-  "sound": "impact",
-  "what": "opening hit on CUT (same frame as the last, so it loops)"
+  "sound": "intro bar 1",
+  "what": "hook: CUT / song-finder / U / ninja-card, one shot per beat"
  },
  {
-  "t": 0.25,
-  "frame": 15,
-  "sound": "cut hit",
-  "what": "jump cut"
+  "t": 1.7333333333333334,
+  "frame": 104,
+  "sound": "intro bar 2",
+  "what": "accent square lands, Every frame rises"
  },
  {
-  "t": 0.5,
-  "frame": 30,
-  "sound": "cut hit",
-  "what": "punch-in"
+  "t": 3.466666666666667,
+  "frame": 208,
+  "sound": "build bars 3-6",
+  "what": "SMOLDER: smoke, arcs strike, chrome word"
  },
  {
-  "t": 0.75,
-  "frame": 45,
-  "sound": "cut hit",
-  "what": "pull-out"
+  "t": 8.666666666666666,
+  "frame": 520,
+  "sound": "fall start",
+  "what": "blue square falls from the top, accelerating with the falling tone"
  },
  {
-  "t": 1,
-  "frame": 60,
-  "sound": "pop",
-  "what": "accent square lands"
+  "t": 9.966666666666667,
+  "frame": 598,
+  "sound": "silence (1 beat)",
+  "what": "square hangs dead still in black"
  },
  {
-  "t": 1.5,
-  "frame": 90,
-  "sound": "soft riser",
-  "what": "Every frame rises"
+  "t": 10.4,
+  "frame": 624,
+  "sound": "DROP 1 impact",
+  "what": "square slams, ring bursts, morphs into the app icon"
  },
  {
-  "t": 2.2,
-  "frame": 132,
-  "sound": "tick",
-  "what": "underline"
+  "t": 11.27,
+  "frame": 676,
+  "sound": "drop 1",
+  "what": "metal light trace runs round the icon mark"
  },
  {
-  "t": 2.85,
-  "frame": 171,
-  "sound": "whoosh short",
-  "what": "headline flies to header"
+  "t": 13.866666666666667,
+  "frame": 832,
+  "sound": "drop 1 bar 9",
+  "what": "icon fills the frame: it is the phone screen, pull back to the phone on the blue ripple"
  },
  {
-  "t": 3.25,
-  "frame": 195,
-  "sound": "whoosh",
-  "what": "carousel whips in"
+  "t": 19.066666666666666,
+  "frame": 1144,
+  "sound": "drop 1 bar 12",
+  "what": "3D-shifted words \"wants to become\" on silk"
  },
  {
-  "t": 3.78,
-  "frame": 227,
-  "sound": "whoosh short",
-  "what": "carousel step"
+  "t": 22.533333333333335,
+  "frame": 1352,
+  "sound": "drop 1 bar 14",
+  "what": "counter 2 to 514 with the splitting grid"
  },
  {
-  "t": 4.24,
-  "frame": 254,
-  "sound": "whoosh short",
-  "what": "carousel step"
+  "t": 24.266666666666666,
+  "frame": 1456,
+  "sound": "break",
+  "what": "coin bounces on every bouncing-ball hit (f1456, 1508, 1545, 1572, 1592, 1606, 1616, 1623, 1628)"
  },
  {
-  "t": 4.75,
-  "frame": 285,
-  "sound": "whoosh big",
-  "what": "whip pan"
+  "t": 26.6,
+  "frame": 1596,
+  "sound": "break",
+  "what": "circular text rings the resting coin"
  },
  {
-  "t": 4.98,
-  "frame": 299,
-  "sound": "thud",
-  "what": "pan lands"
+  "t": 27.3,
+  "frame": 1638,
+  "sound": "silence (1 beat)",
+  "what": "everything freezes, ring text stops"
  },
  {
-  "t": 6,
-  "frame": 360,
-  "sound": "snap",
-  "what": "dissolve to become"
+  "t": 27.733333333333334,
+  "frame": 1664,
+  "sound": "DROP 2 impact",
+  "what": "Cogito editorial on cream: giant type lands, layers drop per eighth note"
  },
  {
-  "t": 7,
-  "frame": 420,
-  "sound": "swish x4",
-  "what": "colour bands, one per band 70 ms apart"
+  "t": 29.466666666666665,
+  "frame": 1768,
+  "sound": "drop 2 bar 18",
+  "what": "engraved metal lines draw the architecture, light grazes across"
  },
  {
-  "t": 7.72,
-  "frame": 463,
-  "sound": "ticks",
-  "what": "labels"
+  "t": 31.2,
+  "frame": 1872,
+  "sound": "drop 2 bars 19-20",
+  "what": "floating desktop on silk, cursor clicks, window cuts, collapses to a coin"
  },
  {
-  "t": 8.5,
-  "frame": 510,
-  "sound": "swish x4",
-  "what": "bands slide off"
- },
- {
-  "t": 9,
-  "frame": 540,
-  "sound": "soft riser",
-  "what": "the next"
- },
- {
-  "t": 9.25,
-  "frame": 555,
-  "sound": "hit",
-  "what": "one."
- },
- {
-  "t": 10.55,
-  "frame": 633,
-  "sound": "riser to whoosh",
-  "what": "zoom-through"
- },
- {
-  "t": 11.13,
-  "frame": 668,
-  "sound": "impact",
-  "what": "red fills frame"
- },
- {
-  "t": 11.15,
-  "frame": 669,
-  "sound": "reverse whoosh",
-  "what": "implode"
- },
- {
-  "t": 11.57,
-  "frame": 694,
-  "sound": "pop",
-  "what": "accent lands"
- },
- {
-  "t": 11.75,
-  "frame": 705,
-  "sound": "click",
-  "what": "counter 2"
- },
- {
-  "t": 12.25,
-  "frame": 735,
-  "sound": "click",
-  "what": "4"
- },
- {
-  "t": 12.75,
-  "frame": 765,
-  "sound": "click",
-  "what": "16"
- },
- {
-  "t": 13.25,
-  "frame": 795,
-  "sound": "click",
-  "what": "64"
- },
- {
-  "t": 13.75,
-  "frame": 825,
-  "sound": "click",
-  "what": "256"
- },
- {
-  "t": 14.25,
-  "frame": 855,
-  "sound": "click + bass",
-  "what": "514"
- },
- {
-  "t": 14.65,
-  "frame": 879,
-  "sound": "water ripple / shimmer",
-  "what": "mosaic reveal"
- },
- {
-  "t": 15.5,
-  "frame": 930,
-  "sound": "whoosh short",
-  "what": "wall step"
- },
- {
-  "t": 15.78,
-  "frame": 947,
-  "sound": "typing",
-  "what": "caption types on (about 1.8 s)"
- },
- {
-  "t": 16,
-  "frame": 960,
-  "sound": "whoosh short",
-  "what": "wall step"
- },
- {
-  "t": 16.5,
-  "frame": 990,
-  "sound": "whoosh short",
-  "what": "wall step"
- },
- {
-  "t": 17,
-  "frame": 1020,
-  "sound": "whoosh short",
-  "what": "wall step"
- },
- {
-  "t": 17.5,
-  "frame": 1050,
-  "sound": "whoosh short",
-  "what": "wall step"
- },
- {
-  "t": 18,
-  "frame": 1080,
-  "sound": "scatter / paper flurry",
-  "what": "tiles fly out"
- },
- {
-  "t": 18.2,
-  "frame": 1092,
-  "sound": "pop",
-  "what": "square"
- },
- {
-  "t": 18.6,
-  "frame": 1116,
-  "sound": "swell",
-  "what": "card grows, white bloom"
- },
- {
-  "t": 19.2,
-  "frame": 1152,
-  "sound": "card flip",
-  "what": "flip 1"
- },
- {
-  "t": 20.15,
-  "frame": 1209,
-  "sound": "card flip",
-  "what": "flip 2"
- },
- {
-  "t": 20.7,
-  "frame": 1242,
-  "sound": "whoosh",
-  "what": "card fills frame"
- },
- {
-  "t": 21.15,
-  "frame": 1269,
-  "sound": "water drop",
-  "what": "dot drops"
- },
- {
-  "t": 21.55,
-  "frame": 1293,
-  "sound": "deep whoosh",
-  "what": "circle opens"
- },
- {
-  "t": 21.75,
-  "frame": 1305,
-  "sound": "hit",
-  "what": "Nothing"
- },
- {
-  "t": 22.55,
-  "frame": 1353,
-  "sound": "glitch burst",
-  "what": "0.2 s"
- },
- {
-  "t": 23.45,
-  "frame": 1407,
-  "sound": "hard snap",
-  "what": "invert cut"
- },
- {
-  "t": 23.48,
-  "frame": 1409,
-  "sound": "silence",
-  "what": "still. holds (leave it dry)"
- },
- {
-  "t": 24.3,
-  "frame": 1458,
-  "sound": "tape stop / low pass",
-  "what": "defocus"
- },
- {
-  "t": 24.8,
-  "frame": 1488,
-  "sound": "whoosh",
-  "what": "square opens"
- },
- {
-  "t": 24.95,
-  "frame": 1497,
-  "sound": "swish x6",
-  "what": "rows slide in"
- },
- {
-  "t": 27.35,
-  "frame": 1641,
-  "sound": "reverse whoosh",
-  "what": "pull-back"
- },
- {
-  "t": 27.75,
-  "frame": 1665,
-  "sound": "pop",
-  "what": "square"
- },
- {
-  "t": 28,
-  "frame": 1680,
-  "sound": "hit",
-  "what": "IN"
- },
- {
-  "t": 28.15,
-  "frame": 1689,
-  "sound": "shimmer",
-  "what": "between"
- },
- {
-  "t": 31.1,
-  "frame": 1866,
-  "sound": "swish",
-  "what": "title exits"
- },
- {
-  "t": 31.85,
-  "frame": 1911,
-  "sound": "riser",
-  "what": "colour fill"
- },
- {
-  "t": 32.3,
-  "frame": 1938,
-  "sound": "reverse whoosh",
-  "what": "pull-out of the U"
- },
- {
-  "t": 33,
-  "frame": 1980,
-  "sound": "impact",
-  "what": "CUT lands, loop"
+  "t": 34.666666666666664,
+  "frame": 2080,
+  "sound": "outro",
+  "what": "coin drops and bounces on each water drop (f2098, 2137, 2164, 2182, 2194, 2202, 2208, 2212), ripples, end title"
  }
 ]

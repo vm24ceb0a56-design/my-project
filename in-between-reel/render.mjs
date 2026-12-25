@@ -11,7 +11,8 @@ import { spawn } from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const req = createRequire(join(process.env.NAPI_CANVAS_DIR || here, 'x.js'));
-const { createCanvas, loadImage, GlobalFonts, Image } = req('@napi-rs/canvas');
+const { createCanvas, loadImage, GlobalFonts, Image, Path2D } = req('@napi-rs/canvas');
+globalThis.Path2D ??= Path2D; // scenes build Path2D shapes, as in the browser
 GlobalFonts.registerFromPath(join(here, 'fonts/ArchivoBlack.ttf'), 'Archivo');
 GlobalFonts.registerFromPath(join(here, 'fonts/InstrumentSerif-Italic.ttf'), 'ISerif');
 GlobalFonts.registerFromPath(join(here, 'fonts/JetBrainsMono.ttf'), 'Mono');
@@ -46,9 +47,9 @@ if (mode === 'stills') {
 } else if (mode === 'cues') {
   writeFileSync(join(here, 'cues.json'), JSON.stringify(CUES.map(([t, sound, what]) => ({ t, frame: Math.round(t * FPS), sound, what })), null, 1) + '\n');
   const tc = (t) => { const f = Math.round(t * FPS); return `00:${String(Math.floor(f / FPS)).padStart(2, '0')}:${String(f % FPS).padStart(2, '0')}`; };
-  const md = ['# Sound-effect timing sheet: IN BETWEEN', '',
-    `Picture: 1920x1080, 60 fps, ${DUR} s, no audio. Timecode is 00:seconds:frames at 60 fps. Put each sound's attack on the frame shown.`, '',
-    '| Time (s) | Timecode | Frame | Sound | What happens on screen |', '|---|---|---|---|---|',
+  const md = ['# Picture map: IN BETWEEN v3, cut to the approved gravity track', '',
+    `Picture: 1920x1080, 60 fps, ${DUR.toFixed(3)} s (2305 frames), cut to in-between-theme-v4-gravity (138.46 BPM, 26 frames a beat, 104 a bar). Timecode is 00:seconds:frames at 60 fps.`, '',
+    '| Time (s) | Timecode | Frame | Music | What happens on screen |', '|---|---|---|---|---|',
     ...CUES.map(([t, s, w]) => `| ${t.toFixed(2)} | ${tc(t)} | ${Math.round(t * FPS)} | ${s} | ${w} |`)].join('\n');
   writeFileSync(join(here, 'SFX-TIMING.md'), md + '\n');
 } else if (mode === 'chunk') {

@@ -23,6 +23,12 @@ imitating other brands.
 - `renders/frames/<scene>/`: every rendered frame (2010) as JPG q88, one folder per scene.
 - `SFX-TIMING.md` and `cues.json`: where each sound effect lands (time, timecode, frame).
 
+## v3 (Dec 25)
+Cut to the approved gravity track; see STORYBOARD.md (frame table), BUILD-SPEC.md (rules and element
+inventory) and SFX-TIMING.md (picture map against the music). Scene modules: scenes_smolder.js, scenes_words.js,
+scenes_devices.js (built by parallel builders), scenes_c.js; main.js holds the timeline (SEGS). v2 timeline is
+main_v2.js. Preview with the track: renders/in-between-with-track.mp4.
+
 ## Status
 See the checklist at the bottom; it is updated as work lands.
 

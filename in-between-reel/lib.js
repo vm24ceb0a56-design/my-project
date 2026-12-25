@@ -10,7 +10,7 @@ export const SAFE = { x: 96, y: 54, sub: 920 }; // EBU graphics safe; keep key t
 // Tone of the reels: near-black and white with the electric blue of the blue square film (#2748F5),
 // supported by Royal Sapphire from the glow-palettes house colours. Keys keep their roles:
 // K ground, W paper, R accent (clip blue), Y highlight (Sapphire 5), S deep (Sapphire 2).
-export const C = { K: '#0b0b0d', W: '#ffffff', R: '#2748f5', Y: '#7db2ff', S: '#0d2c8e', P: '#e6f0ff' };
+export const C = { K: '#0b0b0d', W: '#ffffff', R: '#2748f5', Y: '#7db2ff', S: '#0d2c8e', P: '#e6f0ff', CR: '#efe9dc' };
 export const RGB = { K: [11, 11, 13], W: [255, 255, 255], R: [39, 72, 245], Y: [125, 178, 255], S: [13, 44, 142], P: [230, 240, 255] };
 export const rgbStr = (a) => `rgb(${a[0]},${a[1]},${a[2]})`;
 

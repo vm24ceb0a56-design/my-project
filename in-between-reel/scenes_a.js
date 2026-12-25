@@ -22,7 +22,7 @@ export function hook(ctx, t) {
   // rhythmic montage: footage from the song-finder and ninja-card films between the type cuts
   if (shot === 1 || shot === 3) {
     bg(ctx, C.K); zoomAt(ctx, CX, CY, shot === 1 ? push : 1.04 - 0.04 * (lt / 0.25));
-    const im = clip(shot === 1 ? 'hookA' : 'hookB', lt); if (im) ctx.drawImage(im, 0, 0, W, H);
+    const im = clip(shot === 1 ? 'hookA' : 'hookB', lt * (ctxData.footScale || 1)); if (im) ctx.drawImage(im, 0, 0, W, H);
   }
   if (shot === 2) { bg(ctx, C.W); zoomAt(ctx, CX, CY, push); text(ctx, 'U', CX, CY + 520, 1460, 'display', C.R, 'center'); }
   ctx.restore();

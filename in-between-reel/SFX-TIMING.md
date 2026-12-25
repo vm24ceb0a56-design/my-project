@@ -1,65 +1,23 @@
-# Sound-effect timing sheet: IN BETWEEN
+# Picture map: IN BETWEEN v3, cut to the approved gravity track
 
-Picture: 1920x1080, 60 fps, 33.5 s, no audio. Timecode is 00:seconds:frames at 60 fps. Put each sound's attack on the frame shown.
+Picture: 1920x1080, 60 fps, 38.417 s (2305 frames), cut to in-between-theme-v4-gravity (138.46 BPM, 26 frames a beat, 104 a bar). Timecode is 00:seconds:frames at 60 fps.
 
-| Time (s) | Timecode | Frame | Sound | What happens on screen |
+| Time (s) | Timecode | Frame | Music | What happens on screen |
 |---|---|---|---|---|
-| 0.00 | 00:00:00 | 0 | impact | opening hit on CUT (same frame as the last, so it loops) |
-| 0.25 | 00:00:15 | 15 | cut hit | jump cut |
-| 0.50 | 00:00:30 | 30 | cut hit | punch-in |
-| 0.75 | 00:00:45 | 45 | cut hit | pull-out |
-| 1.00 | 00:01:00 | 60 | pop | accent square lands |
-| 1.50 | 00:01:30 | 90 | soft riser | Every frame rises |
-| 2.20 | 00:02:12 | 132 | tick | underline |
-| 2.85 | 00:02:51 | 171 | whoosh short | headline flies to header |
-| 3.25 | 00:03:15 | 195 | whoosh | carousel whips in |
-| 3.78 | 00:03:47 | 227 | whoosh short | carousel step |
-| 4.24 | 00:04:14 | 254 | whoosh short | carousel step |
-| 4.75 | 00:04:45 | 285 | whoosh big | whip pan |
-| 4.98 | 00:04:59 | 299 | thud | pan lands |
-| 6.00 | 00:06:00 | 360 | snap | dissolve to become |
-| 7.00 | 00:07:00 | 420 | swish x4 | colour bands, one per band 70 ms apart |
-| 7.72 | 00:07:43 | 463 | ticks | labels |
-| 8.50 | 00:08:30 | 510 | swish x4 | bands slide off |
-| 9.00 | 00:09:00 | 540 | soft riser | the next |
-| 9.25 | 00:09:15 | 555 | hit | one. |
-| 10.55 | 00:10:33 | 633 | riser to whoosh | zoom-through |
-| 11.13 | 00:11:08 | 668 | impact | red fills frame |
-| 11.15 | 00:11:09 | 669 | reverse whoosh | implode |
-| 11.57 | 00:11:34 | 694 | pop | accent lands |
-| 11.75 | 00:11:45 | 705 | click | counter 2 |
-| 12.25 | 00:12:15 | 735 | click | 4 |
-| 12.75 | 00:12:45 | 765 | click | 16 |
-| 13.25 | 00:13:15 | 795 | click | 64 |
-| 13.75 | 00:13:45 | 825 | click | 256 |
-| 14.25 | 00:14:15 | 855 | click + bass | 514 |
-| 14.65 | 00:14:39 | 879 | water ripple / shimmer | mosaic reveal |
-| 15.50 | 00:15:30 | 930 | whoosh short | wall step |
-| 15.78 | 00:15:47 | 947 | typing | caption types on (about 1.8 s) |
-| 16.00 | 00:16:00 | 960 | whoosh short | wall step |
-| 16.50 | 00:16:30 | 990 | whoosh short | wall step |
-| 17.00 | 00:17:00 | 1020 | whoosh short | wall step |
-| 17.50 | 00:17:30 | 1050 | whoosh short | wall step |
-| 18.00 | 00:18:00 | 1080 | scatter / paper flurry | tiles fly out |
-| 18.20 | 00:18:12 | 1092 | pop | square |
-| 18.60 | 00:18:36 | 1116 | swell | card grows, white bloom |
-| 19.20 | 00:19:12 | 1152 | card flip | flip 1 |
-| 20.15 | 00:20:09 | 1209 | card flip | flip 2 |
-| 20.70 | 00:20:42 | 1242 | whoosh | card fills frame |
-| 21.15 | 00:21:09 | 1269 | water drop | dot drops |
-| 21.55 | 00:21:33 | 1293 | deep whoosh | circle opens |
-| 21.75 | 00:21:45 | 1305 | hit | Nothing |
-| 22.55 | 00:22:33 | 1353 | glitch burst | 0.2 s |
-| 23.45 | 00:23:27 | 1407 | hard snap | invert cut |
-| 23.48 | 00:23:29 | 1409 | silence | still. holds (leave it dry) |
-| 24.30 | 00:24:18 | 1458 | tape stop / low pass | defocus |
-| 24.80 | 00:24:48 | 1488 | whoosh | square opens |
-| 24.95 | 00:24:57 | 1497 | swish x6 | rows slide in |
-| 27.35 | 00:27:21 | 1641 | reverse whoosh | pull-back |
-| 27.75 | 00:27:45 | 1665 | pop | square |
-| 28.00 | 00:28:00 | 1680 | hit | IN |
-| 28.15 | 00:28:09 | 1689 | shimmer | between |
-| 31.10 | 00:31:06 | 1866 | swish | title exits |
-| 31.85 | 00:31:51 | 1911 | riser | colour fill |
-| 32.30 | 00:32:18 | 1938 | reverse whoosh | pull-out of the U |
-| 33.00 | 00:33:00 | 1980 | impact | CUT lands, loop |
+| 0.00 | 00:00:00 | 0 | intro bar 1 | hook: CUT / song-finder / U / ninja-card, one shot per beat |
+| 1.73 | 00:01:44 | 104 | intro bar 2 | accent square lands, Every frame rises |
+| 3.47 | 00:03:28 | 208 | build bars 3-6 | SMOLDER: smoke, arcs strike, chrome word |
+| 8.67 | 00:08:40 | 520 | fall start | blue square falls from the top, accelerating with the falling tone |
+| 9.97 | 00:09:58 | 598 | silence (1 beat) | square hangs dead still in black |
+| 10.40 | 00:10:24 | 624 | DROP 1 impact | square slams, ring bursts, morphs into the app icon |
+| 11.27 | 00:11:16 | 676 | drop 1 | metal light trace runs round the icon mark |
+| 13.87 | 00:13:52 | 832 | drop 1 bar 9 | icon fills the frame: it is the phone screen, pull back to the phone on the blue ripple |
+| 19.07 | 00:19:04 | 1144 | drop 1 bar 12 | 3D-shifted words "wants to become" on silk |
+| 22.53 | 00:22:32 | 1352 | drop 1 bar 14 | counter 2 to 514 with the splitting grid |
+| 24.27 | 00:24:16 | 1456 | break | coin bounces on every bouncing-ball hit (f1456, 1508, 1545, 1572, 1592, 1606, 1616, 1623, 1628) |
+| 26.60 | 00:26:36 | 1596 | break | circular text rings the resting coin |
+| 27.30 | 00:27:18 | 1638 | silence (1 beat) | everything freezes, ring text stops |
+| 27.73 | 00:27:44 | 1664 | DROP 2 impact | Cogito editorial on cream: giant type lands, layers drop per eighth note |
+| 29.47 | 00:29:28 | 1768 | drop 2 bar 18 | engraved metal lines draw the architecture, light grazes across |
+| 31.20 | 00:31:12 | 1872 | drop 2 bars 19-20 | floating desktop on silk, cursor clicks, window cuts, collapses to a coin |
+| 34.67 | 00:34:40 | 2080 | outro | coin drops and bounces on each water drop (f2098, 2137, 2164, 2182, 2194, 2202, 2208, 2212), ripples, end title |
