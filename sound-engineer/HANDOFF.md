@@ -31,6 +31,7 @@ Goal (Meghana, Dec 25): a dedicated sound-design pass on the 16:9 showcase clip.
 - `compose.py` = a composed theme: 120 BPM, E minor, Em | C | G | D, lead melody (sine-blip timbre), pad, 808 bassline; intro 4 bars, build 4 (one beat of silence before the drop), drop 8 (second half an octave up), break 1 (counter ticks climb), outro 1. 36 s. Music-only preview sent for her reaction.
 - v2 (06:01 UTC, her ask "faster beat, sharp notes, long drops"): 140 BPM, staccato lead, 16th hats, clap on 2 and 4, 16th arp, long downlifters falling into two drops, 808 glide in the break. v1 kept as compose_v1_120bpm.py.
 - v3 (06:05 UTC, her ask "bass only when planning for drops, no ascending tunes"): bass only inside the two drops, every melody phrase falls, arp falls, no riser, break ticks fall, no octave lift. v2 kept as compose_v2_140bpm.py.
+- v4 gravity (06:10 UTC, her ask "whoosh at the end, remove it; plan frames around the drops; gravity-related music"): no noise sweeps or swishes at all; 138.46 BPM = 26 frames a beat so every beat is a whole frame; falling tone (pitch falls with t squared), one beat of silence, landing (808 + sub + sinking 808); sagging bass notes; drooping melody notes; bouncing-ball break. Drop map draft: drafts/theme-v4-dropmap.json. v3 kept as compose_v3.py.
 - Next: when the new picture and timing sheet land, fit the sections to the picture (bars can be added or dropped per section) and place only a few sound effects, inside the beat.
 
 ## Next

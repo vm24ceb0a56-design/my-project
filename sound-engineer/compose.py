@@ -1,9 +1,14 @@
-# "IN BETWEEN" theme v3: fast (140 BPM), sharp staccato notes, long drops; bass ONLY in the drops, no climbing lines. E minor, Em | C | G | D.
+# "IN BETWEEN" theme v4, gravity: things fall and land heavy. 138.5 BPM (26 frames a beat at 60 fps), sharp notes,
+# bass ONLY in the drops, nothing climbs, no whooshes or noise sweeps.
+# Before each drop a pure tone falls like a dropped object (pitch falls with t squared, constant acceleration), then a
+# beat of weightless silence, then the landing: 808 + sub impact + a sub that keeps sinking + a long tail.
+# Drop basslines sag (each 808 note bends down), melody notes droop at the end, and the break is a bouncing ball:
+# hits that come faster and quieter as it settles. E minor, Em | C | G | D.
 #   python3 compose.py palette out.wav
 # Intro (2 bars) : sharp melody alone, tick roll
-# Build (4 bars) : 16th hats, snare roll that speeds up, 808 roots, then a long downlifter falls into the drop
-# Drop 1 (8 bars): 808 bassline, clap on 2 and 4, 16th hats, sharp melody + 16th arpeggio
-# Break (2 bars) : bass out, counter ticks climb, a long 808 glide falls away, second long downlifter
+# Build (4 bars) : hats, melody, no bass; last bar: falling tone, then one beat of silence
+# Drop 1 (8 bars): sagging 808 bassline, clap on 2 and 4, 16th hats, sharp melody + falling 16th arpeggio
+# Break (2 bars) : bass out, a bouncing ball settles, then the fall, the silence and the second landing
 # Drop 2 (4 bars): everything back
 # Outro (1 bar)  : last 808 rings out (v1 at 120 BPM is compose_v1_120bpm.py)
 # Chords: Em | C | G | D, one per bar. Sounds are synthesized (synth_palette.py) or taken from the palette folder.
@@ -11,7 +16,7 @@ import sys, numpy as np
 import synth_palette as sp
 from mixlib import Mixer
 
-BPM = 140; BEAT = 60 / BPM; BAR = 4 * BEAT
+FPS = 60; BEAT = 26 / FPS; BPM = 60 / BEAT; BAR = 4 * BEAT   # 138.5 BPM: every beat lands on a whole frame (26 frames)
 E5 = 659.255
 def hz(semi_from_e5): return E5 * 2 ** (semi_from_e5 / 12)
 CHORDS = [  # semitones from E5 for pad voicings, and the 808 root as semitones from E1
@@ -46,7 +51,8 @@ def lead(freq, beats, glide=0.0):
 def lead_sharp(freq, beats, glide=0.0):
     """Sharp staccato lead: 1 ms attack, fast decay, odd harmonics for bite, the counter-reel click on top."""
     dur = max(beats * BEAT * 0.85, 0.06); n = sp.n_of(dur + 0.25); t = sp.tt(n)
-    f = freq * 2 ** (glide * np.clip((t - dur * 0.4) / (dur * 0.6), 0, 1) / 12)
+    droop = -0.35 * np.clip((t - dur * 0.5) / (dur * 0.5 + 0.1), 0, 1) ** 2     # every note sags at its end
+    f = freq * 2 ** ((glide * np.clip((t - dur * 0.4) / (dur * 0.6), 0, 1) + droop) / 12)
     ph = 2 * np.pi * np.cumsum(f) / SR
     x = np.sin(ph) + 0.22 * np.sin(3 * ph) + 0.09 * np.sin(5 * ph) + 0.1 * np.sin(2 * ph)
     tau = 0.09 if beats < 1 else 0.35
@@ -79,9 +85,29 @@ def pad_chord(semis, bars=1.0, bright=1600):
     return sp.lp(out * env[:, None], bright, 2) / len(semis)
 
 
-def bass808(root_semi, beats, tau=0.5):
+def bass808(root_semi, beats, tau=0.5, sag=-1.5):
+    """808 note that sags (bends down) under its own weight."""
     f = 41.2 * 2 ** (root_semi / 12)
-    return sp.boom_808(f, max(0.3, beats * BEAT + 0.1), tau)
+    return sp.boom_808_glide(f, f * 2 ** (sag / 12), glide_at=0.08, glide_time=max(0.15, beats * BEAT * 0.8),
+                             dur=max(0.3, beats * BEAT + 0.1), tau=tau)
+
+
+def freefall(beats=3, f0=659.3, fall_semis=36):
+    """A pure tone dropped from a height: pitch falls with t squared (constant acceleration), gets a little louder,
+    and stops dead where the silence starts. No noise."""
+    dur = beats * BEAT; n = sp.n_of(dur); t = sp.tt(n); u = t / dur
+    f = f0 * 2 ** (-fall_semis * u ** 2 / 12)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    x = (np.sin(ph) + 0.15 * np.sin(2 * ph)) * (0.5 + 0.5 * u) * np.minimum(t / 0.01, 1)
+    x[-sp.n_of(0.004):] *= np.linspace(1, 0, sp.n_of(0.004))
+    return sp.stereo(x)
+
+
+def bounce_times(t0, first_gap, e=0.72, n=9):
+    """A ball settling: each gap is e times the one before (restitution), each hit quieter."""
+    out, t, g, amp = [], t0, first_gap, 1.0
+    for _ in range(n): out.append((t, amp)); t += g; g *= e; amp *= e
+    return out
 
 
 # ---------------- arrangement ----------------
@@ -126,7 +152,6 @@ def claps(b0, nbars, db=-8):
     for i in range(nbars):
         for beat in (1, 3):
             M.add(bar_t(b0 + i) + beat * BEAT, snare(), db, bus='groove', rv=0.15, why='clap on 2 and 4')
-            M.cue(bar_t(b0 + i) + beat * BEAT, 'swish_snare', db - 6, bus='groove', why='clap body')
 
 
 def bassline(b0, nbars, full=True):
@@ -139,15 +164,14 @@ def bassline(b0, nbars, full=True):
             M.add(t0 + beat * BEAT, bass808(root + semi, ln, 0.22 if ln < 0.75 else 0.3), -3, bus='groove', why='808 bassline')
 
 
-def long_drop_into(bd, db=-6):
-    """A long falling downlifter whose built-in 808 lands exactly on the downbeat of bar bd."""
-    M.cue(bar_t(bd) - 1.6, 'drop_downlifter_long', db, align='start', bus='hit', why='long drop')
-
-
-def big_hit(bd):
-    M.cue(bar_t(bd), 'boom_808_E1_long', -1, bus='hit', rv=0.25, why='drop hit')
-    M.cue(bar_t(bd), 'impact_sub_2', -8, bus='hit', why='drop hit')
-    M.cue(bar_t(bd), 'water_drop_1', -10, rv=0.35, why='water drop on the drop')
+def fall_and_land(bd):
+    """The gravity moment before drop bar bd: a falling tone, one beat of weightless silence, then the landing."""
+    M.add(bar_t(bd) - BAR, freefall(3), -9, bus='sfx', rv=0.2, why='falling tone (object dropped)')
+    M.mute(bar_t(bd) - BEAT, bar_t(bd) - 0.003)
+    M.cue(bar_t(bd), 'boom_808_E1_long', -1, bus='hit', rv=0.35, why='landing: 808')
+    M.cue(bar_t(bd), 'impact_sub_2', -7, bus='hit', rv=0.3, why='landing: sub impact')
+    M.cue(bar_t(bd) + 0.02, 'boom_808_glide_E1_to_B0', -9, bus='hit', why='landing: the sub keeps sinking')
+    M.cue(bar_t(bd), 'water_drop_1', -11, rv=0.45, why='water drop on the landing')
 
 
 I, B, D1, BR, D2, O = (START[k] for k in ('intro', 'build', 'drop1', 'break', 'drop2', 'outro'))
@@ -158,32 +182,33 @@ pads(I, 2, -22)
 # Build
 melody(B, 4, 0, -7, 0.25)
 hats(B, 4, sixteenths=False, db=-19); hats(B + 2, 2, db=-19)
-k, t = 0, bar_t(B + 2)                              # snare roll that speeds up over the last two bars
-while t < bar_t(D1) - 1.6:
-    u = (t - bar_t(B + 2)) / (2 * BAR)
-    M.add(t, snare(0.7), -16 + 8 * u, bus='groove', why='snare roll')
-    t += BEAT / (2 if u < 0.25 else 4 if u < 0.6 else 8)
-long_drop_into(D1)
+fall_and_land(D1)
 # Drop 1
-big_hit(D1)
 bassline(D1, 8); hats(D1, 8); claps(D1, 8)
 melody(D1, 4, 0, -6, 0.2); melody(D1 + 4, 4, 0, -6, 0.2)
 arp(D1 + 4, 4, -17)
 pads(D1, 8, -23)
-# Break: bass out, counter ticks climb, a long 808 glide falls away, second long drop
-for k, semi in enumerate((7, 7, 5, 5, 3, 3, 2, 2, 0, 0, -2, -5)):
-    M.add(bar_t(BR) + k * BEAT / 2, sp.tick(hz(semi + 12)), -9, why='counter ticks fall')
-M.cue(bar_t(BR) + 2 * BEAT, 'water_drop_2', -11, rv=0.35, why='water drop')
-pads(BR, 2, -21)
-long_drop_into(D2)
+# Break: bass out; a bouncing ball settles (hits come faster and quieter, pitch falling), then fall and land again
+for k, (t, amp) in enumerate(bounce_times(bar_t(BR), 2 * BEAT, 0.72, 9)):
+    M.add(t, sp.tick(hz(7 - k)), -7 + 20 * np.log10(amp), why='bouncing ball')
+    M.cue(t, 'knock_low', -11 + 20 * np.log10(amp), why='bouncing ball')
+pads(BR, 1, -21)
+fall_and_land(D2)
 # Drop 2
-big_hit(D2)
 bassline(D2, 4); hats(D2, 4); claps(D2, 4)
 melody(D2, 4, 0, -6, 0.25)
 arp(D2, 4, -17)
 # Outro
-M.cue(bar_t(O), 'water_drop_1', -9, rv=0.5, why='last water drop')
+for k, (t, amp) in enumerate(bounce_times(bar_t(O) + 0.3, 1.5 * BEAT, 0.68, 8)):
+    M.cue(t, 'water_drop_4', -10 + 20 * np.log10(amp), rv=0.4, why='last drop bounces and settles')
 M.add(bar_t(O), lead_sharp(hz(0), 3, -1.0), -7, rv=0.5, why='last note falls')
 M.add(bar_t(O), pad_chord(CHORDS[0][1], 1.5), -20, rv=0.4, why='pad Em')
-print(f'{BPM} BPM, {TOTAL_BARS} bars = {TOTAL_BARS * BAR:.1f} s; sections:', {k: round(bar_t(v), 2) for k, v in START.items()})
-M.render(sys.argv[2], ceiling_dbtp=-1.6, title='IN BETWEEN theme v3 (music only)')
+print(f'{BPM:.2f} BPM, {TOTAL_BARS} bars = {TOTAL_BARS * BAR:.1f} s; sections:', {k: round(bar_t(v), 2) for k, v in START.items()})
+import json
+DROPMAP = dict(bpm=round(BPM, 3), fps=FPS, beat_frames=26, bar_frames=104, sections={k: dict(s=round(bar_t(v), 4), frame=int(round(bar_t(v) * FPS))) for k, v in START.items()},
+               drops=[dict(name=n, fall_start_s=round(bar_t(b) - BAR, 4), fall_start_frame=int(round((bar_t(b) - BAR) * FPS)),
+                           silence_start_s=round(bar_t(b) - BEAT, 4), silence_start_frame=int(round((bar_t(b) - BEAT) * FPS)),
+                           impact_s=round(bar_t(b), 4), impact_frame=int(round(bar_t(b) * FPS))) for n, b in (('drop 1', D1), ('drop 2', D2))],
+               length_s=round(TOTAL_BARS * BAR, 4))
+json.dump(DROPMAP, open(sys.argv[2].rsplit('.', 1)[0] + '-dropmap.json', 'w'), indent=1)
+M.render(sys.argv[2], ceiling_dbtp=-1.6, title='IN BETWEEN theme v4, gravity (music only)')
