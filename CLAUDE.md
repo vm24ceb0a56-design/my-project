@@ -13,8 +13,11 @@ At the start of every task, pick the skill that best fits the request and invoke
 | Read or search Twitter/X, Reddit, YouTube, Bilibili, Xiaohongshu, LinkedIn, Instagram; a link the normal web fetch can't read | `agent-reach` |
 | Is this skill or plugin safe to install? | `skill-inspector` (uses the `skillspector` CLI) |
 | Free LLM tokens or an OpenAI-compatible proxy over free providers | `freellmapi` |
+| Any website, landing page, app screen, dashboard or portfolio | `ai-slop-check` before designing and again before showing it, together with the design skill that fits |
 
 Other skills listed in the session apply too: choose whichever matches best.
+
+Websites: none of the 20 signs in `ai-slop-check` goes on a page unless it sits well there for a reason about that product. That is rare. Run its script on every finished page, and tell the user what was found and what was kept.
 
 # Delegation
 
