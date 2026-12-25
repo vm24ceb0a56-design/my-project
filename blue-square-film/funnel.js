@@ -4,8 +4,8 @@ import { line, rise, morph, box } from './type.js';
 import { T, square } from './copy.js';
 const LIFT = [[472.3, 0], [472.7, .02], [473, .09], [473.5, .3], [474, .64], [474.5, .85], [475, .955], [476, 1]];
 // big: baseline of the word at full size, small: its place in the list, enter / fold: when it comes and when it steps back
-const ROWS = [{ big: 486, small: 420.5, enter: 479.85, fold: 507 }, { big: 563.5, small: 479.8, enter: 509.85, fold: 529.3 }, { big: 622.7, small: 539, enter: 532.35, fold: 552.3 },
-  { big: 682, small: 598.2, enter: 554.8, fold: 573.7 }, { big: 741.3, enter: 576.5, fold: 1e9 }];
+const ROWS = [{ big: 486, small: 420.5, enter: 479.85, fold: 507.13 }, { big: 563.5, small: 479.8, enter: 509.85, fold: 529.4 }, { big: 622.7, small: 539, enter: 532.35, fold: 552.3 },
+  { big: 682, small: 598.2, enter: 554.8, fold: 573.85 }, { big: 741.3, enter: 576.5, fold: 1e9 }];
 const goUp = (f, t) => 34 * Math.max(0, f - t) ** 2.2;
 const leaving = (T_, y, f, t) => { const d = goUp(f, t); if (d > T_.size * 1.1) return; if (!d) return line(T_, y, WHITE); box(T_, y, () => line(T_, y - d, WHITE), .3); };
 export function funnel(f) {

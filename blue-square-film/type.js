@@ -43,10 +43,10 @@ export function leave(T, y, c, f, start, stag = .22) {
   }
 }
 // One line becomes another setting of itself (place and size), letter by letter: from A at yA to B at yB.
-export function morph(A, yA, B, yB, c, f, start, { stag = .035, rate = .88, alphaOf } = {}) {
+export function morph(A, yA, B, yB, c, f, start, { drag = .03, rate = .92, alphaOf } = {}) {
   prep(A, c);
   for (const l of A.L) {
-    const k = out(f - start - stag * l.i, rate), m = B.L[l.i], s = 1 + (B.size / A.size - 1) * k, a = alphaOf ? alphaOf(l) : 1; if (a <= 0) continue;
+    const k = out(f - start, rate * (1 - drag * l.i)), m = B.L[l.i], s = 1 + (B.size / A.size - 1) * k, a = alphaOf ? alphaOf(l) : 1; if (a <= 0) continue;
     g.save(); g.globalAlpha *= cl(a); at(l.x + (m.x - l.x) * k, yA + (yB - yA) * k, s, () => put(l.ch, 0, 0)); g.restore();
   }
 }

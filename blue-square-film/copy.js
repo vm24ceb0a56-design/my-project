@@ -3,6 +3,7 @@ import { PATH } from './data.js';
 import { key, BLUE } from './kit.js';
 import { set } from './type.js';
 import { createSquare, dotOfI } from './square.js';
+import { speedAt } from './time.js';
 export const NAME = 'Parapet', URL = 'parapet.example', WHAT = 'Premium'; // WHAT needs an i: the square is its dot
 const dotless = (s) => s.replaceAll('i', 'ı');
 export const T = {};
@@ -43,5 +44,5 @@ export function setCopy() {
     if (f > 840 && f < 908) { const x = key(f, PATH, 1); return [x > 582.4 ? 0 : key(x, warp) - x, 0]; }
     return [0, 0];
   };
-  square = createSquare({ keys: PATH, color: BLUE, offset });
+  square = createSquare({ keys: PATH, color: BLUE, offset, lag: (f) => 3 * Math.sqrt(speedAt(f)) });
 }

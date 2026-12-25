@@ -1,13 +1,18 @@
 // Frames 600 to 738: the square doubles again and again until the screen is full, ripples run through the field, and it opens on the wall.
-import { g, DARK, WHITE, PAPER, W, H, seg, out, alpha, fill, rr } from './kit.js';
+import { g, DARK, WHITE, PAPER, W, H, seg, key, smooth, out, alpha, fill, rr } from './kit.js';
 import { set, line, NUM } from './type.js';
 import { multiply } from './square.js';
 import { square } from './copy.js';
 import { growOut } from './funnel.js';
+import { SLOW } from './time.js';
 import { wall, FLOOR } from './wall.js';
 const STARTS = [608, 616, 623, 631, 638, 646, 653, 661, 669.05], SIDES = [51, 45.3, 40.2, 34.8, 29.3, 24.5, 20.6, 16.4, 14.6];
 const STAGES = SIDES.map((side, i) => ({ t: STARTS[i], axis: i === 8 ? 'xy' : i % 2 ? 'y' : 'x', side })); STAGES.side0 = 53.5;
 const COUNTS = ['2', '4', '8', '16', '32', '64', '128', '256', '512', '1,500+'];
+// second ring, measured: how strong it is and how far it has run
+const FORCE = [[707, 0], [708, .8], [709, 1.35], [710, 1.75], [712, 2.1], [714, 2.3], [716, 2.7], [718, 3], [720.92, 3.5]], FRONT = [[709.4, 0], [712, 125], [714, 235], [716, 330], [718, 440], [720, 525], [722, 595], [724, 660], [727, 750]];
+// the cells jump to nearly the full pitch at 721; the slow cut lets the eye follow it
+const FULL = SLOW ? [719.9, 721.4] : [720.96, 720.98];
 const PAD = [0, 0, 60, 127, 127, 127, 127, 146, 146, 200]; // half width of the calm zone around the number
 let N = [], CAP = [];
 export function setGrid() {
@@ -29,9 +34,9 @@ export function grid(f) {
       if (c === mine) continue; let [x, y] = c, w = side, h = side;
       if (f < 607) { y = 320 + 230 * (1 - twin); w = h = side * twin; }
       if (late && f > 694) {
-        const r = Math.hypot(x - 483, y - 832), a = seg(f, 695, 712), wave = 1.8 * a * bump(r, 48 * (f - 694.8), 85) + 3.4 * seg(f, 707, 720) * bump(r, 48 * (f - 709.2), 100); // two rings, sent out by the square's landings
-        const s = (f >= 721 ? 19.3 : side) + wave;
-        const rc = Math.hypot(x - 360, y - 660), t = 721.45 + rc / 205 + 1.1 * bump(r, 0, 90), k = f > t ? Math.exp(-.5 * (f - t)) * (1 - seg(f, 726.5, 729.5)) : 1; // then they shrink from the middle outwards
+        const r = Math.hypot(x - 483, y - 832), a = seg(f, 695, 712), full = smooth(seg(f, ...FULL)), wave = 1.8 * a * bump(r, 48 * (f - 694.8), 85) + (key(f, FORCE) + 2 * full) * bump(r, key(f, FRONT), 115 + 15 * full) + 6 * seg(f, 721.2, 722) * (1 - seg(f, 722.9, 723.7)) * bump(r, 0, 58); // two rings, sent out by the square's landings, and the light patch around it
+        const s = side + (19.7 - side) * full + wave;
+        const rc = Math.hypot(x - 360, y - 660), t = 721.45 + rc / 205 + 1.3 * bump(r, 0, 85), k = f > t ? Math.exp(-.5 * (f - t)) * (1 - seg(f, 726.5, 729.5)) : 1; // then they shrink from the middle outwards
         w = h = s * k; w = Math.min(w, 22.6); h = Math.min(h, 20.1);
       }
       if (w > .3) g.fillRect(x - w / 2, y - h / 2, w, h);

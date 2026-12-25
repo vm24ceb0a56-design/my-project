@@ -1,11 +1,11 @@
 // Fourteen invented client marks. Each is drawn in the box measured in the reference, so the square lands where its full stop belongs.
-import { g, rr } from './kit.js';
+import { g, LIGHT, rr } from './kit.js';
 import { set, line } from './type.js';
 const F = {}; // lines are set on first use, when the fonts are ready
 const T = (k, text, o, y) => { F[k] ||= set(text, { track: 0, ...o }); line(F[k], y); return F[k]; };
 const skewed = (x, y, k, fn) => { g.save(); g.transform(1, 0, k, 1, -k * y, 0); fn(x); g.restore(); };
 const poly = (...p) => { g.beginPath(); p.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
-const cut = (fn) => { g.save(); g.fillStyle = g.strokeStyle = '#f0edf3'; fn(); g.restore(); };
+const cut = (fn) => { g.save(); g.fillStyle = g.strokeStyle = LIGHT; fn(); g.restore(); };
 const petal = (x, y, r, a, w) => { g.save(); g.translate(x, y); g.rotate(a); g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(w, -r * .55, 0, -r); g.quadraticCurveTo(-w, -r * .55, 0, 0); g.fill(); g.restore(); };
 
 function moKo() { // didone over a heavy geometric sans

@@ -4,6 +4,7 @@ import { g, BLUE, INK, LIGHT, W, H, key, lerp, seg, cl, fill, save, at, alpha, c
 import { font, line, rise, leave, box, set, NUM } from './type.js';
 import { LIQUID } from './data.js';
 import { liquid, fall } from './square.js';
+import { SLOW } from './time.js';
 import { T, square, NAME } from './copy.js';
 
 // "1,500+": measured ink edges of every glyph, so spacing and widths are the reference's
@@ -25,17 +26,23 @@ const surface = (f) => {
   const c = LIQUID[i].map((v, n) => v + (LIQUID[i + 1][n] - v) * k);
   return (v) => { const u = cl((90 * v - 9.5) / 70); return c.reduce((s, a, n) => s + a * (end && n % 2 ? 1 - seg(live, 0, 10) : 1) * Math.cos(Math.PI * n * u), 0) + (live ? (end ? 1.6 * seg(live, 0, 9) : 0) + (end ? 0 : 1.3) * Math.sin(live * .45) * Math.cos(Math.PI * u) + (end ? 1.7 : .9) * Math.sin(live * .3) * Math.cos(2 * Math.PI * u) : 0); };
 };
+// The liquid's edge while the camera leaves the zero, read off the screen: its height at each of these x, frame by frame. Before 918 it is above the screen.
+const EDGE_X = [0, 90, 180, 270, 360, 450, 540, 630, 720];
+const EDGE = [[918, 46, 46, 47, 48, 48, 49, 53, 57, 60], [919, 86, 86, 86, 83, 82, 82, 82, 83, 82], [920, 304, 309, 310, 311, 308, 305, 301, 300, 300], [921, 405, 422, 434, 440, 440, 435, 429, 424, 422],
+  [922, 452, 468, 490, 508, 515, 510, 502, 494, 491], [923, 484, 499, 518, 535, 554, 555, 543, 535, 534], [924, 505, 517, 533, 551, 570, 581, 568, 562, 554]];
+const EDGE_SLOW = [[917.6, ...EDGE_X.map(() => -60)], ...EDGE.slice(1)]; // the slow cut lets it sink into view
+const screenEdge = (f, z) => { const row = EDGE_X.map((x, i) => [x, SLOW ? key(f, EDGE_SLOW, i + 1) : f < 918 ? -60 : key(f, EDGE, i + 1)]); return (u) => PIVOT[1] + (key(PIVOT[0] + (446.5 + 90 * u - PIVOT[0]) * z, row) - PIVOT[1]) / z; };
 const HEADDOT = 6.4;
 export function numberScene(f) {
   fill(LIGHT);
-  const z = Math.exp(key(f, ZOOM)), side = f > 900 ? seg(f, 928, 932.4) : 1;
+  const z = Math.exp(key(f, ZOOM)), s = surface(f), read = f > 900 && f < 925 ? screenEdge(f, z) : null, w = 1 - seg(f, 922.5, 925), side = f > 900 ? seg(f, 928, 932.4) : 1;
   save(() => {
     g.translate(...PIVOT); g.scale(z, z); g.translate(-PIVOT[0], -PIVOT[1]);
     for (const t0 of [6.15, 21.15, 36.15]) { // three drops, 15 frames apart, falling at 12.3 units per frame squared
       const t = f - t0; if (t < -.15 || t > 8.7) continue;
       const y = fall(f, t0, 162.5, 12.3); g.fillStyle = BLUE; g.fillRect(492 - 8.8, y - 8.8, 17.6, 17.6);
     }
-    liquid(g, { x: 491.5, y: 592, rx: 45, ry: 66, surface: surface(f), color: BLUE });
+    liquid(g, { x: 491.5, y: 592, rx: 45, ry: 66, surface: read ? (u) => lerp(s(u), read(u), w) : s, color: BLUE, steps: read ? 200 : 40 });
     bigNumber(INK);
     alpha(side, () => { line(T.stats, 746, INK); line(T.head, 201, INK); g.fillStyle = BLUE; g.fillRect(401.6, 201.2 - HEADDOT, HEADDOT, HEADDOT); });
   });
@@ -47,12 +54,13 @@ export function setIntro() {
 
 // "Hi" is set 2.83 times larger, rises, then shrinks into the first line
 const RISE = [[76.6, 480], [77, 357], [78, 142.6], [79, 42.3], [80, 4.9], [81, .4], [82, 0]];
-const FOLD = [[98.2, 0], [99.1, .06], [99.6, .24], [100.1, .57], [100.6, .82], [101.1, .94], [102, 1]];
+// first line taking its size: scale of the big setting, left edge of the H, baseline, each with its own timing
+const SHRINK = [[98.3, 1, 112, 756.3], [98.73, .985, 115, 746], [99, .955, 120, 734], [99.28, .92, 126, 715], [99.5, .86, 133, 676], [99.73, .77, 140, 625], [100, .69, 139.5, 588], [100.28, .61, 135, 552], [100.73, .4, 114, 499], [101, .365, 102, 488], [101.28, .3545, 93, 482], [101.8, .3531, 87.3, 480], [102.4, .3531, 87, 480]];
 function hi(f) {
   if (f < 76.6) return;
-  const k = key(f, FOLD), size = lerp(337, 119, k), y = lerp(756.3, 480, k) + key(f, RISE), s = size / 119, [h, i] = T.hi.L;
+  const big = key(f, SHRINK), k = (1 - big) / (1 - .3531), x = key(f, SHRINK, 2), y = key(f, SHRINK, 3) + key(f, RISE), s = lerp(337 / 119, 1, k), [h, i] = T.hi.L, gap = lerp(227.2, (i.l - h.l) / .3531, k) * big;
   g.fillStyle = INK; g.font = T.hi.f; g.textAlign = 'left';
-  for (const [l, x] of [[h, lerp(112, h.l, k)], [i, lerp(339.2, i.l, k)]]) at(x - (l.l - l.x) * s, y, s, () => g.fillText(l.ch, 0, 0));
+  for (const [l, u] of [[h, x], [i, x + gap]]) at(u - (l.l - l.x) * s, y, s, () => g.fillText(l.ch, 0, 0));
 }
 const REVEAL = [[149.8, 262], [151, 283], [152, 336], [153, 470], [154, 545], [155, 602]];
 export function words(f) {

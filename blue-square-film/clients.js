@@ -4,6 +4,7 @@ import { line, set, NUM } from './type.js';
 import { T, square } from './copy.js';
 import { heading } from './intro.js';
 import { MARKS } from './logos.js';
+import { SLOW } from './time.js';
 // [first frame, square x, y, side at rest]
 export const REST = [[194, 428, 575, 27.1], [217, 552, 641, 24.2], [224, 459.4, 584.8, 10.2], [232, 600, 601.4, 14.5], [239, 203.4, 547.6, 13], [247, 587, 616.7, 23.4],
   [255, 586.7, 610, 10.2], [258.5, 598.4, 610, 16.8], [262, 480.5, 681.5, 22.5], [266, 601.6, 603.7, 10.5], [270, 565.8, 595.2, 14.7], [273.5, 599.2, 589.7, 14.5],
@@ -30,7 +31,8 @@ export function clients(f) {
   if (on && f < 292.4) {
     const R = i === 4 && f >= SECOND_I[0] ? SECOND_I : REST[i], dt = f - REST[i][0]; guides(f, R, R[0]);
     alpha(1 - seg(f, 291.6, 292.4), () => {
-      const s = 1 + .045 * Math.exp(-.5 * dt); at(360, 602, s, () => { g.translate(-360, -602); g.fillStyle = g.strokeStyle = '#030204'; MARKS[i].draw(f - (SECOND_I[0] - 1.1)); });
+      // the slow cut keeps the long first rest alive
+      const s = 1 + .045 * Math.exp(-.5 * dt) + (SLOW && i === 0 ? .0018 * dt : 0); at(360, 602, s, () => { g.translate(-360, -602); g.fillStyle = g.strokeStyle = '#030204'; MARKS[i].draw(f - (SECOND_I[0] - 1.1)); });
       clip(60, 900, 600, 44, () => { const y = 934 + 40 * (1 - out(dt + .1, 1.5)); line(LABELS[i][0], y, INK); line(LABELS[i][1], y - .4, INK); });
     });
   }
