@@ -19,7 +19,7 @@ await Promise.all(Array.from({ length: workers }, async () => {
   await page.goto(`http://localhost:${server.address().port}/${only}`); await page.waitForFunction(() => window.READY, null, { timeout: 60000 });
   if (ref) await page.evaluate(() => { window.REFMODE = true; });
   jobs ||= Array.from({ length: Math.round(await page.evaluate(() => window.DUR) * 60) }, (_, i) => [i / 60, `f_${String(i).padStart(5, '0')}.jpg`]);
-  if (!ref && process.env.ONLY && !filtered) { filtered = true; const on = await page.evaluate((n) => Array.from({ length: n }, (_, i) => window.covers(i / 60)), jobs.length); jobs = jobs.filter((_, i) => on[i]); }
+  if (!ref && process.env.ONLY) filtered ||= (async () => { const on = await page.evaluate((n) => Array.from({ length: n }, (_, i) => window.covers(i / 60)), jobs.length); jobs = jobs.filter((_, i) => on[i]); })(); await filtered;
   while (next < jobs.length && Date.now() < stop) { const [t, name] = jobs[next++], path = join(out, name); if (!ref && existsSync(path)) continue; const d = await page.evaluate(async (t) => { await (window.REFMODE ? window.renderRef(t) : window.render(t)); return document.getElementById('c').toDataURL('image/jpeg', .97); }, t); writeFileSync(path, Buffer.from(d.slice(23), 'base64')); done++; }
 }));
 console.log(done, 'frames in', Math.round((Date.now() - t0) / 1000), 's'); await browser.close(); server.close();
