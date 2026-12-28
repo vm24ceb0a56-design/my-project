@@ -27,3 +27,7 @@ Ryze open-seo-mcp-skills (repo would not clone).
 ## Not installed: apps or agents, not skills
 Twenty CRM, Activepieces, Postiz, karpathy/llm-council, msitarzewski/agency-agents, VoltAgent subagents,
 claude-mem (plugin with a background worker; its memory would be wiped with each cloud container).
+
+## The "30 Claude Skills In 2027" reel
+Added: stageshow, prompt-master, 8 gsap skills, 5 character animation skills, and `ai-job-search/` (its own folder).
+Sources, licences and the status of all 30: [SKILLS-FROM-30-REEL.md](SKILLS-FROM-30-REEL.md)
