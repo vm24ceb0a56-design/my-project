@@ -1,6 +1,6 @@
 ---
 name: website-library
-description: The user's own shortlist of ten UI and motion libraries to pull from whenever a website, landing page, app screen, dashboard or portfolio is planned, designed or built. Read it at the START of any website job, before choosing a layout, animation, chart, loader, transition or background, and when a page looks generic or AI-made.
+description: The user's own shortlist of fifteen UI, motion, slider, colour and reference sites to pull from whenever a website, landing page, app screen, dashboard or portfolio is planned, designed or built. Read it at the START of any website job, before choosing a layout, animation, chart, loader, transition or background, and when a page looks generic or AI-made.
 ---
 
 # Website library
@@ -22,6 +22,24 @@ look again before relying on them. "Free code" means the public repository's lic
 | https://horizonx.so | carousels, orbs, textures, cinematic heroes | not checked | about USD 25 a month |
 
 Source: https://www.instagram.com/reel/DhI2acER___/
+
+### Five more: look at good references before writing a prompt
+
+Checked 29 December 2026, from https://www.instagram.com/reel/Dg9c6GXpAEb/ ("your website doesn't need a better prompt, it
+needs better references").
+
+| Site | Reach for it when you need | Free | Paid part |
+|---|---|---|---|
+| https://www.details.so | real sections of the best sites (hero, footer, services, navigation), searched in plain words; about 3,700 by the reel's count | browsing with a free account | Pro USD 9 a month, Vault with code USD 19 a month; its connection for Claude needs a paid plan |
+| https://smooothy.federic.ooo | one very smooth slider: infinite loop, snapping, parallax, own easing; Webflow copy too | MIT: `npm i smooothy`, code at github.com/vallafederico/smooothy (still an early 0.0.x version, so pin it) | none seen |
+| https://www.osmo.supply | navigation, page transitions, scroll effects, buttons, easings, for HTML and Webflow | demo vault, and 20 pieces for a newsletter sign-up | from EUR 25 a month |
+| https://annnimate.com | 187 GSAP pieces for React, Vue and HTML: card fan, torn paper, mesh bend, text wipe; try the settings live | 22 pieces | from EUR 29 a month, less by the year |
+| https://maxibestof.one | colour palettes taken from real sites, with hex codes | not checked: the site blocks automated visits, open it in a browser | not checked |
+
+- Order of work: palette first (maxibestof), then two or three section references
+  (details.so), then one moment of motion (the other three).
+- A reference is for layout, rhythm and idea. Do not copy another site's text, pictures or logo.
+- Code from paid members' areas does not go into this repo unless the user has the plan and its licence allows it.
 
 ## How to use it on a job
 
