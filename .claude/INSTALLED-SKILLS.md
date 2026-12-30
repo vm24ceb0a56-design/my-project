@@ -26,9 +26,13 @@ Most of the 30 were here already. Added:
 - PPT Master (hugohe3/ppt-master d30c0e2, MIT): one skill, about 85 MB. Before first use:
   `pip install -r .claude/skills/ppt-master/requirements.txt`.
 
-Not added: OpenMontage (a full app; its skills are here already), claude-mem (see below), Agent Skills
-(agentskills/agentskills is the written format guide, not a skill; `skill-creator` and `writing-skills` cover it),
-GSD (needs its own installer, which has not been run).
+- GSD Core (@opengsd/gsd-core 1.26.0, MIT): 73 `/gsd-*` commands, 36 `gsd-*` agents and `.claude/gsd-core/`. Written by its own
+  installer in a separate folder, then copied here. Its hooks (about 20 scripts that run by themselves) and its settings are NOT
+  installed; the parts that depend on them, such as autopause and agent isolation checks, are off. `/gsd-update` would add them.
+  It asks for Node 24; its tool was tried on Node 22 and ran.
+
+Not added: OpenMontage (a full app; most of its skills are here already), claude-mem (see below), Agent Skills
+(agentskills/agentskills is the written format guide, not a skill; `skill-creator` and `writing-skills` cover it).
 
 ## MCP servers (.mcp.json), keyless
 playwright, context7, shopify-dev-mcp
