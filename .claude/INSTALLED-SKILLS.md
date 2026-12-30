@@ -6,7 +6,7 @@ Third-party skills run with full agent permissions; review before trusting them.
 ## Skill packs (.claude/skills)
 - Design: ui-ux-pro-max-skill (not design-system: name clash), taste-skill, impeccable, archify, Understand-Anything, diagram-design
 - Research: Agent-Reach, last30days-skill, graphify
-- Office: obra/superpowers, ponytail, anthropics/skills (no docx/pdf/pptx/xlsx/skill-creator: already built in), caveman (commit/compress/review/help only)
+- Office: ponytail, anthropics/skills (no docx/pdf/pptx/xlsx/skill-creator: already built in), caveman (commit/compress/review/help only)
 - SEO: claude-seo (hub renamed `claude-seo`), claude-blog, geo-seo-claude
 - Marketing: marketingskills (no seo-audit/ads: name clash), humanizer, ericosiu/ai-marketing-skills (16 picked)
 - Ads: claude-ads (tapanshah/ads-audit-claude skipped: duplicate of claude-ads)
@@ -15,6 +15,20 @@ Third-party skills run with full agent permissions; review before trusting them.
 - Growth: knowledge-work-plugins (25 sales/finance/support picked), hormozi-ai-skill, wondelai/skills (21 picked)
 
 - Motion: motion-design (uploaded Motion Design skill pack; renders code-built ads to 4K with Node, Python, ffmpeg and Chrome)
+
+## From the @reputeforge "30 Things to Install in Claude" post
+
+Most of the 30 were here already. Added:
+- superpowers (obra/superpowers 522986d, MIT): 14 skills. Left out `using-superpowers`, which asks to run before every reply and
+  would compete with the routing table in CLAUDE.md; only its `references/` folder is kept, because other skills link to it.
+- BMAD Method (bmad-code-org/BMAD-METHOD 2047f07, see `bmad/LICENSE` and `bmad/TRADEMARK.md`): core tools, method, founder and
+  creative modules. Needs `uv`. Say "bmad setup" once per project before using it.
+- PPT Master (hugohe3/ppt-master d30c0e2, MIT): one skill, about 85 MB. Before first use:
+  `pip install -r .claude/skills/ppt-master/requirements.txt`.
+
+Not added: OpenMontage (a full app; its skills are here already), claude-mem (see below), Agent Skills
+(agentskills/agentskills is the written format guide, not a skill; `skill-creator` and `writing-skills` cover it),
+GSD (needs its own installer, which has not been run).
 
 ## MCP servers (.mcp.json), keyless
 playwright, context7, shopify-dev-mcp
