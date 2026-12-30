@@ -31,8 +31,13 @@ Most of the 30 were here already. Added:
   installed; the parts that depend on them, such as autopause and agent isolation checks, are off. `/gsd-update` would add them.
   It asks for Node 24; its tool was tried on Node 22 and ran.
 
-Not added: OpenMontage (a full app; most of its skills are here already), claude-mem (see below), Agent Skills
-(agentskills/agentskills is the written format guide, not a skill; `skill-creator` and `writing-skills` cover it).
+Three more, added in a small form:
+- `openmontage` (OpenMontageInc/OpenMontage cdf36a0, AGPL-3.0): a full app of about 900 MB, so the skill downloads it when needed.
+- `claude-mem` (thedotmack/claude-mem 49cca10, Apache-2.0): how to try or install it. NOT switched on: it records every session
+  and its analytics are on by default.
+- `agent-skills-spec` (agentskills/agentskills 83021e2): the format guides and the checker, with `check_all.py` for the whole repo.
+
+iDroid (tiann/iDroid) is a phone app: see `guides/idroid.md`.
 
 ## MCP servers (.mcp.json), keyless
 playwright, context7, shopify-dev-mcp
@@ -43,5 +48,4 @@ Firecrawl, Exa, Composio, DataForSEO, Search Console (mcp-gsc), Google Workspace
 Ryze open-seo-mcp-skills (repo would not clone).
 
 ## Not installed: apps or agents, not skills
-Twenty CRM, Activepieces, Postiz, karpathy/llm-council, msitarzewski/agency-agents, VoltAgent subagents,
-claude-mem (plugin with a background worker; its memory would be wiped with each cloud container).
+Twenty CRM, Activepieces, Postiz, karpathy/llm-council, msitarzewski/agency-agents, VoltAgent subagents.

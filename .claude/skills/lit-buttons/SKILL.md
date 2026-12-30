@@ -1,6 +1,6 @@
 ---
 name: lit-buttons
-description: Turn flat buttons into tactile, premium ones that look lit from above (skeuomorphic light: top edge highlight, bottom shade, contact shadow, coloured glow, real press). Use whenever a website, app, mockup or promo film shows a button, call to action, key or pill, when the user says buttons look cheap, flat or AI-made, or asks for skeuomorphic, 3D, glossy or "expensive" buttons.
+description: "Turn flat buttons into tactile, premium ones that look lit from above (skeuomorphic light: top edge highlight, bottom shade, contact shadow, coloured glow, real press). Use whenever a website, app, mockup or promo film shows a button, call to action, key or pill, when the user says buttons look cheap, flat or AI-made, or asks for skeuomorphic, 3D, glossy or \"expensive\" buttons."
 ---
 
 # Lit buttons
