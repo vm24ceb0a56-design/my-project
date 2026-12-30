@@ -46,7 +46,7 @@ function onWhite(g, f) {
   const q = g.createLinearGradient(0, 0, 0, MARK); // in the mark's own units
   q.addColorStop(0, '#f3bb98'); q.addColorStop(.5, ORANGE); q.addColorStop(1, '#c9552f');
   lockup(g, 620, track([[303, 1], [305, .93]], f), q, '#111');
-  g.fillStyle = `rgba(0,0,0,${track([[303, 0], [304, .22], [305, .62]], f)})`; g.fillRect(0, 0, 1280, 720);
+  g.fillStyle = `rgba(0,0,0,${f < 304 ? 0 : .22})`; g.fillRect(0, 0, 1280, 720);
 }
 
 function inDots(g, f) {
