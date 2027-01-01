@@ -31,11 +31,13 @@ Most of the 30 were here already. Added:
   installed; the parts that depend on them, such as autopause and agent isolation checks, are off. `/gsd-update` would add them.
   It asks for Node 24; its tool was tried on Node 22 and ran.
 
-Three more, added in a small form:
+More, added in a small form:
 - `openmontage` (OpenMontageInc/OpenMontage cdf36a0, AGPL-3.0): a full app of about 900 MB, so the skill downloads it when needed.
 - `claude-mem` (thedotmack/claude-mem 49cca10, Apache-2.0): how to try or install it. NOT switched on: it records every session
   and its analytics are on by default.
 - `agent-skills-spec` (agentskills/agentskills 83021e2): the format guides and the checker, with `check_all.py` for the whole repo.
+- `tinyasr-captions` (dkaraush/tinyasr 388ffb2, Apache-2.0; from the @techinsixty post): speech in a video to captions with the time
+  of every word. Our own scripts; TinyASR is downloaded and built when needed.
 
 iDroid (tiann/iDroid) is a phone app: see `guides/idroid.md`.
 
