@@ -1,0 +1,49 @@
+{
+ "boards": [
+  {
+   "name": "Quiet house",
+   "line": "Stone, black and evening light",
+   "pictures": [
+    "stills/hand1.jpg",
+    "stills/hand2.jpg",
+    "stills/hand3.jpg",
+    "stills/hand4.jpg",
+    "stills/hand5.jpg",
+    "stills/hand6.jpg",
+    "stills/hand7.jpg",
+    "stills/hand8.jpg",
+    "stills/hand9.jpg"
+   ]
+  },
+  {
+   "name": "Machine mind",
+   "line": "Violet light, exact and calm",
+   "pictures": [
+    "stills/glass1.jpg",
+    "stills/glass2.jpg",
+    "stills/glass3.jpg",
+    "stills/glass4.jpg",
+    "stills/glass5.jpg",
+    "stills/glass6.jpg",
+    "stills/glass7.jpg",
+    "stills/glass8.jpg",
+    "stills/glass9.jpg"
+   ]
+  },
+  {
+   "name": "Impact",
+   "line": "Ink, colour washed over it, no holding back",
+   "pictures": [
+    "stills/punch1.jpg",
+    "stills/punch2.jpg",
+    "stills/punch3.jpg",
+    "stills/punch4.jpg",
+    "stills/punch5.jpg",
+    "stills/punch6.jpg",
+    "stills/punch7.jpg",
+    "stills/punch8.jpg",
+    "stills/punch9.jpg"
+   ]
+  }
+ ]
+}

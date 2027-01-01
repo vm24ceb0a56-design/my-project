@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Smoke and slash</title>
+<style>html,body{margin:0;background:#000;height:100%}canvas{display:block;width:100vw;height:100vh;object-fit:contain}</style>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+import { init } from './film.js';
+await init(document.getElementById('c'));
+// ?t=5.2 holds one moment, ?play runs the film; the renderer calls window.render itself
+const q = new URLSearchParams(location.search), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (q.has('play') && !calm) { const t0 = performance.now(), go = (n) => { render(((n - t0) / 1000) % DUR); requestAnimationFrame(go); }; requestAnimationFrame(go); } else if (q.has('t') || q.has('play')) render(+(q.get('t') || 11.5));
+</script>

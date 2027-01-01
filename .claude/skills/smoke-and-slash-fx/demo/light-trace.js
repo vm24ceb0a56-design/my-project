@@ -1,0 +1,1 @@
+../../metal-light-trace/scripts/light-trace.js

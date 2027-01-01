@@ -69,7 +69,10 @@ No GitHub skill covers drawing them; the rules come from `lemo-opuscar` styles `
 - If the Lemo-Opuscar library (`core/render`) is not on the machine, copy `eclipse-orb/render.mjs`: it serves the
   clip folder, calls `window.render(t)` in the installed Playwright and writes PNGs (`node render.mjs 60 <dir>`
   for every frame, or `node render.mjs 60 <dir> 2.4,3.2,7.1` for stills). Run it with `NODE_PATH=$(npm root -g)`,
-  then encode with `ffmpeg -framerate 60 -i <dir>/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16`. Tile stills
+  then encode with `ffmpeg -framerate 60 -i <dir>/f_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 16`. For JPEG frames use
+  `-vf "scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p"
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv`: without the three flags every colour comes out 1 to 3 levels too dark
+  and greys lose their tint. Tile stills
   next to a reference frame with `ffmpeg ... -filter_complex hstack=N`.
 - The user sends notes mid-render: stop only your own render, apply the note, render again.
 - Keep `stills/` out of git. Commit the source and the mp4, push, then send the file with `SendUserFile`.
@@ -104,5 +107,10 @@ Its shared code is in `ai-electronics/`.
 
 ## Scripts
 
+- `scripts/fetch.py <url> <dir>`: gets a public reel, its caption and a numbered sheet of every frame. Start here.
+- `scripts/render.mjs <project> <out> frames 22,72` for stills by 30 fps frame number, or `<project> <out> 60 2` for every frame.
+- `scripts/compare.py <reel dir> <stills dir> <out prefix>`: contact sheets, reference above and ours below.
 - `scripts/measure.py`: `track` (colour centroid and area per frame, by pts) and `arc` (band angles around a point).
   Run with `python3 -I`, outside the folder of any downloaded file.
+
+The `reel-builder` agent runs this whole method for one reel; `match-checker` judges the result.

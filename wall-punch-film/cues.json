@@ -1,0 +1,879 @@
+{
+ "seconds": 6.116,
+ "fps": 30,
+ "cues": [
+  {
+   "at": 3.3,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_riser-1s-soft.wav",
+   "speed": 1,
+   "pan": -0.2,
+   "note": "breath before the strike",
+   "gain": -45.3
+  },
+  {
+   "at": 6,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_cloth1.ogg",
+   "speed": 0.75,
+   "pan": -0.3,
+   "note": "looks up",
+   "gain": -68.4
+  },
+  {
+   "at": 7.0,
+   "layer": "physical",
+   "file": "samples/soundkit_orchestral-tension-riser.wav",
+   "speed": 1.35,
+   "seconds": 1.519,
+   "gain": -28.7,
+   "pan": 0
+  },
+  {
+   "at": 17.0,
+   "layer": "physical",
+   "file": "samples/sfx-kit_move-spring.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.198,
+   "gain": -24.5,
+   "pan": 0
+  },
+  {
+   "at": 19.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_002.ogg",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.273,
+   "gain": -39.5,
+   "pan": 0
+  },
+  {
+   "at": 21.5,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_cloth3.ogg",
+   "speed": 0.75,
+   "pan": -0.3,
+   "note": "leans in",
+   "gain": -59.6
+  },
+  {
+   "at": 24,
+   "layer": "physical",
+   "file": "samples/sfx-kit_foley-fabric-slide.wav",
+   "speed": 0.75,
+   "pan": -0.3,
+   "note": "arm folds",
+   "gain": -38.9
+  },
+  {
+   "at": 24.0,
+   "layer": "physical",
+   "file": "samples/soundkit_strong-cymbal-riser.wav",
+   "speed": 1.35,
+   "seconds": 1.956,
+   "gain": -25.1,
+   "pan": 0
+  },
+  {
+   "at": 24.0,
+   "layer": "sub",
+   "file": "samples/plinkfx_body-fall-3.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.018,
+   "gain": -30.8,
+   "pan": 0
+  },
+  {
+   "at": 29,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_clothBelt.ogg",
+   "speed": 0.75,
+   "pan": -0.3,
+   "note": "fist closes",
+   "gain": -73.8
+  },
+  {
+   "at": 29.05,
+   "layer": "physical",
+   "file": "samples/sfx-kit_reverse-whoosh-short-strong.wav",
+   "speed": 1,
+   "pan": -0.2,
+   "note": "air pulled in",
+   "gain": -49.2
+  },
+  {
+   "at": 38.0,
+   "layer": "physical",
+   "file": "samples/barty-motion-graphics_kenney-digital-powerup1.ogg",
+   "speed": 1.0,
+   "reverse": true,
+   "seconds": 0.952,
+   "gain": -29.8,
+   "pan": 0
+  },
+  {
+   "at": 39,
+   "layer": "tonal",
+   "file": "samples/plinkfx_sword-draw-1.wav",
+   "speed": 1.35,
+   "pan": -0.4,
+   "note": "glint in the fist",
+   "gain": -38.4
+  },
+  {
+   "at": 39,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-bright.wav",
+   "speed": 1,
+   "pan": -0.4,
+   "note": "glint in the fist",
+   "gain": -46.5
+  },
+  {
+   "at": 39.0,
+   "layer": "physical",
+   "file": "samples/barty-motion-graphics_fs-786514-swoosh-v2.ogg",
+   "speed": 0.5,
+   "seconds": 0.603,
+   "gain": -43.1,
+   "pan": 0
+  },
+  {
+   "at": 39.0,
+   "layer": "sub",
+   "file": "samples/plinkfx_shockwave-3.wav",
+   "speed": 1.35,
+   "seconds": 1.113,
+   "gain": -39.2,
+   "pan": 0
+  },
+  {
+   "at": 39.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_001.ogg",
+   "speed": 1.35,
+   "seconds": 0.706,
+   "gain": -36.2,
+   "pan": 0
+  },
+  {
+   "at": 39.0,
+   "layer": "transient",
+   "file": "samples/sfx-kit_digital-glitch-subtle.wav",
+   "speed": 0.75,
+   "seconds": 0.219,
+   "gain": -14.3,
+   "pan": 0
+  },
+  {
+   "at": 39.0,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-808-short.wav",
+   "speed": 1.35,
+   "seconds": 0.506,
+   "gain": -24.5,
+   "pan": 0
+  },
+  {
+   "at": 42.0,
+   "layer": "physical",
+   "file": "samples/plinkfx_ice-2.wav",
+   "speed": 0.5,
+   "seconds": 2.075,
+   "gain": -27.4,
+   "pan": 0
+  },
+  {
+   "at": 43.0,
+   "layer": "sub",
+   "file": "samples/soundkit_deep-sub-drop.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.333,
+   "gain": -33.9,
+   "pan": 0
+  },
+  {
+   "at": 43.0,
+   "layer": "physical",
+   "file": "samples/soundkit_fast-ascend-riser.wav",
+   "speed": 0.5,
+   "seconds": 0.906,
+   "gain": -26.2,
+   "pan": 0
+  },
+  {
+   "at": 43.5,
+   "layer": "physical",
+   "file": "samples/soundkit_orchestral-tension-riser.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 2.6,
+   "gain": -25.4,
+   "pan": 0
+  },
+  {
+   "at": 44,
+   "layer": "transient",
+   "file": "samples/plinkfx_hit-heavy-1.wav",
+   "speed": 1,
+   "pan": -0.2,
+   "note": "white frame",
+   "gain": -31.9
+  },
+  {
+   "at": 44,
+   "layer": "physical",
+   "file": "samples/sfx-kit_cinematic-slam-big.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "white frame",
+   "gain": -54.2
+  },
+  {
+   "at": 44,
+   "layer": "transient",
+   "file": "samples/lavender-cc0-sounds_impactPunch_heavy_003.ogg",
+   "speed": 0.75,
+   "pan": 0,
+   "note": "white frame",
+   "gain": -17.8
+  },
+  {
+   "at": 45.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_002.ogg",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.273,
+   "gain": -30.0,
+   "pan": 0
+  },
+  {
+   "at": 48,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_bfh1_wood_breaking_03.ogg",
+   "speed": 0.75,
+   "pan": 0.1,
+   "note": "ink strokes",
+   "gain": -24.1
+  },
+  {
+   "at": 50,
+   "layer": "physical",
+   "file": "samples/plinkfx_explosion-small-1.wav",
+   "speed": 0.75,
+   "pan": 0,
+   "note": "black smolder",
+   "gain": -67.8
+  },
+  {
+   "at": 50.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_004.ogg",
+   "speed": 1.35,
+   "seconds": 0.707,
+   "gain": -34.7,
+   "pan": 0
+  },
+  {
+   "at": 53,
+   "layer": "physical",
+   "file": "samples/sfx-kit_whoosh-fast-hard.wav",
+   "speed": 0.75,
+   "pan": 0.2,
+   "note": "light opens",
+   "gain": -26.2
+  },
+  {
+   "at": 53.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_002.ogg",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 1.273,
+   "gain": -30.3,
+   "pan": 0
+  },
+  {
+   "at": 55.5,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_004.ogg",
+   "speed": 0.75,
+   "seconds": 1.273,
+   "gain": -37.7,
+   "pan": 0
+  },
+  {
+   "at": 55.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_shutdown-3.wav",
+   "speed": 0.75,
+   "seconds": 1.092,
+   "gain": -16.8,
+   "pan": 0
+  },
+  {
+   "at": 55.5,
+   "layer": "physical",
+   "file": "samples/barty-motion-graphics_kenney-digital-powerup3.ogg",
+   "speed": 1.0,
+   "seconds": 0.856,
+   "gain": -31.8,
+   "pan": 0
+  },
+  {
+   "at": 56.0,
+   "layer": "tonal",
+   "file": "samples/soundkit_cinematic-tension-riser.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "second wind-up",
+   "seconds": 0.9,
+   "gain": -36.4
+  },
+  {
+   "at": 57.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_shockwave-1.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "shock leaves the fist",
+   "gain": -66.9
+  },
+  {
+   "at": 57.5,
+   "layer": "transient",
+   "file": "samples/sfx-kit_impact-heavy-hard.wav",
+   "speed": 1.0,
+   "pan": 0,
+   "note": "arm locks",
+   "gain": -35.0
+  },
+  {
+   "at": 58,
+   "layer": "tonal",
+   "file": "samples/plinkfx_force-field-1.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "power hangs",
+   "seconds": 0.95,
+   "gain": -52.7
+  },
+  {
+   "at": 58.0,
+   "layer": "physical",
+   "file": "samples/soundkit_strong-cymbal-riser.wav",
+   "speed": 1.35,
+   "seconds": 1.956,
+   "gain": -24.7,
+   "pan": 0
+  },
+  {
+   "at": 60.5,
+   "layer": "physical",
+   "file": "samples/soundkit_filtering-build-riser.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 2.6,
+   "gain": -19.5,
+   "pan": 0
+  },
+  {
+   "at": 61.0,
+   "layer": "sub",
+   "file": "samples/soundkit_deep-sub-drop.wav",
+   "speed": 1.35,
+   "seconds": 0.741,
+   "gain": -40.3,
+   "pan": 0
+  },
+  {
+   "at": 61.0,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-808-short.wav",
+   "speed": 0.75,
+   "seconds": 0.911,
+   "gain": -25.8,
+   "pan": 0
+  },
+  {
+   "at": 65.0,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-808-short.wav",
+   "speed": 0.75,
+   "seconds": 0.911,
+   "gain": -25.9,
+   "pan": 0
+  },
+  {
+   "at": 69.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_swing-1.wav",
+   "speed": 0.75,
+   "pan": -0.2,
+   "note": "elbow back",
+   "gain": -34.8
+  },
+  {
+   "at": 69.5,
+   "layer": "sub",
+   "file": "samples/lavender-cc0-sounds_forceField_001.ogg",
+   "speed": 0.75,
+   "seconds": 1.271,
+   "gain": -32.3,
+   "pan": 0
+  },
+  {
+   "at": 76,
+   "layer": "physical",
+   "file": "samples/plinkfx_swing-2.wav",
+   "speed": 0.75,
+   "pan": -0.2,
+   "note": "fist back",
+   "gain": -29.9
+  },
+  {
+   "at": 83,
+   "layer": "physical",
+   "file": "samples/plinkfx_dash-1.wav",
+   "speed": 0.75,
+   "pan": -0.2,
+   "note": "dash",
+   "gain": -28.6
+  },
+  {
+   "at": 83,
+   "layer": "physical",
+   "file": "samples/sfx-kit_whoosh-medium-hard.wav",
+   "speed": 1,
+   "pan": 0.1,
+   "note": "dash",
+   "gain": -37.6
+  },
+  {
+   "at": 84,
+   "layer": "physical",
+   "file": "samples/plinkfx_lightning-1.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "body turns to light",
+   "seconds": 0.6,
+   "gain": -42.7
+  },
+  {
+   "at": 84.0,
+   "layer": "physical",
+   "file": "samples/soundkit_record-rewind-whoosh.wav",
+   "speed": 0.5,
+   "seconds": 2.6,
+   "gain": -18.3,
+   "pan": 0
+  },
+  {
+   "at": 85.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_punch-3.wav",
+   "speed": 1.0,
+   "seconds": 0.668,
+   "gain": -42.1,
+   "pan": 0
+  },
+  {
+   "at": 92,
+   "layer": "transient",
+   "file": "samples/sfx-kit_impact-deep-hard.wav",
+   "speed": 1,
+   "pan": 0.3,
+   "note": "fist meets wall",
+   "gain": -33.6
+  },
+  {
+   "at": 92,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-sub-drop-medium.wav",
+   "speed": 1.0,
+   "pan": 0,
+   "note": "time stops",
+   "gain": -17.8
+  },
+  {
+   "at": 92,
+   "layer": "physical",
+   "file": "samples/sfx-kit_cinematic-drum-massive.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "time stops",
+   "gain": -19.5
+  },
+  {
+   "at": 92,
+   "layer": "physical",
+   "file": "samples/plinkfx_metal-clang-1.wav",
+   "speed": 0.5,
+   "pan": 0.3,
+   "note": "rings",
+   "gain": -17.0
+  },
+  {
+   "at": 93.5,
+   "layer": "tonal",
+   "file": "samples/soundkit_filtering-build-riser.wav",
+   "speed": 1,
+   "pan": 0.2,
+   "note": "pressure builds",
+   "seconds": 0.5,
+   "gain": -5.1
+  },
+  {
+   "at": 101.0,
+   "layer": "physical",
+   "file": "samples/soundkit_filtering-build-riser.wav",
+   "speed": 0.75,
+   "reverse": true,
+   "seconds": 2.6,
+   "gain": -20.1,
+   "pan": 0
+  },
+  {
+   "at": 108.0,
+   "layer": "physical",
+   "file": "samples/soundkit_strong-cymbal-riser.wav",
+   "speed": 1.0,
+   "seconds": 2.6,
+   "gain": -27.1,
+   "pan": 0
+  },
+  {
+   "at": 109,
+   "layer": "physical",
+   "file": "samples/plinkfx_implosion-1.wav",
+   "speed": 1,
+   "pan": 0.3,
+   "note": "ring on the wall",
+   "gain": -28.9
+  },
+  {
+   "at": 109,
+   "layer": "sub",
+   "file": "samples/sfx-kit_boom-hit-medium.wav",
+   "speed": 1.0,
+   "pan": 0,
+   "note": "ring on the wall",
+   "gain": 3.1
+  },
+  {
+   "at": 114,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_bfh1_rock_falling_04.ogg",
+   "speed": 1,
+   "pan": 0.4,
+   "note": "first crack",
+   "gain": -25.7
+  },
+  {
+   "at": 114.5,
+   "layer": "sub",
+   "file": "samples/plinkfx_force-field-2.wav",
+   "speed": 1.35,
+   "seconds": 2.222,
+   "gain": -15.3,
+   "pan": 0
+  },
+  {
+   "at": 117,
+   "layer": "physical",
+   "file": "samples/plinkfx_crate-break-1.wav",
+   "speed": 0.75,
+   "pan": 0.4,
+   "note": "cracks spread",
+   "gain": -39.0
+  },
+  {
+   "at": 120,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_bfh1_wood_breaking_01.ogg",
+   "speed": 0.75,
+   "pan": 0.4,
+   "note": "cracks spread",
+   "gain": -12.7
+  },
+  {
+   "at": 122.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_rock-crumble-1.wav",
+   "speed": 1,
+   "pan": 0.4,
+   "note": "wall gives",
+   "gain": -30.8
+  },
+  {
+   "at": 125,
+   "layer": "physical",
+   "file": "samples/sfx-kit_whoosh-fast-hard.wav",
+   "speed": 1,
+   "pan": 0.2,
+   "note": "streaks",
+   "gain": -27.6
+  },
+  {
+   "at": 129.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_explosion-big-1.wav",
+   "speed": 1,
+   "pan": 0.2,
+   "note": "break",
+   "seconds": 0.62,
+   "gain": -22.4
+  },
+  {
+   "at": 129.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_crate-break-2.wav",
+   "speed": 0.75,
+   "pan": 0.4,
+   "note": "break",
+   "gain": -28.7
+  },
+  {
+   "at": 129.5,
+   "layer": "transient",
+   "file": "samples/lavender-cc0-sounds_impactPunch_heavy_001.ogg",
+   "speed": 0.5,
+   "pan": 0.2,
+   "note": "break",
+   "gain": -13.0
+  },
+  {
+   "at": 129.5,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-sub-drop-long.wav",
+   "speed": 0.5,
+   "seconds": 2.6,
+   "gain": -19.3,
+   "pan": 0
+  },
+  {
+   "at": 130.04,
+   "layer": "physical",
+   "file": "samples/sfx-kit_reverse-whoosh-short-strong.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "everything pulled in",
+   "gain": -58.3
+  },
+  {
+   "at": 134,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-sparkle.wav",
+   "speed": 1,
+   "pan": -0.5,
+   "note": "sparks",
+   "gain": -39.7
+  },
+  {
+   "at": 137,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-sparkle.wav",
+   "speed": 1.35,
+   "pan": 0.5,
+   "note": "sparks",
+   "gain": -48.7
+  },
+  {
+   "at": 138,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-sparkle.wav",
+   "speed": 1,
+   "pan": -0.2,
+   "note": "sparks",
+   "gain": -56.1
+  },
+  {
+   "at": 139,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-sparkle.wav",
+   "speed": 1.35,
+   "pan": 0.5,
+   "note": "sparks",
+   "gain": -59.2
+  },
+  {
+   "at": 139.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_shutdown-3.wav",
+   "speed": 0.75,
+   "seconds": 1.092,
+   "gain": -19.0,
+   "pan": 0
+  },
+  {
+   "at": 140,
+   "layer": "tonal",
+   "file": "samples/sfx-kit_shimmer-short-sparkle.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "sparks",
+   "gain": -44.8
+  },
+  {
+   "at": 144.0,
+   "layer": "physical",
+   "file": "samples/plinkfx_lightning-2.wav",
+   "speed": 0.75,
+   "seconds": 2.6,
+   "gain": -32.3,
+   "pan": 0
+  },
+  {
+   "at": 145,
+   "layer": "physical",
+   "file": "samples/plinkfx_whoosh-2.wav",
+   "speed": 0.75,
+   "pan": 0,
+   "note": "white smolder beam",
+   "gain": -36.7
+  },
+  {
+   "at": 148.5,
+   "layer": "physical",
+   "file": "samples/plinkfx_explosion-big-2.wav",
+   "speed": 1.0,
+   "pan": 0,
+   "note": "it goes off",
+   "gain": -22.2
+  },
+  {
+   "at": 148.5,
+   "layer": "sub",
+   "file": "samples/sfx-kit_boom-hit-strong.wav",
+   "speed": 1.0,
+   "pan": 0,
+   "note": "it goes off",
+   "gain": -17.2
+  },
+  {
+   "at": 148.5,
+   "layer": "physical",
+   "file": "samples/sfx-kit_cinematic-thunder-big.wav",
+   "speed": 1,
+   "pan": 0,
+   "note": "it goes off",
+   "seconds": 1.15,
+   "gain": -31.2
+  },
+  {
+   "at": 148.5,
+   "layer": "transient",
+   "file": "samples/plinkfx_hit-heavy-2.wav",
+   "speed": 0.75,
+   "pan": 0,
+   "note": "it goes off",
+   "gain": -3.5
+  },
+  {
+   "at": 150,
+   "layer": "ambient",
+   "file": "samples/plinkfx_wind-loop-1.wav",
+   "speed": 1,
+   "pan": -0.2,
+   "note": "dust blown away",
+   "seconds": 1.13,
+   "gain": -18.6
+  },
+  {
+   "at": 151,
+   "layer": "physical",
+   "file": "samples/plinkfx_rock-crumble-2.wav",
+   "speed": 0.75,
+   "pan": 0.3,
+   "note": "rubble",
+   "seconds": 1.1,
+   "gain": -5.8
+  },
+  {
+   "at": 152.5,
+   "layer": "physical",
+   "file": "samples/soundkit_echoed-pitch-bend-sweep.wav",
+   "speed": 0.75,
+   "seconds": 1.211,
+   "gain": -29.7,
+   "pan": 0
+  },
+  {
+   "at": 156,
+   "layer": "physical",
+   "file": "samples/plinkfx_debris-1.wav",
+   "speed": 0.75,
+   "pan": 0.4,
+   "note": "rubble",
+   "gain": -11.5
+  },
+  {
+   "at": 160.5,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_bfh1_rock_falling_09.ogg",
+   "speed": 1,
+   "pan": 0.3,
+   "note": "stone lands",
+   "gain": -32.6
+  },
+  {
+   "at": 163.5,
+   "layer": "physical",
+   "file": "samples/soundkit_echoed-pitch-bend-sweep.wav",
+   "speed": 1.0,
+   "seconds": 0.908,
+   "gain": -29.3,
+   "pan": 0
+  },
+  {
+   "at": 166,
+   "layer": "physical",
+   "file": "samples/plinkfx_debris-3.wav",
+   "speed": 0.75,
+   "pan": -0.2,
+   "note": "stones",
+   "gain": -23.8
+  },
+  {
+   "at": 168.0,
+   "layer": "physical",
+   "file": "samples/soundkit_fast-ascend-riser.wav",
+   "speed": 0.5,
+   "seconds": 0.906,
+   "gain": -27.3,
+   "pan": 0
+  },
+  {
+   "at": 168.0,
+   "layer": "sub",
+   "file": "samples/sfx-kit_bass-sub-drop-long.wav",
+   "speed": 1.35,
+   "seconds": 2.6,
+   "gain": -31.1,
+   "pan": 0
+  },
+  {
+   "at": 171,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_bfh1_rock_falling_07.ogg",
+   "speed": 1,
+   "pan": 0.4,
+   "note": "last stone",
+   "gain": -23.9
+  },
+  {
+   "at": 174.0,
+   "layer": "physical",
+   "file": "samples/lavender-cc0-sounds_forceField_003.ogg",
+   "speed": 1.0,
+   "seconds": 0.956,
+   "gain": -32.7,
+   "pan": 0
+  }
+ ]
+}

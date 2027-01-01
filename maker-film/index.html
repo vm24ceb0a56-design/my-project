@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Maker film</title>
+<style>
+@font-face{font-family:Wide;src:url(fonts/archivo-latin-wdth-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Label;src:url(fonts/manrope-latin-wght-normal.woff2);font-weight:200 800}
+@font-face{font-family:Mono;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2);font-weight:100 800}
+html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+await Promise.all(['500 40px Wide', '600 40px Label', '700 40px Mono'].map((f) => document.fonts.load(f)));
+const { init } = await import('./src/main.js'); await init();
+window.render(0); window.READY = true;
+if (new URLSearchParams(location.search).has('play')) { const t0 = performance.now(); (function tick() { window.render((performance.now() - t0) / 1000 % window.DUR); requestAnimationFrame(tick); })(); }
+</script></body></html>

@@ -1,0 +1,12 @@
+// Colours of the frosted field, measured inside the original's pill: [x 0..1000, y 0..200, colour]. Early = frame 277, late = frame 290.
+import { layer } from '../kit.js';
+import { field } from './warm-ui.js';
+const LATE = [[270,8,'ed92b7'],[336,8,'f1a2c4'],[407,8,'f4b3d5'],[487,8,'f8c0e1'],[566,8,'f8c6e5'],[638,8,'f6cbe3'],[710,8,'f9cad6'],[805,8,'f7c8be'],[885,8,'f6c3ac'],[948,8,'f4ba9c'],[270,25,'efa3c9'],[336,25,'f2b5d6'],[407,25,'f5c4e4'],[487,25,'f7ceee'],[566,25,'f9d2ef'],[638,25,'fad5e7'],[710,25,'fad1dc'],[805,25,'faccc6'],[885,25,'f6c6b2'],[948,25,'f6bda0'],[980,25,'f5b286'],[270,54,'f1abce'],[336,54,'f4bedf'],[407,54,'f6cee9'],[487,54,'f9d7f2'],[566,54,'fad9f4'],[948,54,'f6c3a9'],[980,54,'f6bda3'],[948,100,'f8cbb8'],[980,100,'f4c4af'],[948,146,'f7d6c6'],[980,146,'f8cbbd'],[270,172,'f5d4e7'],[336,172,'f6e2ee'],[407,172,'f9ebf6'],[487,172,'f9f2f9'],[566,172,'faf3fc'],[638,172,'fbf4fb'],[710,172,'fcf3f8'],[805,172,'fcedf0'],[885,172,'fbe6e0'],[948,172,'f9dbd3'],[270,193,'f5d0e4'],[336,193,'f7ddee'],[407,193,'fae7f4'],[487,193,'fcedf8'],[566,193,'fdf0fb'],[638,193,'fbf0fa'],[710,193,'fcf1fb'],[805,193,'feeff5'],[885,193,'fbe9ea'],[0,40,'ee70a8'],[0,160,'f0a0cc']];
+const EARLY = [[50,9,'f16cb9'],[150,9,'f16dba'],[250,9,'f171bb'],[350,9,'f57bbb'],[450,9,'f696c7'],[549,9,'f7b0d7'],[619,9,'fac3df'],[729,9,'fcd6ec'],[829,9,'f8dce9'],[929,9,'f4d2d5'],[50,37,'ed68b8'],[150,37,'f06bba'],[250,37,'f16cbc'],[350,37,'f375bc'],[450,37,'f58fc6'],[549,37,'f3aed5'],[619,37,'f8c2e2'],[729,37,'fadef2'],[829,37,'f8e9f4'],[929,37,'f6edf5'],[964,37,'f6e3e4'],[619,98,'fad2e5'],[929,98,'f6eff6'],[964,98,'f6f0f4'],[50,159,'f06ab0'],[150,159,'f06eae'],[250,159,'f171ac'],[350,159,'f680b4'],[450,159,'f69ec8'],[549,159,'f8c2da'],[619,159,'f9dceb'],[929,159,'f5f5f8'],[964,159,'f6f2f3'],[50,189,'ef66af'],[150,189,'ee72ac'],[250,189,'f177b0'],[350,189,'f28ab9'],[450,189,'f6a3cc'],[549,189,'f7c5e2'],[619,189,'fbdaf2'],[729,189,'f9eef5'],[829,189,'f9f1f6'],[929,189,'f6ecef']];
+// Paint a colour field into a small canvas; enlarged, it is perfectly smooth.
+export function wash(pts, W, H, w, h, near = 60, stretch = 1) {
+  const at = field(pts.map(([x, y, c]) => [x, y * stretch, c]), near), g = layer(w, h), im = g.createImageData(w, h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) im.data.set([...at((i + .5) / w * W, (j + .5) / h * H * stretch), 255], (j * w + i) * 4);
+  g.putImageData(im, 0, 0); return g.c;
+}
+export const glassTones = () => [wash(EARLY, 1000, 200, 160, 32, 50), wash(LATE, 1000, 200, 160, 32, 50)];

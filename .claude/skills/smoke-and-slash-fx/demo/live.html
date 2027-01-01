@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smoke and slash, live</title>
+<style>
+@font-face{font-family:Syne;src:url(fonts/syne-latin-wght-normal.woff2);font-weight:400 800}
+html,body{margin:0;height:100%;background:#050507;color:#e9e4dc;font:500 14px/1.4 Syne,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+form{position:fixed;left:20px;bottom:20px;display:flex;gap:14px;flex-wrap:wrap;align-items:end;max-width:calc(100vw - 40px)}
+label{display:grid;gap:5px;color:#a9a39a;font-size:12px}
+select,button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:8px;border:1px solid #3a3733;background:#141316;color:#e9e4dc}
+input[type=range]{height:42px;margin:0;width:130px;accent-color:#ff8a3c}
+button:hover,select:hover{border-color:#ff8a3c}:focus-visible{outline:2px solid #ffb27a;outline-offset:2px}
+#say{position:fixed;left:20px;top:18px;margin:0;color:#a9a39a}
+</style>
+<canvas id="c" aria-label="Smoke that moves aside for the pointer"></canvas>
+<p id="say">Move to push the smoke. Click to slash.</p>
+<form onsubmit="return false">
+<label>Shape<select id="shape"><option>cloud<option>column<option>wave<option>rings<option>burst<option>fountain<option>layers<option>ring</select></label>
+<label>Smoke<select id="palette"><option>ash<option>ember<option>storm<option>dusk<option>jade<option>neon</select></label>
+<label>Slash<select id="blade"><option>fire<option>gold<option>ice</select></label>
+<label>Light<input id="light" type="range" min="-180" max="180" value="-50"></label>
+<label>Detail<select id="quality"><option value="fast">fast<option value="normal">normal<option value="fine">fine</select></label>
+<button id="cut" type="button">Slash</button>
+</form>
+<script type="module">
+import { context } from './kit/gl.js';
+import { Smoke, camera, blend, PALETTES } from './kit/smoke.js';
+import { Slashes, slash, cutOf, glowsOf } from './kit/slash.js';
+import { Stage } from './kit/stage.js';
+const $ = (id) => document.getElementById(id), canvas = $('c'), say = $('say');
+const SIZE = { fast: [.25, 200], normal: [.5, 420], fine: [.6, 760] }; // share of the screen, most lines
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let gl, stage, smoke, blades, made = '', cuts = [], trail = [], t = 0, last = 0, slow = 0, wait = 0, pal = PALETTES.ash;
+
+function build() {
+  const w = Math.min(1920, innerWidth), h = Math.round(w * innerHeight / innerWidth), key = `${w}x${h}${$('quality').value}`; if (key === made) return; made = key;
+  canvas.width = w; canvas.height = h; const [share, most] = SIZE[$('quality').value], sh = Math.min(most, Math.round(h * share)), sw = Math.round(sh * w / h);
+  if (!gl) gl = context(canvas); stage?.free(); smoke?.free(); stage = new Stage(gl, w, h); smoke = new Smoke(gl, { width: sw, height: sh, quality: $('quality').value }); blades ||= new Slashes(gl);
+}
+// the pointer leaves a short trail; each piece pushes the smoke and lets go within a second
+const place = (e) => [(e.clientX / innerWidth - .5) * innerWidth / innerHeight, .5 - e.clientY / innerHeight];
+addEventListener('pointermove', (e) => {
+  if (e.target !== canvas) return; const [x, y] = place(e), p = trail.at(-1);
+  if (!p || t - p.born > .09 || Math.hypot(x - p.x, y - p.y) > .16) trail.push({ x, y, dx: 0, dy: 0, born: t }); else { const k = .5; p.dx += (x - p.x) * k; p.dy += (y - p.y) * k; const l = Math.hypot(p.dx, p.dy); if (l > .14) { p.dx *= .14 / l; p.dy *= .14 / l; } p.x = x; p.y = y; }
+  trail = trail.slice(-4); if (calm.matches) draw();
+});
+function strike(x = 0, y = 0) { const n = cuts.length + Math.round(t * 7); cuts = [...cuts, { born: t, s: slash({ colors: $('blade').value, at: [x, y, .2], radius: .34, width: .12, tilt: -.85, roll: ((n * 1.7) % 2) - 1, start: n % 2 ? -2.7 : 5.8, sweep: n % 2 ? 4.7 : -4.7, seed: 1 + n % 40 }) }].slice(-4); if (calm.matches) { t += .2; draw(); } }
+canvas.addEventListener('pointerdown', (e) => strike(...place(e))); $('cut').onclick = () => strike();
+
+function draw() {
+  build(); pal = calm.matches ? PALETTES[$('palette').value] : blend(pal, PALETTES[$('palette').value], .06); cuts = cuts.filter((c) => t - c.born < 9); trail = trail.filter((p) => t - p.born < 1.6);
+  const cam = camera({ aspect: canvas.width / canvas.height }), live = cuts.map((c) => [c.s, t - c.born]), ease = (a) => Math.min(1, a * 9 + .15) * Math.max(0, 1 - a / 1.6) ** 2, shape = $('shape').value;
+  const out = smoke.render(t + 3, { shape, palette: pal, light: +$('light').value, size: 1.1, scale: .72, swirl: .32, rough: .45, detail: .3, camera: cam, fade: ['wave', 'rings', 'column', 'fountain'].includes(shape) ? .12 : 0,
+    push: trail.map((p) => { const k = calm.matches ? .9 : ease(t - p.born); return { x: p.x, y: p.y, radius: .15, force: k * .8, dx: p.dx * k, dy: p.dy * k, clear: k * .25 }; }), cuts: live.map(([s, a]) => cutOf(s, a)).filter(Boolean), glows: live.slice(-2).flatMap(([s, a]) => glowsOf(s, a, 1.2, 3)) });
+  stage.begin(); stage.smoke(out); stage.onto(); for (const [s, a] of live) blades.draw(s, a, { camera: cam, smoke: out }); stage.embers(t, cam, { amount: .5 }); stage.end({ frame: Math.round(t * 60) });
+}
+let raf = 0; const next = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); };
+function tick(now) {
+  if (calm.matches || document.hidden) { last = now; wait = 0; return; }
+  const dt = Math.min(.05, (now - last) / 1000 || 0); slow = slow * .9 + (now - last) * .1; last = now; t += dt; draw();
+  if (slow > 45 && ++wait > 40 && $('quality').value !== 'fast') { $('quality').value = 'fast'; wait = 0; } // too slow for this machine: step down once
+  next();
+}
+const wake = () => { last = performance.now(); calm.matches ? draw() : next(); };
+try { build(); wake(); } catch (e) { say.textContent = `This page needs a browser with WebGL2. ${e.message}`; }
+calm.addEventListener('change', wake); document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+addEventListener('resize', () => calm.matches && draw()); document.querySelectorAll('select,input').forEach((n) => n.addEventListener('input', () => calm.matches && draw()));
+window.READY = true;
+</script></html>
