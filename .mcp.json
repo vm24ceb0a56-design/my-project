@@ -11,6 +11,10 @@
     "shopify-dev-mcp": {
       "command": "npx",
       "args": ["-y", "@shopify/dev-mcp@latest"]
+    },
+    "metalforge": {
+      "type": "http",
+      "url": "https://metalforge.xyz/api/mcp"
     }
   }
 }
